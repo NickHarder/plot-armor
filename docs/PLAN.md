@@ -249,9 +249,9 @@ sees no request. **Files:** `src/content/`, `src/storage/`, `tests/`. **Verify:*
 Wikipedia pageviews by the fixed formula and publishes `trending.json` and packs with a content
 hash; the extension's one daily download.
 
-**You act:** on the Mac, `node scripts/make_signing_key.ts`, commit the public key it writes, and add the private key it prints as the repository secret `PLOT_ARMOR_SIGNING_KEY` (task, on your machine)
+Done on 2026-10-19: the owner made the signing key with `scripts/owner_setup_mac.sh`; its public half is committed (#27) and its private half is the secret `PLOT_ARMOR_SIGNING_KEY`.
 
-**You act:** create the public site repository `NickHarder/plot-armor-site`, give it a deploy key whose private half is the secret `PLOT_ARMOR_SITE_DEPLOY_KEY`, and turn on its Pages (README, "Turn on trending") (account)
+Done on 2026-10-19: `plot-armor-site` serves Pages with its deploy key, and the first Trending run published a daily file the extension's check accepts with the production key.
 
 **Tests and eval cases, written first:** the pipeline on frozen fixtures, byte for byte; the privacy
 eval allows exactly the daily fetch. **Files:** `pipeline/`, `.github/workflows/`, `src/popup/`.
@@ -381,14 +381,14 @@ passes every check a pack passes; the repository's workflow runs that check on e
 (`--community-from`), and the extension shows the pack with a Community badge (PK-14, TB-08).
 The repository's files wait in `templates/packs-repository/`.
 
-**You act:** create the public repository `NickHarder/plot-armor-packs` on GitHub (empty), and
-give the Claude GitHub App access to it, so the files of `templates/packs-repository/` can be
-pushed; the Claude integration cannot create a repository itself. Since the code repository is
-private, add there a fine-grained token that can only read `NickHarder/plot-armor`'s contents, as
-the secret `PLOT_ARMOR_READ_TOKEN` (account)
+Done on 2026-10-19: the owner created `plot-armor-packs`, its files were pushed from
+`templates/packs-repository/`, its secret `PLOT_ARMOR_READ_TOKEN` reads this repository, its main
+needs a reviewed pull request and a passing check, and the check passed on its first run. This
+repository is renamed `plot-armor` and private.
 
-**You act:** rename this repository to `plot-armor` and make it private (Settings → General), the
-owner's choice of 2026-10-19 (account)
+**You act:** review and merge community pull requests in `plot-armor-packs` as they come, and
+renew `PLOT_ARMOR_READ_TOKEN` before it expires by running `scripts/owner_setup_mac.sh` again
+after deleting the secret (approval)
 
 **You act:** review and merge community pull requests there, or name the curators who will
 (approval)
