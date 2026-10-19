@@ -1,0 +1,75 @@
+# The pack-quality checklists (PK-04, PK-05): for each checklist title, the names a fan would
+# expect a spoiler pack to know, written by hand from the shows' main and recurring characters,
+# independently of the packs. A pack covers a name when it blurs the name written alone.
+game-of-thrones:
+  - Jon Snow
+  - Daenerys Targaryen
+  - Tyrion Lannister
+  - Cersei Lannister
+  - Jaime Lannister
+  - Arya Stark
+  - Sansa Stark
+  - Bran Stark
+  - Ned Stark
+  - Catelyn Stark
+  - Robb Stark
+  - Joffrey Baratheon
+  - Theon Greyjoy
+  - Ramsay Bolton
+  - Brienne of Tarth
+  - Petyr Baelish
+  - Sandor Clegane
+  - Night King
+  - Hodor
+  - Red Wedding
+house-of-the-dragon:
+  - Rhaenyra Targaryen
+  - Daemon Targaryen
+  - Viserys Targaryen
+  - Alicent Hightower
+  - Otto Hightower
+  - Aemond Targaryen
+  - Aegon Targaryen
+  - Corlys Velaryon
+  - Rhaenys Targaryen
+  - Criston Cole
+  - Larys Strong
+  - Helaena Targaryen
+  - Mysaria
+  - Jacaerys Velaryon
+  - Vhagar
+breaking-bad:
+  - Walter White
+  - Jesse Pinkman
+  - Skyler White
+  - Hank Schrader
+  - Marie Schrader
+  - Walter White Jr.
+  - Saul Goodman
+  - Gus Fring
+  - Mike Ehrmantraut
+  - Todd Alquist
+  - Jane Margolis
+  - Tuco Salamanca
+  - Hector Salamanca
+  - Lydia Rodarte-Quayle
+  - Steven Gomez
+the-sopranos:
+  - Tony Soprano
+  - Carmela Soprano
+  - Meadow Soprano
+  - A.J. Soprano
+  - Junior Soprano
+  - Livia Soprano
+  - Christopher Moltisanti
+  - Paulie Gualtieri
+  - Silvio Dante
+  - Jennifer Melfi
+  - Adriana La Cerva
+  - Bobby Baccalieri
+  - Phil Leotardo
+  - Salvatore Bonpensiero
+  - Artie Bucco
+you-can-see-everything:
+  - Nathan Fielder
+  - Elizabeth Holmes

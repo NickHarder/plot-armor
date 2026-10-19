@@ -4,6 +4,7 @@
   "id": "breaking-bad",
   "title": "Breaking Bad",
   "wikidata_id": "Q1079",
+  "quality": "curated",
   "aliases": ["Breaking Bad"],
   "triggers": ["Breaking Bad", "#BreakingBad"],
   "strong": [
@@ -22,7 +23,9 @@
     "Jane Margolis",
     "Tuco Salamanca",
     "Hector Salamanca",
-    "Los Pollos Hermanos"
+    "Los Pollos Hermanos",
+    "Lydia Rodarte-Quayle",
+    "Steven Gomez"
   ],
   "weak": ["Heisenberg", "Skyler", "Saul", "Fring", "Schrader"],
   "require_context_for": ["Breaking Bad"],

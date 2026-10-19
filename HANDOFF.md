@@ -8,17 +8,20 @@ Last updated: 2026-10-19, from a Claude Code cloud session. The work runs in the
 ## Where things stand
 
 Gates 0 to 5 are approved, and Phases 1 to 5 and Phase 4b's recording tools are merged (pull
-requests #1 to #6). **Phase 6, trending, is merged with this change**: the pipeline on frozen real
-sources, the signed daily file, the worker's daily download and the popup's one-tap suggestions.
-Trending goes live once the owner makes the signing key and turns on GitHub Pages. Phase 4b's
-adapters still wait for the owner's recordings. The next phase is **Phase 7, generated packs**.
+requests #1 to #6); Phase 6, trending, is pull request #7. **Phase 7, generated packs, hidden lists
+and the linters, is merged with this change**: packs generated from structured names and carried in
+the signed daily file, the hidden term list by first appearance, the quality badge, strict mode,
+and the bad-faith checks. TR-02 (80% of suggestions with a pack) measured 40% and waits for the
+owner (DQ-09). Trending goes live once the owner makes the signing key and turns on GitHub Pages.
+Phase 4b's adapters still wait for the owner's recordings. The next phase is **Phase 8, privacy
+page, permissions and performance**.
 
 | Area | State | Proof |
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint, ts (Biome, `tsc`, 48 Vitest tests), golden (19 Playwright tests in Chromium), secrets | `make gate` |
-| Gate ladder | Gates 0–5 approved; Phases 1–6 and Phase 4b's tools merged; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
+| Gate | Green: lint, ts (Biome, `tsc`, 70 Vitest tests), golden (22 Playwright tests in Chromium), secrets | `make gate` |
+| Gate ladder | Gates 0–5 approved; Phases 1–7 and Phase 4b's tools merged; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
 | Product code | The tracer bullet: `src/` (matcher, packs, storage, worker, popup, content script), `packs/game-of-thrones.json`, `manifest.json` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
 ## Next steps, in order
@@ -26,15 +29,18 @@ adapters still wait for the owner's recordings. The next phase is **Phase 7, gen
 1. The owner makes the signing key, adds the secret and turns on GitHub Pages (README); the
    Trending workflow's first manual run is then the live check.
 2. The owner records pages on the Mac; then Phase 4b, part two.
-3. Phase 7 of the plan: generated packs from structured cast data, the hidden term list, the
-   spoiler-phrase and slur linters, TR-02's pack coverage.
+3. The owner decides TR-02 (a film cast source, or a restated bar).
+4. Phase 8 of the plan: the privacy page, permissions with the narrow default (DV-03), the
+   allow-list, and the performance eval.
 
 ## Open, for the owner
 
 - **You act:** the name. "Spoiler Guard" stays the placeholder (the repository is `shield-guard`);
   the owner wants to brainstorm the real name before the store listing (creative call).
 - **You act:** on the Mac, `node scripts/make_signing_key.ts`; commit the public key; add the private key as the secret `SPOILER_GUARD_SIGNING_KEY`; set GitHub Pages to deploy from GitHub Actions; run the Trending workflow once (task, on your machine).
-- **You act:** approve DV-11 in `docs/ARCHITECTURE.md`, the DQ-01 re-measurement in `docs/audit/data-quality.md`, and re-approve `docs/PLAN.md` and `docs/guides/evals.md` (approval).
+- **You act:** approve DV-11 to DV-14 in `docs/ARCHITECTURE.md`, DQ-09 and the DQ-01 re-measurement in `docs/audit/data-quality.md` and `docs/AUDIT.md`, and re-approve `docs/PLAN.md` and `docs/guides/evals.md` (approval).
+- **You act:** decide TR-02: on the frozen sources 8 of 20 trending suggestions have a pack; a film cast source or a restated bar (approval).
+- **You act:** read the pack-quality checklists (`evals/fixtures/pack-quality/checklists.yaml`) and the slur list (`packs/slur-words.txt`), both written by hand (approval).
 - **You act:** on the Mac, `npm run record` (log in to X and Instagram in its window), review with `git diff`, commit `evals/pages/recorded/` (task, on your machine).
 - **You act:** on the Mac, `make bootstrap` now runs `npm ci` and installs Playwright's Chromium
   for the gate's `ts` and `golden` groups (install, on your machine).

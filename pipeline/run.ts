@@ -1,24 +1,40 @@
 /**
- * The daily pipeline (docs/PLAN.md, Phase 6), run by .github/workflows/trending.yml:
+ * The daily pipeline (docs/PLAN.md, Phases 6 and 7), run by .github/workflows/trending.yml:
  *
- *     node pipeline/run.ts --fetch-to raw.json            fetch the live sources and keep their raw answers
- *     node pipeline/run.ts --from raw.json --trending-out trending.json
- *     node pipeline/run.ts --from raw.json --out site/daily.json      sign with SPOILER_GUARD_SIGNING_KEY
+ *     node pipeline/run.ts --fetch-to raw.json --fetch-packs-to packs/   fetch the live sources and keep their raw answers
+ *     node pipeline/run.ts --from raw.json --packs-from packs/ --trending-out trending.json
+ *     node pipeline/run.ts --from raw.json --packs-from packs/ --previous old.json --out site/daily.json
  *
- * The sequence of a daily file is its day as YYYYMMDD, so a newer day always has a higher one.
+ * Trending titles without a curated pack get a generated pack when their sources allow one
+ * (pipeline/build_pack.ts); `--previous` reads yesterday's published file so a generated pack
+ * cannot lose most of its terms overnight. `--out` signs with SPOILER_GUARD_SIGNING_KEY. The
+ * sequence of a daily file is its day as YYYYMMDD, so a newer day always has a higher one.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { bundledPacks } from "../src/packs/bundled-packs.ts";
+import type { Pack } from "../src/packs/pack.ts";
+import { validatePack } from "../src/packs/validate.ts";
+import {
+  attachGeneratedPacks,
+  loadPackSourcesDirectory,
+  type RawPackSources,
+} from "./build_pack.ts";
 import { buildTrending, type RawTrendingSources, serializeTrending } from "./build_trending.ts";
+import { loadNegativeCorpusBlocks } from "./negative_corpus.ts";
+import { fetchPackSources } from "./pack_sources.ts";
 import { signDailyPayload } from "./sign.ts";
 import { fetchTrendingSources } from "./sources.ts";
+import { loadPackWordLists } from "./word_lists.ts";
 
 const { values: options } = parseArgs({
   options: {
     "fetch-to": { type: "string" },
+    "fetch-packs-to": { type: "string" },
     from: { type: "string" },
+    "packs-from": { type: "string" },
+    previous: { type: "string" },
     "trending-out": { type: "string" },
     out: { type: "string" },
   },
@@ -28,6 +44,18 @@ const { values: options } = parseArgs({
 function writeOutput(outputPath: string, contents: string): void {
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, contents);
+}
+
+/** Reads the generated packs of a published daily file; none when it is missing or unreadable. */
+function previousGeneratedPacks(previousPath: string | undefined): Pack[] {
+  if (previousPath === undefined || !existsSync(previousPath)) return [];
+  try {
+    const published = JSON.parse(readFileSync(previousPath, "utf8")) as { payload: string };
+    const payload = JSON.parse(published.payload) as { packs?: unknown[] };
+    return (payload.packs ?? []).map((packData) => validatePack(packData));
+  } catch {
+    return [];
+  }
 }
 
 const rawSources: RawTrendingSources =
@@ -40,7 +68,42 @@ if (options["fetch-to"] !== undefined) {
     `pipeline: raw sources for ${rawSources.latestDay} written to ${options["fetch-to"]}`,
   );
 }
-const trendingFile = buildTrending(rawSources, bundledPacks);
+const rankedTrending = buildTrending(rawSources, bundledPacks);
+
+const packSources = new Map<string, RawPackSources>();
+if (options["packs-from"] !== undefined) {
+  for (const [wikidataId, sources] of loadPackSourcesDirectory(options["packs-from"])) {
+    packSources.set(wikidataId, sources);
+  }
+} else {
+  for (const suggestion of rankedTrending.titles.filter((title) => title.pack === null)) {
+    let sources: RawPackSources; // a source that keeps refusing costs this title its pack today
+    try {
+      sources = await fetchPackSources(suggestion.wikidata_id);
+    } catch (error) {
+      console.log(`pipeline: no pack sources for ${suggestion.wikidata_id}: ${String(error)}`);
+      continue;
+    }
+    packSources.set(suggestion.wikidata_id, sources);
+    if (options["fetch-packs-to"] !== undefined) {
+      writeOutput(
+        join(options["fetch-packs-to"], `${suggestion.wikidata_id}.json`),
+        `${JSON.stringify(sources, null, 2)}\n`,
+      );
+    }
+  }
+}
+const generated = attachGeneratedPacks(rankedTrending, packSources, {
+  wordLists: loadPackWordLists(),
+  corpusBlocks: loadNegativeCorpusBlocks(join(import.meta.dirname, "..", "evals/pages/negative")),
+  takenPackIds: bundledPacks.map((pack) => pack.id),
+  previousPacks: previousGeneratedPacks(options.previous),
+});
+for (const refusal of generated.refusals) console.log(`pipeline: no pack: ${refusal}`);
+const trendingFile = generated.trending;
+console.log(
+  `pipeline: ${generated.packs.length} packs generated; ${trendingFile.titles.filter((title) => title.pack !== null).length} of ${trendingFile.titles.length} trending titles have a pack`,
+);
 if (options["trending-out"] !== undefined) {
   writeOutput(options["trending-out"], serializeTrending(trendingFile));
   console.log(
@@ -56,10 +119,11 @@ if (options.out !== undefined) {
   }
   const dailyFile = await signDailyPayload(
     {
-      format_version: 1,
+      format_version: 2,
       sequence: Number(trendingFile.for_date.replaceAll("-", "")),
       for_date: trendingFile.for_date,
       trending: trendingFile.titles,
+      packs: generated.packs,
     },
     JSON.parse(signingKeyText) as JsonWebKey,
   );

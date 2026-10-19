@@ -7,8 +7,12 @@
  */
 
 import { adapterForHostname } from "../adapters/site-adapter.ts";
-import { buildMatcher, type Matcher } from "../matcher/matcher.ts";
-import { emptyActiveTermSet, isActiveTermSet } from "../packs/active-term-set.ts";
+import { buildMatcher, type Matcher, type TermMatch } from "../matcher/matcher.ts";
+import {
+  type ActiveTermSet,
+  emptyActiveTermSet,
+  isActiveTermSet,
+} from "../packs/active-term-set.ts";
 import { type AllowRule, isAllowRuleList, isBlockAllowed } from "../storage/allow-rules.ts";
 import { activeTermSetStorageKey, allowRulesStorageKey } from "../storage/keys.ts";
 import type { CountedEvent } from "../storage/weekly-counts.ts";
@@ -32,6 +36,7 @@ import { containerText } from "./extract.ts";
 import { fingerprintText } from "./fingerprint.ts";
 import { installHoverCard } from "./hover.ts";
 import { createScheduler } from "./scheduler.ts";
+import { strictMatchFor } from "./strict.ts";
 
 let hasFailedOpen = false; // once protection fails on this page, it stays off
 
@@ -50,6 +55,9 @@ const siteAdapter = adapterForHostname(location.hostname);
 const containerFinder = createContainerFinder(siteAdapter);
 const adapterTextAttributes = siteAdapter?.textAttributes ?? [];
 let currentMatcher: Matcher | undefined; // built once the active term set is read
+let currentTermSet: ActiveTermSet = emptyActiveTermSet; // for strict mode's page check
+let strictCheckKey = ""; // the address and title the strict check last ran on
+let currentStrictMatch: TermMatch | undefined; // set while the page is about a strict title
 
 let currentAllowRules: readonly AllowRule[] = []; // the person's "Not a spoiler" rules
 const packTitleById = new Map<string, string>(); // for the hover card's reason
@@ -65,12 +73,25 @@ function countEvent(countedEvent: CountedEvent, amount: number): void {
   sendToWorker({ type: "count", countedEvent, amount });
 }
 
+/** Returns the strict title this page is about, checking again when its address or title changes. */
+function strictMatchForPage(): TermMatch | undefined {
+  const checkKey = `${location.href}\n${document.title}`;
+  if (checkKey !== strictCheckKey) {
+    strictCheckKey = checkKey;
+    currentStrictMatch = strictMatchFor(location.href, document.title, currentTermSet);
+  }
+  return currentStrictMatch;
+}
+
 /** Scans one container with the current matcher, and blurs or clears it. */
 function scanContainer(container: Element): void {
   container.classList.remove(pendingClassName);
   if (currentMatcher === undefined || container.classList.contains(revealedClassName)) return;
   const blockText = containerText(container, adapterTextAttributes);
-  const firstMatch = currentMatcher.findMatches(blockText)[0];
+  // On a page about a strict title, every block with text blurs, named by the trigger.
+  const firstMatch =
+    currentMatcher.findMatches(blockText)[0] ??
+    (blockText.trim().length > 0 ? strictMatchForPage() : undefined);
   const isAllowed =
     firstMatch !== undefined &&
     isBlockAllowed(currentAllowRules, firstMatch, fingerprintText(blockText));
@@ -163,6 +184,8 @@ async function loadMatcher(): Promise<void> {
   const activeTermSet = storedTermSet ?? emptyActiveTermSet;
   packTitleById.clear();
   for (const packTerms of activeTermSet.packs) packTitleById.set(packTerms.packId, packTerms.title);
+  currentTermSet = activeTermSet;
+  strictCheckKey = "";
   currentMatcher = buildMatcher(activeTermSet);
   scheduler.startScanning();
   enqueueContainersOf(document.documentElement);

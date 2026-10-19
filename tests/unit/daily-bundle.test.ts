@@ -29,12 +29,13 @@ async function makeKeyPair(): Promise<{ privateKey: JsonWebKey; publicKey: JsonW
 /** A payload for a given sequence. */
 function payloadFor(sequence: number): DailyPayload {
   return {
-    format_version: 1,
+    format_version: 2,
     sequence,
     for_date: "2026-10-18",
     trending: [
       { title: "Game of Thrones", genre: "tv", pack: "game-of-thrones", wikidata_id: "Q23572" },
     ],
+    packs: [],
   };
 }
 
@@ -47,7 +48,7 @@ describe(`${downloadCase.id}: ${downloadCase.statement}`, () => {
     expect(verdict.accepted && verdict.payload.sequence).toBe(lastGoodSequence + 1);
   });
 
-  test("a tampered payload, a lowered sequence, a foreign key and a payload outside the schema are refused", async () => {
+  test("a tampered payload, a lowered sequence, a foreign key, a payload outside the schema and a pack that is not a valid auto pack are refused", async () => {
     const { privateKey, publicKey } = await makeKeyPair();
     const foreignKeys = await makeKeyPair();
     const goodBundle = JSON.parse(
@@ -71,12 +72,32 @@ describe(`${downloadCase.id}: ${downloadCase.statement}`, () => {
       trending: [{ ...payloadFor(0).trending[0], summary: "plot text" }],
     };
     const leakyBundle = await signDailyPayload(leakyPayload as unknown as DailyPayload, privateKey);
+    const curatedPackData = JSON.parse(
+      readFileSync(join(repositoryRoot, "packs/breaking-bad.json"), "utf8"),
+    ) as Record<string, unknown>;
+    const badPackBundle = await signDailyPayload(
+      {
+        ...payloadFor(lastGoodSequence + 1),
+        packs: [
+          { ...curatedPackData, id: "not-auto" },
+          { ...curatedPackData, quality: "auto", code: "x" },
+        ],
+      },
+      privateKey,
+    );
     const verdicts = await Promise.all(
-      [tamperedBundle, lowerBundle, sameBundle, foreignBundle, leakyBundle, "not json"].map(
-        (bundleText) => acceptDailyBundle(bundleText, publicKey, lastGoodSequence),
-      ),
+      [
+        tamperedBundle,
+        lowerBundle,
+        sameBundle,
+        foreignBundle,
+        leakyBundle,
+        badPackBundle,
+        "not json",
+      ].map((bundleText) => acceptDailyBundle(bundleText, publicKey, lastGoodSequence)),
     );
     expect(verdicts.map((verdict) => verdict.accepted)).toEqual([
+      false,
       false,
       false,
       false,

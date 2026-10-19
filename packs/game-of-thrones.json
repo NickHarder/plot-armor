@@ -4,6 +4,7 @@
   "id": "game-of-thrones",
   "title": "Game of Thrones",
   "wikidata_id": "Q23572",
+  "quality": "curated",
   "aliases": ["GoT", "Game of Thrones", "Thrones"],
   "triggers": ["Game of Thrones", "GoT"],
   "strong": [
@@ -34,7 +35,11 @@
     "Castle Black",
     "Iron Throne",
     "Dothraki",
-    "Battle of the Bastards"
+    "Battle of the Bastards",
+    "Catelyn Stark",
+    "Robb Stark",
+    "Petyr Baelish",
+    "Sandor Clegane"
   ],
   "weak": [],
   "require_context_for": ["GoT"],
