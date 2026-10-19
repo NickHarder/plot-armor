@@ -1,0 +1,18 @@
+id: PK-08
+category: packs
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "7"
+runner: tests/unit/hidden-list.test.ts
+statement: "Once the reveal is confirmed, a pack's terms are listed by first appearance, earliest season first, and terms with no known first appearance come last."
+failure_mode: "A person halfway through a show cannot stop reading the list before the seasons they have not seen."
+input:
+  strong_terms: ["Late Arrival", "Opening Hero", "Unknown Origin", "Middle Rival"]
+  first_appearance: {"Late Arrival": "S3E2", "Opening Hero": "S1E1", "Middle Rival": "S2E5"}
+  confirmed_reveal: true
+expect:
+  group_headings: ["Season 1", "Season 2", "Season 3", "First appearance not known"]
+  group_terms: [["Opening Hero"], ["Middle Rival"], ["Late Arrival"], ["Unknown Origin"]]
+guards: ["UC-01"]
+metrics: ["NS-01"]

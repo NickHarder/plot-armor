@@ -1,0 +1,18 @@
+id: GP-08
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "7"
+runner: tests/golden/strict-mode.spec.ts
+statement: "With strict mode on for a blocked title, every text block of a page whose title names that title is blurred before it paints, with the trigger as the reason; with strict mode off, only blocks with a term blur."
+failure_mode: "A person who chose strict mode reads an unblurred comment on a page about the show, because the comment names no term."
+input:
+  page: "evals/pages/strict-mode-article.html"
+  blocked_pack: "game-of-thrones"
+expect:
+  strict_blurred_labels: ["intro", "comment-one", "comment-two", "named-post"]
+  not_strict_blurred_labels: ["named-post"]
+  hover_reason: "Game of Thrones · Game of Thrones"
+guards: ["UC-03", "UC-04"]
+metrics: ["NS-01", "GR-01"]

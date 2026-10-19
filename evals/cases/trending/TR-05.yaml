@@ -1,0 +1,19 @@
+id: TR-05
+category: trending
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "7"
+runner: tests/golden/trending.spec.ts
+statement: "A trending title whose pack arrives generated in the signed daily file is offered in the popup with the auto badge, one tap blocks it, and its terms blur on a page."
+failure_mode: "Generated packs are built and signed but never reach the matcher, so trending still offers only the curated titles."
+input:
+  daily_bundle: "evals/fixtures/download/daily.json"
+  tap_title: "A Generated Show"
+  page: "evals/pages/generated-pack-page.html"
+expect:
+  added_pack: "a-generated-show"
+  badge: "Auto"
+  blurred_labels: ["names-the-lead"]
+guards: ["UC-02", "UC-01"]
+metrics: ["DR-03"]
