@@ -13,6 +13,8 @@ input:
   read_from: "page-world"
 expect:
   extension_writes_must_not_contain: ["Red Wedding", "Daenerys", "Hodor", "game-of-thrones", "Game of Thrones"]
-  allowed_class_names: ["sg-blur", "sg-pending"]
+  allowed_class_names: ["sg-blur", "sg-pending", "sg-revealed"]
+history:
+  - {date: 2026-10-19, reason: "sg-revealed added: the architecture reveals a block by swapping sg-blur for sg-revealed (ARCHITECTURE.md, data flow step 15)", ref: GP-02}
 guards: ["UC-04", "SEC-01"]
 metrics: ["GR-02"]

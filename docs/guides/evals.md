@@ -3,12 +3,15 @@ type: Guide
 title: "The eval suite: deterministic TypeScript tests, one YAML case each"
 description: How Spoiler Guard's evals are written and run, the schema of a case in evals/cases/, the tiers and floors, and the cases each phase of the plan brings to life.
 tags: [evals, testing]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:05:19Z }
 sources:
   - id: thresholds
     resource: ../../evals/thresholds.yaml
     title: The suite's floors and pass bars
+verified:
+  - { by: human:nickharder, at: 2026-10-19T14:08:00Z }
+approved_sha256: ef899b898b35b5db3dff2d21a22ce9fcfe88f6d01b2656f7f3e6627224555cb9
 ---
 
 # What the suite is
