@@ -1,13 +1,15 @@
 /**
  * The packs a person can block: the curated packs bundled in the extension, the generated packs of
  * the last good daily file (src/download/daily-bundle.ts), and the kept copies of generated packs
- * the person blocked, so a blocked title stays protected after it leaves the trending list. A
- * bundled pack always wins over a generated pack with the same id, and the daily file's version
- * of a generated pack wins over a kept copy.
+ * the person blocked, so a blocked title stays protected after it leaves the trending list, and
+ * the packs the person imported from files (src/packs/pack-files.ts). A bundled pack always wins
+ * over a generated pack with the same id, the daily file's version of a generated pack wins over a
+ * kept copy, and either wins over an imported pack.
  */
 import { isDailyPayload } from "../download/daily-bundle.ts";
 import { bundledPacks } from "./bundled-packs.ts";
 import type { Pack } from "./pack.ts";
+import { importedPacksFrom } from "./pack-files.ts";
 import { validatePack } from "./validate.ts";
 
 /** One generated pack as stored: its raw data, checked again whenever it is read. */
@@ -42,9 +44,14 @@ function generatedPacksFrom(storedTrending: unknown, storedKeptPacks: unknown): 
   return generatedPacks;
 }
 
-/** Returns every pack a person can block, the bundled ones first. */
-export function availablePacksFrom(storedTrending: unknown, storedKeptPacks: unknown): Pack[] {
-  return [...bundledPacks, ...generatedPacksFrom(storedTrending, storedKeptPacks)];
+/** Returns every pack a person can block: the bundled ones, then generated, then imported. */
+export function availablePacksFrom(
+  storedTrending: unknown,
+  storedKeptPacks: unknown,
+  storedImportedPacks?: unknown,
+): Pack[] {
+  const knownPacks = [...bundledPacks, ...generatedPacksFrom(storedTrending, storedKeptPacks)];
+  return [...knownPacks, ...importedPacksFrom(storedImportedPacks, knownPacks)];
 }
 
 /**

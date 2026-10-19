@@ -229,6 +229,7 @@ with where it is recorded and how this design keeps it.
 | TB-04 | The pipeline ↔ the upstream sources | TVmaze, Wikipedia pageviews, Wikidata, Fandom responses | Markup and plot text ([SEC-03](/audit/security.md)); vandalised names ([AP-01](/USERS.md#ap-01-the-bad-faith-pack-editor)); refusals ([DQ-03](/audit/data-quality.md)) | The pipeline: names, ids, dates and a genre only, markup stripped, titles identified by Wikidata id ([DQ-05](/audit/data-quality.md)), the linters, a term-loss check against the last good pack | The pipeline on frozen fixtures, byte for byte, with fixtures that carry markup and a vandalised label |
 | TB-05 | The repository ↔ the signing key | The private key, at publish time | Whoever pushes can sign | The owner, through GitHub: the key is an Actions secret ([SEC-04](/audit/security.md)), exposed only to the publishing workflow on the default branch, whose changes the owner reviews | The workflow file names the secret in one job; the secret scan runs on every push |
 | TB-06 | The person ↔ the extension at install and in the popup | Permissions; text shown in the popup | A broader grant than needed ([CMP-02](/audit/compliance.md)); source text rendered as markup | Chromium shows and enforces the permissions; the manifest asks for `storage`, `alarms`, the five adapter hosts, and optional hosts only; the popup writes with `textContent` under MV3's default content security policy | The release check of Phase 9: the built manifest asks for nothing the plan does not name |
+| TB-07 | A pack file a friend sends ↔ the popup | The file's text, chosen by the person (UC9, Phase 10) | A file that blurs the web with common words, spoils by its own terms, carries a slur or a link, or replaces a curated pack's terms | The popup: at most 256 KiB, the pack schema, then the linters with the word lists shipped beside it; a file naming a pack the extension has blocks the person's copy instead; stored imported packs pass the schema again whenever they are read. The blast radius stays the pipeline's: the negative corpus is not shipped | PK-09 (export and import across two profiles), PK-10 (150 malicious submissions refused) |
 
 # 3. Data flow: one page, end to end
 
@@ -500,7 +501,7 @@ three to the plan's never-cut list on 2026-10-19.
 | `chrome.storage.sync` and a second device | The first release is one Chrome profile on one computer |
 | Managed storage for administrator policies | A work machine under policy is out of scope for the first release |
 | Smart mode with the person's own key | Parked by the owner until the false-negative evals show a gap[^brief] |
-| Pack files, Firefox, scores, episode scoping, community packs | v1.1 and v2, by the brief and the plan's Phase 10; expiring blocks are built (UI-07, UI-08): an end stored per title in `sg.blockExpiry`, dropped by the service worker on a `chrome.alarms` timer |
+| Firefox, scores, episode scoping, community packs | v1.1 and v2, by the brief and the plan's Phase 10; expiring blocks are built (UI-07, UI-08): an end stored per title in `sg.blockExpiry`, dropped by the service worker on a `chrome.alarms` timer; pack files are built (PK-09, PK-10, TB-07): imported packs kept in `sg.importedPacks` |
 
 # Where this leans on proposed fields
 

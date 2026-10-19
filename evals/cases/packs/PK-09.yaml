@@ -1,0 +1,22 @@
+id: PK-09
+category: packs
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/pack-files.spec.ts
+statement: "A person's own terms exported from the popup as a pack file, and imported in another profile's popup, block that title there: the page blurs the post naming the character, and the popup marks the pack Imported."
+failure_mode: "A friend who shares a pack for a show the extension has no pack for cannot pass it on, or the receiver is protected by terms nobody checked without being told where they came from."
+input:
+  personal_terms: ["Ottoline Varga", "Brannock Hale"]
+  pack_title: "Harbor Lights"
+  page: "evals/pages/shared-pack-page.html"
+expect:
+  exported_pack_id: "harbor-lights"
+  exported_strong: ["Ottoline Varga", "Brannock Hale"]
+  block_list_after_import: ["harbor-lights"]
+  badge_after_import: "Imported"
+  blurred: ["names-the-captain"]
+  not_blurred: ["innocent"]
+guards: ["UC-01", "DQ-06"]
+metrics: ["NS-01"]

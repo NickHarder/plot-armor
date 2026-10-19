@@ -19,6 +19,8 @@ export interface Pack {
   readonly firstAppearance: Readonly<Record<string, string>>;
   /** The sources a generated pack was built from, credited as their licences require. */
   readonly credit?: string | undefined;
+  /** Set on a pack read in from a file a person imported, never from the file itself. */
+  readonly imported?: true;
 }
 
 /** Returns how many distinct terms a pack guards: its triggers, strong terms and weak terms. */
