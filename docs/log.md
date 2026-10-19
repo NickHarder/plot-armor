@@ -5,6 +5,9 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: [the plan](/PLAN.md) brings the X and Instagram adapters into the first release
+  (Phase 4b), since they are two of the personas' first three sites; their pages are recorded on the
+  owner's Mac. The open fields of [the users](/USERS.md) carry proposals, at the owner's request.
 * **Update**: [the users](/USERS.md) take the owner's answers: instant popup, hover and "Not a
   spoiler"; auto packs by default with a personal opt-out; strict mode for Priya with best-effort
   episode blurring; computer first, phone second; X, Reddit, Instagram, news; 2 to 3 shows and a

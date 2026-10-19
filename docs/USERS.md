@@ -4,7 +4,7 @@ title: "Users: who Spoiler Guard serves, the moments it serves them in, and its 
 description: The personas (Maya and Dev served by the first release; Lena, Priya and Sam as boundaries), the actors the product refuses, the moments in their day, and the use cases UC-01 to UC-07 with the alternative each one beats, drawn from the brief, the plan and the approved audit.
 tags: [users, gate]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:42:11Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:44:17Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -42,8 +42,8 @@ sources:
 
 Every field the templates ask for is here. Where [the brief](/references/brief.md),
 [the plan](/PLAN.md) or [the audit](/AUDIT.md) answers it, the answer is written with its source.
-Where none of them does, the field reads **Owner to answer:** with the question, rather than an
-invented answer. The define-personas skill sends a draft back for an empty field, and a guessed one
+Where none of them does, the field reads **Proposed:**: an answer the agent proposed on
+2026-10-19 at the owner's request, for the owner to correct, and never evidence. The define-personas skill sends a draft back for an empty field, and a guessed one
 would look filled when it is not. [What waits on the owner](#what-waits-on-the-owner) at the end
 groups these questions.
 
@@ -65,7 +65,7 @@ flash**.[^plan]
 | Where it runs | Desktop Chrome, in one Chrome profile. Phone apps (Instagram, TikTok and the rest) are out of reach of any extension. | Plan, "Not doing"[^plan] |
 | Account | None. The product has no account and no server of its own, and authentication does not apply. | [Security area](/audit/security.md)[^security] |
 | Network | No call while browsing. One daily download of static JSON (`trending.json` and packs). | Brief decisions[^brief] |
-| Sites with adapters in the first release | YouTube (Phase 3), Reddit and Google results (Phase 4). The generic nearest-block fallback covers every other page, including x.com and instagram.com. The X adapter and the Instagram adapter come after the first release. | Plan, decisions after the audit and Phase 10[^plan] |
+| Sites with adapters in the first release | YouTube (Phase 3), Reddit and Google results (Phase 4), X and Instagram (Phase 4b). The generic nearest-block fallback covers every other page. | Plan, decisions after the personas[^plan] |
 | Who the first release serves | Maya, the primary persona, and Dev. Lena, Priya and Sam mark boundaries. | Brief, "Personas"; plan, gate 2[^brief][^plan] |
 | The market they come from | 46 spoiler-related listings. Four have 1,000 users or more: Hide YouTube Thumbnails 50,000, SpoilerProtection 10,000, ElementHider 10,000, Twitch && Youtube spoiler-free 1,000. 39 have under 300. The people the product competes for already have a manual tool. | [CPT-02](/audit/competitors.md)[^competitors] |
 | What is stored, and where | The block list, personal terms and allow-rules, in `chrome.storage.local` of the Chrome profile (10,485,760 bytes, no `unlimitedStorage`). Allow-rules hold domains the person visited ([CMP-05](/audit/compliance.md)). | [ARCH-08](/audit/architecture.md); CMP-05[^architecture-area][^compliance] |
@@ -76,14 +76,14 @@ flash**.[^plan]
 
 | Field | Answer |
 |---|---|
-| Name and role | Maya, the Delayed Watcher. She browses Reddit, X and YouTube as usual while she is 2 to 5 days behind on a show.[^brief] **Owner to answer:** her work or occupation, if it shapes when she browses. |
-| The account they sign in with | In the product, none: there is no account, so nothing ties her block list to her as a person.[^security] Her block list lives in her Chrome profile. On the sites themselves, she reads X logged in, because logged out X shows no timeline ([ARCH-04](/audit/architecture.md)).[^architecture-area] **Owner to answer:** is she logged in on Reddit and YouTube, and does she use more than one Chrome profile or computer? |
+| Name and role | Maya, the Delayed Watcher. She browses Reddit, X and YouTube as usual while she is 2 to 5 days behind on a show.[^brief] **Proposed:** an office worker on a 9-to-5, so she browses at lunch, in the evening and in bed. |
+| The account they sign in with | In the product, none: there is no account, so nothing ties her block list to her as a person.[^security] Her block list lives in her Chrome profile. On the sites themselves, she reads X logged in, because logged out X shows no timeline ([ARCH-04](/audit/architecture.md)).[^architecture-area] **Proposed:** logged in on X, Reddit, Instagram and YouTube; one Chrome profile on one computer. A second computer is out of scope for the first release. |
 | Setting | One person. Primarily the computer, in desktop Chrome; the phone second, where no extension reaches, so the product cannot protect anyone there, which the listing states.[^owner] By the audit's reading of the market, she may already use a manual blocker ([CPT-02](/audit/competitors.md)).[^competitors] |
 | Volume | She follows 2 to 3 shows at once and keeps a backlog of 1 to 2 she has not started and does not want spoiled, such as *The Sopranos*: about 5 active packs.[^owner] The guardrails are sized for up to 20 active packs, at no more than 30 MB of heap, well above her load.[^brief] |
-| A full day, by the clock | **Owner to answer:** her day hour by hour, including when she watches, when she browses, and when an episode airs relative to her viewing. The brief gives only the lag: 2 to 5 days. |
-| The tools and screens they touch today, in order | X (Twitter), Reddit, Instagram, then news sites and the rest.[^owner] YouTube, which the brief names.[^brief] Of these, only Reddit and YouTube have an adapter in the first release; X and Instagram fall to the generic fallback until their adapters come after it.[^plan] **Owner to answer:** which blocker or mute settings she uses today, if any. |
+| A full day, by the clock | **Proposed:** 07:30, the phone on waking (unprotected); 12:30, lunch at the computer, X and Reddit; 19:00 to 22:00 at the computer, X, Reddit and Instagram; she watches on weekend evenings, so a Sunday episode is seen on the Friday or Saturday after; 23:00, the phone in bed (unprotected). |
+| The tools and screens they touch today, in order | X (Twitter), Reddit, Instagram, then news sites and the rest.[^owner] YouTube, which the brief names.[^brief] All four have an adapter in the first release; news sites fall to the generic fallback.[^plan] **Proposed:** none: she mutes words on X and stays off Reddit during the lag. |
 | What they type and what they read | She types: a title or abbreviation into the popup ("GoT"), and her own posts, comments and searches on the sites, which must never be blurred. She reads: post titles and text, video card titles and thumbnails, channel names, comments, link slugs, and the `alt`, `title` and `aria-label` text the matcher also scans.[^brief] |
-| Interruptions and physical environment | **Owner to answer:** where she browses (desk, couch, commute on a laptop), and whether she is interrupted mid-scroll. |
+| Interruptions and physical environment | **Proposed:** at a desk or on the couch with a laptop; messages interrupt her, and she switches tabs and comes back mid-feed, so blurs must hold across tab switches and back navigation. |
 | Trust posture | She trusts a blur only when it says why: every blur names the term that triggered it.[^brief] She would rather be over-blocked and reveal than be under-blocked without knowing: "over-block, then let the user reveal; never under-block silently."[^brief] For a title the product knows little about, the matching "I don't know" is the quality badge (curated, auto, community-beta) and strict mode, not silence.[^brief] She takes the packs as they come, curated or auto, by default; she can opt out of the auto-built pack for a show and keep a bespoke personal one instead.[^owner] |
 | Tolerances | Latency: no flash, meaning 0% on adapter sites and at most 1% on the generic fallback, and at most 30 ms of added main-thread time per load, p95.[^brief] Miss rate: the golden corpus asks for recall of at least 98% and precision of at least 90%; she reveals no more than 10% of blurs as false positives.[^brief] These are the brief's goals, not measurements. Never acceptable: a spoiler she sees before the blur (a flash); a silent under-block; a post deleted or rewritten; her own typing blurred; the block list handed to a site.[^brief][^security] |
 | What they must never be shown | A pack's term list without the reveal confirmation, because the list itself can spoil. Plot text, such as summaries, which the pipeline never ships ([SEC-03](/audit/security.md)). In the trending list, anything beyond the title and a neutral genre tag.[^brief][^security] |
@@ -101,14 +101,14 @@ scope.
 
 | Field | Answer |
 |---|---|
-| Name and role | Dev, the Theater-Goer. He avoids reviews and twists for a film he has not seen yet.[^brief] **Owner to answer:** his occupation, if it shapes when he browses. |
-| The account they sign in with | In the product, none.[^security] On the sites: **Owner to answer:** which sites he is logged in on. |
+| Name and role | Dev, the Theater-Goer. He avoids reviews and twists for a film he has not seen yet.[^brief] **Proposed:** a graduate student with a flexible schedule, who browses through the day. |
+| The account they sign in with | In the product, none.[^security] On the sites: **Proposed:** logged in on X, Reddit, Instagram and YouTube. |
 | Setting | One person. Primarily the computer, in desktop Chrome; the phone second, where no extension reaches, so the product cannot protect anyone there, which the listing states.[^owner] His titles are films, which TVmaze does not carry, so his packs come from Wikipedia and Wikidata and each title is identified by its Wikidata id ([DQ-05](/audit/data-quality.md)).[^data-quality] |
-| Volume | **Owner to answer:** how many unreleased or unseen films he guards at once, and how long each one stays on his list (from trailer to the night he sees it). |
-| A full day, by the clock | **Owner to answer:** his day, and the gap between a film's release and his viewing. |
-| The tools and screens they touch today, in order | X (Twitter), Reddit, Instagram, then news sites and the rest.[^owner] YouTube, where a review card is the brief's example of a spoiler ("You Can See Everything — review").[^brief] **Owner to answer:** what he uses today to avoid reviews. |
+| Volume | **Proposed:** 1 to 3 films at once; each stays from its first trailer, weeks or months before release, until he sees it, usually within two weeks of opening. |
+| A full day, by the clock | **Proposed:** mornings and late nights at the computer; a film opens on a Friday and he sees it the next weekend, so the gap is 1 to 10 days. |
+| The tools and screens they touch today, in order | X (Twitter), Reddit, Instagram, then news sites and the rest.[^owner] YouTube, where a review card is the brief's example of a spoiler ("You Can See Everything — review").[^brief] **Proposed:** muting the title on X, and staying off YouTube that week. |
 | What they type and what they read | He types a film's title into the popup, or taps a trending suggestion. He reads the trending list (titles and a neutral genre only), video cards and thumbnails, headlines and search results.[^brief] |
-| Interruptions and physical environment | **Owner to answer.** |
+| Interruptions and physical environment | **Proposed:** at a desk; YouTube's home feed and autoplay push review cards at him unprompted. |
 | Trust posture | The same principle as Maya: every blur names its term, and he reveals rather than being under-blocked.[^brief] A trending suggestion is a ranking by a fixed formula, with ties broken alphabetically, never a guess.[^brief] A suggestion three to four days into a film's run is acceptable to him, though sooner is better.[^owner] |
 | Tolerances | The same flash and latency guardrails as Maya.[^brief] Freshness: Wikipedia's pageviews are published three to four days late, so "nudged the week it trends" means the week after for a film that trends over one weekend ([DQ-01](/audit/data-quality.md)).[^data-quality] Never acceptable: a suggestion whose text spoils (summaries are never shipped, [SEC-03](/audit/security.md)); a film's pack built from a different title of the same name ([DQ-05](/audit/data-quality.md)).[^security][^data-quality] Three to four days late is acceptable; faster trending is on the roadmap.[^owner][^plan] |
 | What they must never be shown | The film's term list without the reveal confirmation; plot text; anything in the trending list beyond the title and a neutral genre tag.[^brief] |
@@ -119,14 +119,14 @@ scope.
 
 | Field | Answer |
 |---|---|
-| Name and role | Lena, the Reluctant Installer. She wants protection without surveillance.[^brief] **Owner to answer:** her occupation, if it shapes her caution. |
+| Name and role | Lena, the Reluctant Installer. She wants protection without surveillance.[^brief] **Proposed:** works in or near IT, and is cautious by trade. |
 | The account they sign in with | In the product, none. That absence is what she checks for.[^security] |
-| Setting | One person in desktop Chrome, at the install screen and afterwards. **Owner to answer:** her computer, and whether it is a work machine with an administrator policy. |
-| Volume | **Owner to answer:** how many titles she would block. |
-| A full day, by the clock | **Owner to answer.** |
-| The tools and screens they touch today, in order | The store listing; Chromium's install warning; the privacy page.[^compliance] **Owner to answer:** what she reads before installing anything (reviews, the source repository). |
+| Setting | One person in desktop Chrome, at the install screen and afterwards. **Proposed:** her personal laptop. A work machine under an administrator policy is out of scope for the first release. |
+| Volume | **Proposed:** 1 to 3 titles, once she trusts it. |
+| A full day, by the clock | **Proposed:** she installs in one sitting on an evening, reading for 10 to 15 minutes; afterwards her day is like Maya's. |
+| The tools and screens they touch today, in order | The store listing; Chromium's install warning; the privacy page.[^compliance] **Proposed:** the store reviews, the privacy policy, and the public source repository with its manifest. |
 | What they type and what they read | She reads the listing's data disclosures, the install warning and the privacy page. On a page she types nothing to the product.[^compliance] |
-| Interruptions and physical environment | **Owner to answer.** |
+| Interruptions and physical environment | **Proposed:** at home and unhurried; she installs only when she has time to read. |
 | Trust posture | She does not take "nothing leaves the browser" on faith: her win condition is that she *can verify* it.[^brief] She knows the competitors do not keep that promise: Spoilerproof sends a user id and watch list to its API, SpoilerProtection collects analytics, and three send page text to a model ([CPT-01](/audit/competitors.md), [CPT-03](/audit/competitors.md)).[^competitors] |
 | Tolerances | Network calls while browsing: exactly 0.[^brief] Permissions: the narrowest the store allows. With content scripts on `<all_urls>`, Chromium warns "Read and change all your data on all websites", while optional access shows no warning at all ([CMP-02](/audit/compliance.md)).[^compliance] Never acceptable: telemetry on by default, any URL or page text sent anywhere, or the site being able to read her block list.[^brief][^security] |
 | What they must never be shown | A privacy claim the product cannot back. The residual leak, that a site can see a block is blurred, is stated on the privacy page rather than hidden ([SEC-01](/audit/security.md)).[^security] |
@@ -142,11 +142,11 @@ Priya is not the first release's target, though strict mode reaches her in it. S
 | Name and role | Priya, the Binger and Book Reader. She avoids years-old spoilers in memes and wiki snippets.[^brief] |
 | The account they sign in with | In the product, none.[^security] |
 | Setting | One person. Primarily the computer, in desktop Chrome; the phone second, where no extension reaches, so the product cannot protect anyone there, which the listing states.[^owner] |
-| Volume | 2 to 3 shows at once and a backlog of 1 to 2 she does not want spoiled, such as *The Sopranos*.[^owner] **Owner to answer:** how many book series on top of these. |
-| A full day, by the clock | **Owner to answer.** |
+| Volume | 2 to 3 shows at once and a backlog of 1 to 2 she does not want spoiled, such as *The Sopranos*.[^owner] **Proposed:** 1 to 2 book series on top of these. |
+| A full day, by the clock | **Proposed:** like Maya's, but bingeing: weekend afternoons of several episodes in a row, and evening browsing where memes surface. |
 | The tools and screens they touch today, in order | X (Twitter), Reddit, Instagram, then news sites and the rest.[^owner] There she meets memes and wiki snippets, per the brief.[^brief] |
-| What they type and what they read | She reads memes (often text in images, which the matcher cannot read: the brief's stated limit is to blur the whole card) and wiki snippets.[^brief] **Owner to answer:** what she types. |
-| Interruptions and physical environment | **Owner to answer.** |
+| What they type and what they read | She reads memes (often text in images, which the matcher cannot read: the brief's stated limit is to blur the whole card) and wiki snippets.[^brief] **Proposed:** the title, and her current episode or book where that exists; her own searches on the sites. |
+| Interruptions and physical environment | **Proposed:** on the couch with a laptop, mid-binge, glancing at feeds between episodes. |
 | Trust posture | She wants strict mode, which blurs any page whose title or URL contains the trigger.[^brief][^owner] When she goes on into a page anyway, the product tries to blur the spoilers for what she has not seen yet, as a best effort with no promise.[^owner] |
 | Tolerances | Over-blocking: strict mode blurs whole pages, which she accepts by choosing it.[^owner] Never acceptable, by the brief: a term list that spoils by showing a late character's name.[^brief] |
 | What they must never be shown | A term from later in the story than she is: the term list is hidden by default and terms carry their first appearance.[^brief] Episode-aware scoping, which would serve her fully, is v2.[^brief] |
@@ -162,14 +162,14 @@ cannot hide a result.
 |---|---|
 | Name and role | Sam, the Sports Time-Shifter. He hides scores until he watches the recording.[^brief] |
 | The account they sign in with | In the product, none.[^security] |
-| Setting | **Owner to answer.** |
-| Volume | **Owner to answer:** how many teams or games he follows. |
-| A full day, by the clock | **Owner to answer.** |
-| The tools and screens they touch today, in order | **Owner to answer.** |
-| What they type and what they read | **Owner to answer.** |
-| Interruptions and physical environment | **Owner to answer.** |
-| Trust posture | **Owner to answer.** |
-| Tolerances | **Owner to answer.** |
+| Setting | **Proposed:** one person; computer first, phone second, like the others. The phone, where scores reach him most, is out of reach. |
+| Volume | **Proposed:** 1 to 2 teams in one or two leagues. |
+| A full day, by the clock | **Proposed:** he works through the game, watches the recording that evening, and avoids feeds for 2 to 4 hours after the final whistle. |
+| The tools and screens they touch today, in order | **Proposed:** X, Reddit, sports news sites, YouTube highlights. |
+| What they type and what they read | **Proposed:** he types a team's name; he reads headlines, score text and highlight titles. |
+| Interruptions and physical environment | **Proposed:** at work during the game, where notifications and coworkers spoil what no extension can stop. |
+| Trust posture | **Proposed:** he trusts only a result he has not seen; one leaked score loses him. |
+| Tolerances | **Proposed:** no visible score, ever; blurring every sports headline for a few hours is fine. |
 | What they must never be shown | The score of a game he has not marked watched.[^brief] |
 | Authorization scope, in the system's own terms | The same as Maya's, when v2 exists. Until then, the boundary is that the first release offers him nothing, and its listing must not imply that it does. |
 | Success, in one sentence | He watches the game "live" later.[^brief] |
@@ -209,10 +209,10 @@ the brief's use cases imply, and the fields the inputs do not answer are the own
 
 | Field | Answer |
 |---|---|
-| Clock time | **Owner to answer:** when she opens Reddit, X or YouTube in the 2 to 5 days after an episode airs. |
-| What they were doing 30 seconds before | **Owner to answer.** |
-| The question, in their own words | **Owner to confirm the wording:** the brief's job read as her question is "Can I scroll this without seeing what happened?"[^brief] |
-| What they would open today to answer it | Her manual blocker, if she has one, or nothing: she avoids the site ([CPT-02](/audit/competitors.md)).[^competitors] **Owner to answer:** which. |
+| Clock time | **Proposed:** 19:00 to 22:00, on the days between the episode airing and her viewing. |
+| What they were doing 30 seconds before | **Proposed:** she closed a message and opened X in a new tab. |
+| The question, in their own words | **Proposed wording:** the brief's job read as her question is "Can I scroll this without seeing what happened?"[^brief] |
+| What they would open today to answer it | Her manual blocker, if she has one, or nothing: she avoids the site ([CPT-02](/audit/competitors.md)).[^competitors] **Proposed:** nothing: she mutes words on X and stays off Reddit. |
 | Time available | Before the page paints. On YouTube, cards arrive 338 to 392 ms after first paint, so for each card the time runs from its insertion ([PERF-03](/audit/performance.md)).[^performance] |
 | What they do with the answer | She keeps scrolling past blurred blocks, or opens one (M-02). |
 
@@ -220,10 +220,10 @@ the brief's use cases imply, and the fields the inputs do not answer are the own
 
 | Field | Answer |
 |---|---|
-| Clock time | **Owner to answer.** Any time during M-01. |
+| Clock time | **Proposed:** any time during M-01. |
 | What they were doing 30 seconds before | Scrolling the feed of M-01. |
-| The question, in their own words | **Owner to confirm the wording:** "Why is this blurred, and is it safe to look?"[^brief] |
-| What they would open today to answer it | **Owner to answer:** her blocker's reveal, or nothing. Whether competitors name the triggering term was not measured by the audit. |
+| The question, in their own words | **Proposed wording:** "Why is this blurred, and is it safe to look?"[^brief] |
+| What they would open today to answer it | **Proposed:** nothing: today she would scroll past or close the tab. |
 | Time available | Instant: under 100 ms for the reason to show on hover.[^owner] |
 | What they do with the answer | She leaves it blurred, reveals that element, or marks it "Not a spoiler" so it stays visible next time.[^brief] |
 
@@ -231,32 +231,32 @@ the brief's use cases imply, and the fields the inputs do not answer are the own
 
 | Field | Answer |
 |---|---|
-| Clock time | **Owner to answer:** when she decides to guard a show (the night it airs, the season premiere, or the first time she is spoiled). |
-| What they were doing 30 seconds before | **Owner to answer.** |
-| The question, in their own words | **Owner to confirm the wording:** "Block Game of Thrones," typed as "GoT".[^brief] |
-| What they would open today to answer it | A manual keyword blocker, where she types each name herself ([CPT-02](/audit/competitors.md)), or Spoilerproof, which needs an account and sends her watch list to its server ([CPT-01](/audit/competitors.md)).[^competitors] **Owner to answer:** which. |
-| Time available | **Owner to answer.** |
+| Clock time | **Proposed:** the evening an episode she has not seen airs, or the first time a feed nearly spoils her. |
+| What they were doing 30 seconds before | **Proposed:** she saw the episode's title trending on X. |
+| The question, in their own words | **Proposed wording:** "Block Game of Thrones," typed as "GoT".[^brief] |
+| What they would open today to answer it | A manual keyword blocker, where she types each name herself ([CPT-02](/audit/competitors.md)), or Spoilerproof, which needs an account and sends her watch list to its server ([CPT-01](/audit/competitors.md)).[^competitors] **Proposed:** her muted words on X. |
+| Time available | **Proposed:** under a minute: she types, sees the term count, and closes the popup. |
 | What they do with the answer | She sees the title it resolved to and the number of terms, and closes the popup.[^brief] |
 
 ### M-04: Dev opens the popup and sees what is trending
 
 | Field | Answer |
 |---|---|
-| Clock time | **Owner to answer:** when Dev opens the popup, if not prompted. Whether the product ever prompts him is for the architecture. |
-| What they were doing 30 seconds before | **Owner to answer.** |
-| The question, in their own words | **Owner to confirm the wording:** the brief's "Trending now — block?"[^brief] |
-| What they would open today to answer it | **Owner to answer.** The audit found no competitor that offers trending suggestions together with offline packs and no account.[^audit] |
-| Time available | **Owner to answer.** The suggestion itself arrives three to four days after the spike begins ([DQ-01](/audit/data-quality.md)).[^data-quality] |
+| Clock time | **Proposed:** Monday morning, when a film that opened on Friday fills his feeds; he sees the trending list whenever he opens the popup. |
+| What they were doing 30 seconds before | **Proposed:** he saw the film's title in a headline. |
+| The question, in their own words | **Proposed wording:** the brief's "Trending now — block?"[^brief] |
+| What they would open today to answer it | **Proposed:** nothing: he hears of a film's buzz from the feed itself, often too late. |
+| Time available | **Proposed:** a few seconds: one glance at the list, one tap. |
 | What they do with the answer | One tap adds the film's pack.[^brief] |
 
 ### M-05: Dev's YouTube home shows a review of the film
 
 | Field | Answer |
 |---|---|
-| Clock time | **Owner to answer.** |
-| What they were doing 30 seconds before | **Owner to answer.** |
-| The question, in their own words | **Owner to confirm the wording:** the brief's example is a card titled "You Can See Everything — review".[^brief] |
-| What they would open today to answer it | Hide YouTube Thumbnails (50,000 users), which hides every thumbnail, or No YouTube Spoilers, which the brief names ([CPT-02](/audit/competitors.md)).[^competitors][^brief] **Owner to answer:** which Dev uses. |
+| Clock time | **Proposed:** an evening in the week before he sees the film. |
+| What they were doing 30 seconds before | **Proposed:** he finished a video, and YouTube's home page refreshed with recommendations. |
+| The question, in their own words | **Proposed wording:** the brief's example is a card titled "You Can See Everything — review".[^brief] |
+| What they would open today to answer it | Hide YouTube Thumbnails (50,000 users), which hides every thumbnail, or No YouTube Spoilers, which the brief names ([CPT-02](/audit/competitors.md)).[^competitors][^brief] **Proposed:** nothing: he stays off YouTube that week. |
 | Time available | Before the card paints, timed from its insertion ([PERF-03](/audit/performance.md)).[^performance] |
 | What they do with the answer | He scrolls past the blurred card and thumbnail.[^brief] |
 
@@ -264,11 +264,11 @@ the brief's use cases imply, and the fields the inputs do not answer are the own
 
 | Field | Answer |
 |---|---|
-| Clock time | **Owner to answer.** |
+| Clock time | **Proposed:** an evening, minutes after finding the listing. |
 | What they were doing 30 seconds before | Reading the store listing.[^compliance] |
-| The question, in their own words | **Owner to confirm the wording:** "Why does it need to read all my data on all websites, and what does it send?"[^compliance] |
+| The question, in their own words | **Proposed wording:** "Why does it need to read all my data on all websites, and what does it send?"[^compliance] |
 | What they would open today to answer it | The listing's data disclosures and privacy policy, which the store requires even for data processed only on the device ([CMP-01](/audit/compliance.md)).[^compliance] |
-| Time available | **Owner to answer.** |
+| Time available | **Proposed:** 10 to 15 minutes of reading before she decides. |
 | What they do with the answer | She installs, grants sites one by one, or walks away ([CMP-02](/audit/compliance.md)).[^compliance] |
 
 # 5. Use cases
@@ -390,8 +390,6 @@ From the first release, with the reason:
 | Blocks that expire ("until Sunday", "until I mark watched") | UC7 | v1.1, by the brief and the plan's Phase 10.[^brief][^plan] |
 | Custom terms, and packs exported and imported as files | UC9 | v1.1 for sharing. Personal terms by selecting text remain in the first release (Phase 5) inside UC-01's pack, so they get no use case of their own.[^plan] |
 | Scores hidden until the game is marked watched | UC10 | v2. Sam ([P-05](#p-05-sam-the-sports-time-shifter)) is a boundary, not a served persona.[^brief] |
-| Spoilers blurred on X by an adapter | none | X is the first site Maya opens, yet its adapter waits until after the first release: logged out, X serves no post markup to record ([ARCH-04](/audit/architecture.md)). The generic fallback covers x.com meanwhile.[^plan][^architecture-area] |
-| Instagram captions, hashtags and comments by an adapter | none | After the first release, by the owner's decision at kickoff. The generic fallback covers it.[^plan] |
 | "The only extension that expands a title" as a selling point | none | False: Spoilerproof does it ([CPT-01](/audit/competitors.md)). It fails "would they choose this over what they open today?" for anyone who has Spoilerproof, and it must not appear in this document or the listing.[^competitors] |
 | Episode-aware scoping, so terms are blocked only up to where she is | none | v2. It would serve Priya ([P-04](#p-04-priya-the-binger-and-book-reader)); first-appearance tags are the first release's best effort, with no promise.[^brief][^owner] |
 
@@ -420,14 +418,9 @@ second demo, after Phase 2.[^brief]
 
 # What waits on the owner
 
-The owner answered latencies, trust, devices, sites and volumes on 2026-10-19.[^owner] Still open:
-
-1. **The day, by the clock.** For each persona: occupation, a full day, interruptions and
-   environment, and which tool each uses today. Sam's fields are all open, as are Lena's day and
-   volume.
-2. **Each moment's clock time, what came 30 seconds before, and time available** (M-01, M-03 to
-   M-06), and whether the questions written here are in the persona's own words.
-3. **Approval of this draft** (`make docs-approve DOC=USERS.md` is the owner's to run).
+The owner answered latencies, trust, devices, sites and volumes on 2026-10-19.[^owner] The rest is
+marked **Proposed:**, for the owner to correct; then the owner approves this document
+(`make docs-approve DOC=USERS.md` is the owner's to run).
 
 [^brief]: "Spoiler Guard: the product brief"
 [^plan]: "Plan: Spoiler Guard, from the gate ladder to the first release"

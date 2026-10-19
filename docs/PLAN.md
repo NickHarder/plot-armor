@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:42:11Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:44:17Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -66,7 +66,7 @@ Added at kickoff (2026-10-19):
 |---|---|
 | Where the work runs | Claude Code in the cloud. |
 | Name | The placeholder stays; the owner will brainstorm the name before the store listing. |
-| Instagram | Not in the first release: the generic fallback covers instagram.com until an Instagram adapter arrives in the release after it. The phone app is out of reach of any extension. |
+| Instagram | First decided at kickoff to wait for the release after the first; brought back into the first release after the personas (see below). The phone app is out of reach of any extension. |
 | TypeScript in the gate | Biome, `tsc` and Vitest go into this project's gate and CI now, in the tracer bullet; ai-kit gets a TypeScript layer of its own later, and until then a `copier update` shows a conflict in `scripts/gate.sh` and `scripts/kit.conf`. |
 | Build | esbuild bundles, `tsc --noEmit` checks the types strictly, and `manifest.json` is written by hand. No extension framework. |
 | Deadline | None; phases carry hours. |
@@ -80,6 +80,12 @@ Added after the audit (2026-10-19), the owner taking the recommendations:
 | Canaries | The adapter checks run in CI against recorded pages, with an occasional live run on the owner's Mac; the live sites block a cloud machine ([ARCH-05](/audit/architecture.md)). |
 | Differentiation | Curated packs that work offline with no account and no server, trending suggestions, and zero flash. The product never claims to be the only one that expands a title ([CPT-01](/audit/competitors.md)). |
 | Common-word linter | Moves from Phase 7 to Phase 2: character names hold common words ([DQ-06](/audit/data-quality.md)). |
+
+Added after the personas (2026-10-19):
+
+| Decision | Choice |
+|---|---|
+| X and Instagram | Both adapters are in the first release, in Phase 4b: X, Reddit and Instagram are the first three sites the personas open ([the users](/USERS.md)). This reverses the X row above and the kickoff's Instagram row. Their test pages are recorded from the owner's logged-in browsers on the Mac, since a cloud machine cannot log in ([ARCH-04](/audit/architecture.md), [ARCH-05](/audit/architecture.md)). |
 
 # Invariants
 
@@ -169,11 +175,24 @@ On YouTube, a matching card and its thumbnail are blurred before they are painte
 
 The Reddit post and Google result adapters, the infinite-scroll eval (500 items), the golden corpus
 grown to 300 pages and the negative corpus to 200, and the nightly adapter canaries, run in CI
-against recorded pages. The X adapter waits for the release after the first.
+against recorded pages. X and Instagram follow in Phase 4b.
 
 **Tests and eval cases, written first:** golden and negative pages per site; the scroll eval; the
 canary workflow. **Files:** `src/adapters/`, `evals/`, `.github/workflows/`. **Verify:**
 `make gate`; the canary run. **Effort:** about 16 hours. **Cost:** $0.
+
+## Phase 4b: X and Instagram feeds
+
+An X post adapter and an Instagram post adapter (captions, hashtags, comments, alt text; posts found
+by page structure, since Instagram's class names change), each with its golden and negative pages
+and its canary over recorded pages. The first release's protection then covers the personas' first
+three sites.
+
+**Tests and eval cases, written first:** golden and negative pages for each site, recorded logged
+in; the canaries. **Files:** `src/adapters/`, `evals/`. **Verify:** `make gate`; the canary run.
+**Effort:** about 14 hours. **Cost:** $0.
+
+**You act:** record logged-in X and Instagram pages on the Mac with the recording script Phase 4b provides (task, on your machine)
 
 ## Phase 5: why it blurred, and "not a spoiler"
 
@@ -234,8 +253,7 @@ and its manifest asks for no permission the plan does not name. **Verify:** the 
 
 ## Phase 10 and on: after the first release
 
-Each a vertical slice, planned when it starts: the Instagram adapter (the release after the first),
-the X adapter, faster trending (Wikipedia's pageviews arrive three to four days late, which the owner accepts for the first release, [DQ-01](/audit/data-quality.md)), expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
+Each a vertical slice, planned when it starts: faster trending (Wikipedia's pageviews arrive three to four days late, which the owner accepts for the first release, [DQ-01](/audit/data-quality.md)), expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
 reviewed community packs (v2).
 
 # Cut order
@@ -273,8 +291,6 @@ The gate skills' token cost is watched with `make skill-costs`; the cap is
 
 - **AI or LLM calls in the product:** the owner's decision; Smart mode waits for evidence of a gap.
 - **The Instagram, TikTok or other phone apps:** no extension can reach them.
-- **Instagram in the first release:** it adds the most adapter churn for the least text; the
-  generic fallback covers it meanwhile.
 - **An extension framework (WXT, Plasmo):** more dependencies and abstraction than one esbuild
   call; reconsidered when Firefox arrives.
 - **The Python eval harness:** the evals are deterministic TypeScript tests; the YAML cases keep
