@@ -4,7 +4,7 @@ title: "Deliverables: every requirement of the brief and where it is met"
 description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 tags: [plan, requirements]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T15:24:22Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T15:42:12Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -39,7 +39,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-09 | UC3: spoilers blurred before the page paints | Use cases; Principles | First | Not yet | Phase 3 | Flash test by frame capture |
 | R-10 | UC4: hover names the term and pack behind a blur; click reveals that element | Use cases | First | Not yet | Phase 1 (click), Phase 5 (hover) | Golden-page eval; reveal test |
 | R-11 | UC5: "Not a spoiler" adds a local allow-rule, never sent anywhere | Use cases | First | Not yet | Phase 5 | Allow-rule test; privacy eval |
-| R-12 | UC6: a YouTube card and its thumbnail blur when its title or channel matches | Use cases | First | Not yet | Phase 3 | YouTube golden pages; flash test |
+| R-12 | UC6: a YouTube card and its thumbnail blur when its title or channel matches | Use cases | First | Met | Phase 3 | GP-05 and FL-01 in `make gate` (`tests/golden/youtube.spec.ts`), on hand-written YouTube-shaped pages |
 | R-13 | UC7: blocks expire | Use cases | v1.1 | Not yet | Phase 10 | Planned at that phase |
 | R-14 | UC8: a plain privacy page; zero network calls while browsing | Use cases | First | Not yet | Phase 8 | Privacy eval; the page in the listing |
 | R-15 | UC9: custom terms; packs exported and imported as files | Use cases | v1.1 | Not yet | Phase 10 | Planned at that phase |

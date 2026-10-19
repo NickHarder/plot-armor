@@ -9,6 +9,9 @@ import type { TermMatch } from "../matcher/matcher.ts";
 export const pendingClassName = "sg-pending";
 export const blurClassName = "sg-blur";
 export const revealedClassName = "sg-revealed";
+export const clearClassName = "sg-clear";
+/** On the root element once protection has stopped, so the stylesheet hides nothing. */
+export const stoppedClassName = "sg-off";
 
 /** Why each blurred container is blurred, kept out of the DOM. */
 const blurReasonByContainer = new WeakMap<Element, TermMatch>();
@@ -17,13 +20,15 @@ const blurReasonByContainer = new WeakMap<Element, TermMatch>();
 export function blurContainer(container: Element, reason: TermMatch): void {
   if (container.classList.contains(revealedClassName)) return;
   blurReasonByContainer.set(container, reason);
+  container.classList.remove(clearClassName);
   container.classList.add(blurClassName);
 }
 
-/** Clears a container's blur, when its text no longer matches. */
-export function clearContainer(container: Element): void {
+/** Clears a container's blur when its text does not match; an adapter card is also marked clear. */
+export function clearContainer(container: Element, marksClear: boolean): void {
   blurReasonByContainer.delete(container);
   container.classList.remove(blurClassName);
+  if (marksClear) container.classList.add(clearClassName);
 }
 
 /** Reveals one blurred container, for this view of the page. */
@@ -33,11 +38,15 @@ export function revealContainer(container: Element): void {
   container.classList.add(revealedClassName);
 }
 
-/** Removes every class the extension wrote, leaving the page as the site sent it. */
-export function removeEveryMark(root: ParentNode): void {
-  for (const markedElement of root.querySelectorAll(
-    `.${pendingClassName}, .${blurClassName}, .${revealedClassName}`,
-  )) {
-    markedElement.classList.remove(pendingClassName, blurClassName, revealedClassName);
+/**
+ * Leaves the page as the site sent it: the root is marked stopped, so the stylesheet hides no card,
+ * and every other class the extension wrote is removed.
+ */
+export function stopMarking(pageDocument: Document): void {
+  pageDocument.documentElement.classList.add(stoppedClassName);
+  const markedClassNames = [pendingClassName, blurClassName, revealedClassName, clearClassName];
+  const markedSelector = markedClassNames.map((className) => `.${className}`).join(", ");
+  for (const markedElement of pageDocument.querySelectorAll(markedSelector)) {
+    markedElement.classList.remove(...markedClassNames);
   }
 }
