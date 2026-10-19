@@ -6333,5 +6333,37 @@
         "categories": []
       }
     ]
+  },
+  "wikipedia": {
+    "article": "Breaking Bad",
+    "cast_characters": [
+      "Walter White",
+      "Skyler White",
+      "Jesse Pinkman",
+      "Hank Schrader",
+      "Marie Schrader",
+      "Walter White Jr.",
+      "Gustavo Fring",
+      "Saul Goodman",
+      "Mike Ehrmantraut",
+      "Lydia Rodarte-Quayle",
+      "Todd Alquist",
+      "Steven Gómez",
+      "Brandon Mayhew",
+      "Skinny Pete",
+      "Christian Ortega",
+      "Gretchen and Elliott Schwartz",
+      "Tuco Salamanca",
+      "Héctor Salamanca",
+      "Ted Beneke",
+      "Jane Margolis",
+      "Gale Boetticher",
+      "Leonel and Marco Salamanca",
+      "Juan Bolsa",
+      "Andrea Cantillo",
+      "Huell Babineaux",
+      "Patrick Kuby",
+      "Jack Welker"
+    ]
   }
 }

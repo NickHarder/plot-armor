@@ -3,11 +3,12 @@
  * TB-04), for one title identified by its Wikidata id (DQ-05): Wikidata's label, aliases and
  * characters in one query; TVmaze's cast characters, episodes and each episode's guest characters
  * when Wikidata links the show to TVmaze; and Fandom's most-linked articles with their categories
- * when Wikidata links the title to a Fandom wiki. Names, ids and numbers only: no summary or plot
- * text is kept (SEC-03). One request at a time through the polite fetch of pipeline/sources.ts.
+ * when Wikidata links the title to a Fandom wiki; and the character names of the English Wikipedia
+ * article's cast list (DQ-09). Names, ids and numbers only: no summary or plot text is kept (SEC-03). One request at a time through the polite fetch of pipeline/sources.ts.
  */
-import type { FandomArticle, RawPackSources, TvmazeEpisode } from "./build_pack.ts";
-import { fetchJson } from "./sources.ts";
+import type { FandomArticle, RawPackSources, TvmazeEpisode, WikipediaCast } from "./build_pack.ts";
+import { fetchJson, fetchText } from "./sources.ts";
+import { castCharactersOfWikitext } from "./wikipedia_cast.ts";
 
 const mostLinkedLimit = 500;
 const categorizedArticleLimit = 400;
@@ -138,6 +139,29 @@ async function fetchFandom(wikiId: string): Promise<RawPackSources["fandom"]> {
   return { wiki_id: wikiId, ranked };
 }
 
+/** Fetches the cast list of a title's English Wikipedia article, or null when it has none. */
+export async function fetchWikipediaCast(wikidataId: string): Promise<WikipediaCast | null> {
+  const sitelinksAnswer = (await fetchJson(
+    `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(wikidataId)}&props=sitelinks&sitefilter=enwiki&format=json`,
+  )) as { entities?: Record<string, { sitelinks?: { enwiki?: { title?: string } } }> };
+  const article = sitelinksAnswer?.entities?.[wikidataId]?.sitelinks?.enwiki?.title;
+  if (article === undefined) return null;
+  const wikitext = await fetchText(
+    `https://en.wikipedia.org/w/index.php?title=${encodeURIComponent(article.replace(/ /g, "_"))}&action=raw`,
+  );
+  return { article, cast_characters: castCharactersOfWikitext(wikitext ?? "") };
+}
+
+/** Fetches a title's Wikipedia cast list; one that keeps refusing costs only that source. */
+async function fetchWikipediaCastOrNull(wikidataId: string): Promise<WikipediaCast | null> {
+  try {
+    return await fetchWikipediaCast(wikidataId);
+  } catch (error) {
+    console.log(`pack sources: no Wikipedia cast for ${wikidataId}: ${String(error)}`);
+    return null;
+  }
+}
+
 /** Fetches every source of one title's pack. */
 export async function fetchPackSources(wikidataId: string): Promise<RawPackSources> {
   const answer = (await fetchJson(
@@ -154,5 +178,6 @@ export async function fetchPackSources(wikidataId: string): Promise<RawPackSourc
     characters: valuesOfKind(bindings, "character"),
     tvmaze: tvmazeId === undefined ? null : await fetchTvmaze(tvmazeId),
     fandom: fandomWikiId === undefined ? null : await fetchFandom(fandomWikiId),
+    wikipedia: await fetchWikipediaCastOrNull(wikidataId),
   };
 }
