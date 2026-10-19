@@ -1,0 +1,17 @@
+id: FL-01
+category: flash
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "3"
+runner: tests/golden/flash.spec.ts
+statement: "A matching YouTube card is blurred or hidden in the first frame that paints it, timed from the card's insertion."
+failure_mode: "The card paints readable for a frame before the blur: the flash that spoils and cannot be undone."
+input:
+  page: "evals/pages/youtube-search-recorded.html"
+  active_packs: ["you-can-see-everything"]
+  capture: "every-frame-from-insertion"
+expect:
+  frames_with_matching_card_readable: 0
+guards: ["UC-06", "PERF-03"]
+metrics: ["DR-02", "NS-01"]

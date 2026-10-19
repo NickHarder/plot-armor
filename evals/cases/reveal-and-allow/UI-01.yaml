@@ -1,0 +1,19 @@
+id: UI-01
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "5"
+runner: tests/golden/allow-rules.spec.ts
+statement: "\"Not a spoiler\" keeps that block visible on the next load, and the rule stores the term and a fingerprint of the block's text, never the site's address."
+failure_mode: "The rule is ignored on reload, or it stores the domain and keeps a fragment of browsing history."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  active_packs: ["game-of-thrones"]
+  mark_not_a_spoiler: "daenerys-comment"
+  reload: true
+expect:
+  visible_labels: ["daenerys-comment"]
+  stored_rule_must_not_contain: ["localhost", "http"]
+guards: ["UC-05", "CMP-05"]
+metrics: ["GR-01"]

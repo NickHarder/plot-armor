@@ -1,0 +1,18 @@
+id: UI-03
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "5"
+runner: tests/golden/check-in.spec.ts
+statement: "\"I watched it — was I spoiled?\" answered No adds one protected watch to the person's own count in the popup, and nothing is sent."
+failure_mode: "The check-in is lost, counted twice, or sent off the device."
+input:
+  check_in:
+    title: "Game of Thrones"
+    spoiled: false
+expect:
+  protected_watch_count_increase: 1
+  extension_requests: 0
+guards: ["UC-07"]
+metrics: ["NS-01", "GR-02"]

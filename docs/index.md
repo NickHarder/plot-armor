@@ -33,6 +33,7 @@ okf_version: "0.2"
 # Subdirectories
 
 * [audit](audit/index.md) - 6 concepts: Audit Area.
+* [guides](guides/index.md) - 1 concept: Guide.
 * [metrics](metrics/index.md) - 7 concepts: Metric.
 * [references](references/index.md) - 2 concepts: Brief, Reference.
 

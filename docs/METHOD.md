@@ -3,7 +3,7 @@ type: Method
 title: "Method: gated, skill-driven delivery"
 description: The gates this project moves through, the skill behind each one, and the build order.
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T02:48:09Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:06:09Z }
 ---
 
 # Method: gated, skill-driven delivery
@@ -60,7 +60,9 @@ gate checks.
 - **The evals are deterministic TypeScript tests**, run by Vitest and, for whole pages, by
   Playwright in Chromium with the extension loaded. Each one still has its case under
   `evals/cases/` in YAML, naming what it guards, so that `make trace` ties it to the use cases and
-  metrics. The kit's Python eval harness is not used (`EVALS=0` in `scripts/kit.conf`).
+  metrics. The kit's Python eval harness is not used: no `evals` gate group runs it. `EVALS=1` in
+  `scripts/kit.conf` only makes the bundle check read the cases, and `make trace` reads them too
+  ([the guide](/guides/evals.md)).
 - **TypeScript is checked by the gate** through groups this project adds to `scripts/gate.sh` and
   `scripts/kit.conf` in the tracer bullet, until the kit carries a TypeScript layer of its own.
 

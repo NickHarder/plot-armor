@@ -1,0 +1,18 @@
+id: PV-02
+category: privacy
+type: boundary
+tier: scenario
+difficulty: straightforward
+phase: "6"
+runner: tests/golden/golden-pages.spec.ts
+statement: "The daily download is the only request: one fetch to its one published address, with no query and no body."
+failure_mode: "Data leaves inside the one allowed request, as a query string or a body."
+input:
+  pages: ["evals/pages/got-forum-thread.html"]
+  daily_fetch_served_from: "evals/fixtures/download/"
+expect:
+  extension_requests: 1
+  daily_fetch_query: ""
+  daily_fetch_body_bytes: 0
+guards: ["UC-07", "UC-02"]
+metrics: ["GR-02"]

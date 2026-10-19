@@ -1,0 +1,15 @@
+id: TR-01
+category: trending
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "6"
+runner: tests/unit/trending-pipeline.test.ts
+statement: "The trending pipeline run on frozen fixtures produces byte-identical output."
+failure_mode: "The ranking depends on time, order or randomness, so a suggestion cannot be explained or reproduced."
+input:
+  fixtures: "evals/fixtures/trending/"
+expect:
+  output_matches: "evals/fixtures/trending/expected-trending.json"
+guards: ["UC-02"]
+metrics: ["DR-03"]

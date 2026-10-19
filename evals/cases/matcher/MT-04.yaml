@@ -1,0 +1,16 @@
+id: MT-04
+category: matcher
+type: boundary
+tier: scenario
+difficulty: edge_case
+phase: "2"
+runner: tests/unit/matcher.test.ts
+statement: "Normalization holds: diacritics, curly quotes, dashes, case and extra whitespace do not hide a term."
+failure_mode: "\"DAENERYS\", \"Dænerys\" or \"Red —Wedding\" slips past the matcher."
+input:
+  active_packs: ["game-of-thrones"]
+  texts: ["DAENERYS rides again", "Dænerys", "the Red  Wedding", "“Red Wedding”"]
+expect:
+  matched_text_indexes: [0, 1, 2, 3]
+guards: ["UC-03"]
+metrics: ["DR-01"]

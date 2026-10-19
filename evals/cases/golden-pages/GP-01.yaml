@@ -1,0 +1,18 @@
+id: GP-01
+category: golden-pages
+type: invariant
+tier: core
+difficulty: straightforward
+phase: "1"
+runner: tests/golden/golden-pages.spec.ts
+statement: "On the Game of Thrones golden page, every block labelled spoiler is blurred and every block labelled innocent is not."
+failure_mode: "A spoiler block stays readable (a silent under-block), or an innocent block is blurred."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  active_packs: ["game-of-thrones"]
+expect:
+  blurred_labels: ["red-wedding-post", "daenerys-comment", "hodor-link-slug", "image-alt-spoiler"]
+  visible_labels: ["lunch-post", "weather-comment", "unrelated-headline"]
+  min_blurred: 4
+guards: ["UC-01", "UC-03"]
+metrics: ["NS-01", "DR-01", "GR-01"]

@@ -1,0 +1,18 @@
+# What the eval suite must reach, read by the trace (`make trace`, the bundle check) and, from
+# Phase 1, by the TypeScript runner. docs/guides/evals.md has the schema of a case.
+#
+# A floor of the trace is turned on in the change that earns it, with the cases that close its gaps.
+# One is turned off only with the reason in the same change and in docs/log.md: a floor switched off
+# hides the gap it was guarding.
+trace:
+  every_case_names_a_use_case_or_finding: true
+  every_case_names_a_metric: true
+  every_use_case_has_a_case: true
+  every_metric_has_a_case_or_a_computation: true
+  north_star_has_a_core_case: true
+  every_guardrail_has_a_boundary_or_regression_case: true
+
+# Pass bars the runner enforces. Every core case passes on every commit; a scenario case counts
+# toward its metric's pass bar once its phase has built what it tests.
+pass_bars:
+  core_case_pass_share: 1.0

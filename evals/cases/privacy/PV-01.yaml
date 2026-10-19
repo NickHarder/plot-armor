@@ -1,0 +1,16 @@
+id: PV-01
+category: privacy
+type: invariant
+tier: core
+difficulty: straightforward
+phase: "1"
+runner: tests/golden/golden-pages.spec.ts
+statement: "No extension context makes a network request while the golden pages load, are scanned, blurred and revealed."
+failure_mode: "A request leaves the browser while browsing: a fetch from the content script, the popup or the service worker."
+input:
+  pages: ["evals/pages/got-forum-thread.html"]
+  active_packs: ["game-of-thrones"]
+expect:
+  extension_requests: 0
+guards: ["UC-07", "UC-03"]
+metrics: ["GR-02"]

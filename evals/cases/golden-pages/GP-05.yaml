@@ -1,0 +1,17 @@
+id: GP-05
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "3"
+runner: tests/golden/golden-pages.spec.ts
+statement: "A YouTube card whose title or channel matches is blurred whole, thumbnail included."
+failure_mode: "Only the title blurs while the thumbnail, with text burned into it, stays visible."
+input:
+  page: "evals/pages/youtube-search-recorded.html"
+  active_packs: ["you-can-see-everything"]
+expect:
+  blurred_labels: ["review-card"]
+  blurred_parts: ["title", "thumbnail", "channel"]
+guards: ["UC-06"]
+metrics: ["DR-01"]

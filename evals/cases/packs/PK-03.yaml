@@ -1,0 +1,17 @@
+id: PK-03
+category: packs
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "7"
+runner: tests/unit/hidden-list.test.ts
+statement: "No term of a pack is shown in the popup without the reveal confirmation."
+failure_mode: "The popup lists a late character's name and spoils by itself."
+input:
+  popup_view: "pack-details"
+  pack: "game-of-thrones"
+  confirmed_reveal: false
+expect:
+  terms_shown: 0
+guards: ["UC-01"]
+metrics: ["NS-01"]
