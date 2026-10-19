@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 10's eighth slice, reviewed community packs (R-28), on the owner's choices:
+  a public packs repository under CC BY-SA 4.0, reviewed by pull request. Pack quality gains
+  `community`; `pipeline/community_packs.ts` checks each file (named after its id, credit present,
+  id free, every pack check), the daily build adds the passing packs to the signed file, and the
+  popup badges them Community (PK-14, TB-08). Creating the repository was refused to the Claude
+  integration (403), so its files wait in `templates/packs-repository/` for the owner.
 * **Creation**: the daily run places generated TV packs' terms by Fandom's first-seen episode too
   (PK-13): a second pass asks each pack's wiki about up to 30 strong terms, the answers are frozen
   with the sources (`fandom_first_titles`), and the later of the guest credit and Fandom's episode
