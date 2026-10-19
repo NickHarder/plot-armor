@@ -87,3 +87,10 @@ ul {
 .block-expiry input[type="date"] {
   margin-top: 4px;
 }
+.badge-imported {
+  color: #8a4b00;
+}
+input[type="file"] {
+  font-size: 12px;
+  padding: 4px 0;
+}

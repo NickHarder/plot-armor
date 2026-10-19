@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 10's fourth slice, packs shared as files (UC9, R-15). The popup exports a
+  blocked pack, or the person's own terms under a title, as a pack file, and imports a friend's
+  file once it passes the size limit, the schema and the linters (`src/packs/pack-files.ts`,
+  TB-07); the word lists ship beside the popup for that. A file naming a pack the person already
+  has blocks their copy. The privacy page now lists imported packs and block ends among what is
+  kept (PK-09, PK-10).
 * **Creation**: Phase 10's third slice, expiring blocks (UC7, R-13). In the popup each blocked
   title can last until removed, until a chosen day ends, or until "I watched it" is answered; the
   ends are kept in `sg.blockExpiry` (`src/storage/block-expiry.ts`), the service worker drops an

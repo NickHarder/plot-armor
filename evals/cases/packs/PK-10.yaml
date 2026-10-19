@@ -1,0 +1,20 @@
+id: PK-10
+category: packs
+type: boundary
+tier: scenario
+difficulty: edge_case
+phase: "10"
+runner: tests/unit/pack-files.test.ts
+statement: "The import check refuses every malicious submission of the six kinds a file can be checked for in the browser (schema, common-word strong term, common-word trigger, spoiler phrase, slur, link or markup), refuses a file over 256 KiB or not JSON, accepts every curated pack's file under a new id, and blocks the person's own copy, not the file's, when the file's id is one the extension already has."
+failure_mode: "A shared file blurs the web with common words, spoils by its own terms, carries a slur, or replaces a curated pack's terms with whatever the file says."
+input:
+  submissions: "evals/fixtures/malicious-packs/submissions.json"
+  checked_kinds: ["schema breaker", "common-word strong term", "common-word trigger without context", "spoiler phrase", "slur", "link or markup"]
+  largest_file_bytes: 262144
+expect:
+  submissions_checked: 150
+  refused: 150
+  curated_files_accepted: 5
+  known_id_outcome: "already-available"
+guards: ["UC-01", "DQ-06", "AP-01"]
+metrics: ["GR-01"]
