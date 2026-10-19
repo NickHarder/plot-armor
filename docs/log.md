@@ -5,6 +5,13 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: the popup's report and pack-request links (PV-04), the first of the owner's picks.
+  "Ask for a pack" appears under a title with no pack, and "Something wrong?" offers "A spoiler got
+  through" and "Something was blurred by mistake". Each opens a new issue on the public packs
+  repository, prefilled with what the person typed or sees in the popup and the version, never a
+  page address; nothing is sent until they submit it. The privacy page says so. The golden
+  helper that starts a download now waits for the worker's storage API, which a fresh worker can
+  lack for a moment (seen once as a GP-11 failure).
 * **Update**: Plot Armor stays free. The owner dropped the paid plan before it was built ("you
   know what lets just make it free"), and `docs/guides/paid-plan.md` is removed. Kept from its
   design: the daily file accepts top-level keys this version does not know (RL-07), so a later
