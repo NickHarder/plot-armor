@@ -25,13 +25,11 @@ async function pause(milliseconds: number): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
-/** Fetches JSON politely; returns undefined for a 404, and throws for any other failure. */
-export async function fetchJson(address: string): Promise<unknown> {
+/** Fetches politely; returns undefined for a 404, and throws for any other failure. */
+async function fetchPolitely(address: string, accept: string): Promise<Response | undefined> {
   for (let attempt = 0; attempt <= retryLimit; attempt += 1) {
     await pause(pauseBetweenRequestsMilliseconds);
-    const response = await fetch(address, {
-      headers: { "user-agent": userAgent, accept: "application/json" },
-    });
+    const response = await fetch(address, { headers: { "user-agent": userAgent, accept } });
     if (response.status === 404) return undefined;
     if (response.status === 429 && attempt < retryLimit) {
       const retryAfterSeconds = Number(response.headers.get("retry-after") ?? "10");
@@ -39,9 +37,19 @@ export async function fetchJson(address: string): Promise<unknown> {
       continue;
     }
     if (!response.ok) throw new Error(`${address} answered ${response.status}`);
-    return response.json();
+    return response;
   }
   throw new Error(`${address} kept refusing`);
+}
+
+/** Fetches JSON politely; returns undefined for a 404, and throws for any other failure. */
+export async function fetchJson(address: string): Promise<unknown> {
+  return (await fetchPolitely(address, "application/json"))?.json();
+}
+
+/** Fetches text politely; returns undefined for a 404, and throws for any other failure. */
+export async function fetchText(address: string): Promise<string | undefined> {
+  return (await fetchPolitely(address, "text/plain"))?.text();
 }
 
 /** Returns a day as YYYY-MM-DD, some days before another. */

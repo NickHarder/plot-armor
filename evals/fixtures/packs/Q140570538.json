@@ -205,5 +205,33 @@
       }
     ]
   },
-  "fandom": null
+  "fandom": null,
+  "wikipedia": {
+    "article": "Below (miniseries)",
+    "cast_characters": [
+      "Calvin Penney",
+      "Fonda Howander",
+      "Wade Penney",
+      "Mary Penney",
+      "Noah Townsend",
+      "Jay Penney",
+      "Ruth Penney",
+      "Linda Best",
+      "Jan Hicks",
+      "Fishery Officer Jaxon Noseworthy",
+      "Walton Budgell",
+      "Maggie Budgell",
+      "Jerry Biles",
+      "Keith Pratt",
+      "Anik",
+      "Jojo",
+      "Connor Kopecko",
+      "Mo Abdullahi",
+      "Steve Bruner",
+      "Hugo Sayed",
+      "Irene Tulk",
+      "Clurrance Budgell",
+      "Jim Crocker"
+    ]
+  }
 }

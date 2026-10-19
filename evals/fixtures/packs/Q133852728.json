@@ -250,5 +250,37 @@
       }
     ]
   },
-  "fandom": null
+  "fandom": null,
+  "wikipedia": {
+    "article": "Carrie (miniseries)",
+    "cast_characters": [
+      "Carietta White",
+      "Margaret White",
+      "Susan Snell",
+      "Christine Hargensen",
+      "Thomas Ross",
+      "Christina Blake",
+      "William Nolan",
+      "Emaline West",
+      "Rita Desjardin",
+      "Henry Grayle",
+      "Adelaide",
+      "John Hargensen",
+      "Amanda West",
+      "Seth Peist",
+      "Peter Morton",
+      "Madison Hargensen",
+      "Ralph White",
+      "Nancy Piper",
+      "Joanie",
+      "Eleanor Snell",
+      "Brooklyn Kirby",
+      "Stella Horan",
+      "Cara",
+      "Caitlin",
+      "Sable",
+      "Kent Kirby",
+      "Abby"
+    ]
+  }
 }

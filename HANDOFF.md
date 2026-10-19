@@ -28,13 +28,14 @@ with the production key. This repository is `plot-armor`, private; `plot-armor-s
 `plot-armor-packs` are public. What waits on the owner: the Chrome Web Store and addons.mozilla.org accounts and the uploads the Release workflow
 drafts; the approvals of the listing, the images, the privacy wording and the documents changed
 since their approval; the recordings for Phase 4b's adapters and PF-01's
-re-measurement; and TR-02 (8 of 20 trending suggestions have a pack, DQ-09).
+re-measurement. TR-02 is met: Wikipedia's cast lists give new films their packs, 16 of 20 frozen
+suggestions (DQ-09).
 
 | Area | State | Proof |
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint, ts (Biome, `tsc`, 131 Vitest tests), golden (31 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
+| Gate | Green: lint, ts (Biome, `tsc`, 136 Vitest tests), golden (31 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
 | Gate ladder | Gates 0–5 approved; Phases 1–10 and Phase 4b's tools built; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
 | Product code | `src/` (matcher, packs, storage, worker, popup, content script, site adapters), five curated packs in `packs/`, `pipeline/` (trending, generated and community packs, signing), `manifest.json` and the Firefox manifest of `scripts/firefox_manifest.ts` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
@@ -42,8 +43,7 @@ re-measurement; and TR-02 (8 of 20 trending suggestions have a pack, DQ-09).
 
 1. Watch the daily Trending run (18:17 UTC); a failed run keeps yesterday's file live.
 2. The owner records pages on the Mac; then Phase 4b, part two.
-3. The owner decides TR-02 (a film cast source, or a restated bar) and PF-01 (a scanner redesign,
-   or a restated bar; PERF-05 lists the design).
+3. The owner decides PF-01 (a scanner redesign, or a restated bar; PERF-05 lists the design).
 4. The owner's release steps (`docs/listing/store-listing.md`, "How a release reaches the store").
 5. Community pull requests in `plot-armor-packs` are reviewed and merged by the owner.
 
@@ -54,10 +54,9 @@ re-measurement; and TR-02 (8 of 20 trending suggestions have a pack, DQ-09).
 - **You act:** review community pull requests in `plot-armor-packs`; renew its `PLOT_ARMOR_READ_TOKEN` before it expires (`scripts/owner_setup_mac.sh` after deleting the secret) (approval).
 - **You act:** register an addons.mozilla.org developer account; upload `plot-armor-firefox.zip` from the draft release with the source the upload asks for (the repository at the tag; `npm ci && npm run build:firefox`) (account).
 - **You act:** approve the listing draft, `docs/listing/store-listing.md`, and the images in `store/images/`; say whether its description should name the Phase 10 features (expiring blocks, pack files, episode scoping, hidden scores, community packs) (creative call).
-- **You act:** approve the privacy page's wording, `src/popup/privacy.html` (creative call).
+- **You act:** approve the privacy page's wording, `src/popup/privacy.html`, which now also credits Wikipedia's cast lists (creative call).
 - **You act:** approve DV-05's update and DQ-01's Phase 10 note (approval).
 - **You act:** approve DV-03's outcome and DV-07's note in `docs/ARCHITECTURE.md`, and PERF-05 with its AUDIT row (approval).
-- **You act:** decide TR-02: on the frozen sources 8 of 20 trending suggestions have a pack; a film cast source or a restated bar (approval).
 - **You act:** read the pack-quality checklists (`evals/fixtures/pack-quality/checklists.yaml`) and the slur list (`packs/slur-words.txt`, shipped only as hashes), both written by hand (approval).
 - **You act:** on the Mac, `npm run record` (log in to X and Instagram in its window), review with `git diff`, commit `evals/pages/recorded/` (task, on your machine).
 - **You act:** on the Mac, `make bootstrap` now runs `npm ci` and installs Playwright's Chromium

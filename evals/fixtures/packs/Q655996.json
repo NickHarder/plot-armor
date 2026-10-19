@@ -11,5 +11,26 @@
     "Urbain Grandier"
   ],
   "tvmaze": null,
-  "fandom": null
+  "fandom": null,
+  "wikipedia": {
+    "article": "The Devils (film)",
+    "cast_characters": [
+      "Sister Jeanne des Anges",
+      "Father Urbain Grandier",
+      "Ibert",
+      "Madeleine de Brou",
+      "Father-Canon Jean Mignon",
+      "Father Pierre Barre",
+      "Philippe Trincant",
+      "Adam",
+      "Cardinal Richelieu",
+      "King Louis XIII of France",
+      "Louis Trincant",
+      "Rangier",
+      "Legrand",
+      "Sister Agnes",
+      "Sister Catherine",
+      "Sister Iza"
+    ]
+  }
 }
