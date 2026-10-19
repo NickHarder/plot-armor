@@ -1,0 +1,16 @@
+id: RL-07
+category: release
+type: invariant
+tier: scenario
+difficulty: edge_case
+phase: "10"
+runner: tests/unit/daily-bundle.test.ts
+statement: "A correctly signed daily file that adds a top-level key this version does not know is still accepted, with its trending titles and packs, so every installed version keeps reading the files of later releases."
+failure_mode: "A later release adds a field to the daily file, and every version already installed refuses each new file from then on, losing trending titles and any switch the file carries."
+input:
+  extra_top_level_keys: ["plan", "added_in_a_later_release"]
+expect:
+  accepted: true
+  trending_titles_kept: 1
+guards: ["UC-02", "SEC-02"]
+metrics: ["DR-03"]

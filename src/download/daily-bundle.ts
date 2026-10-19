@@ -4,7 +4,9 @@
  * verifies with the bundled public key, its sequence is newer than the last good one, and it
  * passes the schema, which allows a title, a genre, a pack and a Wikidata id per suggestion and
  * nothing else (SEC-02, SEC-03), plus the generated packs of the day, each a valid auto pack
- * (packs/schema.json). Anything else is refused, and the last good file stays.
+ * (packs/schema.json). Anything else is refused, and the last good file stays. A top-level key of
+ * the payload this version does not know is ignored, so a later release can add to the file
+ * without cutting installed versions off (RL-07); the objects already in it keep their exact shape.
  */
 import { validatePack } from "../packs/validate.ts";
 
@@ -40,6 +42,12 @@ export type DailyVerdict =
 const signatureAlgorithm = { name: "ECDSA", hash: "SHA-256" } as const;
 const longestTitleLength = 200;
 const mostPacks = 50;
+
+/** Returns whether a value has every one of these keys. */
+function hasKeys(value: object, keys: readonly string[]): boolean {
+  const valueKeys = Object.keys(value);
+  return keys.every((key) => valueKeys.includes(key));
+}
 
 /** Returns whether a value has exactly these keys. */
 function hasExactKeys(value: object, keys: readonly string[]): boolean {
@@ -78,7 +86,7 @@ export function isDailyPayload(value: unknown): value is DailyPayload {
   if (typeof value !== "object" || value === null) return false;
   const fields = value as Record<string, unknown>;
   return (
-    hasExactKeys(value, ["format_version", "sequence", "for_date", "trending", "packs"]) &&
+    hasKeys(value, ["format_version", "sequence", "for_date", "trending", "packs"]) &&
     fields.format_version === 2 &&
     Number.isSafeInteger(fields.sequence) &&
     typeof fields.for_date === "string" &&
@@ -151,5 +159,13 @@ export async function acceptDailyBundle(
     return { accepted: false, reason: "the payload fails the schema" };
   if (parsedPayload.sequence <= lastGoodSequence)
     return { accepted: false, reason: "the sequence is not newer" };
-  return { accepted: true, payload: parsedPayload };
+  // Only the fields this version reads are kept: a key added by a later release stays in the file.
+  const keptPayload: DailyPayload = {
+    format_version: parsedPayload.format_version,
+    sequence: parsedPayload.sequence,
+    for_date: parsedPayload.for_date,
+    trending: parsedPayload.trending,
+    packs: parsedPayload.packs,
+  };
+  return { accepted: true, payload: keptPayload };
 }
