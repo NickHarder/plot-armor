@@ -1,0 +1,111 @@
+/**
+ * The hover card (docs/ARCHITECTURE.md, data flow step 14): over a blurred block it names the term
+ * and pack that blurred it, with "Show" and "Not a spoiler". It is one host element with a closed
+ * shadow root, which exists only while hovered, so the page's scripts cannot read the reason
+ * (SEC-01). Text is written with textContent only.
+ */
+import { blurClassName } from "./blur.ts";
+
+/** What the card needs from the content script. */
+export interface HoverCardActions {
+  /** Why a blurred container is blurred, or undefined when it is not known. */
+  readonly reasonFor: (container: Element) => string | undefined;
+  readonly onShow: (container: Element) => void;
+  readonly onNotASpoiler: (container: Element) => void;
+}
+
+/** The host's tag: a custom element name with no attribute and no light-DOM text of its own. */
+export const hoverCardTag = "sg-hover-card";
+const cardWidthPixels = 260;
+const cardHeightPixels = 64;
+
+const cardStyle = `
+  :host { all: initial; }
+  .card { box-sizing: border-box; width: ${cardWidthPixels}px; height: ${cardHeightPixels}px;
+    font: 13px/1.3 system-ui, sans-serif; background: #fff; color: #111; border: 1px solid #888;
+    border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); overflow: hidden; }
+  .reason { height: 30px; padding: 6px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .buttons { display: flex; height: 34px; border-top: 1px solid #ddd; }
+  button { flex: 1; font: inherit; border: 0; background: #f4f4f4; cursor: pointer; }
+  button + button { border-left: 1px solid #ddd; }
+`;
+
+/** Installs the card's listeners on the window; it appears over a blurred block on hover. */
+export function installHoverCard(actions: HoverCardActions): void {
+  const cardState: { host: HTMLElement | undefined; container: Element | undefined } = {
+    host: undefined,
+    container: undefined,
+  };
+
+  /** Removes the card, if one is shown. */
+  const hideCard = (): void => {
+    cardState.host?.remove();
+    cardState.host = undefined;
+    cardState.container = undefined;
+  };
+
+  /** Shows the card over a blurred container. */
+  const showCard = (container: Element, reason: string): void => {
+    hideCard();
+    const containerBox = container.getBoundingClientRect();
+    const host = document.createElement(hoverCardTag);
+    host.style.cssText = `position: absolute; z-index: 2147483647; left: ${containerBox.left + window.scrollX}px; top: ${containerBox.top + window.scrollY}px; width: ${cardWidthPixels}px; height: ${cardHeightPixels}px;`;
+    const shadowRoot = host.attachShadow({ mode: "closed" });
+    const styleElement = document.createElement("style");
+    styleElement.textContent = cardStyle;
+    const cardElement = document.createElement("div");
+    cardElement.className = "card";
+    const reasonElement = document.createElement("div");
+    reasonElement.className = "reason";
+    reasonElement.textContent = reason;
+    const buttonsElement = document.createElement("div");
+    buttonsElement.className = "buttons";
+    const showButton = document.createElement("button");
+    showButton.type = "button";
+    showButton.textContent = "Show";
+    const notASpoilerButton = document.createElement("button");
+    notASpoilerButton.type = "button";
+    notASpoilerButton.textContent = "Not a spoiler";
+    showButton.addEventListener("click", (clickEvent) => {
+      clickEvent.stopPropagation();
+      actions.onShow(container);
+      hideCard();
+    });
+    notASpoilerButton.addEventListener("click", (clickEvent) => {
+      clickEvent.stopPropagation();
+      actions.onNotASpoiler(container);
+      hideCard();
+    });
+    buttonsElement.append(showButton, notASpoilerButton);
+    cardElement.append(reasonElement, buttonsElement);
+    shadowRoot.append(styleElement, cardElement);
+    document.documentElement.append(host);
+    cardState.host = host;
+    cardState.container = container;
+  };
+
+  window.addEventListener(
+    "pointerover",
+    (pointerEvent) => {
+      if (!(pointerEvent.target instanceof Element) || pointerEvent.target === cardState.host)
+        return;
+      const blurredContainer = pointerEvent.target.closest(`.${blurClassName}`);
+      if (blurredContainer === null || blurredContainer === cardState.container) return;
+      const reason = actions.reasonFor(blurredContainer);
+      if (reason !== undefined) showCard(blurredContainer, reason);
+    },
+    { capture: true },
+  );
+
+  window.addEventListener(
+    "pointermove",
+    (pointerEvent) => {
+      const { host, container } = cardState;
+      if (host === undefined || container === undefined) return;
+      const eventPath = pointerEvent.composedPath();
+      const isOverCardOrBlock = eventPath.includes(host) || eventPath.includes(container);
+      if (!isOverCardOrBlock) hideCard();
+    },
+    { capture: true },
+  );
+}
