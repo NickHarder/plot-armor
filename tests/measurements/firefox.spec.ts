@@ -1,5 +1,5 @@
 /**
- * RL-06: the Firefox build in the person's Firefox (129 or later), outside the gate until Firefox is
+ * RL-06: the Firefox build in the person's Firefox (140 or later), outside the gate until Firefox is
  * on every machine that runs it. Builds the add-on, installs it over WebDriver BiDi, adds a pack in
  * its popup, and reads the Game of Thrones golden page as GP-01 does in Chrome.
  *
@@ -57,7 +57,7 @@ async function waitUntilTrue(
 test(`${firefoxCase.id}: ${firefoxCase.statement}`, async () => {
   const firefoxBinary = process.env.FIREFOX_BINARY;
   if (firefoxBinary === undefined || firefoxBinary.length === 0) {
-    throw new Error("set FIREFOX_BINARY to a Firefox 129 or later");
+    throw new Error("set FIREFOX_BINARY to a Firefox 140 or later");
   }
   const firefoxBuild = join(mkdtempSync(join(tmpdir(), "spoiler-guard-firefox-build-")), "dist");
   const buildResult = spawnSync(
@@ -90,10 +90,10 @@ test(`${firefoxCase.id}: ${firefoxCase.statement}`, async () => {
       extensionData: { type: "path", path: firefoxBuild },
     })) as { extension?: string };
     expect(installed.extension).toBe(geckoId);
-    const tree = (await firefox.send("browsingContext.getTree", {})) as {
-      contexts: { context: string }[];
+    const createdTab = (await firefox.send("browsingContext.create", { type: "tab" })) as {
+      context: string;
     };
-    const contextId = tree.contexts[0]?.context ?? "";
+    const contextId = createdTab.context;
 
     await firefox.send("browsingContext.navigate", {
       context: contextId,

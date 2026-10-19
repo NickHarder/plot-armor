@@ -2,7 +2,8 @@
  * A small WebDriver BiDi client for Firefox (RL-06): Playwright drives only its own patched Firefox,
  * which cannot load an add-on, so the Firefox check starts the person's Firefox with its built-in
  * BiDi server and speaks the protocol over a WebSocket. The add-on's internal address is fixed in the
- * profile, so the test can open its popup.
+ * profile, so the test can open its popup; Firefox lets the protocol open an add-on's page only when
+ * started with --remote-allow-system-access, and only in a tab the session created.
  */
 import { type ChildProcess, spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -65,7 +66,15 @@ export async function launchFirefox(
   );
   const firefoxProcess = spawn(
     firefoxBinary,
-    ["--headless", "--no-remote", "--profile", profileDirectory, "--remote-debugging-port", "0"],
+    [
+      "--headless",
+      "--no-remote",
+      "--profile",
+      profileDirectory,
+      "--remote-debugging-port",
+      "0",
+      "--remote-allow-system-access",
+    ],
     { stdio: ["ignore", "ignore", "pipe"] },
   );
   const bidiAddress = await bidiAddressOf(firefoxProcess);
