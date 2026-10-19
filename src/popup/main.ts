@@ -7,7 +7,8 @@
  * "Not a spoiler" rules, which it can delete. A blocked title can end on a chosen day or when it is
  * marked watched (UC7, src/storage/block-expiry.ts). Packs are shared as files: a blocked pack or the
  * person's own terms are exported, and a friend's file is checked and imported (UC9,
- * src/packs/pack-files.ts). Everything stays in chrome.storage.local, and every
+ * src/packs/pack-files.ts). A title with first appearances can be marked watched up to an episode, so
+ * the names met by then are no longer blurred (src/storage/episode-scope.ts). Everything stays in chrome.storage.local, and every
  * text is written with textContent (trust boundary TB-06).
  */
 
@@ -39,6 +40,13 @@ import {
   untilEndOfLocalDay,
 } from "../storage/block-expiry.ts";
 import {
+  episodeText,
+  isWatchedThroughMap,
+  parseEpisode,
+  termsNotYetMet,
+  type WatchedThroughMap,
+} from "../storage/episode-scope.ts";
+import {
   allowRulesStorageKey,
   blockExpiryStorageKey,
   blockListFrom,
@@ -51,6 +59,7 @@ import {
   strictPacksStorageKey,
   stringListFrom,
   trendingStorageKey,
+  watchedThroughStorageKey,
   weeklyCountsStorageKey,
 } from "../storage/keys.ts";
 import { isWeeklyCounts } from "../storage/weekly-counts.ts";
@@ -194,7 +203,9 @@ async function removePack(packId: string): Promise<void> {
     strictPacksStorageKey,
     blockExpiryStorageKey,
     importedPacksStorageKey,
+    watchedThroughStorageKey,
   ]);
+  const { [packId]: _removedWatched, ...otherWatched } = watchedThroughFrom(storedItems);
   const { [packId]: _removedExpiry, ...otherExpiries } = blockExpiriesFrom(storedItems);
   const storedImportedPacks: unknown = storedItems[importedPacksStorageKey];
   choosingDayPackIds.delete(packId);
@@ -208,7 +219,87 @@ async function removePack(packId: string): Promise<void> {
       (strictId) => strictId !== packId,
     ),
     [blockExpiryStorageKey]: otherExpiries,
+    [watchedThroughStorageKey]: otherWatched,
   });
+}
+
+/** Returns the stored last watched episodes, or none when nothing readable is stored. */
+function watchedThroughFrom(storedItems: Record<string, unknown>): WatchedThroughMap {
+  const storedWatched: unknown = storedItems[watchedThroughStorageKey];
+  return isWatchedThroughMap(storedWatched) ? storedWatched : {};
+}
+
+/** Sets or clears (undefined) the last episode of a title the person has watched. */
+async function setWatchedThrough(packId: string, episode: string | undefined): Promise<void> {
+  const storedItems = await chrome.storage.local.get(watchedThroughStorageKey);
+  const { [packId]: _replacedEpisode, ...otherWatched } = watchedThroughFrom(storedItems);
+  await chrome.storage.local.set({
+    [watchedThroughStorageKey]:
+      episode === undefined ? otherWatched : { ...otherWatched, [packId]: episode },
+  });
+}
+
+/** Returns a number input for a season or an episode, counted from 1. */
+function episodeNumberInput(
+  inputId: string,
+  label: string,
+  value: number | undefined,
+): HTMLInputElement {
+  const numberInput = document.createElement("input");
+  numberInput.type = "number";
+  numberInput.id = inputId;
+  numberInput.min = "1";
+  numberInput.step = "1";
+  numberInput.className = "episode-number";
+  numberInput.setAttribute("aria-label", label);
+  if (value !== undefined) numberInput.value = String(value);
+  return numberInput;
+}
+
+/** Returns the "watched up to" choice of a title whose pack places its names by episode. */
+function watchedThroughBlock(pack: Pack, watchedEpisode: string | undefined): HTMLDivElement {
+  const watchedBlock = document.createElement("div");
+  watchedBlock.className = "watched-through";
+  const watchedPosition = parseEpisode(watchedEpisode ?? "");
+  const seasonInput = episodeNumberInput(
+    `watched-season-${pack.id}`,
+    "Season watched up to",
+    watchedPosition?.season,
+  );
+  const episodeInput = episodeNumberInput(
+    `watched-episode-${pack.id}`,
+    "Episode watched up to",
+    watchedPosition?.episode,
+  );
+  /** Stores both numbers as one episode once both are set, and clears it when either is empty. */
+  const storeWatchedThrough = (): void => {
+    const position = parseEpisode(`S${seasonInput.value}E${episodeInput.value}`);
+    if (seasonInput.value === "" || episodeInput.value === "") {
+      void setWatchedThrough(pack.id, undefined);
+    } else if (position !== undefined) {
+      void setWatchedThrough(pack.id, episodeText(position));
+    }
+  };
+  seasonInput.addEventListener("change", storeWatchedThrough);
+  episodeInput.addEventListener("change", storeWatchedThrough);
+  const watchedLabel = document.createElement("span");
+  watchedLabel.textContent = "Watched up to season ";
+  const episodeLabel = document.createElement("span");
+  episodeLabel.textContent = " episode ";
+  const watchedNote = document.createElement("p");
+  watchedNote.className = "note";
+  watchedNote.id = `watched-text-${pack.id}`;
+  const metCount =
+    pack.strong.length +
+    pack.weak.length -
+    termsNotYetMet(pack.strong, pack.firstAppearance, watchedPosition).length -
+    termsNotYetMet(pack.weak, pack.firstAppearance, watchedPosition).length;
+  watchedNote.textContent =
+    watchedPosition === undefined
+      ? "Set where you are, and the names you have already met stop being blurred."
+      : `Watched up to ${episodeText(watchedPosition)}: ${metCount} name${metCount === 1 ? "" : "s"} you have met ${metCount === 1 ? "is" : "are"} no longer blurred; later and unplaced names still are.`;
+  watchedBlock.append(watchedLabel, seasonInput, episodeLabel, episodeInput, watchedNote);
+  return watchedBlock;
 }
 
 /** Returns today's date in the person's time zone, as YYYY-MM-DD. */
@@ -362,6 +453,7 @@ function blockedPackItem(
   packId: string,
   strictPackIds: readonly string[],
   expiries: BlockExpiryMap,
+  watchedThrough: WatchedThroughMap,
 ): HTMLLIElement {
   const listItem = document.createElement("li");
   const pack = availablePacks.find((candidate) => candidate.id === packId);
@@ -400,6 +492,9 @@ function blockedPackItem(
   });
   strictLabel.append(strictCheckbox, " Strict: blur whole pages about it");
   listItem.append(strictLabel, blockExpiryBlock(packId, expiries[packId]));
+  if (pack !== undefined && Object.keys(pack.firstAppearance).length > 0) {
+    listItem.append(watchedThroughBlock(pack, watchedThrough[packId]));
+  }
   if (pack !== undefined) {
     listItem.append(packTermsBlock(pack));
     if (pack.credit !== undefined) {
@@ -479,6 +574,7 @@ async function showStoredState(): Promise<void> {
     sitesOnlyStorageKey,
     blockExpiryStorageKey,
     importedPacksStorageKey,
+    watchedThroughStorageKey,
   ]);
   sitesOnlyCheckbox.checked = storedItems[sitesOnlyStorageKey] === true;
   availablePacks = availablePacksFrom(
@@ -490,9 +586,10 @@ async function showStoredState(): Promise<void> {
   showTrending(storedItems[trendingStorageKey]);
   const strictPackIds = stringListFrom(storedItems, strictPacksStorageKey);
   const blockExpiries = blockExpiriesFrom(storedItems);
+  const watchedThrough = watchedThroughFrom(storedItems);
   blockedPacksList.replaceChildren(
     ...blockListFrom(storedItems).map((packId) =>
-      blockedPackItem(packId, strictPackIds, blockExpiries),
+      blockedPackItem(packId, strictPackIds, blockExpiries, watchedThrough),
     ),
   );
   personalTermsList.replaceChildren(

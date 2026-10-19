@@ -21,6 +21,8 @@ export const weeklyCountsStorageKey = "sg.weeklyCounts";
 export const keptPacksStorageKey = "sg.keptPacks";
 /** The packs the person imported from files, as raw data, checked again when read (src/packs/pack-files.ts). */
 export const importedPacksStorageKey = "sg.importedPacks";
+/** Each blocked title's last watched episode (src/storage/episode-scope.ts). */
+export const watchedThroughStorageKey = "sg.watchedThrough";
 /** When each blocked title's block ends (src/storage/block-expiry.ts). */
 export const blockExpiryStorageKey = "sg.blockExpiry";
 /** Sites-only mode: the content script runs on the adapter sites only (DV-03). */
