@@ -5,8 +5,8 @@
  * bytes, and the SHA-256 that CI prints identifies the zip it tested. The check refuses a zip whose
  * manifest version is not the release tag's, or whose files are not exactly the build's.
  *
- *     node scripts/package_extension.ts --dist dist --out spoiler-guard.zip
- *     node scripts/package_extension.ts --dist dist --out spoiler-guard.zip --tag v0.1.0
+ *     node scripts/package_extension.ts --dist dist --out plot-armor.zip
+ *     node scripts/package_extension.ts --dist dist --out plot-armor.zip --tag v0.1.0
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -95,7 +95,7 @@ if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(
   const { values: options } = parseArgs({
     options: {
       dist: { type: "string", default: "dist" },
-      out: { type: "string", default: "spoiler-guard.zip" },
+      out: { type: "string", default: "plot-armor.zip" },
       tag: { type: "string" },
     },
   });

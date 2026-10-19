@@ -11,7 +11,7 @@ import { blurredLabels, waitForSettledPage } from "../support/page-marks.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const scoresCase = loadEvalCase("GP-12");
-const fixtureOrigin = "https://forum.spoiler-guard.test";
+const fixtureOrigin = "https://forum.plot-armor.test";
 
 test(`${scoresCase.id}: ${scoresCase.statement}`, async () => {
   const session = await launchExtensionSession();

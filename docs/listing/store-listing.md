@@ -1,7 +1,7 @@
 ---
 type: Store Listing
 title: "Store listing: what the Chrome Web Store form asks, drafted for the owner"
-description: The draft of every field of the Chrome Web Store listing for Spoiler Guard (name, summary, description, images, single purpose, permission justifications, data disclosures, privacy policy), and how a release reaches the store; the owner chooses the name and approves the rest.
+description: The draft of every field of the Chrome Web Store listing for Plot Armor (name, summary, description, images, single purpose, permission justifications, data disclosures, privacy policy), and how a release reaches the store; the owner chooses the name and approves the rest.
 tags: [listing, release]
 status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T21:50:00Z }
@@ -21,15 +21,16 @@ sources:
 
 The Chrome Web Store's listing form, field by field, drafted from [the brief](/references/brief.md),
 the manifest[^manifest] and the privacy page[^privacy-page]. Every field is the owner's to approve,
-and the name is the owner's to choose (CPT-04: "SpoilerGuard" and "Fandom Spoiler Guard" exist
-already, so the placeholder cannot ship). RL-03 holds the permission rows and the data disclosure
+and the name is the owner's choice: **Plot Armor**, chosen on 2026-10-19 (CPT-04: "SpoilerGuard"
+and "Fandom Spoiler Guard" exist already, so the placeholder could not ship; no published
+extension is named Plot Armor). RL-03 holds the permission rows and the data disclosure
 to the manifest on every push.
 
 # The listing
 
 | Field | Draft |
 |---|---|
-| Name | The owner's choice; "Spoiler Guard" is the placeholder, and the manifest, the popup, the privacy page and the store images carry it until the rename |
+| Name | Plot Armor, the owner's choice; the manifest, the popup, the privacy page and the store images carry it |
 | Summary (at most 132 characters) | Blurs spoilers for the shows and films you choose, before you read them. Nothing you browse leaves your browser. |
 | Category | Entertainment |
 | Language | English |
@@ -43,7 +44,7 @@ The images are drawn by `node scripts/make_store_images.ts` on an invented page
 
 ## Description
 
-Type the name of a show or a film, even "GoT", and Spoiler Guard blurs what could spoil it: its
+Type the name of a show or a film, even "GoT", and Plot Armor blurs what could spoil it: its
 characters, places and events, on any page, before you read them. Hover a blur to see why it is
 blurred; click to reveal it, or mark it "Not a spoiler" and it stays visible.
 

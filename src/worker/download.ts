@@ -34,7 +34,7 @@ export async function runDailyDownload(): Promise<void> {
   }
   const verdict = await acceptDailyBundle(bundleText, DAILY_SIGNING_PUBLIC_KEY, lastGoodSequence);
   if (!verdict.accepted) {
-    console.warn("Spoiler Guard refused the daily file:", verdict.reason);
+    console.warn("Plot Armor refused the daily file:", verdict.reason);
     return;
   }
   await chrome.storage.local.set({ [trendingStorageKey]: verdict.payload });

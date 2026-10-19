@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Spoiler Guard",
+  "name": "Plot Armor",
   "version": "0.1.0",
   "description": "Blurs spoilers for the shows and films you choose. Nothing you browse leaves your browser.",
   "icons": {
@@ -15,7 +15,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Spoiler Guard",
+    "default_title": "Plot Armor",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

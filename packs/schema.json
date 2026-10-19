@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "spoiler-guard/pack/1",
-  "title": "A Spoiler Guard pack",
+  "$id": "plot-armor/pack/1",
+  "title": "A Plot Armor pack",
   "description": "One title's terms. Packs are data, never code: src/packs/validate.ts enforces this schema at build time and before any pack is used, and refuses markup in any term.",
   "type": "object",
   "additionalProperties": false,

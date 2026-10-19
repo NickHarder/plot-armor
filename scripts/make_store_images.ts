@@ -70,7 +70,7 @@ execFileSync("node", [join(repositoryRoot, "scripts/build_extension.ts")], { std
 
 const extensionDirectory = join(repositoryRoot, "dist");
 const context = await chromium.launchPersistentContext(
-  mkdtempSync(join(tmpdir(), "spoiler-guard-images-")),
+  mkdtempSync(join(tmpdir(), "plot-armor-images-")),
   {
     channel: "chromium",
     args: [
@@ -85,7 +85,7 @@ mkdirSync(imageDirectory, { recursive: true });
 const serviceWorker = context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
 const extensionId = new URL(serviceWorker.url()).host;
 const forumHtml = readFileSync(join(repositoryRoot, "store/demo-page.html"), "utf8");
-await context.route("https://forum.spoiler-guard.test/**", (route) =>
+await context.route("https://forum.plot-armor.test/**", (route) =>
   route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: forumHtml }),
 );
 
@@ -102,7 +102,7 @@ const popupShot = await popupPage.screenshot({ fullPage: true });
 
 const forumPage = await context.newPage();
 await forumPage.setViewportSize({ width: 1000, height: 600 });
-await forumPage.goto("https://forum.spoiler-guard.test/weekend-tv-talk");
+await forumPage.goto("https://forum.plot-armor.test/weekend-tv-talk");
 await forumPage.waitForFunction(() => document.querySelector(".sg-blur") !== null);
 await forumPage.waitForTimeout(300);
 const blurredShot = await forumPage.screenshot();

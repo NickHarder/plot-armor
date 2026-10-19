@@ -28,7 +28,7 @@ const recordedDirectory = join(repositoryRoot, "evals", "pages", "recorded");
 const { values: options } = parseArgs({
   options: {
     live: { type: "boolean", default: false },
-    profile: { type: "string", default: join(homedir(), ".spoiler-guard", "recording-profile") },
+    profile: { type: "string", default: join(homedir(), ".plot-armor", "recording-profile") },
   },
 });
 

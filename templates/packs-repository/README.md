@@ -1,6 +1,6 @@
-# Spoiler Guard community packs
+# Plot Armor community packs
 
-Spoiler packs written by people who know a show, for [Spoiler Guard](https://github.com/NickHarder/shield-guard)
+Spoiler packs written by people who know a show, for [Plot Armor](https://github.com/NickHarder/shield-guard)
 (a placeholder name). A pack lists the names and words that spoil a title; the extension blurs
 them on the pages a person reads. Packs here are reviewed by pull request, checked automatically,
 and, once merged, carried in the extension's signed daily file with a **Community** badge.

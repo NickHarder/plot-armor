@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: the owner chose the name **Plot Armor** (R-06), from a shortlist checked against
+  existing spoiler blockers ("Unspoiled" was out: Unspoiler exists). The manifest, popup, privacy
+  page, toolbar messages, listing, store images, zips, Firefox add-on id, signing-key secret
+  (`PLOT_ARMOR_SIGNING_KEY`), packs repository (`plot-armor-packs`) and working documents carry it.
+  The brief, this log's earlier entries and the approved audit, persona and metric documents keep
+  the placeholder where they quote it, as the plan says, so as not to reopen their approval.
 * **Creation**: Phase 10's eighth slice, reviewed community packs (R-28), on the owner's choices:
   a public packs repository under CC BY-SA 4.0, reviewed by pull request. Pack quality gains
   `community`; `pipeline/community_packs.ts` checks each file (named after its id, credit present,

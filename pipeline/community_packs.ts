@@ -1,6 +1,6 @@
 /**
  * Reviewed community packs (R-28): pack files submitted by pull request to the public packs
- * repository (github.com/NickHarder/shield-guard-packs, under CC BY-SA 4.0). The same check runs on
+ * repository (github.com/NickHarder/plot-armor-packs, under CC BY-SA 4.0). The same check runs on
  * every pull request there (scripts/check_community_packs.ts) and again in the daily run, before
  * anything is signed: a file is named after its pack's id, the pack is marked community and
  * credits its authors, its id is no curated or generated pack's, and it passes every check a pack

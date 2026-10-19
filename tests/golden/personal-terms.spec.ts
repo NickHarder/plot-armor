@@ -9,7 +9,7 @@ import { loadEvalCase, numberField, stringField, stringListField } from "../supp
 import { launchExtensionSession } from "../support/extension-session.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
-const fixtureOrigin = "https://forum.spoiler-guard.test";
+const fixtureOrigin = "https://forum.plot-armor.test";
 const personalTermCase = loadEvalCase("UI-05");
 
 test(`${personalTermCase.id}: ${personalTermCase.statement}`, async () => {

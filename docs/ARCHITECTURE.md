@@ -208,7 +208,7 @@ with where it is recorded and how this design keeps it.
 | Repository and pushes | `shield-guard`; the agent pushes only when told | Same | Nothing here needs a push |
 | Process | The full gate ladder before the tracer bullet | Same; [the method](/METHOD.md) | This is Gate 3; the tracer bullet waits for Gates 4 and 5 |
 | Tracer bullet | The Game of Thrones pack, "GoT" in the popup, blur, click to reveal, a unit test and one golden-page eval | Same | [Section 9](#9-tracer-bullet) |
-| Name | "Spoiler Guard" stays a placeholder until Phase 9 | The plan, kickoff rows | Class names and storage keys carry a neutral `sg-` prefix, not the name |
+| Name | "Spoiler Guard" stayed a placeholder until the owner chose Plot Armor (Phase 10) | The plan, kickoff rows | Class names and storage keys carry a neutral `sg-` prefix, not the name |
 | Where the work runs | Claude Code in the cloud | The plan, kickoff rows | Every eval runs offline on a cloud machine; only the live canary run and the X and Instagram recordings need the owner's Mac |
 | TypeScript in the gate | Biome, `tsc` and Vitest in this project's gate and CI, in the tracer bullet | Same | The tracer bullet adds the groups to `scripts/gate.sh` and `scripts/kit.conf` |
 | Build | esbuild bundles, `tsc --noEmit` checks, `manifest.json` by hand, no framework | Same | One esbuild call per entry point (content, popup, worker); the content CSS is generated from the selectors at build |

@@ -7,7 +7,7 @@ import { siteAdapters } from "../adapters/site-adapter.ts";
 import { allowListMatchPatterns } from "../content/allow-list.ts";
 
 /** The id of the one registered content script. */
-const contentScriptId = "spoiler-guard-content";
+const contentScriptId = "plot-armor-content";
 
 /** The adapter sites' match patterns, for sites-only mode. */
 export const adapterMatchPatterns: readonly string[] = siteAdapters.flatMap((adapter) =>

@@ -21,7 +21,7 @@ import {
 } from "../support/hover-card.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
-const fixtureOrigin = "https://forum.spoiler-guard.test";
+const fixtureOrigin = "https://forum.plot-armor.test";
 const hoverCase = loadEvalCase("UI-04");
 const allowRuleCase = loadEvalCase("UI-01");
 const goldenPageAddress = `${fixtureOrigin}/got-forum-thread.html`;
@@ -121,7 +121,7 @@ test.describe
       expect(storedRulesText).toContain("Daenerys");
       for (const forbiddenText of [
         ...stringListField(allowRuleCase.expect, "stored_rule_must_not_contain"),
-        "spoiler-guard.test",
+        "plot-armor.test",
         "deserved",
       ]) {
         expect(storedRulesText).not.toContain(forbiddenText);

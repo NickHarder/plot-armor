@@ -12,7 +12,7 @@ import { addPacksThroughPopup, launchExtensionSession } from "../support/extensi
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 /** Golden pages are served at this origin, which no real site uses. */
-const fixtureOrigin = "https://forum.spoiler-guard.test";
+const fixtureOrigin = "https://forum.plot-armor.test";
 
 const blurredAndCleanCase = loadEvalCase("GP-01");
 const revealCase = loadEvalCase("GP-02");
