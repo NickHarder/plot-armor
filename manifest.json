@@ -25,6 +25,12 @@
       "css": ["youtube.css"],
       "run_at": "document_start",
       "all_frames": false
+    },
+    {
+      "matches": ["*://www.reddit.com/*", "*://reddit.com/*"],
+      "css": ["reddit.css"],
+      "run_at": "document_start",
+      "all_frames": false
     }
   ]
 }

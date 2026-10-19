@@ -1,6 +1,7 @@
 /**
  * The text of a container the matcher reads: its visible text, the alt, title and aria-label of it
- * and its descendants, and the words of its links' last path segments ("hodor-holds-the-door").
+ * and its descendants, any attribute its site's adapter names (Reddit's post-title), and the words
+ * of its links' last path segments ("hodor-holds-the-door").
  */
 
 const describingAttributes = ["alt", "title", "aria-label"] as const;
@@ -17,10 +18,14 @@ function linkSlugWords(linkAddress: string): string {
 }
 
 /** Returns everything in a container that the matcher reads, one part per line. */
-export function containerText(container: Element): string {
+export function containerText(
+  container: Element,
+  adapterTextAttributes: readonly string[],
+): string {
   const elementsInContainer = [container, ...container.querySelectorAll("*")];
+  const attributesToRead = [...describingAttributes, ...adapterTextAttributes];
   const attributeTexts = elementsInContainer.flatMap((element) =>
-    describingAttributes
+    attributesToRead
       .map((attributeName) => element.getAttribute(attributeName))
       .filter((attributeValue): attributeValue is string => attributeValue !== null),
   );

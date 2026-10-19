@@ -13,7 +13,7 @@ import {
   type ExtensionSession,
   launchExtensionSession,
 } from "../support/extension-session.ts";
-import { installFrameProbe, readFrameRecord } from "../support/frame-probe.ts";
+import { installFrameProbe, readFrameRecord, waitForFrameWith } from "../support/frame-probe.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const searchAddress = "https://www.youtube.com/results?search_query=you+can+see+everything";
@@ -92,6 +92,7 @@ test.describe
     });
 
     test(`${firstPaintCase.id}: ${firstPaintCase.statement}`, async () => {
+      await waitForFrameWith(youtubePage, "review-card");
       const flashRecord = await readFrameRecord(youtubePage);
       expect(flashRecord.framesSeenByLabel["review-card"] ?? 0).toBeGreaterThan(0);
       expect(flashRecord.framesReadableByLabel["review-card"] ?? 0).toBe(
@@ -144,6 +145,7 @@ test.describe
       );
       expect(documentMarker, "no document loaded during the navigation").toBe("loaded once");
       expect(youtubePage.url()).toBe(watchAddress);
+      await waitForFrameWith(youtubePage, "ending-card");
       const flashRecord = await readFrameRecord(youtubePage);
       expect(flashRecord.framesSeenByLabel["ending-card"] ?? 0).toBeGreaterThan(0);
       expect(flashRecord.framesReadableByLabel["ending-card"] ?? 0).toBe(

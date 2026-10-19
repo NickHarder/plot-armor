@@ -57,6 +57,12 @@
         }
         feed.append(batch);
       }
+      // Like reddit.com, the first screen is filled on load; later batches come with scrolling.
+      window.addEventListener("load", () => {
+        while (document.body.scrollHeight < window.innerHeight * 2 && generatedPostCount < totalGeneratedPosts) {
+          appendBatch();
+        }
+      });
       window.addEventListener("scroll", () => {
         const nearTheEnd = window.scrollY + window.innerHeight > document.body.scrollHeight - 1200;
         if (nearTheEnd && generatedPostCount < totalGeneratedPosts) appendBatch();
