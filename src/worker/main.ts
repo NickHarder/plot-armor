@@ -20,6 +20,7 @@ import {
   importedPacksStorageKey,
   keptPacksStorageKey,
   personalTermsStorageKey,
+  scoreTeamsStorageKey,
   sitesOnlyStorageKey,
   strictPacksStorageKey,
   stringListFrom,
@@ -53,6 +54,7 @@ async function refreshActiveTermSet(): Promise<void> {
     importedPacksStorageKey,
     blockExpiryStorageKey,
     watchedThroughStorageKey,
+    scoreTeamsStorageKey,
   ]);
   const storedExpiries: unknown = storedItems[blockExpiryStorageKey];
   const expiries = isBlockExpiryMap(storedExpiries) ? storedExpiries : {};
@@ -87,6 +89,7 @@ async function refreshActiveTermSet(): Promise<void> {
     stringListFrom(storedItems, personalTermsStorageKey),
     stringListFrom(storedItems, strictPacksStorageKey),
     isWatchedThroughMap(storedWatchedThrough) ? storedWatchedThrough : {},
+    stringListFrom(storedItems, scoreTeamsStorageKey),
   );
   await chrome.storage.local.set({
     [activeTermSetStorageKey]: activeTermSet,
@@ -187,6 +190,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
       blockExpiryStorageKey,
       importedPacksStorageKey,
       watchedThroughStorageKey,
+      scoreTeamsStorageKey,
     ].some((changedKey) => changedKey in changes)
   ) {
     void refreshActiveTermSet();

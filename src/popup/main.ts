@@ -8,12 +8,14 @@
  * marked watched (UC7, src/storage/block-expiry.ts). Packs are shared as files: a blocked pack or the
  * person's own terms are exported, and a friend's file is checked and imported (UC9,
  * src/packs/pack-files.ts). A title with first appearances can be marked watched up to an episode, so
- * the names met by then are no longer blurred (src/storage/episode-scope.ts). Everything stays in chrome.storage.local, and every
+ * the names met by then are no longer blurred (src/storage/episode-scope.ts). A team's scores can be
+ * hidden until the game is marked watched (src/matcher/scores.ts). Everything stays in chrome.storage.local, and every
  * text is written with textContent (trust boundary TB-06).
  */
 
 import { siteAdapters } from "../adapters/site-adapter.ts";
 import { isDailyPayload } from "../download/daily-bundle.ts";
+import { scorePackOf } from "../packs/active-term-set.ts";
 import { availablePacksFrom } from "../packs/available-packs.ts";
 import { bundledPacks } from "../packs/bundled-packs.ts";
 import {
@@ -55,6 +57,7 @@ import {
   importedPacksStorageKey,
   keptPacksStorageKey,
   personalTermsStorageKey,
+  scoreTeamsStorageKey,
   sitesOnlyStorageKey,
   strictPacksStorageKey,
   stringListFrom,
@@ -85,6 +88,9 @@ const addPackButton = requiredElement<HTMLButtonElement>("add-pack");
 const blockedPacksList = requiredElement<HTMLUListElement>("blocked-packs");
 const personalTermInput = requiredElement<HTMLInputElement>("personal-term");
 const addPersonalTermButton = requiredElement<HTMLButtonElement>("add-personal-term");
+const scoreTeamInput = requiredElement<HTMLInputElement>("score-team");
+const addScoreTeamButton = requiredElement<HTMLButtonElement>("add-score-team");
+const scoreTeamsList = requiredElement<HTMLUListElement>("score-teams");
 const personalTermsList = requiredElement<HTMLUListElement>("personal-terms");
 const protectedWatchesOutput = requiredElement<HTMLParagraphElement>("protected-watches");
 const weeklyPanelOutput = requiredElement<HTMLParagraphElement>("weekly-panel");
@@ -575,6 +581,7 @@ async function showStoredState(): Promise<void> {
     blockExpiryStorageKey,
     importedPacksStorageKey,
     watchedThroughStorageKey,
+    scoreTeamsStorageKey,
   ]);
   sitesOnlyCheckbox.checked = storedItems[sitesOnlyStorageKey] === true;
   availablePacks = availablePacksFrom(
@@ -591,6 +598,22 @@ async function showStoredState(): Promise<void> {
     ...blockListFrom(storedItems).map((packId) =>
       blockedPackItem(packId, strictPackIds, blockExpiries, watchedThrough),
     ),
+  );
+  scoreTeamsList.replaceChildren(
+    ...stringListFrom(storedItems, scoreTeamsStorageKey).map((team) => {
+      const listItem = document.createElement("li");
+      listItem.textContent = `${team} `;
+      listItem.append(
+        actionButton(
+          `score-watched-${scorePackOf(team).packId.replace(/^scores-/, "")}`,
+          "I watched the game",
+          () => {
+            void removeScoreTeam(team);
+          },
+        ),
+      );
+      return listItem;
+    }),
   );
   personalTermsList.replaceChildren(
     ...stringListFrom(storedItems, personalTermsStorageKey).map((personalTerm) => {
@@ -618,6 +641,28 @@ async function addResolvedPack(): Promise<void> {
   const resolutionToAdd = currentResolution;
   if (resolutionToAdd === undefined) return;
   await addPackToBlockList(resolutionToAdd.packId);
+}
+
+/** Hides a team's scores, once. */
+async function addScoreTeam(): Promise<void> {
+  const team = scoreTeamInput.value.trim();
+  if (team.length === 0 || team.length > 80 || /[<>]/.test(team)) return;
+  const storedItems = await chrome.storage.local.get(scoreTeamsStorageKey);
+  const scoreTeams = stringListFrom(storedItems, scoreTeamsStorageKey);
+  if (!scoreTeams.some((hiddenTeam) => hiddenTeam.toLowerCase() === team.toLowerCase())) {
+    await chrome.storage.local.set({ [scoreTeamsStorageKey]: [...scoreTeams, team] });
+  }
+  scoreTeamInput.value = "";
+}
+
+/** Shows a team's scores again: the person watched the game. */
+async function removeScoreTeam(team: string): Promise<void> {
+  const storedItems = await chrome.storage.local.get(scoreTeamsStorageKey);
+  await chrome.storage.local.set({
+    [scoreTeamsStorageKey]: stringListFrom(storedItems, scoreTeamsStorageKey).filter(
+      (hiddenTeam) => hiddenTeam !== team,
+    ),
+  });
 }
 
 /** Adds the typed personal term, once; it blurs alone, whatever word it is. */
@@ -712,6 +757,9 @@ sitesOnlyCheckbox.addEventListener("change", () => {
 packEntryInput.addEventListener("input", showResolution);
 addPackButton.addEventListener("click", () => {
   void addResolvedPack();
+});
+addScoreTeamButton.addEventListener("click", () => {
+  void addScoreTeam();
 });
 addPersonalTermButton.addEventListener("click", () => {
   void addPersonalTerm();
