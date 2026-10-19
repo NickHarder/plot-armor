@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: the owner chose to rename the code repository to `plot-armor` and make it private,
+  to keep the option to monetize. The daily file and the privacy page move to a small public
+  repository, `plot-armor-site`, whose Pages serve them; the daily workflow pushes there with a
+  deploy key instead of deploying Pages itself. The packs repository's check reads the private code
+  with a read-only token and runs on `pull_request_target`, since forks get no secrets, checking
+  out the pull request only as data. The extension itself stays readable in its store package.
 * **Update**: the owner chose the name **Plot Armor** (R-06), from a shortlist checked against
   existing spoiler blockers ("Unspoiled" was out: Unspoiler exists). The manifest, popup, privacy
   page, toolbar messages, listing, store images, zips, Firefox add-on id, signing-key secret
