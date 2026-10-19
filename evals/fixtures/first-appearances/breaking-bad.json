@@ -1,0 +1,1122 @@
+{
+  "pack_id": "breaking-bad",
+  "wikidata_id": "Q1079",
+  "tvmaze_show_id": "169",
+  "fandom_wiki": "breakingbad",
+  "episodes": [
+    {
+      "season": 1,
+      "number": 1,
+      "name": "Pilot",
+      "guest_characters": [
+        "Bogdan",
+        "Carmen Molina",
+        "Chad",
+        "Chad's Girlfriend",
+        "Chemistry Student",
+        "Dr. Belknap",
+        "Emilio",
+        "Irving",
+        "Jock",
+        "Jock's Friend #1",
+        "Jock's Friend #2",
+        "Krazy-8",
+        "Sexy Neighbor",
+        "Steven Gomez"
+      ]
+    },
+    {
+      "season": 1,
+      "number": 2,
+      "name": "Cat's in the Bag...",
+      "guest_characters": [
+        "Backhoe Operator",
+        "Ben",
+        "Emilio",
+        "Krazy-8",
+        "Ob Gyn"
+      ]
+    },
+    {
+      "season": 1,
+      "number": 3,
+      "name": "...and the Bag's in the River",
+      "guest_characters": [
+        "Carmen Molina",
+        "Gretchen Schwartz",
+        "Krazy-8",
+        "Meth Drug Dealer",
+        "Meth Whore",
+        "Sales Girl",
+        "Steven Gomez"
+      ]
+    },
+    {
+      "season": 1,
+      "number": 4,
+      "name": "Cancer Man",
+      "guest_characters": [
+        "Bank Teller",
+        "Chubby Stoner",
+        "DEA Agent",
+        "Dr. Delcavoli",
+        "Jake Pinkman",
+        "Ken Wins",
+        "Mr. Pinkman",
+        "Mrs. Pinkman",
+        "Skinny Pete",
+        "Steven Gomez"
+      ]
+    },
+    {
+      "season": 1,
+      "number": 5,
+      "name": "Gray Matter",
+      "guest_characters": [
+        "Brandon \"Badger\" Mayhew",
+        "Elliott Schwartz",
+        "Farley",
+        "Gretchen Schwartz",
+        "Louis",
+        "Manager",
+        "Medical Technician",
+        "Music Producer",
+        "Off Duty Cop",
+        "Scientist",
+        "Server",
+        "Soren"
+      ]
+    },
+    {
+      "season": 1,
+      "number": 6,
+      "name": "Crazy Handful of Nothin'",
+      "guest_characters": [
+        "Carmen Molina",
+        "Hugo",
+        "Lookout",
+        "Mrs. Pope",
+        "No-Doze",
+        "Office Manager",
+        "Skinny Pete",
+        "Steven Gomez",
+        "Student",
+        "Tuco Salamanca"
+      ]
+    },
+    {
+      "season": 1,
+      "number": 7,
+      "name": "A No-Rough-Stuff-Type Deal",
+      "guest_characters": [
+        "Carmen Molina",
+        "Chemical Plant Guard",
+        "Concerned Parent",
+        "Dr. Delcavoli",
+        "Jewelry Store Owner",
+        "Mr. Wilson",
+        "No-Doze",
+        "Police Officer",
+        "Prospective Buyer",
+        "Realtor",
+        "Tuco Salamanca",
+        "Yuppie Woman"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 1,
+      "name": "Seven Thirty-Seven",
+      "guest_characters": [
+        "Detective",
+        "Gonzo",
+        "Neighborhood Kid",
+        "No-Doze",
+        "Rowdy Prisoner",
+        "Steven Gomez",
+        "Tuco Salamanca"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 2,
+      "name": "Grilled",
+      "guest_characters": [
+        "Mrs. Pinkman",
+        "Sgt. Tim Roberts",
+        "Steven Gomez",
+        "TV Reporter",
+        "Tio Salamanca",
+        "Tuco Salamanca"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 3,
+      "name": "Bit by a Dead Bee",
+      "guest_characters": [
+        "ASAC George Merkert",
+        "Brandon \"Badger\" Mayhew",
+        "Clovis",
+        "DEA Point Man",
+        "Dr. Chavez",
+        "Dr. Delcavoli",
+        "Dr. Soper",
+        "Hospital Medic",
+        "S.A.C. Ramey",
+        "Steven Gomez",
+        "Supermarket Clerk",
+        "Tio Salamanca",
+        "Tio's Nurse",
+        "Wendy"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 4,
+      "name": "Down",
+      "guest_characters": [
+        "Clovis",
+        "Henry Tyree",
+        "Louis",
+        "Mr. Gardiner",
+        "Mr. Pinkman",
+        "Mrs. Pinkman",
+        "Paul Tyree",
+        "Sara Tyree",
+        "Wino"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 5,
+      "name": "Breakage",
+      "guest_characters": [
+        "ASAC George Merkert",
+        "Agent Buddy",
+        "Brandon \"Badger\" Mayhew",
+        "Clovis",
+        "Combo",
+        "Dr. Delcavoli",
+        "Female Junkie",
+        "Jane Margolis",
+        "Office Manager",
+        "Skinny Pete",
+        "Spooge",
+        "Steven Gomez"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 6,
+      "name": "Peekaboo",
+      "guest_characters": [
+        "Carmen Molina",
+        "Gretchen Schwartz",
+        "Jeffrey",
+        "Mail Lady",
+        "Skinny Pete",
+        "Spooge",
+        "Spooge's Woman",
+        "Young Boy"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 7,
+      "name": "Negro Y Azul",
+      "guest_characters": [
+        "Biker",
+        "Brandon \"Badger\" Mayhew",
+        "Combo",
+        "Federale",
+        "Jane Margolis",
+        "Narcocorridos Band #1",
+        "Narcocorridos Band #2",
+        "Receptionist",
+        "S.A.C. Ramey",
+        "Skinny Pete",
+        "Student",
+        "Ted Beneke",
+        "Tortuga",
+        "Vanco"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 8,
+      "name": "Better Call Saul",
+      "guest_characters": [
+        "Brandon \"Badger\" Mayhew",
+        "Francesca",
+        "Getz",
+        "Hot Chick Cop",
+        "Jane Margolis",
+        "Jimmy In-'N-Out",
+        "Saul Goodman",
+        "Schlubby Guy #1",
+        "Schlubby Guy #2",
+        "Steven Gomez"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 9,
+      "name": "4 Days Out",
+      "guest_characters": [
+        "Dr. Delcavoli",
+        "Jane Margolis",
+        "Saul Goodman",
+        "Technician",
+        "Urinal Guy"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 10,
+      "name": "Over",
+      "guest_characters": [
+        "Bob",
+        "Carmen Molina",
+        "Donald Margolis",
+        "Jane Margolis",
+        "Steven Gomez",
+        "Ted Beneke",
+        "Thug Buddy",
+        "Tweaky Dude"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 11,
+      "name": "Mandala",
+      "guest_characters": [
+        "Beneke Employee #1",
+        "Beneke Employee #2",
+        "Boy",
+        "Combo",
+        "Dr. Delcavoli",
+        "Dr. Victor Bravenec",
+        "Gus' Messenger",
+        "Gustavo 'Gus' Fring",
+        "Jane Margolis",
+        "Restaurant Employee",
+        "Restaurant Manager",
+        "Rival Dealer #1",
+        "Rival Dealer #2",
+        "Saul Goodman",
+        "Skinny Pete",
+        "Ted Beneke"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 12,
+      "name": "Phoenix",
+      "guest_characters": [
+        "Addict",
+        "Donald Margolis",
+        "Jane Margolis",
+        "NA Sponsor",
+        "Nurse",
+        "Saul Goodman",
+        "Tattooed Biker",
+        "Tattooed Woman",
+        "Ted Beneke"
+      ]
+    },
+    {
+      "season": 2,
+      "number": 13,
+      "name": "ABQ",
+      "guest_characters": [
+        "ASAC George Merkert",
+        "Business Community Leader #1",
+        "Business Community Leader #2",
+        "Donald Margolis",
+        "Dr. Delcavoli",
+        "Dr. Victor Bravenec",
+        "Gustavo 'Gus' Fring",
+        "Jane Margolis",
+        "Local Correspondant",
+        "Michael 'Mike' Ehrmantraut",
+        "Nurse",
+        "O.M.I. Attendant",
+        "O.M.I. Officer",
+        "Steven Gomez",
+        "Stew"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 1,
+      "name": "No Más",
+      "guest_characters": [
+        "Anchor #1",
+        "Anchor #2",
+        "Anchor #3",
+        "Anchor #4",
+        "Barry",
+        "Carmen Molina",
+        "Daughter",
+        "Donald Margolis",
+        "Emotional Woman",
+        "Father",
+        "Friendly Guy",
+        "Group Leader",
+        "Leonel Salamanca",
+        "Marco Salamanca",
+        "Mother",
+        "Old Crawler",
+        "Pamela",
+        "Sad Faced Girl",
+        "Wide Eyed Boy"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 2,
+      "name": "Caballo sin Nombre",
+      "guest_characters": [
+        "Cop",
+        "Leonel Salamanca",
+        "Little Girl",
+        "Marco Salamanca",
+        "Mr. Gardiner",
+        "Mr. Pinkman",
+        "Mrs. Pinkman",
+        "Steven Gomez",
+        "Ted Beneke",
+        "Tio Salamanca",
+        "Victor"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 3,
+      "name": "I.F.T.",
+      "guest_characters": [
+        "Beto",
+        "Bingo Lady",
+        "Juan Bolsa",
+        "Leonel Salamanca",
+        "Louis",
+        "Marco Salamanca",
+        "Pamela",
+        "Policeman",
+        "Rookie Officer",
+        "Steven Gomez",
+        "Ted Beneke",
+        "Tio Salamanca",
+        "Tortuga"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 4,
+      "name": "Green Light",
+      "guest_characters": [
+        "ASAC George Merkert",
+        "Burnout",
+        "Cara",
+        "Carmen Molina",
+        "Receptionist",
+        "Saul's Client",
+        "Steven Gomez",
+        "Ted Beneke",
+        "Victor"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 5,
+      "name": "Más",
+      "guest_characters": [
+        "Combo",
+        "Janice",
+        "Ma Kettle",
+        "Mrs. Ortego",
+        "Pa Kettle",
+        "Pamela",
+        "Skinny Pete",
+        "Steven Gomez",
+        "Stripper #1",
+        "Stripper #2",
+        "Ted Beneke",
+        "Waitress"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 6,
+      "name": "Sunset",
+      "guest_characters": [
+        "Brandon \"Badger\" Mayhew",
+        "Clovis",
+        "Deputy Kee",
+        "Francesca",
+        "Gale Boetticher",
+        "Leonel Salamanca",
+        "Marco Salamanca",
+        "Mother",
+        "Nurse",
+        "Old Joe",
+        "Pollos Manager",
+        "Realtor",
+        "Skinny Pete"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 7,
+      "name": "One Minute",
+      "guest_characters": [
+        "ABQ Detective #1",
+        "ABQ Detective #2",
+        "ASAC George Merkert",
+        "Gale Boetticher",
+        "Leonel Salamanca",
+        "Marco Salamanca",
+        "OPR Official #1",
+        "Preppy Shopper",
+        "Screaming Shopper",
+        "Tio Salamanca",
+        "Union Rep",
+        "Young Leonel",
+        "Young Marco"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 8,
+      "name": "I See You",
+      "guest_characters": [
+        "APD Officer",
+        "ASAC George Merkert",
+        "Doctor",
+        "EMT",
+        "ER Doctor #1",
+        "ER Doctor #2",
+        "Friendly Agent",
+        "Gale Boetticher",
+        "Juan Bolsa",
+        "Lead Doctor",
+        "Leonel Salamanca",
+        "Orderly",
+        "Skinny Pete",
+        "Steven Gomez",
+        "Victor"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 9,
+      "name": "Kafkaesque",
+      "guest_characters": [
+        "Brandon \"Badger\" Mayhew",
+        "Commercial Narrator",
+        "Doctor",
+        "Group Leader",
+        "Hospital Administrator",
+        "Skinny Pete",
+        "Steven Gomez",
+        "Ted Beneke",
+        "Victor"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 10,
+      "name": "Fly",
+      "guest_characters": []
+    },
+    {
+      "season": 3,
+      "number": 11,
+      "name": "Abiquiu",
+      "guest_characters": [
+        "Andrea Cantillo",
+        "Bogdan",
+        "Brandon \"Badger\" Mayhew",
+        "Brock",
+        "Grandma",
+        "Group Leader",
+        "Jane Margolis",
+        "Physical Therapist",
+        "Rival Dealer #1",
+        "Rival Dealer #2",
+        "Skinny Pete",
+        "Tomas"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 12,
+      "name": "Half Measures",
+      "guest_characters": [
+        "Andrea Cantillo",
+        "Brock",
+        "Rival Dealer #1",
+        "Rival Dealer #2",
+        "Tomas",
+        "Victor",
+        "Wendy"
+      ]
+    },
+    {
+      "season": 3,
+      "number": 13,
+      "name": "Full Measure",
+      "guest_characters": [
+        "Cartel Gunman #1",
+        "Cartel Gunman #2",
+        "Cartel Gunman #3",
+        "Cartel Gunman #4",
+        "Chow",
+        "Gale Boetticher",
+        "Granddaughter",
+        "Peng",
+        "Realtor",
+        "Victor"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 1,
+      "name": "Box Cutter",
+      "guest_characters": [
+        "Francesca",
+        "Gale Boetticher",
+        "Huell Babineaux",
+        "Locksmith",
+        "Neighbor",
+        "Victor",
+        "Waitress"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 2,
+      "name": "Thirty-Eight Snub",
+      "guest_characters": [
+        "Andrea Cantillo",
+        "Biker",
+        "Bogdan",
+        "Brandon \"Badger\" Mayhew",
+        "Brock",
+        "Chuck",
+        "Commercial Voice Over",
+        "Delivery Man",
+        "Lawson",
+        "Party Girl",
+        "Skinny Pete",
+        "Tyrus"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 3,
+      "name": "Open House",
+      "guest_characters": [
+        "Bogdan",
+        "Female Homeowner",
+        "First Realtor",
+        "Huell Babineaux",
+        "Male Homeowner",
+        "Partygoer",
+        "Patrick Kuby",
+        "Sgt. Tim Roberts",
+        "Sketchy",
+        "Stephanie Doswell",
+        "Tyrus"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 4,
+      "name": "Bullet Points",
+      "guest_characters": [
+        "Gale Boetticher",
+        "Morning After Girl",
+        "Sketchy",
+        "Support Group Leader",
+        "Tweaker Thief",
+        "Tyrus"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 5,
+      "name": "Shotgun",
+      "guest_characters": [
+        "Mortgage Broker",
+        "Pollos Manager",
+        "Sgt. Tim Roberts",
+        "Tyrus"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 6,
+      "name": "Cornered",
+      "guest_characters": [
+        "Bogdan",
+        "Cartel Henchman",
+        "Gaff",
+        "Laundry Woman 1",
+        "Laundry Woman 2",
+        "Laundry Woman 3",
+        "Scary Skell",
+        "Truck Guard 1",
+        "Truck Guard 2",
+        "Tucker",
+        "Tyrus"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 7,
+      "name": "Problem Dog",
+      "guest_characters": [
+        "ASAC George Merkert",
+        "Cartel Henchman",
+        "Colleen",
+        "Gaff",
+        "Gale Boetticher",
+        "Group Leader",
+        "Mike's Security Team 1",
+        "Mike's Security Team Member",
+        "Steven Gomez",
+        "Support Group Member"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 8,
+      "name": "Hermanos",
+      "guest_characters": [
+        "ASAC George Merkert",
+        "Andrea Cantillo",
+        "Brock",
+        "Cancer Patient",
+        "Don Eladio",
+        "Huell Babineaux",
+        "Juan Bolsa",
+        "Maximino \"Max\" Arsiniega",
+        "Sgt. Tim Roberts",
+        "Steven Gomez",
+        "Tio Salamanca"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 9,
+      "name": "Bug",
+      "guest_characters": [
+        "CID Special Agent James Bacarus",
+        "Car Wash Customer",
+        "Gaff",
+        "Mike's Security Team Member",
+        "Ted Beneke",
+        "Tyrus"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 10,
+      "name": "Salud",
+      "guest_characters": [
+        "Don Eladio",
+        "Francesca",
+        "Gaff",
+        "Lead Chemist",
+        "Miguel",
+        "Sexy Cartel Girl",
+        "Ted Beneke",
+        "Tyrus",
+        "Waiter"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 11,
+      "name": "Crawl Space",
+      "guest_characters": [
+        "Andrea Cantillo",
+        "Brock",
+        "Doctor",
+        "Francesca",
+        "Huell Babineaux",
+        "Patrick Kuby",
+        "Ted Beneke",
+        "Tio Salamanca",
+        "Tyrus"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 12,
+      "name": "End Times",
+      "guest_characters": [
+        "Andrea Cantillo",
+        "Brock",
+        "DEA Agent",
+        "Dennis Markowski",
+        "Dog Handler",
+        "Francesca",
+        "Grandma",
+        "Huell Babineaux",
+        "Pediatric Nurse",
+        "Steven Gomez",
+        "Tyrus"
+      ]
+    },
+    {
+      "season": 4,
+      "number": 13,
+      "name": "Face Off",
+      "guest_characters": [
+        "ASAC George Merkert",
+        "Bingo Caller",
+        "DEA Agent",
+        "Detective Kalanchoe",
+        "Detective Munn",
+        "Francesca",
+        "Gus' Operative",
+        "Little Old Lady",
+        "News Reporter",
+        "Radio DJ #1",
+        "Radio DJ #2",
+        "Steven Gomez",
+        "Tio Salamanca",
+        "Tyrus"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 1,
+      "name": "Live Free or Die",
+      "guest_characters": [
+        "Doctor",
+        "Duty Officer",
+        "Lawson",
+        "Nurse",
+        "Old Joe",
+        "Steven Gomez",
+        "Ted Beneke",
+        "Waitress"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 2,
+      "name": "Madrigal",
+      "guest_characters": [
+        "ASAC George Merkert",
+        "Chief Food Technician",
+        "Chow",
+        "Chris",
+        "Delores",
+        "Detective",
+        "Herr Herzog",
+        "Kaylee",
+        "Kiira",
+        "Lawyer",
+        "Lydia Rodarte-Quayle",
+        "Peter Schuler",
+        "Secretary",
+        "Steven Gomez",
+        "Waitress"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 3,
+      "name": "Hazard Pay",
+      "guest_characters": [
+        "Andrea Cantillo",
+        "Brandon \"Badger\" Mayhew",
+        "Brock",
+        "Defense Attorney",
+        "Dennis Markowski",
+        "Deputy",
+        "Fernando",
+        "Homeowner",
+        "Huell Babineaux",
+        "Ira",
+        "Salesman",
+        "Sandor",
+        "Skinny Pete",
+        "Todd Alquist"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 4,
+      "name": "Fifty-One",
+      "guest_characters": [
+        "Lydia Rodarte-Quayle",
+        "Mechanic",
+        "Ron",
+        "S.A.C. Ramey",
+        "Secretary",
+        "Steven Gomez"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 5,
+      "name": "Dead Freight",
+      "guest_characters": [
+        "Boy",
+        "Fernando",
+        "Good Samaritan",
+        "Janice",
+        "Lydia Rodarte-Quayle",
+        "Patrick Kuby",
+        "Sandor",
+        "Steven Gomez",
+        "Todd Alquist",
+        "Train Engineer",
+        "Wallace"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 6,
+      "name": "Buyout",
+      "guest_characters": [
+        "DEA Agent",
+        "Declan",
+        "Declan's Driver",
+        "Dirt Bike Boy",
+        "Kaylee",
+        "Steven Gomez",
+        "TV Reporter",
+        "Todd Alquist"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 7,
+      "name": "Say My Name",
+      "guest_characters": [
+        "DEA Agent",
+        "Dan Wachsberger",
+        "Declan",
+        "Declan's Driver",
+        "Dorothy",
+        "Kaylee",
+        "S.A.C. Ramey",
+        "Steven Gomez",
+        "Todd Alquist"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 8,
+      "name": "Gliding Over All",
+      "guest_characters": [
+        "Asst. US Attorney",
+        "Dan Wachsberger",
+        "Declan's Driver",
+        "Dennis Markowski",
+        "Gang Guy",
+        "Jack Welker",
+        "Kenny",
+        "Lydia Rodarte-Quayle",
+        "Public Defender",
+        "Ron",
+        "Steven Gomez",
+        "TV Reporter",
+        "Todd Alquist"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 9,
+      "name": "Blood Money",
+      "guest_characters": [
+        "Brandon \"Badger\" Mayhew",
+        "Carol",
+        "DEA Agent Artie",
+        "DEA Agent Scott",
+        "Francesca",
+        "Homeless Man",
+        "Homeowner",
+        "Huell Babineaux",
+        "Mariano",
+        "Min-Ye",
+        "Skater",
+        "Skinny Pete"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 10,
+      "name": "Buried",
+      "guest_characters": [
+        "DEA Agent",
+        "Declan",
+        "Declan's Driver",
+        "Detective Kalanchoe",
+        "Detective Munn",
+        "Frankie",
+        "Huell Babineaux",
+        "Jack Welker",
+        "Jack's Henchman #3",
+        "Kenny",
+        "Lester",
+        "Mariano",
+        "Matt",
+        "Meth Cook",
+        "Old Man",
+        "Patrick Kuby",
+        "Steven Gomez"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 11,
+      "name": "Confessions",
+      "guest_characters": [
+        "Customer",
+        "Detective Kalanchoe",
+        "Detective Munn",
+        "Francesca",
+        "Huell Babineaux",
+        "Jack Welker",
+        "Janice",
+        "Kenny",
+        "Steven Gomez",
+        "Trent",
+        "Waitress"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 12,
+      "name": "Rabid Dog",
+      "guest_characters": [
+        "Carpet Cleaner",
+        "Carpet Cleaner #2",
+        "Dave",
+        "Homeless Man",
+        "Huell Babineaux",
+        "Kid",
+        "Locksmith",
+        "Patrick Kuby",
+        "Steven Gomez"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 13,
+      "name": "To'hajiilee",
+      "guest_characters": [
+        "Andrea Cantillo",
+        "Brock",
+        "Customer",
+        "Frankie",
+        "Huell Babineaux",
+        "Jack Welker",
+        "Kenny",
+        "Lester",
+        "Matt",
+        "Steven Gomez",
+        "Van Oster"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 14,
+      "name": "Ozymandias",
+      "guest_characters": [
+        "Cop #1",
+        "Cop #2",
+        "Detective #1",
+        "Detective #2",
+        "Fireman",
+        "Frankie",
+        "Jack Welker",
+        "Kenny",
+        "Lester",
+        "Matt",
+        "Native American Man",
+        "Steven Gomez"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 15,
+      "name": "Granite State",
+      "guest_characters": [
+        "Andrea Cantillo",
+        "Barfly",
+        "Bartender",
+        "Carmen Molina",
+        "Charlie Rose",
+        "DEA Agent Scott",
+        "DEA Interrogator",
+        "Deputy #1",
+        "Deputy #2",
+        "Ed",
+        "Elliott Schwartz",
+        "Frankie",
+        "Government Lawyer",
+        "Gretchen Schwartz",
+        "Jack Welker",
+        "Kenny",
+        "Lester",
+        "Matt",
+        "S.A.C. Ramey",
+        "School Office Worker",
+        "Skyler's Attorney",
+        "Waitress"
+      ]
+    },
+    {
+      "season": 5,
+      "number": 16,
+      "name": "Felina",
+      "guest_characters": [
+        "Brandon \"Badger\" Mayhew",
+        "DEA Agent",
+        "Elliott Schwartz",
+        "Frankie",
+        "Gretchen Schwartz",
+        "Jack Welker",
+        "Kenny",
+        "Lester",
+        "Matt",
+        "Skinny Pete",
+        "Waiter"
+      ]
+    }
+  ],
+  "fandom_first_titles": {
+    "Walter White": "Pilot",
+    "Jesse Pinkman": "1x1",
+    "Pinkman": null,
+    "Skyler White": "1x1",
+    "Hank Schrader": "1x1",
+    "Marie Schrader": "1x1",
+    "Saul Goodman": "Better Call Saul",
+    "Gus Fring": "2x11",
+    "Gustavo Fring": "2x11",
+    "Mike Ehrmantraut": "2x13",
+    "Ehrmantraut": null,
+    "Todd Alquist": "5x3",
+    "Jane Margolis": "2x5",
+    "Tuco Salamanca": "Crazy Handful of Nothin'",
+    "Hector Salamanca": "Grilled",
+    "Los Pollos Hermanos": "Mandala",
+    "Lydia Rodarte-Quayle": "5x2",
+    "Steven Gomez": "1x1",
+    "Heisenberg": "Pilot",
+    "Skyler": null,
+    "Saul": null,
+    "Fring": null,
+    "Schrader": null
+  }
+}

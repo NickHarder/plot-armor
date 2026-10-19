@@ -5,6 +5,13 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: first appearances drafted for the four curated TV packs, so episode scoping reaches
+  them (PK-12): the later of TVmaze's first guest credit and the episode Fandom names as first
+  seen, mapped by title or code to the show's episodes; Heisenberg (an alias that redirects to
+  Walter White) and Night King set later by hand; The Sopranos' pilot aliased by title. 79 of 112
+  terms placed; the owner reviews before merge. The term-loss submissions and two tests that copy a
+  curated pack now drop the first appearances of the terms they remove, so each still fails for
+  its own reason; the PK-06 fixture is regenerated for that.
 * **Change**: PK-06's fixture of malicious pack submissions is again what its generator writes, and
   a unit test now fails when the two differ. The fixture had been written before Phase 7 added
   terms to four curated packs, so 13 of the 25 term-loss submissions kept fewer terms than

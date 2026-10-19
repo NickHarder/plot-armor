@@ -77,6 +77,7 @@ describe(`${importCase.id}: ${importCase.statement}`, () => {
     const tamperedFile = JSON.stringify({
       ...JSON.parse(packFileText(knownPack)),
       strong: ["Somebody Else"],
+      first_appearance: {},
     });
     const check = checkPackFile(tamperedFile, wordLists, bundledPacks);
     expect(check.outcome).toBe(stringField(importCase.expect, "known_id_outcome"));

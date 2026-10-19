@@ -43,5 +43,26 @@
   ],
   "weak": [],
   "require_context_for": ["GoT"],
-  "exclude_phrases": ["got it", "got to"]
+  "exclude_phrases": ["got it", "got to"],
+  "first_appearance": {
+    "Daenerys": "S1E1",
+    "Jon Snow": "S1E1",
+    "Hodor": "S1E1",
+    "Cersei": "S1E1",
+    "Tyrion": "S1E1",
+    "Arya Stark": "S1E1",
+    "Sansa Stark": "S1E1",
+    "Bran Stark": "S1E1",
+    "Ned Stark": "S1E1",
+    "Eddard Stark": "S1E1",
+    "Theon Greyjoy": "S1E1",
+    "Ramsay Bolton": "S3E2",
+    "Brienne of Tarth": "S2E3",
+    "Littlefinger": "S1E3",
+    "Night King": "S4E4",
+    "Catelyn Stark": "S1E1",
+    "Robb Stark": "S1E1",
+    "Petyr Baelish": "S1E3",
+    "Sandor Clegane": "S1E1"
+  }
 }

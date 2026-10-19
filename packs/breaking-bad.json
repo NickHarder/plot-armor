@@ -29,5 +29,24 @@
   ],
   "weak": ["Heisenberg", "Skyler", "Saul", "Fring", "Schrader"],
   "require_context_for": ["Breaking Bad"],
-  "exclude_phrases": []
+  "exclude_phrases": [],
+  "first_appearance": {
+    "Walter White": "S1E1",
+    "Jesse Pinkman": "S1E1",
+    "Skyler White": "S1E1",
+    "Hank Schrader": "S1E1",
+    "Marie Schrader": "S1E1",
+    "Saul Goodman": "S2E8",
+    "Gus Fring": "S2E11",
+    "Gustavo Fring": "S2E11",
+    "Mike Ehrmantraut": "S2E13",
+    "Todd Alquist": "S5E3",
+    "Jane Margolis": "S2E5",
+    "Tuco Salamanca": "S1E6",
+    "Hector Salamanca": "S2E2",
+    "Los Pollos Hermanos": "S2E11",
+    "Lydia Rodarte-Quayle": "S5E2",
+    "Steven Gomez": "S1E1",
+    "Heisenberg": "S1E6"
+  }
 }

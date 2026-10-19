@@ -353,11 +353,15 @@ build:firefox` as the build steps (account)
 names by episode can be marked watched up to an episode in the popup; the merge then leaves out
 the strong and weak terms first seen by then. Terms with no first appearance and the title's
 triggers stay, so scoping only ever shows the names the person has met (GP-11, PK-11). The
-generated TV packs place their guest characters from TVmaze; the five curated packs place none
-yet, so scoping does nothing for them until their first appearances are written and reviewed.
+generated TV packs place their guest characters from TVmaze. The four curated TV packs now carry
+drafted first appearances (79 of 112 terms placed), from TVmaze's guest credits and the episode
+each Fandom article names as first seen, the later of the two when both exist, with two hand
+corrections that only move an episode later (`scripts/draft_first_appearances.ts`, its evidence
+frozen in `evals/fixtures/first-appearances/`, PK-12). Places, houses, events and bare surnames
+stay unplaced and blurred.
 
-**You act:** say whether to draft first appearances for the five curated packs from TVmaze's
-episode guest casts, for you to review before they merge (approval)
+**You act:** review the drafted first appearances in the four curated TV packs before their pull
+request merges: a wrong, too-early episode would show a name before it is met (approval)
 
 Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), sports scores and
 reviewed community packs (v2).

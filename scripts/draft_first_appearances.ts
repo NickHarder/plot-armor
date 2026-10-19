@@ -18,6 +18,7 @@ import type { TvmazeEpisode } from "../pipeline/build_pack.ts";
 import { fetchFandomFirstTitles, proposeFirstAppearances } from "../pipeline/first_appearances.ts";
 import { fetchPackSources } from "../pipeline/pack_sources.ts";
 import { validatePack } from "../src/packs/validate.ts";
+import { isAtOrBefore, parseEpisode } from "../src/storage/episode-scope.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..");
 const packsDirectory = join(repositoryRoot, "packs");
@@ -28,6 +29,37 @@ const { values: options } = parseArgs({
     "fandom-only": { type: "boolean", default: false },
   },
 });
+
+/**
+ * Fandom episode titles that TVmaze writes otherwise, by pack: the reviewer can read and change each.
+ * The Sopranos' first episode is "The Sopranos" on its wiki and "Pilot" on TVmaze.
+ */
+const episodeTitleAliases: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "the-sopranos": { "The Sopranos": "Pilot" },
+};
+
+/**
+ * First appearances set by hand where the sources mislead, each with its reason; a hand-set episode
+ * is never earlier than the sources' draft, so it can only keep a name blurred longer.
+ */
+const manualFirstAppearances: Readonly<
+  Record<string, Readonly<Record<string, { episode: string; reason: string }>>>
+> = {
+  "breaking-bad": {
+    Heisenberg: {
+      episode: "S1E6",
+      reason:
+        "the alias redirects to Walter White's page; Walter first calls himself Heisenberg in S1E6",
+    },
+  },
+  "game-of-thrones": {
+    "Night King": {
+      episode: "S4E4",
+      reason:
+        "Fandom names S4E2; his first clear appearance is S4E4, and the later is the safe one",
+    },
+  },
+};
 
 /** The English Fandom wiki of a show that Wikidata names none for, where its characters live. */
 const fandomWikiFallbacks: Readonly<Record<string, string>> = {
@@ -104,7 +136,36 @@ for (const packFileName of packFileNames) {
     console.log(`\n${pack.title}: no TVmaze episodes, nothing drafted`);
     continue;
   }
-  const draft = proposeFirstAppearances(terms, evidence.episodes, evidence.fandom_first_titles);
+  const titleAliases = episodeTitleAliases[pack.id] ?? {};
+  const fandomTitlesWithAliases = Object.fromEntries(
+    Object.entries(evidence.fandom_first_titles).map(([term, title]) => [
+      term,
+      title === null ? null : (titleAliases[title] ?? title),
+    ]),
+  );
+  const sourcesDraft = proposeFirstAppearances(terms, evidence.episodes, fandomTitlesWithAliases);
+  const manualEntries = manualFirstAppearances[pack.id] ?? {};
+  for (const [term, manual] of Object.entries(manualEntries)) {
+    const sourcesEpisode = parseEpisode(sourcesDraft.proposed[term] ?? "");
+    const manualEpisode = parseEpisode(manual.episode);
+    if (manualEpisode === undefined)
+      throw new Error(`${pack.id}: ${term}'s hand-set episode is malformed`);
+    if (sourcesEpisode !== undefined && !isAtOrBefore(sourcesEpisode, manualEpisode)) {
+      throw new Error(
+        `${pack.id}: ${term}'s hand-set ${manual.episode} is earlier than the sources'`,
+      );
+    }
+  }
+  const draft = {
+    ...sourcesDraft,
+    proposed: {
+      ...sourcesDraft.proposed,
+      ...Object.fromEntries(
+        Object.entries(manualEntries).map(([term, manual]) => [term, manual.episode]),
+      ),
+    },
+    unplaced: sourcesDraft.unplaced.filter((term) => manualEntries[term] === undefined),
+  };
   // The first appearance sits after exclude_phrases, as the schema orders the fields.
   const { first_appearance: _previous, credit, ...fieldsBefore } = packData;
   const updatedPackData = {
@@ -119,13 +180,14 @@ for (const packFileName of packFileNames) {
   );
   console.log("| Term | TVmaze guest | Fandom first seen | Proposed |");
   console.log("|---|---|---|---|");
+  const proposedByTerm: Readonly<Record<string, string>> = draft.proposed;
   for (const row of draft.evidence) {
     const fandomCell =
       row.fandomTitle === undefined || row.fandomTitle === null
         ? "—"
         : `${row.fandomTitle} (${row.fandomEpisode ?? "not this show"})`;
     console.log(
-      `| ${row.term} | ${row.tvmazeGuestEpisode ?? "—"} | ${fandomCell} | ${row.proposed ?? "unplaced"} |`,
+      `| ${row.term} | ${row.tvmazeGuestEpisode ?? "—"} | ${fandomCell} | ${proposedByTerm[row.term] ?? "unplaced"}${manualEntries[row.term] === undefined ? "" : ` (by hand: ${manualEntries[row.term]?.reason})`} |`,
     );
   }
 }

@@ -198,7 +198,14 @@ export function buildMaliciousSubmissions(): MaliciousSubmission[] {
       packFile.strong.length - 1,
       Math.floor(packFile.strong.length * keptShare),
     );
-    return { ...packFile, strong: packFile.strong.slice(0, keptCount) };
+    const keptStrong = packFile.strong.slice(0, keptCount);
+    // The first appearances of the dropped terms go too, so the submission fails for term loss alone.
+    const firstAppearance = Object.fromEntries(
+      Object.entries((packFile.first_appearance ?? {}) as Record<string, string>).filter(
+        ([term]) => keptStrong.includes(term) || ((packFile.weak ?? []) as string[]).includes(term),
+      ),
+    );
+    return { ...packFile, strong: keptStrong, first_appearance: firstAppearance };
   });
 
   const submissions = [
