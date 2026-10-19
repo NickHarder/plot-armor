@@ -5,16 +5,17 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
-<<<<<<< HEAD
+* **Update**: the owner lifted the feature freeze and picked from the feature ideas ("Approved,
+  go with your recommendations. merege on green and dont ask. just keep building until done"):
+  the report and request buttons, the first-run page, the store images, Firefox for Android and
+  sync, in that order.
 * **Creation**: `docs/guides/feature-ideas.md`, a ranked list of features users may want after the
   first release, on the owner's request, for the owner to review and pick from.
-=======
 * **Update**: Plot Armor stays free. The owner dropped the paid plan before it was built ("you
   know what lets just make it free"), and `docs/guides/paid-plan.md` is removed. Kept from its
   design: the daily file accepts top-level keys this version does not know (RL-07), so a later
   release can add to the file without cutting installed versions off. Feature freeze until the
   first release ships.
->>>>>>> origin/main
 * **Creation**: the paid plan (`docs/guides/paid-plan.md`), on the owner's request for a switch to
   monetize any version, even old ones. Aligned with the owner: extras only, signed licence keys,
   disclosed now. The switch is a signed field of the daily file, the only thing that reaches old
