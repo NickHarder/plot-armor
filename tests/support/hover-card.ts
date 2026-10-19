@@ -10,6 +10,7 @@ export const hoverCardTag = "sg-hover-card";
 
 /** One node of DevTools' DOM tree, as far as these tests read it. */
 interface DevToolsNode {
+  readonly nodeId: number;
   readonly nodeName: string;
   readonly nodeType: number;
   readonly nodeValue?: string;
@@ -43,6 +44,48 @@ export async function readHoverCardTextThroughDevTools(page: Page): Promise<stri
   await devToolsSession.detach();
   const hoverCardNode = findNode(root, hoverCardTag.toUpperCase());
   return hoverCardNode === undefined ? "" : textUnder(hoverCardNode).replace(/\s+/g, " ").trim();
+}
+
+/** Returns every node with this name, searching shadow roots too. */
+function findNodes(node: DevToolsNode, nodeName: string): DevToolsNode[] {
+  const childNodes = [...(node.shadowRoots ?? []), ...(node.children ?? [])];
+  return [
+    ...(node.nodeName === nodeName ? [node] : []),
+    ...childNodes.flatMap((childNode) => findNodes(childNode, nodeName)),
+  ];
+}
+
+/** A box on the page, in CSS pixels. */
+export interface PageBox {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+}
+
+/** Returns the boxes of the card's card element and its buttons, read through DevTools. */
+export async function hoverCardBoxesThroughDevTools(
+  page: Page,
+): Promise<{ card: PageBox; buttons: PageBox[] }> {
+  const devToolsSession = await page.context().newCDPSession(page);
+  const { root } = (await devToolsSession.send("DOM.getDocument", { depth: -1, pierce: true })) as {
+    root: DevToolsNode;
+  };
+  const hoverCardNode = findNode(root, hoverCardTag.toUpperCase());
+  if (hoverCardNode === undefined) throw new Error("no hover card on the page");
+  const boxOf = async (nodeId: number): Promise<PageBox> => {
+    const { model } = (await devToolsSession.send("DOM.getBoxModel", { nodeId })) as {
+      model: { border: number[] };
+    };
+    const [left = 0, top = 0, , , right = 0, bottom = 0] = model.border;
+    return { left, top, right, bottom };
+  };
+  const card = await boxOf(hoverCardNode.nodeId);
+  const buttons = await Promise.all(
+    findNodes(hoverCardNode, "BUTTON").map((buttonNode) => boxOf(buttonNode.nodeId)),
+  );
+  await devToolsSession.detach();
+  return { card, buttons };
 }
 
 /** Hovers a labelled block and waits for its card. */

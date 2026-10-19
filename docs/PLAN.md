@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:05:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:45:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -295,11 +295,19 @@ The name, the listing text and images, the developer account, and the first publ
 and its manifest asks for no permission the plan does not name. **Verify:** the listing is live.
 **Effort:** about 6 hours. **Cost:** US$5, the store's one-time developer fee; no model calls.
 
+**Built in Phase 9:** the release check (RL-01 to RL-03), a reproducible package, the Release
+workflow, the listing draft ([the store listing](/listing/store-listing.md)), placeholder icons and
+store images drawn by `scripts/make_store_images.ts`, and the privacy policy published with the
+daily file.
+
 **You act:** choose the name (creative call)
 
 **You act:** register the Chrome Web Store developer account and pay its fee (paid account)
 
 **You act:** approve the listing text and images (creative call)
+
+**You act:** commit the production signing key, raise the version, tag `v<version>`, and upload the
+zip the Release workflow drafts (task, on your machine)
 
 ## Phase 10 and on: after the first release
 

@@ -24,7 +24,8 @@ const cardStyle = `
   .card { box-sizing: border-box; width: ${cardWidthPixels}px; height: ${cardHeightPixels}px;
     font: 13px/1.3 system-ui, sans-serif; background: #fff; color: #111; border: 1px solid #888;
     border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); overflow: hidden; }
-  .reason { height: 30px; padding: 6px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .reason, .buttons { box-sizing: border-box; }
+  .reason { height: 28px; padding: 6px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .buttons { display: flex; height: 34px; border-top: 1px solid #ddd; }
   button { flex: 1; font: inherit; border: 0; background: #f4f4f4; cursor: pointer; }
   button + button { border-left: 1px solid #ddd; }

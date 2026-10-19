@@ -1,0 +1,18 @@
+id: RL-01
+category: release
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "9"
+runner: tests/unit/release-check.test.ts
+statement: "The packaged extension's manifest asks for exactly the permissions the plan names, loads no remote code, exposes nothing to web pages, and carries the icons the store requires."
+failure_mode: "A permission slips into the manifest unexplained, so the install warning grows, review slows, or the listing's disclosures no longer match what the extension can do."
+input:
+  manifest: "manifest.json"
+expect:
+  permissions: ["alarms", "scripting", "storage"]
+  host_permissions: ["<all_urls>"]
+  forbidden_keys: ["optional_permissions", "optional_host_permissions", "externally_connectable", "web_accessible_resources", "content_security_policy", "update_url", "key"]
+  icon_sizes: ["16", "32", "48", "128"]
+guards: ["UC-07", "CMP-02"]
+metrics: ["GR-02"]
