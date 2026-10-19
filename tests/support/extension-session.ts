@@ -1,13 +1,14 @@
 /**
- * Starts Chromium with the unpacked extension from dist/, logs every request, and adds packs
- * through the real popup, so each golden-page test crosses the same layers a person does.
+ * Starts Chromium with the unpacked test build of the extension (dist-test/, built by
+ * tests/support/build-test-extension.ts with the test signing key), logs every request, and adds
+ * packs through the real popup, so each golden-page test crosses the same layers a person does.
  */
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type BrowserContext, chromium, expect } from "@playwright/test";
 
-const builtExtensionDirectory = join(import.meta.dirname, "..", "..", "dist");
+const builtExtensionDirectory = join(import.meta.dirname, "..", "..", "dist-test");
 
 /** A running browser with the extension loaded. */
 export interface ExtensionSession {
@@ -15,6 +16,15 @@ export interface ExtensionSession {
   readonly extensionId: string;
   /** Every address any page or the service worker requested, in order. */
   readonly requestedAddresses: string[];
+  /** Every request, with its method and the size of its body. */
+  readonly requestRecords: RequestRecord[];
+}
+
+/** One request as the session logged it. */
+export interface RequestRecord {
+  readonly url: string;
+  readonly method: string;
+  readonly bodyBytes: number;
 }
 
 /** Launches Chromium with the extension and waits for its service worker. */
@@ -28,13 +38,19 @@ export async function launchExtensionSession(): Promise<ExtensionSession> {
     ],
   });
   const requestedAddresses: string[] = [];
+  const requestRecords: RequestRecord[] = [];
   context.on("request", (request) => {
     requestedAddresses.push(request.url());
+    requestRecords.push({
+      url: request.url(),
+      method: request.method(),
+      bodyBytes: request.postDataBuffer()?.length ?? 0,
+    });
   });
   const serviceWorker =
     context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
   const extensionId = new URL(serviceWorker.url()).host;
-  return { context, extensionId, requestedAddresses };
+  return { context, extensionId, requestedAddresses, requestRecords };
 }
 
 /** One pack to add: what the person types, and the title and id it must resolve to. */

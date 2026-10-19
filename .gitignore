@@ -15,6 +15,7 @@ evals/out/
 # The extension's build, its zip, Node's packages and Playwright's reports
 node_modules/
 dist/
+dist-test/
 spoiler-guard.zip
 test-results/
 playwright-report/

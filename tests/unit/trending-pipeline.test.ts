@@ -1,0 +1,165 @@
+/**
+ * The trending pipeline (docs/ARCHITECTURE.md, components): ranks film and TV articles by their
+ * pageview spike with recency decay, ties broken alphabetically, matches each to a pack by its
+ * Wikidata id, and writes only a title, a genre, a pack and an id. TR-01 and TR-03 run it on raw
+ * source answers frozen on 2026-10-19; the small cases below pin the formula itself.
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, test } from "vitest";
+import {
+  buildTrending,
+  type RawTrendingSources,
+  serializeTrending,
+} from "../../pipeline/build_trending.ts";
+import { bundledPacks } from "../../src/packs/bundled-packs.ts";
+import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
+
+const repositoryRoot = join(import.meta.dirname, "..", "..");
+const byteIdenticalCase = loadEvalCase("TR-01");
+const fieldsCase = loadEvalCase("TR-03");
+
+/** Reads the frozen raw sources. */
+function frozenSources(): RawTrendingSources {
+  const fixtureDirectory = join(repositoryRoot, stringField(byteIdenticalCase.input, "fixtures"));
+  return JSON.parse(
+    readFileSync(join(fixtureDirectory, "raw-sources.json"), "utf8"),
+  ) as RawTrendingSources;
+}
+
+describe(`${byteIdenticalCase.id}: ${byteIdenticalCase.statement}`, () => {
+  test("the output from the frozen sources is the frozen expected file, byte for byte", () => {
+    const expectedText = readFileSync(
+      join(repositoryRoot, stringField(byteIdenticalCase.expect, "output_matches")),
+      "utf8",
+    );
+    const firstRun = serializeTrending(buildTrending(frozenSources(), bundledPacks));
+    const secondRun = serializeTrending(buildTrending(frozenSources(), bundledPacks));
+    expect(firstRun).toBe(secondRun);
+    expect(firstRun).toBe(expectedText);
+  });
+});
+
+describe(`${fieldsCase.id}: ${fieldsCase.statement}`, () => {
+  test("every suggestion carries only the allowed fields, and some suggestions exist", () => {
+    const allowedFields = stringListField(fieldsCase.expect, "suggestion_fields_allowed");
+    const trending = buildTrending(frozenSources(), bundledPacks);
+    expect(trending.titles.length).toBeGreaterThan(5);
+    for (const suggestion of trending.titles) {
+      expect(
+        Object.keys(suggestion).every((field) => allowedFields.includes(field)),
+        JSON.stringify(suggestion),
+      ).toBe(true);
+    }
+  });
+});
+
+/** Builds small raw sources: one day's views per article, the same baseline on the four days before. */
+function syntheticSources(
+  articles: {
+    title: string;
+    description: string;
+    latestViews: number;
+    baselineViews: number;
+    item: string;
+  }[],
+): RawTrendingSources {
+  const days = [
+    "2026-10-18",
+    "2026-10-17",
+    "2026-10-16",
+    "2026-10-15",
+    "2026-10-14",
+    "2026-10-13",
+    "2026-10-12",
+  ];
+  return {
+    latestDay: "2026-10-18",
+    pageviewsByDay: Object.fromEntries(
+      days.map((day, dayIndex) => [
+        day,
+        articles.map((article) => ({
+          article: article.title.replaceAll(" ", "_"),
+          views: dayIndex === 0 ? article.latestViews : article.baselineViews,
+        })),
+      ]),
+    ),
+    summaries: Object.fromEntries(
+      articles.map((article) => [
+        article.title.replaceAll(" ", "_"),
+        { title: article.title, description: article.description, wikibaseItem: article.item },
+      ]),
+    ),
+    airingShowNames: [],
+  };
+}
+
+describe("the ranking formula", () => {
+  test("the bigger spike ranks first; equal scores are ordered by title; non-film, non-TV articles are dropped", () => {
+    const trending = buildTrending(
+      syntheticSources([
+        {
+          title: "Zeta Show",
+          description: "American TV series",
+          latestViews: 5000,
+          baselineViews: 500,
+          item: "Q3",
+        },
+        {
+          title: "Alpha Show",
+          description: "American TV series",
+          latestViews: 5000,
+          baselineViews: 500,
+          item: "Q2",
+        },
+        {
+          title: "Big Film",
+          description: "2026 film by someone",
+          latestViews: 90000,
+          baselineViews: 1000,
+          item: "Q1",
+        },
+        {
+          title: "A Politician",
+          description: "American politician",
+          latestViews: 99000,
+          baselineViews: 100,
+          item: "Q4",
+        },
+      ]),
+      bundledPacks,
+    );
+    expect(trending.titles.map((suggestion) => suggestion.title)).toEqual([
+      "Big Film",
+      "Alpha Show",
+      "Zeta Show",
+    ]);
+    expect(trending.titles.map((suggestion) => suggestion.genre)).toEqual(["film", "tv", "tv"]);
+  });
+
+  test("a title is matched to its pack by Wikidata id, and a title with no pack says so", () => {
+    const trending = buildTrending(
+      syntheticSources([
+        {
+          title: "Game of Thrones",
+          description: "American fantasy drama TV series",
+          latestViews: 8000,
+          baselineViews: 1000,
+          item: "Q23572",
+        },
+        {
+          title: "Some New Show",
+          description: "American TV series",
+          latestViews: 4000,
+          baselineViews: 1000,
+          item: "Q999999999",
+        },
+      ]),
+      bundledPacks,
+    );
+    expect(trending.titles).toEqual([
+      { title: "Game of Thrones", genre: "tv", pack: "game-of-thrones", wikidata_id: "Q23572" },
+      { title: "Some New Show", genre: "tv", pack: null, wikidata_id: "Q999999999" },
+    ]);
+  });
+});
