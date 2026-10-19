@@ -1,0 +1,16 @@
+id: NG-01
+category: negative-corpus
+type: boundary
+tier: scenario
+difficulty: ambiguous
+phase: "4"
+runner: tests/golden/negative-corpus.spec.ts
+statement: "Across the negative corpus of innocent pages, with 20 packs active, at most 5% of containers are blurred."
+failure_mode: "Over-blocking: the extension blurs so much that people reveal everything or uninstall."
+input:
+  corpus: "evals/pages/negative/"
+  active_packs: "twenty-pack-set"
+expect:
+  max_blurred_container_share: 0.05
+guards: ["UC-03"]
+metrics: ["GR-01"]

@@ -1,0 +1,16 @@
+id: MT-03
+category: matcher
+type: invariant
+tier: core
+difficulty: straightforward
+phase: "1"
+runner: tests/unit/matcher.test.ts
+statement: "A strong term matches alone, and a trigger with context matches: \"Red Wedding\" and \"#GoT finale\" both match the Game of Thrones pack and name the term that matched."
+failure_mode: "A strong term or a hashtagged trigger is missed, or a match does not say which term caused it."
+input:
+  active_packs: ["game-of-thrones"]
+  texts: ["Still not over the Red Wedding", "#GoT finale tonight"]
+expect:
+  matches: [{"text_index": 0, "term": "Red Wedding"}, {"text_index": 1, "term": "GoT"}]
+guards: ["UC-01", "UC-03"]
+metrics: ["DR-01"]

@@ -78,7 +78,7 @@ docs-reopen:
 	@scripts/okf_bundle.py reopen docs "$(DOC)"
 
 trace:
-	@scripts/okf_bundle.py trace docs
+	@scripts/okf_bundle.py trace docs $(if $(wildcard evals/cases),--evals evals)
 
 # Ask a computation's attester whether the receipt of a run backs a number. RECEIPT is where the
 # run left its receipt; `make evals` leaves one in evals/out/.

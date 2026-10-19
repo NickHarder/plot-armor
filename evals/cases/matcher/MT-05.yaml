@@ -1,0 +1,17 @@
+id: MT-05
+category: matcher
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "2"
+runner: tests/unit/worked-example.test.ts
+statement: "The brief's worked example for You Can See Everything behaves as written: the ending headline and the review card blur; the Theranos lawsuit and the Sherlock Holmes play stay visible."
+failure_mode: "A weak term alone blurs (over-block), or the ending headline is missed (under-block)."
+input:
+  active_packs: ["you-can-see-everything"]
+  texts: ["Nathan Fielder's Holmes doc ending explained", "Theranos investors settle lawsuit", "You Can See Everything — review", "Sherlock Holmes returns to the stage"]
+expect:
+  matched_text_indexes: [0, 2]
+  unmatched_text_indexes: [1, 3]
+guards: ["UC-01", "UC-03"]
+metrics: ["DR-01", "GR-01"]

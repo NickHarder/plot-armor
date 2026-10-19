@@ -5,6 +5,9 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: the eval suite, 27 cases under `evals/cases/` planned from NS-01 down, with every
+  floor of the trace on, and [the guide](/guides/evals.md) to its schema. The eight core cases are
+  the tracer bullet's and stay red until Phase 1 builds what they test.
 * **Update**: the owner approved [the key metrics](/KEY_METRICS.md) with its recommendations: a local
   "was I spoiled?" check-in and a weekly panel in Phase 5 ([the plan](/PLAN.md)), starting targets
   kept until the corpus is labelled; [the architecture](/ARCHITECTURE.md) gains the metric ids and
