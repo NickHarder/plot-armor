@@ -18,6 +18,10 @@ okf_version: "0.2"
 
 * [Plan: Spoiler Guard, from the gate ladder to the first release](PLAN.md) - The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 
+# Users
+
+* [Users: who Spoiler Guard serves, the moments it serves them in, and its use cases](USERS.md) - The personas (Maya and Dev served by the first release; Lena, Priya and Sam as boundaries), the actors the product refuses, the moments in their day, and the use cases UC-01 to UC-07 with the alternative each one beats, drawn from the brief, the plan and the approved audit.
+
 # Subdirectories
 
 * [audit](audit/index.md) - 6 concepts: Audit Area.
