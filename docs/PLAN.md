@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:40:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:05:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -281,7 +281,11 @@ performance eval (20 heavy pages, 20 packs).
 **Tests and eval cases, written first:** the performance eval; the allow-list tests. **Files:**
 `src/`, `docs/`. **Verify:** `make gate`. **Effort:** about 10 hours. **Cost:** $0.
 
-**You act:** approve the privacy page's wording (creative call)
+**You act:** approve the privacy page's wording, `src/popup/privacy.html` (creative call)
+
+**You act:** decide PF-01: with 20 packs the scanner adds p95 186 ms per heavy page against the
+brief's 30 ms ([PERF-05](/audit/performance.md)); a design change in a later phase, or a restated
+bar (approval)
 
 ## Phase 9: the store listing
 
@@ -299,7 +303,7 @@ and its manifest asks for no permission the plan does not name. **Verify:** the 
 
 ## Phase 10 and on: after the first release
 
-Each a vertical slice, planned when it starts: TR-02 as the owner decides it ([DQ-09](/audit/data-quality.md)), faster trending (Wikipedia's pageviews arrive three to four days late, which the owner accepts for the first release, [DQ-01](/audit/data-quality.md)), expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
+Each a vertical slice, planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), faster trending (Wikipedia's pageviews arrive three to four days late, which the owner accepts for the first release, [DQ-01](/audit/data-quality.md)), expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
 reviewed community packs (v2).
 
 # Cut order

@@ -76,6 +76,7 @@ const staticFiles: readonly (readonly [string, string])[] = [
   ["manifest.json", "manifest.json"],
   ["src/popup/popup.html", "popup.html"],
   ["src/popup/popup.css", "popup.css"],
+  ["src/popup/privacy.html", "privacy.html"],
   ["src/content/content.css", "content.css"],
 ];
 for (const [sourcePath, distName] of staticFiles) {

@@ -8,6 +8,7 @@
  * text is written with textContent (trust boundary TB-06).
  */
 
+import { siteAdapters } from "../adapters/site-adapter.ts";
 import { isDailyPayload } from "../download/daily-bundle.ts";
 import { availablePacksFrom } from "../packs/available-packs.ts";
 import { bundledPacks } from "../packs/bundled-packs.ts";
@@ -21,6 +22,7 @@ import {
   checkInsStorageKey,
   keptPacksStorageKey,
   personalTermsStorageKey,
+  sitesOnlyStorageKey,
   strictPacksStorageKey,
   stringListFrom,
   trendingStorageKey,
@@ -56,6 +58,11 @@ const trendingList = requiredElement<HTMLUListElement>("trending");
 const trendingAsOfOutput = requiredElement<HTMLParagraphElement>("trending-as-of");
 const allowRuleCountOutput = requiredElement<HTMLSpanElement>("allow-rule-count");
 const deleteAllowRulesButton = requiredElement<HTMLButtonElement>("delete-allow-rules");
+const sitesOnlyCheckbox = requiredElement<HTMLInputElement>("sites-only");
+const adapterSitesOutput = requiredElement<HTMLSpanElement>("adapter-sites");
+
+/** The names people know the adapter sites by. */
+const adapterSiteNames: Readonly<Record<string, string>> = { youtube: "YouTube", reddit: "Reddit" };
 
 let currentResolution: PackResolution | undefined; // what the entry resolves to right now
 let availablePacks: readonly Pack[] = bundledPacks; // bundled, downloaded and kept packs
@@ -291,7 +298,9 @@ async function showStoredState(): Promise<void> {
     trendingStorageKey,
     keptPacksStorageKey,
     strictPacksStorageKey,
+    sitesOnlyStorageKey,
   ]);
+  sitesOnlyCheckbox.checked = storedItems[sitesOnlyStorageKey] === true;
   availablePacks = availablePacksFrom(
     storedItems[trendingStorageKey],
     storedItems[keptPacksStorageKey],
@@ -342,6 +351,12 @@ async function addPersonalTerm(): Promise<void> {
   personalTermInput.value = "";
 }
 
+adapterSitesOutput.textContent = siteAdapters
+  .map((adapter) => adapterSiteNames[adapter.siteName] ?? adapter.siteName)
+  .join(" and ");
+sitesOnlyCheckbox.addEventListener("change", () => {
+  void chrome.storage.local.set({ [sitesOnlyStorageKey]: sitesOnlyCheckbox.checked });
+});
 packEntryInput.addEventListener("input", showResolution);
 addPackButton.addEventListener("click", () => {
   void addResolvedPack();

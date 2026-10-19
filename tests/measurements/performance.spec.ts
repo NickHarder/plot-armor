@@ -6,6 +6,8 @@
  * browser and the medians are compared. The added time, at p95 over the pages, must stay under the
  * bar. The 20 packs are the 5 curated ones and 15 generated ones carried by a daily file signed with
  * the test key (scripts/make_performance_fixture.ts).
+ *
+ * Not in the gate yet: its bar waits for the owner (PERF-05). Run it with `npm run measure:performance`.
  */
 import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";

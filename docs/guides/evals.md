@@ -4,7 +4,7 @@ title: "The eval suite: deterministic TypeScript tests, one YAML case each"
 description: How Spoiler Guard's evals are written and run, the schema of a case in evals/cases/, the tiers and floors, and the cases each phase of the plan brings to life.
 tags: [evals, testing]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:40:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:05:00Z }
 sources:
   - id: thresholds
     resource: ../../evals/thresholds.yaml
@@ -78,22 +78,22 @@ check off.
 | 5 | UI-01, UI-02, UI-03, UI-04, UI-05 |
 | 6 | PK-02, TR-01, TR-03, TR-04, PV-02 |
 | 7 | PK-03, PK-04, PK-05, PK-06, PK-07, PK-08, GP-08, TR-05 |
-| 8 | PF-01 |
-| 10, the owner to decide | TR-02 ([DQ-09](/audit/data-quality.md): 8 of 20 frozen suggestions have a pack) |
+| 8 | UI-06, GP-09, PV-03 |
+| 10, the owner to decide | TR-02 ([DQ-09](/audit/data-quality.md): 8 of 20 frozen suggestions have a pack); PF-01 ([PERF-05](/audit/performance.md): p95 186 ms; run with `npm run measure:performance`) |
 
 # Coverage, and the cells to write next
 
 | Category | straightforward | ambiguous | edge_case |
 |---|---|---|---|
-| golden-pages | GP-01, GP-02, GP-03, GP-05, GP-06, GP-07, GP-08 | — | GP-04 |
+| golden-pages | GP-01, GP-02, GP-03, GP-05, GP-06, GP-07, GP-08 | — | GP-04, GP-09 |
 | matcher | MT-01, MT-03 | MT-02, MT-05 | MT-04 |
-| privacy | PV-01, PV-02 | — | — |
+| privacy | PV-01, PV-02, PV-03 | — | — |
 | packs | PK-03, PK-04, PK-08 | PK-05, PK-07 | PK-01, PK-02, PK-06 |
 | flash | FL-01 | — | FL-02 |
 | negative-corpus | — | NG-01 | — |
 | performance | PF-01 | — | PF-02 |
 | trending | TR-01, TR-02, TR-03, TR-04, TR-05 | — | — |
-| reveal-and-allow | UI-01, UI-02, UI-03, UI-04 | — | UI-05 |
+| reveal-and-allow | UI-01, UI-02, UI-03, UI-04, UI-06 | — | UI-05 |
 
 Empty cells, written with the phase that reaches them: an ambiguous golden page (a weak term beside
 a strong one in the same post), privacy at the edge (a frame or a new worker joining the request

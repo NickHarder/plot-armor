@@ -4,7 +4,7 @@ title: "Audit, performance: page sizes, mutation rates, card timing and matching
 description: The size and churn of the pages the content script must scan, when YouTube's cards arrive relative to first paint, and what matching 6,000 terms costs, measured before any matcher exists.
 tags: [audit, performance]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T03:25:36Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:05:00Z }
 sources:
   - id: site-probe
     resource: probes/site_dom_probe.ts
@@ -59,6 +59,13 @@ nodes.[^brief] The numbers below come from the site probe[^site-probe] (run of r
 - **Reproduction:** `node docs/audit/probes/matcher_cost_probe.ts`. Output (Node v22.22.0): normalization median 0.385 ms, p95 0.771 ms; one combined regular expression with boundaries median 2.4 ms, p95 2.698 ms; `includes` once per term median 92.332 ms, p95 100.645 ms.
 - **Impact on the project:** a single automaton over all active terms, as the brief's Aho-Corasick plan says, keeps a whole Reddit page inside one 8 ms slice on this processor; scanning term by term breaks the 50 ms long-task guardrail by itself. The synthetic terms share syllables, so they match far more often than real ones, and a user's laptop is slower than this server: the margin is unmeasured on real hardware.
 - **Mitigation:** the matcher is one automaton (or one compiled pattern) per set of active packs, rebuilt only when packs change; the performance eval of Phase 8 measures it in Chromium on the 20 heavy pages.
+
+### [PERF-05] With 20 packs, the scanner adds 71 to 206 ms of main-thread time per load of a heavy page; the brief's bar is 30 ms at p95
+- **Severity:** high
+- **Location:** `tests/measurements/performance.spec.ts` (PF-01), over the 20 pages of `evals/pages/heavy/` (written by `scripts/make_heavy_pages.ts`: 3,336 to 5,800 elements and 28,575 to 38,039 characters of text, PERF-01's size) with the 5 curated and 15 generated packs of `evals/fixtures/performance/daily.json` (2,790 terms)
+- **Reproduction:** `npm run measure:performance`, Playwright's Chromium 141 on the cloud machine, 2026-10-19 at about 18:50Z: Chromium's own TaskDuration per load, the median of 3 loads with the extension against 3 without, sorted over the 20 pages: 70.8, 75.4, 87.6, 88.6, 92.2, 97.8, 98.4, 102.4, 105.3, 109.7, 120.9, 124.5, 124.8, 125.3, 129.8, 139.5, 181.9, 183.2, 185.7, 205.6 ms; p95 185.7 ms. The same run before this phase's optimizations gave p95 331.9 ms. A content script that exits at once (an allow-listed host) adds nothing measurable, so the time is the scanner's work: on the heaviest page, about 60 ms of scans (2,200 blocks), 5 to 15 ms building the matcher, and the browser restyling and repainting between 8 ms slices, while the term set takes 28 to 150 ms to arrive from storage and the page's blocks wait hidden meanwhile.
+- **Impact on the project:** the guardrail GR-03 fails by a factor of six on pages of the audited size. The optimizations kept (normalization without lookups for ASCII, a matcher built in typed arrays with a direct table at its root, blocks found once per batch from its topmost changed nodes, pending marks only for blocks a slice could not reach) halved the time but reach no further without changing the design.
+- **Mitigation:** PF-01 waits for the owner (Phase 10): either the design changes (each block scans only its own text and a match blurs its block ancestors, so no text is read twice; blocks near the viewport first; the term set prepared before the page parses), or the bar is restated, for instance on the audited real pages, whose adapter cards are far fewer than these generic blocks.
 
 [^site-probe]: The site DOM probe
 [^matcher-probe]: The matcher cost probe

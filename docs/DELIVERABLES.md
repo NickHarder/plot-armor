@@ -4,7 +4,7 @@ title: "Deliverables: every requirement of the brief and where it is met"
 description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 tags: [plan, requirements]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:40:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:05:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -41,7 +41,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-11 | UC5: "Not a spoiler" adds a local allow-rule, never sent anywhere | Use cases | First | Met | Phase 5 | UI-01 in `make gate`: the rule survives a reload, holds a term and a fingerprint, no address, and is deleted from the popup |
 | R-12 | UC6: a YouTube card and its thumbnail blur when its title or channel matches | Use cases | First | Met | Phase 3 | GP-05 and FL-01 in `make gate` (`tests/golden/youtube.spec.ts`), on hand-written YouTube-shaped pages |
 | R-13 | UC7: blocks expire | Use cases | v1.1 | Not yet | Phase 10 | Planned at that phase |
-| R-14 | UC8: a plain privacy page; zero network calls while browsing | Use cases | First | Not yet | Phase 8 | Privacy eval; the page in the listing |
+| R-14 | UC8: a plain privacy page; zero network calls while browsing | Use cases | First | Owner to do: approve the wording | Phase 8 | PV-03 in `make gate`: the popup links to `privacy.html` in the extension, which says what is read, kept and sent and loads nothing; PV-01 and PV-02 for the network |
 | R-15 | UC9: custom terms; packs exported and imported as files | Use cases | v1.1 | Not yet | Phase 10 | Planned at that phase |
 | R-16 | UC10: scores hidden until the game is marked watched | Use cases | v2 | Not yet | Phase 10 | Planned at that phase |
 | R-17 | The first release serves Maya and Dev | Personas | First | Not yet | Gate 2 | `docs/USERS.md` names them primary and secondary |
@@ -59,17 +59,17 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-29 | Bad faith: common-word, spoiler-phrase and slur linters, blast-radius test, beta channel, signed releases, version pinning | How packs are built | First (linters), v2 (community) | Met (the first release's part: linters, blast radius, term loss, signed files); the beta channel and version pinning are v2 | Phase 7 | PK-06 and PK-07 in `make gate` |
 | R-30 | North star, Protected Watches per week, and the five supporting metrics with their targets | Metrics | First | Not yet | Gate 4 | `docs/KEY_METRICS.md` and its metrics |
 | R-31 | The eight guardrails with their thresholds, measured on the device, reporting opt-in | Metrics | First | Not yet | Gate 4; Phases 3, 8 | Guardrail evals |
-| R-32 | Privacy: nothing of the page leaves the device; no remote code; telemetry off by default | Product guardrails | First | Not yet | Every phase; Phase 8 | Privacy eval; pack schema check |
-| R-33 | Safety: never delete or rewrite content; never blur inputs; fail open; banking, email compose and editors allow-listed | Product guardrails | First | Not yet | Phase 1 (no removal, no inputs), Phase 8 (allow-list) | Golden-page eval; negative corpus |
-| R-34 | Performance: scan slices under 8 ms; viewport-only past 50,000 text nodes | Product guardrails | First | Not yet | Phase 8 | Performance eval |
+| R-32 | Privacy: nothing of the page leaves the device; no remote code; telemetry off by default | Product guardrails | First | Met | Every phase; Phase 8 | PV-01, PV-02 and PV-03 in `make gate`; packs are data checked by the schema; there is no telemetry to turn on |
+| R-33 | Safety: never delete or rewrite content; never blur inputs; fail open; banking, email compose and editors allow-listed | Product guardrails | First | Met | Phase 1 (no removal, no inputs), Phase 8 (allow-list) | GP-04 and GP-09 in `make gate`: banks, email (inbox and compose, one page) and editors are never marked, and the content script is not even registered there |
+| R-34 | Performance: scan slices under 8 ms; viewport-only past 50,000 text nodes | Product guardrails | First | Met differently: 8 ms slices; viewport-only designed, not built (DV-07) | Phases 4, 8 | The slice bound in `tests/unit/scheduler.test.ts` and PF-02; no measured page comes near 50,000 nodes (PERF-05) |
 | R-35 | Content: generated packs use structured cast data only; trending shows titles and a neutral genre | Product guardrails | First | Met | Phases 6, 7 | TR-03 (four fields per title), the spoiler-phrase linter and the pack schema in `make gate`; generated packs read names only (DV-12) |
-| R-36 | Permissions: `<all_urls>` explained in plain words, with a sites-only mode | Product guardrails | First | Not yet | Phase 8 | The popup's permission screen; listing text |
+| R-36 | Permissions: `<all_urls>` explained in plain words, with a sites-only mode | Product guardrails | First | Met | Phase 8 | UI-06 and PV-03 in `make gate`; the narrow default of DV-03 proved not testable, so the brief's design stands |
 | R-37 | Matcher unit tests, 100% | Evals | First | Met | Phases 1–2 | `tests/unit/` in the gate's `ts` group, every case passing |
 | R-38 | Golden corpus, 300 labelled snapshots: recall at least 98%, precision at least 90% | Evals | First | Not yet | Phase 1 (one page), Phases 3–4 (300) | Golden-page eval in `make gate` |
 | R-39 | Negative corpus, 200 innocent pages: at most 5% of containers blurred | Evals | First | Not yet | Phases 2, 4 | Negative-corpus eval |
 | R-40 | Flash test: 0 flashes on adapter sites | Evals | First | Not yet | Phase 3 | Frame-capture eval |
 | R-41 | Infinite scroll, 500 items, all blurred before the viewport | Evals | First | Met | Phase 4 | PF-02 in `make gate`: 500 posts on a Reddit-shaped feed, no spoiler readable in any frame, no long task over 50 ms; the slice bound by `tests/unit/scheduler.test.ts` |
-| R-42 | Performance on 20 heavy pages with 20 packs: p95 at most 30 ms, at most 30 MB | Evals | First | Not yet | Phase 8 | Performance eval |
+| R-42 | Performance on 20 heavy pages with 20 packs: p95 at most 30 ms, at most 30 MB | Evals | First | Not yet: measured p95 186 ms; the owner decides (PERF-05) | Phase 8 (built), Phase 10 (the owner's call) | PF-01, `npm run measure:performance`; the heap is not measured yet |
 | R-43 | Pack quality: curated at least 95% of a checklist, auto at least 70% | Evals | First | Met | Phase 7 | PK-04 and PK-05 in `make gate`, against hand-written checklists for the five curated titles |
 | R-44 | Trending pipeline on frozen fixtures: byte-identical; at least 5 fresh titles live | Evals | First | Not yet | Phases 6, 7 | TR-01 and TR-03 in `make gate`; on the frozen 2026-10-19 sources, 8 titles have a pack (DQ-09), so 5 fresh titles live waits only on the owner's key and Pages |
 | R-45 | Adapter canaries, nightly, alert on any failure | Evals | First | Not yet | Phase 4b | A scheduled workflow over recorded pages, and a live run on the owner's Mac |

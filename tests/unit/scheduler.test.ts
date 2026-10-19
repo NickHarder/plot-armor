@@ -59,6 +59,22 @@ describe(`${scrollCase.id}: the scan slice bound`, () => {
     expect(scanStartTimes.length).toBe(6);
   });
 
+  test("a container scanned in the slice that queued it is never marked pending (PF-01)", () => {
+    const markedPending: number[] = [];
+    const scheduler = createScheduler<TestContainer>({
+      onError: () => undefined,
+      scanContainer: () => undefined,
+      markPending: (container) => markedPending.push(container.containerNumber),
+      now: () => 0,
+      deferSlice: () => undefined,
+    });
+    scheduler.startScanning();
+    scheduler.enqueue({ containerNumber: 1 });
+    scheduler.enqueue({ containerNumber: 2 });
+    scheduler.runSlice();
+    expect(markedPending).toEqual([]);
+  });
+
   test("nothing is scanned before the matcher is ready; queued containers stay pending", () => {
     const { scheduler, scanStartTimes, pendingContainers } = schedulerWithFakeClock(1);
     scheduler.enqueue({ containerNumber: 1 });
