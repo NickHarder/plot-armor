@@ -1,0 +1,58 @@
+/**
+ * MT-02 and MT-03: the matcher over the merged term set of the active packs. An ambiguous trigger
+ * matches only in context, a strong term matches alone, and every match names its term.
+ */
+import { describe, expect, test } from "vitest";
+import { buildMatcher } from "../../src/matcher/matcher.ts";
+import { mergeActivePacks } from "../../src/packs/active-term-set.ts";
+import { bundledPacks } from "../../src/packs/bundled-packs.ts";
+import { loadEvalCase, stringListField } from "../support/eval-cases.ts";
+
+/** Builds the matcher for the packs a case names as active. */
+function matcherForCase(caseInput: Readonly<Record<string, unknown>>) {
+  const activePackIds = stringListField(caseInput, "active_packs");
+  const activeTermSet = mergeActivePacks(bundledPacks, activePackIds);
+  return buildMatcher(activeTermSet);
+}
+
+const ambiguousTriggerCase = loadEvalCase("MT-02");
+
+describe(`${ambiguousTriggerCase.id}: ${ambiguousTriggerCase.statement}`, () => {
+  test("no text of the case matches", () => {
+    const matcher = matcherForCase(ambiguousTriggerCase.input);
+    const caseTexts = stringListField(ambiguousTriggerCase.input, "texts");
+    const matchesByText = caseTexts.map((caseText) => matcher.findMatches(caseText));
+    expect(ambiguousTriggerCase.expect.matches).toEqual([]);
+    expect(matchesByText.flat()).toEqual([]);
+  });
+});
+
+const strongTermCase = loadEvalCase("MT-03");
+
+describe(`${strongTermCase.id}: ${strongTermCase.statement}`, () => {
+  test("each text matches and names the term that matched", () => {
+    const matcher = matcherForCase(strongTermCase.input);
+    const caseTexts = stringListField(strongTermCase.input, "texts");
+    const expectedMatches = strongTermCase.expect.matches;
+    expect(Array.isArray(expectedMatches)).toBe(true);
+    const expectedMatchList = Array.isArray(expectedMatches) ? expectedMatches : [];
+    expect(expectedMatchList.length).toBeGreaterThan(0);
+    for (const expectedMatch of expectedMatchList) {
+      const textIndex = Number(expectedMatch.text_index);
+      const caseText = caseTexts[textIndex] ?? "";
+      const foundTerms = matcher.findMatches(caseText).map((match) => match.term);
+      expect(foundTerms).toContain(String(expectedMatch.term));
+    }
+  });
+
+  test("a match names its pack, so a blur can say why", () => {
+    const matcher = matcherForCase(strongTermCase.input);
+    const firstMatch = matcher.findMatches("Still not over the Red Wedding")[0];
+    expect(firstMatch?.packId).toBe("game-of-thrones");
+  });
+
+  test("an inactive pack matches nothing", () => {
+    const matcherWithNoPacks = buildMatcher(mergeActivePacks(bundledPacks, []));
+    expect(matcherWithNoPacks.findMatches("Still not over the Red Wedding")).toEqual([]);
+  });
+});
