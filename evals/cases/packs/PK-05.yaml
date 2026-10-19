@@ -1,0 +1,19 @@
+id: PK-05
+category: packs
+type: boundary
+tier: scenario
+difficulty: ambiguous
+phase: "7"
+runner: tests/unit/pack-quality.test.ts
+statement: "A pack generated from frozen structured data (Wikidata, TVmaze, Fandom) for a checklist title blurs, written alone, at least 70% of the checklist's names, carries the auto badge and passes every linter."
+failure_mode: "An auto pack ships thin or noisy and is presented as if it protected the title."
+input:
+  checklists: "evals/fixtures/pack-quality/checklists.yaml"
+  pack_sources: ["evals/fixtures/packs/Q23572.json", "evals/fixtures/packs/Q1079.json"]
+  checklist_packs: ["game-of-thrones", "breaking-bad"]
+expect:
+  min_auto_coverage: 0.7
+  quality: "auto"
+  lint_problems: 0
+guards: ["UC-01", "DQ-07", "DQ-08", "SEC-03"]
+metrics: ["DR-03"]

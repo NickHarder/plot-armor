@@ -14,16 +14,14 @@ import { launchExtensionSession } from "../support/extension-session.ts";
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const oneRequestCase = loadEvalCase("PV-02");
 const oneTapCase = loadEvalCase("TR-04");
+const generatedPackCase = loadEvalCase("TR-05");
+const fixtureOrigin = "https://forum.spoiler-guard.test";
 
-test(`${oneRequestCase.id} and ${oneTapCase.id}: one signed download, then one tap blocks a trending title`, async () => {
-  const bundleText = readFileSync(
-    join(repositoryRoot, stringField(oneTapCase.input, "daily_bundle")),
-    "utf8",
-  );
-  expect(stringField(oneRequestCase.input, "daily_fetch_served_from")).toBe(
-    stringField(oneTapCase.input, "daily_bundle"),
-  );
-  const session = await launchExtensionSession();
+/** Serves the signed daily file, waits for the worker's install handler, and starts the download. */
+async function downloadDailyFile(
+  session: Awaited<ReturnType<typeof launchExtensionSession>>,
+  bundleText: string,
+): Promise<void> {
   await session.context.route(dailyBundleAddress, (route) =>
     route.fulfill({
       status: 200,
@@ -45,6 +43,18 @@ test(`${oneRequestCase.id} and ${oneTapCase.id}: one signed download, then one t
   await serviceWorker.evaluate(() =>
     chrome.alarms.create("daily-download", { when: Date.now() + 50 }),
   );
+}
+
+test(`${oneRequestCase.id} and ${oneTapCase.id}: one signed download, then one tap blocks a trending title`, async () => {
+  const bundleText = readFileSync(
+    join(repositoryRoot, stringField(oneTapCase.input, "daily_bundle")),
+    "utf8",
+  );
+  expect(stringField(oneRequestCase.input, "daily_fetch_served_from")).toBe(
+    stringField(oneTapCase.input, "daily_bundle"),
+  );
+  const session = await launchExtensionSession();
+  await downloadDailyFile(session, bundleText);
 
   const popupPage = await session.context.newPage();
   await popupPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
@@ -81,4 +91,47 @@ test(`${oneRequestCase.id} and ${oneTapCase.id}: one signed download, then one t
     numberField(oneRequestCase.expect, "daily_fetch_body_bytes"),
   );
   expect(otherRequests).toEqual([]);
+});
+
+test(`${generatedPackCase.id}: ${generatedPackCase.statement}`, async () => {
+  const bundleText = readFileSync(
+    join(repositoryRoot, stringField(generatedPackCase.input, "daily_bundle")),
+    "utf8",
+  );
+  const pageHtml = readFileSync(
+    join(repositoryRoot, stringField(generatedPackCase.input, "page")),
+    "utf8",
+  );
+  const session = await launchExtensionSession();
+  await session.context.route(`${fixtureOrigin}/**`, (route) =>
+    route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: pageHtml }),
+  );
+  await downloadDailyFile(session, bundleText);
+  const popupPage = await session.context.newPage();
+  await popupPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
+  const tapTitle = stringField(generatedPackCase.input, "tap_title");
+  const addedPack = stringField(generatedPackCase.expect, "added_pack");
+  await expect(popupPage.locator("#trending")).toContainText(tapTitle);
+  await popupPage.click(`#trending-add-${addedPack}`);
+  await expect(popupPage.locator("#blocked-packs")).toContainText(tapTitle);
+  await expect(popupPage.locator(`#badge-${addedPack}`)).toHaveText(
+    stringField(generatedPackCase.expect, "badge"),
+  );
+  await popupPage.waitForFunction(
+    async (packId) =>
+      JSON.stringify(await chrome.storage.local.get("sg.activeTermSet")).includes(`"${packId}"`),
+    addedPack,
+  );
+  const page = await session.context.newPage();
+  await page.goto(`${fixtureOrigin}/weekend.html`);
+  await page.waitForFunction(
+    () => document.readyState === "complete" && document.querySelector(".sg-pending") === null,
+  );
+  const blurredLabels = await page.evaluate(() =>
+    [...document.querySelectorAll("[data-eval-label]")]
+      .filter((element) => element.closest(".sg-blur") !== null)
+      .map((element) => element.getAttribute("data-eval-label")),
+  );
+  await session.context.close();
+  expect(blurredLabels).toEqual(stringListField(generatedPackCase.expect, "blurred_labels"));
 });

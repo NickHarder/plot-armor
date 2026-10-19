@@ -7,13 +7,16 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
+import { attachGeneratedPacks, loadPackSourcesDirectory } from "../../pipeline/build_pack.ts";
 import {
   buildTrending,
   type RawTrendingSources,
   serializeTrending,
 } from "../../pipeline/build_trending.ts";
+import { loadNegativeCorpusBlocks } from "../../pipeline/negative_corpus.ts";
+import { loadPackWordLists } from "../../pipeline/word_lists.ts";
 import { bundledPacks } from "../../src/packs/bundled-packs.ts";
-import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
+import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const byteIdenticalCase = loadEvalCase("TR-01");
@@ -198,5 +201,31 @@ describe("the ranking formula", () => {
       { title: "Game of Thrones", genre: "tv", pack: "game-of-thrones", wikidata_id: "Q23572" },
       { title: "Some New Show", genre: "tv", pack: null, wikidata_id: "Q999999999" },
     ]);
+  });
+});
+
+const packCoverageCase = loadEvalCase("TR-02");
+
+describe(`${packCoverageCase.id}: ${packCoverageCase.statement}`, () => {
+  test("the frozen suggestions, with packs generated from frozen structured data, mostly have one", () => {
+    const wordLists = loadPackWordLists();
+    const corpusBlocks = loadNegativeCorpusBlocks(join(repositoryRoot, "evals/pages/negative"));
+    const packSourcesDirectory = join(
+      repositoryRoot,
+      stringField(packCoverageCase.input, "pack_sources"),
+    );
+    const trending = buildTrending(frozenSources(), bundledPacks);
+    const sourcesByWikidataId = loadPackSourcesDirectory(packSourcesDirectory);
+    const withPacks = attachGeneratedPacks(trending, sourcesByWikidataId, {
+      wordLists,
+      corpusBlocks,
+      takenPackIds: bundledPacks.map((pack) => pack.id),
+    });
+    const shareWithPack =
+      withPacks.trending.titles.filter((suggestion) => suggestion.pack !== null).length /
+      withPacks.trending.titles.length;
+    expect(shareWithPack).toBeGreaterThanOrEqual(
+      numberField(packCoverageCase.expect, "min_suggested_titles_with_pack_share"),
+    );
   });
 });
