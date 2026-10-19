@@ -17,6 +17,10 @@ export const checkInsStorageKey = "sg.checkIns";
 export const trendingStorageKey = "sg.trending";
 /** The person's own week (src/storage/weekly-counts.ts). */
 export const weeklyCountsStorageKey = "sg.weeklyCounts";
+/** Copies of the generated packs the person blocked, kept after they leave the daily file. */
+export const keptPacksStorageKey = "sg.keptPacks";
+/** The ids of the blocked packs in strict mode, which blurs whole pages about them. */
+export const strictPacksStorageKey = "sg.strictPacks";
 
 /** Returns a stored list of strings, or an empty list when it is missing or malformed. */
 export function stringListFrom(

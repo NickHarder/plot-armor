@@ -4,7 +4,7 @@ title: "Deliverables: every requirement of the brief and where it is met"
 description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 tags: [plan, requirements]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:04:48Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:40:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -50,19 +50,19 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-20 | Zero flash: `document_start`, containers hidden until scanned (about 150 ms cap), a `MutationObserver`, site adapters, blur by CSS class, never removing nodes | Architecture 3 | First | Not yet | Phases 1, 3, 4 | Flash test; infinite-scroll eval |
 | R-21 | Site adapters: YouTube card, Reddit post, X post, Google result, and a generic nearest-block fallback | Architecture 3 | First | Not yet | Phase 1 (generic), Phase 3 (YouTube), Phase 4 (Reddit), Phase 4b (X, Google) | Golden pages per site; nightly canaries |
 | R-22 | Instagram on the web: captions, hashtags, comments and alt text blurred by an adapter that finds posts by structure | The owner, 2026-10-19 | First | Not yet | Phase 4b | Instagram golden pages, recorded logged in; nightly canary |
-| R-23 | Trending without AI: a daily GitHub Action ranks keyless sources by a fixed formula and publishes `trending.json` and packs with a content hash | Architecture 4 | First | Not yet | Phase 6 | Byte-identical output on frozen fixtures |
+| R-23 | Trending without AI: a daily GitHub Action ranks keyless sources by a fixed formula and publishes `trending.json` and packs with a content hash | Architecture 4 | First | Met differently: one signed daily file holds the trending list and the generated packs (DV-02, DV-11) | Phases 6, 7 | TR-01 (byte-identical on frozen sources), PK-02 and TR-05 in `make gate`; live once the owner sets up the signing key and Pages |
 | R-24 | Learning without AI: "not a spoiler" makes a local allow-rule | Architecture 5 | First | Met | Phase 5 | UI-01 in `make gate` |
-| R-25 | Packs hold the top 150–300 entities, built in layers A–E | How packs are built | First (A, B, E), later (C, D) | Not yet | Phase 7 | Pack quality eval |
-| R-26 | Unknown shows: term list hidden by default, first-appearance tags, strict mode, quality badge | How packs are built | First | Not yet | Phase 7 | Hidden-list eval |
+| R-25 | Packs hold the top 150–300 entities, built in layers A–E | How packs are built | First (A, B, E), later (C, D) | Met differently: layers A (Wikidata, TVmaze) and B (Fandom), capped at 300, characters and places only (DV-12); E is the personal terms | Phase 7 | PK-05 in `make gate`: generated Game of Thrones and Breaking Bad packs cover 80% and 100% of their checklists |
+| R-26 | Unknown shows: term list hidden by default, first-appearance tags, strict mode, quality badge | How packs are built | First | Met | Phase 7 | PK-03, PK-08 (hidden list, by first appearance), GP-08 (strict mode, DV-14) and TR-05 (the auto badge) in `make gate`; first appearances come from TVmaze's guest casts (DV-12) |
 | R-27 | Users add a term by selecting text; local edits always win | How packs are built | First | Met differently: the popup's own-terms field, not a text selection (DV-10) | Phase 5 | UI-05 in `make gate` |
 | R-28 | Curators: suggestions, impact counts, credit, trust levels, public packs repository under CC BY-SA | How packs are built | v2 | Not yet | Phase 10 | Planned at that phase |
-| R-29 | Bad faith: common-word, spoiler-phrase and slur linters, blast-radius test, beta channel, signed releases, version pinning | How packs are built | First (linters), v2 (community) | Not yet | Phase 7 | Pack linters against 200 malicious submissions |
+| R-29 | Bad faith: common-word, spoiler-phrase and slur linters, blast-radius test, beta channel, signed releases, version pinning | How packs are built | First (linters), v2 (community) | Met (the first release's part: linters, blast radius, term loss, signed files); the beta channel and version pinning are v2 | Phase 7 | PK-06 and PK-07 in `make gate` |
 | R-30 | North star, Protected Watches per week, and the five supporting metrics with their targets | Metrics | First | Not yet | Gate 4 | `docs/KEY_METRICS.md` and its metrics |
 | R-31 | The eight guardrails with their thresholds, measured on the device, reporting opt-in | Metrics | First | Not yet | Gate 4; Phases 3, 8 | Guardrail evals |
 | R-32 | Privacy: nothing of the page leaves the device; no remote code; telemetry off by default | Product guardrails | First | Not yet | Every phase; Phase 8 | Privacy eval; pack schema check |
 | R-33 | Safety: never delete or rewrite content; never blur inputs; fail open; banking, email compose and editors allow-listed | Product guardrails | First | Not yet | Phase 1 (no removal, no inputs), Phase 8 (allow-list) | Golden-page eval; negative corpus |
 | R-34 | Performance: scan slices under 8 ms; viewport-only past 50,000 text nodes | Product guardrails | First | Not yet | Phase 8 | Performance eval |
-| R-35 | Content: generated packs use structured cast data only; trending shows titles and a neutral genre | Product guardrails | First | Not yet | Phases 6, 7 | Pack linters; trending fixtures |
+| R-35 | Content: generated packs use structured cast data only; trending shows titles and a neutral genre | Product guardrails | First | Met | Phases 6, 7 | TR-03 (four fields per title), the spoiler-phrase linter and the pack schema in `make gate`; generated packs read names only (DV-12) |
 | R-36 | Permissions: `<all_urls>` explained in plain words, with a sites-only mode | Product guardrails | First | Not yet | Phase 8 | The popup's permission screen; listing text |
 | R-37 | Matcher unit tests, 100% | Evals | First | Met | Phases 1–2 | `tests/unit/` in the gate's `ts` group, every case passing |
 | R-38 | Golden corpus, 300 labelled snapshots: recall at least 98%, precision at least 90% | Evals | First | Not yet | Phase 1 (one page), Phases 3–4 (300) | Golden-page eval in `make gate` |
@@ -70,12 +70,12 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-40 | Flash test: 0 flashes on adapter sites | Evals | First | Not yet | Phase 3 | Frame-capture eval |
 | R-41 | Infinite scroll, 500 items, all blurred before the viewport | Evals | First | Met | Phase 4 | PF-02 in `make gate`: 500 posts on a Reddit-shaped feed, no spoiler readable in any frame, no long task over 50 ms; the slice bound by `tests/unit/scheduler.test.ts` |
 | R-42 | Performance on 20 heavy pages with 20 packs: p95 at most 30 ms, at most 30 MB | Evals | First | Not yet | Phase 8 | Performance eval |
-| R-43 | Pack quality: curated at least 95% of a checklist, auto at least 70% | Evals | First | Not yet | Phase 7 | Pack quality eval |
-| R-44 | Trending pipeline on frozen fixtures: byte-identical; at least 5 fresh titles live | Evals | First | Not yet | Phase 6 | TR-01 (byte-identical on frozen 2026-10-19 sources) and TR-03 in `make gate`; at least 5 fresh titles with packs waits for generated packs (Phase 7) |
+| R-43 | Pack quality: curated at least 95% of a checklist, auto at least 70% | Evals | First | Met | Phase 7 | PK-04 and PK-05 in `make gate`, against hand-written checklists for the five curated titles |
+| R-44 | Trending pipeline on frozen fixtures: byte-identical; at least 5 fresh titles live | Evals | First | Not yet | Phases 6, 7 | TR-01 and TR-03 in `make gate`; on the frozen 2026-10-19 sources, 8 titles have a pack (DQ-09), so 5 fresh titles live waits only on the owner's key and Pages |
 | R-45 | Adapter canaries, nightly, alert on any failure | Evals | First | Not yet | Phase 4b | A scheduled workflow over recorded pages, and a live run on the owner's Mac |
 | R-46 | Privacy: no request during the corpus run but the daily pack fetch | Evals | First | Met | Phase 1 (none at all), Phase 6 (the fetch) | PV-01 and PV-02 in `make gate`: none but the one daily GET, with no query and no body |
-| R-47 | Pack linters reject or flag all 200 malicious submissions | Evals | First | Not yet | Phase 7 | Linter eval |
-| R-48 | Hidden list: no term shown without the reveal confirmation | Evals | First | Not yet | Phase 7 | Hidden-list eval |
+| R-47 | Pack linters reject or flag all 200 malicious submissions | Evals | First | Met | Phase 7 | PK-06 in `make gate`: 200 of 200, each caught by the check written for its harm |
+| R-48 | Hidden list: no term shown without the reveal confirmation | Evals | First | Met | Phase 7 | PK-03 in `make gate`, and the popup flow in TR-05 |
 | R-49 | The worked example of *You Can See Everything* behaves as written | Evals | First | Met | Phase 2 | MT-05 (`tests/unit/worked-example.test.ts`) in `make gate` |
 | R-50 | Roadmap step 3: store listing | Roadmap | First | Owner to do | Phase 9 | The published listing |
 | R-51 | Roadmap step 4: expiring blocks, pack sharing, Firefox | Roadmap | v1.1 | Not yet | Phase 10 | Planned at that phase |

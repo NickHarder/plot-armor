@@ -3,8 +3,10 @@
  * payload and its ECDSA P-256 signature. The service worker uses a payload only if the signature
  * verifies with the bundled public key, its sequence is newer than the last good one, and it
  * passes the schema, which allows a title, a genre, a pack and a Wikidata id per suggestion and
- * nothing else (SEC-02, SEC-03). Anything else is refused, and the last good file stays.
+ * nothing else (SEC-02, SEC-03), plus the generated packs of the day, each a valid auto pack
+ * (packs/schema.json). Anything else is refused, and the last good file stays.
  */
+import { validatePack } from "../packs/validate.ts";
 
 /** Where the daily file is published: GitHub Pages of the repository (the owner's choice). */
 export const dailyBundleAddress = "https://nickharder.github.io/shield-guard/daily.json";
@@ -19,10 +21,12 @@ export interface DailySuggestion {
 
 /** The signed payload. */
 export interface DailyPayload {
-  readonly format_version: 1;
+  readonly format_version: 2;
   readonly sequence: number;
   readonly for_date: string;
   readonly trending: readonly DailySuggestion[];
+  /** The day's generated packs, each in the pack schema's shape with the auto badge. */
+  readonly packs: readonly unknown[];
 }
 
 /** The verdict on a downloaded file. */
@@ -32,6 +36,7 @@ export type DailyVerdict =
 
 const signatureAlgorithm = { name: "ECDSA", hash: "SHA-256" } as const;
 const longestTitleLength = 200;
+const mostPacks = 50;
 
 /** Returns whether a value has exactly these keys. */
 function hasExactKeys(value: object, keys: readonly string[]): boolean {
@@ -56,19 +61,31 @@ function isDailySuggestion(value: unknown): value is DailySuggestion {
   );
 }
 
+/** Returns whether a value is a valid generated pack. */
+function isGeneratedPack(value: unknown): boolean {
+  try {
+    return validatePack(value).quality === "auto";
+  } catch {
+    return false;
+  }
+}
+
 /** Returns whether a parsed payload passes the schema. */
 export function isDailyPayload(value: unknown): value is DailyPayload {
   if (typeof value !== "object" || value === null) return false;
   const fields = value as Record<string, unknown>;
   return (
-    hasExactKeys(value, ["format_version", "sequence", "for_date", "trending"]) &&
-    fields.format_version === 1 &&
+    hasExactKeys(value, ["format_version", "sequence", "for_date", "trending", "packs"]) &&
+    fields.format_version === 2 &&
     Number.isSafeInteger(fields.sequence) &&
     typeof fields.for_date === "string" &&
     /^\d{4}-\d{2}-\d{2}$/.test(fields.for_date) &&
     Array.isArray(fields.trending) &&
     fields.trending.length <= 50 &&
-    fields.trending.every(isDailySuggestion)
+    fields.trending.every(isDailySuggestion) &&
+    Array.isArray(fields.packs) &&
+    fields.packs.length <= mostPacks &&
+    fields.packs.every(isGeneratedPack)
   );
 }
 

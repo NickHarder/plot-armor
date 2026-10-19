@@ -3,7 +3,7 @@ category: trending
 type: boundary
 tier: scenario
 difficulty: straightforward
-phase: "7"
+phase: "10"
 runner: tests/unit/trending-pipeline.test.ts
 statement: "Of the titles the pipeline suggests from the frozen fixtures, at least 80% have a pack."
 failure_mode: "Trending suggests titles it cannot protect, so a tap blocks a name and nothing else."
@@ -14,5 +14,6 @@ expect:
   min_suggested_titles_with_pack_share: 0.8
 history:
   - {date: 2026-10-19, reason: "moved to Phase 7: with five curated packs, coverage of real trending titles is meaningless until generated packs exist; Phase 6 offers only titles that have a pack", ref: DQ-05}
+  - {date: 2026-10-19, reason: "moved to Phase 10, the owner to decide: measured on the frozen fixtures, 8 of 20 suggested titles have a pack (40%); 12 new films hold fewer than five character names in any keyless structured source, so the bar waits for a film cast source or the owner's restatement", ref: DQ-09}
 guards: ["UC-02"]
 metrics: ["DR-03"]

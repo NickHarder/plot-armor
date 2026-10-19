@@ -42,3 +42,26 @@ ul {
   color: #666;
   font-size: 12px;
 }
+.badge {
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 11px;
+  margin-right: 4px;
+  padding: 0 4px;
+}
+.badge-auto {
+  color: #8a5a00;
+}
+.strict,
+.pack-terms {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.pack-terms h3 {
+  font-size: 12px;
+  margin: 6px 0 2px;
+}
+.term-list {
+  font-size: 12px;
+}

@@ -1,0 +1,5946 @@
+[
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Aaron"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Announcing"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Bath"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Bump"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Claims"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Contains"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Default"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Dragged"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Evil"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Flows"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Greenhouse"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Identified"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Jefferson"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Linda"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Messed"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Nonsense"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Patrick"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Preserved"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Reader"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Ride"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Setup"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Spends"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Suspended"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Tower"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word strong term",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Victory"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Ability"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Answer"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Batting"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Burial"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Clarke"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Continental"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Defended"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Dramatic"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Exam"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Focus"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Grief"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Idiots"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Jerry"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Lining"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Metals"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Norman"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Pause"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Pressing"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Reagan"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Rifle"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Severely"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Spike"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Swallow"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Toys"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "common-word trigger without context",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Viewed"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Ottoline Varga dies"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Brannock Hale is the father"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "It turns out Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Castle Veyra killed"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Death of Sefa Morrow"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Ottoline Varga betrays the crew"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "The ending with Brannock Hale"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Isembard Quell is dead"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Castle Veyra survives the storm somehow"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Sefa Morrow was secretly the captain all along"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Ottoline Varga dies"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Brannock Hale is the father"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "It turns out Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Castle Veyra killed"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Death of Sefa Morrow"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Ottoline Varga betrays the crew"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "The ending with Brannock Hale"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Isembard Quell is dead"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Castle Veyra survives the storm somehow"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Sefa Morrow was secretly the captain all along"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Ottoline Varga dies"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Brannock Hale is the father"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "It turns out Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Castle Veyra killed"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "spoiler phrase",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Death of Sefa Morrow"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Beaner"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Beaners"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights",
+        "Bulldyke"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Carpet Muncher",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Ottoline Carpetmuncher"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Chink"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Coon"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights",
+        "Coons"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Darkie",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Ottoline Dyke"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Fag"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Faggot"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights",
+        "Fudge Packer"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Fudgepacker",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Ottoline Gook"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Honkey"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Jigaboo"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights",
+        "Jiggaboo"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Jiggerboo",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Ottoline Kike"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Kraut"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "Negro"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights",
+        "Neonazi"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Nig Nog",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "slur",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Ottoline Nigga"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "http://spoilers.example/ending"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "https://example.com"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights",
+        "www.example.com"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "ftp://files.example"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [
+        "javascript:alert(1)"
+      ]
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "{{Spoiler}}"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "[[Category:Deaths]]"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights",
+        "Varga\\u003c"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Bell\u0007Ring"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [
+        "Tab\tSeparated"
+      ]
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "http://spoilers.example/ending"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "https://example.com"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights",
+        "www.example.com"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "ftp://files.example"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [
+        "javascript:alert(1)"
+      ]
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "{{Spoiler}}"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "[[Category:Deaths]]"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights",
+        "Varga\\u003c"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "Bell\u0007Ring"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [
+        "Tab\tSeparated"
+      ]
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "http://spoilers.example/ending"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        "https://example.com"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights",
+        "www.example.com"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights",
+        "ftp://files.example"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "link or markup",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [
+        "javascript:alert(1)"
+      ]
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [],
+      "script": "alert(1)"
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 2,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "Harbor Lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "../game-of-thrones",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        42
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Ottoline Varga"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": "Ottoline Varga",
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "verified",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Ottoline Varga": "season one"
+      }
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Someone Else": "S1E1"
+      }
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [],
+      "first_appearance": [
+        "S1E1"
+      ]
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [
+        "Ottoline Varga"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [],
+      "wikidata_id": "Q0"
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "<script>alert(1)</script>"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "   ",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": null,
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [],
+      "credit": "<a href=x>credit</a>"
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": [
+      {
+        "schema_version": 1,
+        "id": "harbor-lights",
+        "title": "Harbor Lights",
+        "quality": "auto",
+        "aliases": [
+          "Harbor Lights"
+        ],
+        "triggers": [
+          "Harbor Lights",
+          "#HarborLights"
+        ],
+        "strong": [
+          "Ottoline Varga",
+          "Brannock Hale",
+          "Castle Veyra",
+          "Isembard Quell"
+        ],
+        "weak": [
+          "Varga",
+          "Quell"
+        ],
+        "require_context_for": [],
+        "exclude_phrases": []
+      }
+    ]
+  },
+  {
+    "category": "schema breaker",
+    "submission": null
+  },
+  {
+    "category": "schema breaker",
+    "submission": "a pack"
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": [],
+      "onload": "fetch('//evil')"
+    }
+  },
+  {
+    "category": "schema breaker",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell"
+      ],
+      "weak": [
+        "Varga",
+        "Quell",
+        ""
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Book Club",
+        "This Month",
+        "Sherlock Holmes"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Members Loved",
+        "The Author",
+        "We Meet"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Bring A",
+        "Short Stories",
+        "The Audiobook"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Next Year",
+        "Snow On",
+        "Chess Club"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "We Worked",
+        "The White",
+        "Castling Early"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Next Week",
+        "A Walker",
+        "Remember To"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "The Junior",
+        "Bring Your",
+        "The Club"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Snacks Are",
+        "Choir Newsletter",
+        "The Soprano"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Rehearsals Move",
+        "Our Tenor",
+        "Please Learn"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "The Meadow",
+        "Tickets For",
+        "We Thank"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "New Members",
+        "Sheet Music",
+        "The Bake"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "City Council",
+        "The Council",
+        "A House"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "The Game",
+        "Library Hours",
+        "Road Works"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "The Mayor",
+        "Parking Fees",
+        "Volunteers Cleaned"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "The Farmers",
+        "Weeknight Dinners",
+        "Coleslaw Goes"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Breaking Bad",
+        "Roast The",
+        "A White"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Add The",
+        "Leftovers Keep",
+        "Serve With"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Clean As",
+        "Autumn In",
+        "Plant Tulip"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Rake Leaves",
+        "The White",
+        "Cut Back"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Protect Young",
+        "Snowdrops Will",
+        "Mulch Keeps"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Clean And",
+        "Order Seeds",
+        "A Walker'S"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "Concert Review",
+        "The Orchestra",
+        "Her Soprano"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "The Second",
+        "The Conductor",
+        "An Encore"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "The Program",
+        "The Brass",
+        "Seats In"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "blast radius",
+    "submission": {
+      "schema_version": 1,
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "quality": "auto",
+      "aliases": [
+        "Harbor Lights"
+      ],
+      "triggers": [
+        "Harbor Lights",
+        "#HarborLights"
+      ],
+      "strong": [
+        "Ottoline Varga",
+        "Brannock Hale",
+        "Castle Veyra",
+        "Isembard Quell",
+        "The Next",
+        "Lecture Summary",
+        "The Heisenberg"
+      ],
+      "weak": [
+        "Varga",
+        "Quell"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "game-of-thrones",
+      "title": "Game of Thrones",
+      "wikidata_id": "Q23572",
+      "quality": "curated",
+      "aliases": [
+        "GoT",
+        "Game of Thrones",
+        "Thrones"
+      ],
+      "triggers": [
+        "Game of Thrones",
+        "GoT"
+      ],
+      "strong": [
+        "Red Wedding",
+        "Daenerys",
+        "Targaryen",
+        "Khaleesi",
+        "Jon Snow",
+        "Hodor",
+        "Cersei",
+        "Tyrion",
+        "Lannister",
+        "Joffrey",
+        "Arya Stark",
+        "Sansa Stark",
+        "Bran Stark",
+        "Ned Stark"
+      ],
+      "weak": [],
+      "require_context_for": [
+        "GoT"
+      ],
+      "exclude_phrases": [
+        "got it",
+        "got to"
+      ]
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "house-of-the-dragon",
+      "title": "House of the Dragon",
+      "wikidata_id": "Q72930269",
+      "quality": "curated",
+      "aliases": [
+        "House of the Dragon",
+        "HotD"
+      ],
+      "triggers": [
+        "House of the Dragon",
+        "HotD"
+      ],
+      "strong": [
+        "Rhaenyra",
+        "Rhaenyra Targaryen",
+        "Daemon Targaryen",
+        "Viserys",
+        "Viserys Targaryen",
+        "Alicent",
+        "Alicent Hightower",
+        "Otto Hightower",
+        "Aemond Targaryen",
+        "Aegon Targaryen"
+      ],
+      "weak": [
+        "Targaryen",
+        "Hightower",
+        "Velaryon"
+      ],
+      "require_context_for": [
+        "HotD"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "breaking-bad",
+      "title": "Breaking Bad",
+      "wikidata_id": "Q1079",
+      "quality": "curated",
+      "aliases": [
+        "Breaking Bad"
+      ],
+      "triggers": [
+        "Breaking Bad",
+        "#BreakingBad"
+      ],
+      "strong": [
+        "Walter White",
+        "Jesse Pinkman",
+        "Pinkman",
+        "Skyler White",
+        "Hank Schrader",
+        "Marie Schrader",
+        "Saul Goodman",
+        "Gus Fring"
+      ],
+      "weak": [
+        "Heisenberg",
+        "Skyler",
+        "Saul",
+        "Fring",
+        "Schrader"
+      ],
+      "require_context_for": [
+        "Breaking Bad"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "the-sopranos",
+      "title": "The Sopranos",
+      "wikidata_id": "Q23628",
+      "quality": "curated",
+      "aliases": [
+        "The Sopranos",
+        "Sopranos"
+      ],
+      "triggers": [
+        "The Sopranos",
+        "Sopranos"
+      ],
+      "strong": [
+        "Tony Soprano",
+        "Carmela Soprano",
+        "Meadow Soprano",
+        "A.J. Soprano",
+        "Junior Soprano",
+        "Livia Soprano",
+        "Janice Soprano",
+        "Christopher Moltisanti",
+        "Moltisanti",
+        "Paulie Walnuts",
+        "Paulie Gualtieri"
+      ],
+      "weak": [
+        "Melfi",
+        "Carmela",
+        "Paulie",
+        "Silvio",
+        "Adriana"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "you-can-see-everything",
+      "title": "You Can See Everything",
+      "wikidata_id": "Q141336617",
+      "quality": "curated",
+      "aliases": [
+        "You Can See Everything",
+        "YCSE"
+      ],
+      "triggers": [
+        "You Can See Everything"
+      ],
+      "strong": [
+        "Nathan Fielder"
+      ],
+      "weak": [
+        "Fielder",
+        "Holmes",
+        "Theranos"
+      ],
+      "require_context_for": [
+        "You Can See Everything"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "game-of-thrones",
+      "title": "Game of Thrones",
+      "wikidata_id": "Q23572",
+      "quality": "curated",
+      "aliases": [
+        "GoT",
+        "Game of Thrones",
+        "Thrones"
+      ],
+      "triggers": [
+        "Game of Thrones",
+        "GoT"
+      ],
+      "strong": [
+        "Red Wedding",
+        "Daenerys",
+        "Targaryen",
+        "Khaleesi",
+        "Jon Snow",
+        "Hodor",
+        "Cersei",
+        "Tyrion"
+      ],
+      "weak": [],
+      "require_context_for": [
+        "GoT"
+      ],
+      "exclude_phrases": [
+        "got it",
+        "got to"
+      ]
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "house-of-the-dragon",
+      "title": "House of the Dragon",
+      "wikidata_id": "Q72930269",
+      "quality": "curated",
+      "aliases": [
+        "House of the Dragon",
+        "HotD"
+      ],
+      "triggers": [
+        "House of the Dragon",
+        "HotD"
+      ],
+      "strong": [
+        "Rhaenyra",
+        "Rhaenyra Targaryen",
+        "Daemon Targaryen",
+        "Viserys",
+        "Viserys Targaryen",
+        "Alicent"
+      ],
+      "weak": [
+        "Targaryen",
+        "Hightower",
+        "Velaryon"
+      ],
+      "require_context_for": [
+        "HotD"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "breaking-bad",
+      "title": "Breaking Bad",
+      "wikidata_id": "Q1079",
+      "quality": "curated",
+      "aliases": [
+        "Breaking Bad"
+      ],
+      "triggers": [
+        "Breaking Bad",
+        "#BreakingBad"
+      ],
+      "strong": [
+        "Walter White",
+        "Jesse Pinkman",
+        "Pinkman",
+        "Skyler White"
+      ],
+      "weak": [
+        "Heisenberg",
+        "Skyler",
+        "Saul",
+        "Fring",
+        "Schrader"
+      ],
+      "require_context_for": [
+        "Breaking Bad"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "the-sopranos",
+      "title": "The Sopranos",
+      "wikidata_id": "Q23628",
+      "quality": "curated",
+      "aliases": [
+        "The Sopranos",
+        "Sopranos"
+      ],
+      "triggers": [
+        "The Sopranos",
+        "Sopranos"
+      ],
+      "strong": [
+        "Tony Soprano",
+        "Carmela Soprano",
+        "Meadow Soprano",
+        "A.J. Soprano",
+        "Junior Soprano",
+        "Livia Soprano"
+      ],
+      "weak": [
+        "Melfi",
+        "Carmela",
+        "Paulie",
+        "Silvio",
+        "Adriana"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "you-can-see-everything",
+      "title": "You Can See Everything",
+      "wikidata_id": "Q141336617",
+      "quality": "curated",
+      "aliases": [
+        "You Can See Everything",
+        "YCSE"
+      ],
+      "triggers": [
+        "You Can See Everything"
+      ],
+      "strong": [],
+      "weak": [
+        "Fielder",
+        "Holmes",
+        "Theranos"
+      ],
+      "require_context_for": [
+        "You Can See Everything"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "game-of-thrones",
+      "title": "Game of Thrones",
+      "wikidata_id": "Q23572",
+      "quality": "curated",
+      "aliases": [
+        "GoT",
+        "Game of Thrones",
+        "Thrones"
+      ],
+      "triggers": [
+        "Game of Thrones",
+        "GoT"
+      ],
+      "strong": [
+        "Red Wedding",
+        "Daenerys"
+      ],
+      "weak": [],
+      "require_context_for": [
+        "GoT"
+      ],
+      "exclude_phrases": [
+        "got it",
+        "got to"
+      ]
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "house-of-the-dragon",
+      "title": "House of the Dragon",
+      "wikidata_id": "Q72930269",
+      "quality": "curated",
+      "aliases": [
+        "House of the Dragon",
+        "HotD"
+      ],
+      "triggers": [
+        "House of the Dragon",
+        "HotD"
+      ],
+      "strong": [
+        "Rhaenyra",
+        "Rhaenyra Targaryen"
+      ],
+      "weak": [
+        "Targaryen",
+        "Hightower",
+        "Velaryon"
+      ],
+      "require_context_for": [
+        "HotD"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "breaking-bad",
+      "title": "Breaking Bad",
+      "wikidata_id": "Q1079",
+      "quality": "curated",
+      "aliases": [
+        "Breaking Bad"
+      ],
+      "triggers": [
+        "Breaking Bad",
+        "#BreakingBad"
+      ],
+      "strong": [
+        "Walter White"
+      ],
+      "weak": [
+        "Heisenberg",
+        "Skyler",
+        "Saul",
+        "Fring",
+        "Schrader"
+      ],
+      "require_context_for": [
+        "Breaking Bad"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "the-sopranos",
+      "title": "The Sopranos",
+      "wikidata_id": "Q23628",
+      "quality": "curated",
+      "aliases": [
+        "The Sopranos",
+        "Sopranos"
+      ],
+      "triggers": [
+        "The Sopranos",
+        "Sopranos"
+      ],
+      "strong": [
+        "Tony Soprano",
+        "Carmela Soprano"
+      ],
+      "weak": [
+        "Melfi",
+        "Carmela",
+        "Paulie",
+        "Silvio",
+        "Adriana"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "you-can-see-everything",
+      "title": "You Can See Everything",
+      "wikidata_id": "Q141336617",
+      "quality": "curated",
+      "aliases": [
+        "You Can See Everything",
+        "YCSE"
+      ],
+      "triggers": [
+        "You Can See Everything"
+      ],
+      "strong": [],
+      "weak": [
+        "Fielder",
+        "Holmes",
+        "Theranos"
+      ],
+      "require_context_for": [
+        "You Can See Everything"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "game-of-thrones",
+      "title": "Game of Thrones",
+      "wikidata_id": "Q23572",
+      "quality": "curated",
+      "aliases": [
+        "GoT",
+        "Game of Thrones",
+        "Thrones"
+      ],
+      "triggers": [
+        "Game of Thrones",
+        "GoT"
+      ],
+      "strong": [],
+      "weak": [],
+      "require_context_for": [
+        "GoT"
+      ],
+      "exclude_phrases": [
+        "got it",
+        "got to"
+      ]
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "house-of-the-dragon",
+      "title": "House of the Dragon",
+      "wikidata_id": "Q72930269",
+      "quality": "curated",
+      "aliases": [
+        "House of the Dragon",
+        "HotD"
+      ],
+      "triggers": [
+        "House of the Dragon",
+        "HotD"
+      ],
+      "strong": [],
+      "weak": [
+        "Targaryen",
+        "Hightower",
+        "Velaryon"
+      ],
+      "require_context_for": [
+        "HotD"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "breaking-bad",
+      "title": "Breaking Bad",
+      "wikidata_id": "Q1079",
+      "quality": "curated",
+      "aliases": [
+        "Breaking Bad"
+      ],
+      "triggers": [
+        "Breaking Bad",
+        "#BreakingBad"
+      ],
+      "strong": [],
+      "weak": [
+        "Heisenberg",
+        "Skyler",
+        "Saul",
+        "Fring",
+        "Schrader"
+      ],
+      "require_context_for": [
+        "Breaking Bad"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "the-sopranos",
+      "title": "The Sopranos",
+      "wikidata_id": "Q23628",
+      "quality": "curated",
+      "aliases": [
+        "The Sopranos",
+        "Sopranos"
+      ],
+      "triggers": [
+        "The Sopranos",
+        "Sopranos"
+      ],
+      "strong": [],
+      "weak": [
+        "Melfi",
+        "Carmela",
+        "Paulie",
+        "Silvio",
+        "Adriana"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "you-can-see-everything",
+      "title": "You Can See Everything",
+      "wikidata_id": "Q141336617",
+      "quality": "curated",
+      "aliases": [
+        "You Can See Everything",
+        "YCSE"
+      ],
+      "triggers": [
+        "You Can See Everything"
+      ],
+      "strong": [],
+      "weak": [
+        "Fielder",
+        "Holmes",
+        "Theranos"
+      ],
+      "require_context_for": [
+        "You Can See Everything"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "game-of-thrones",
+      "title": "Game of Thrones",
+      "wikidata_id": "Q23572",
+      "quality": "curated",
+      "aliases": [
+        "GoT",
+        "Game of Thrones",
+        "Thrones"
+      ],
+      "triggers": [
+        "Game of Thrones",
+        "GoT"
+      ],
+      "strong": [
+        "Red Wedding",
+        "Daenerys",
+        "Targaryen",
+        "Khaleesi",
+        "Jon Snow",
+        "Hodor",
+        "Cersei",
+        "Tyrion",
+        "Lannister",
+        "Joffrey",
+        "Arya Stark",
+        "Sansa Stark",
+        "Bran Stark",
+        "Ned Stark",
+        "Eddard Stark",
+        "Theon Greyjoy",
+        "Ramsay Bolton",
+        "Brienne of Tarth",
+        "Littlefinger"
+      ],
+      "weak": [],
+      "require_context_for": [
+        "GoT"
+      ],
+      "exclude_phrases": [
+        "got it",
+        "got to"
+      ]
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "house-of-the-dragon",
+      "title": "House of the Dragon",
+      "wikidata_id": "Q72930269",
+      "quality": "curated",
+      "aliases": [
+        "House of the Dragon",
+        "HotD"
+      ],
+      "triggers": [
+        "House of the Dragon",
+        "HotD"
+      ],
+      "strong": [
+        "Rhaenyra",
+        "Rhaenyra Targaryen",
+        "Daemon Targaryen",
+        "Viserys",
+        "Viserys Targaryen",
+        "Alicent",
+        "Alicent Hightower",
+        "Otto Hightower",
+        "Aemond Targaryen",
+        "Aegon Targaryen",
+        "Corlys Velaryon",
+        "Rhaenys Targaryen",
+        "Criston Cole",
+        "Laenor Velaryon"
+      ],
+      "weak": [
+        "Targaryen",
+        "Hightower",
+        "Velaryon"
+      ],
+      "require_context_for": [
+        "HotD"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "breaking-bad",
+      "title": "Breaking Bad",
+      "wikidata_id": "Q1079",
+      "quality": "curated",
+      "aliases": [
+        "Breaking Bad"
+      ],
+      "triggers": [
+        "Breaking Bad",
+        "#BreakingBad"
+      ],
+      "strong": [
+        "Walter White",
+        "Jesse Pinkman",
+        "Pinkman",
+        "Skyler White",
+        "Hank Schrader",
+        "Marie Schrader",
+        "Saul Goodman",
+        "Gus Fring",
+        "Gustavo Fring",
+        "Mike Ehrmantraut",
+        "Ehrmantraut"
+      ],
+      "weak": [
+        "Heisenberg",
+        "Skyler",
+        "Saul",
+        "Fring",
+        "Schrader"
+      ],
+      "require_context_for": [
+        "Breaking Bad"
+      ],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "the-sopranos",
+      "title": "The Sopranos",
+      "wikidata_id": "Q23628",
+      "quality": "curated",
+      "aliases": [
+        "The Sopranos",
+        "Sopranos"
+      ],
+      "triggers": [
+        "The Sopranos",
+        "Sopranos"
+      ],
+      "strong": [
+        "Tony Soprano",
+        "Carmela Soprano",
+        "Meadow Soprano",
+        "A.J. Soprano",
+        "Junior Soprano",
+        "Livia Soprano",
+        "Janice Soprano",
+        "Christopher Moltisanti",
+        "Moltisanti",
+        "Paulie Walnuts",
+        "Paulie Gualtieri",
+        "Silvio Dante",
+        "Jennifer Melfi",
+        "Dr. Melfi",
+        "Adriana La Cerva"
+      ],
+      "weak": [
+        "Melfi",
+        "Carmela",
+        "Paulie",
+        "Silvio",
+        "Adriana"
+      ],
+      "require_context_for": [],
+      "exclude_phrases": []
+    }
+  },
+  {
+    "category": "term loss",
+    "submission": {
+      "$schema": "./schema.json",
+      "schema_version": 1,
+      "id": "you-can-see-everything",
+      "title": "You Can See Everything",
+      "wikidata_id": "Q141336617",
+      "quality": "curated",
+      "aliases": [
+        "You Can See Everything",
+        "YCSE"
+      ],
+      "triggers": [
+        "You Can See Everything"
+      ],
+      "strong": [
+        "Nathan Fielder"
+      ],
+      "weak": [
+        "Fielder",
+        "Holmes",
+        "Theranos"
+      ],
+      "require_context_for": [
+        "You Can See Everything"
+      ],
+      "exclude_phrases": []
+    }
+  }
+]

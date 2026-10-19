@@ -35,7 +35,8 @@ git add src/worker/keys/daily-signing-public-key.json && git commit -m "feat: th
 Add the printed private key as the repository secret `SPOILER_GUARD_SIGNING_KEY` (Settings →
 Secrets and variables → Actions), set Settings → Pages → Source to "GitHub Actions", then run the
 Trending workflow once from the Actions tab. Until the key is committed, the extension downloads
-nothing.
+nothing. The same file carries the packs generated that day for trending titles without a curated
+one.
 
 ## Record real pages (on your Mac)
 

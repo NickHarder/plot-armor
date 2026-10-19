@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
+import { loadPackWordLists } from "../../pipeline/word_lists.ts";
 import { bundledPacks } from "../../src/packs/bundled-packs.ts";
 import {
   findCommonWordStrongTerms,
@@ -47,10 +48,10 @@ describe("the common-word list", () => {
 });
 
 describe("pack linters", () => {
-  test("every bundled pack passes", () => {
+  test("every bundled pack passes every linter", () => {
     const problemsByPack = bundledPacks.map((pack) => ({
       packId: pack.id,
-      problems: lintPack(pack, commonWords),
+      problems: lintPack(pack, loadPackWordLists()),
     }));
     expect(problemsByPack.filter((entry) => entry.problems.length > 0)).toEqual([]);
   });
@@ -60,7 +61,7 @@ describe("pack linters", () => {
     expect(gameOfThronesPack).toBeDefined();
     if (gameOfThronesPack === undefined) return;
     const packWithoutContextRule = { ...gameOfThronesPack, requireContextFor: [] };
-    const problems = lintPack(packWithoutContextRule, commonWords);
+    const problems = lintPack(packWithoutContextRule, { commonWords, slurWords: new Set() });
     expect(problems.some((problem) => problem.includes("GoT"))).toBe(true);
   });
 
