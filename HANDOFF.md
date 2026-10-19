@@ -13,12 +13,13 @@ pull request #11 (PF-01's p95 from 186 to 105 ms; the bar stays at 30 ms and is 
 the owner's recordings). Phase 10's second slice, faster trending, is pull request #12:
 the run follows the pageviews' publication, and the week's widely covered film releases take up
 to five places (TR-06). Phase 10's third slice, expiring blocks, is pull request #13 (UI-07, UI-08). The fourth,
-packs shared as files, is pull request #14 (PK-09, PK-10). **The slur list shipping only as
+packs shared as files, is pull request #14 (PK-09, PK-10). The slur list shipping only as
 hashes, at the owner's request, is pull request #15 (RL-04). Firefox, the fifth slice, is pull request
 #16 (RL-05, RL-06); roadmap step 4 is done in code. Episode-aware scoping, the sixth slice, is
 pull request #18 (GP-11, PK-11). First appearances for the four curated TV packs are pull request
-#19 (PK-12). **Hidden scores, the seventh slice, is merged with this change** (GP-12, MT-06: a
-team's results blur until "I watched the game"). Phase 9
+#19 (PK-12), and hidden scores, the seventh slice, pull request #20 (GP-12, MT-06). **The daily
+run placing generated TV packs' terms by Fandom's first-seen episode is merged with this change**
+(PK-13). Phase 9
 brought the release check, a reproducible package, the Release
 workflow, the listing draft, placeholder icons and store images. Phase 8 brought the privacy page, sites-only mode, the allow-list, and
 the performance eval, whose bar (PF-01) measured p95 186 ms against 30 ms and waits for the owner
@@ -34,7 +35,7 @@ drafts. Phase 10 follows, planned as each slice starts.
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint, ts (Biome, `tsc`, 126 Vitest tests), golden (31 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
+| Gate | Green: lint, ts (Biome, `tsc`, 128 Vitest tests), golden (31 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
 | Gate ladder | Gates 0–5 approved; Phases 1–8 and Phase 4b's tools built; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
 | Product code | The tracer bullet: `src/` (matcher, packs, storage, worker, popup, content script), `packs/game-of-thrones.json`, `manifest.json` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
