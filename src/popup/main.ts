@@ -235,14 +235,23 @@ function watchedThroughFrom(storedItems: Record<string, unknown>): WatchedThroug
   return isWatchedThroughMap(storedWatched) ? storedWatched : {};
 }
 
-/** Sets or clears (undefined) the last episode of a title the person has watched. */
-async function setWatchedThrough(packId: string, episode: string | undefined): Promise<void> {
-  const storedItems = await chrome.storage.local.get(watchedThroughStorageKey);
-  const { [packId]: _replacedEpisode, ...otherWatched } = watchedThroughFrom(storedItems);
-  await chrome.storage.local.set({
-    [watchedThroughStorageKey]:
-      episode === undefined ? otherWatched : { ...otherWatched, [packId]: episode },
+let pendingWatchedWrite: Promise<void> = Promise.resolve(); // the tail of the episode writes
+
+/**
+ * Sets or clears (undefined) the last episode of a title the person has watched. Each write reads
+ * the map and writes it back, so writes run one after another: two changes in quick succession
+ * would otherwise both read the old map, and the slower would undo the faster.
+ */
+function setWatchedThrough(packId: string, episode: string | undefined): Promise<void> {
+  pendingWatchedWrite = pendingWatchedWrite.then(async () => {
+    const storedItems = await chrome.storage.local.get(watchedThroughStorageKey);
+    const { [packId]: _replacedEpisode, ...otherWatched } = watchedThroughFrom(storedItems);
+    await chrome.storage.local.set({
+      [watchedThroughStorageKey]:
+        episode === undefined ? otherWatched : { ...otherWatched, [packId]: episode },
+    });
   });
+  return pendingWatchedWrite;
 }
 
 /** Returns a number input for a season or an episode, counted from 1. */
@@ -277,10 +286,13 @@ function watchedThroughBlock(pack: Pack, watchedEpisode: string | undefined): HT
     "Episode watched up to",
     watchedPosition?.episode,
   );
-  /** Stores both numbers as one episode once both are set, and clears it when either is empty. */
+  /**
+   * Stores both numbers as one episode once both are set, and clears it once both are empty; one
+   * box filled while the other is still empty (the person is typing) changes nothing.
+   */
   const storeWatchedThrough = (): void => {
     const position = parseEpisode(`S${seasonInput.value}E${episodeInput.value}`);
-    if (seasonInput.value === "" || episodeInput.value === "") {
+    if (seasonInput.value === "" && episodeInput.value === "") {
       void setWatchedThrough(pack.id, undefined);
     } else if (position !== undefined) {
       void setWatchedThrough(pack.id, episodeText(position));
@@ -566,8 +578,15 @@ function showTrending(storedTrending: unknown): void {
   trendingAsOfOutput.textContent = `Trending as of ${storedTrending.for_date}.`;
 }
 
-/** Shows everything the popup reads from storage. */
+let latestRenderNumber = 0; // counts renders, so only the newest read is drawn
+
+/**
+ * Shows everything the popup reads from storage. Several changes can land at once and their reads
+ * finish in any order, so a read that a newer one has overtaken draws nothing.
+ */
 async function showStoredState(): Promise<void> {
+  latestRenderNumber += 1;
+  const renderNumber = latestRenderNumber;
   const storedItems = await chrome.storage.local.get([
     blockListStorageKey,
     personalTermsStorageKey,
@@ -583,6 +602,7 @@ async function showStoredState(): Promise<void> {
     watchedThroughStorageKey,
     scoreTeamsStorageKey,
   ]);
+  if (renderNumber !== latestRenderNumber) return;
   sitesOnlyCheckbox.checked = storedItems[sitesOnlyStorageKey] === true;
   availablePacks = availablePacksFrom(
     storedItems[trendingStorageKey],

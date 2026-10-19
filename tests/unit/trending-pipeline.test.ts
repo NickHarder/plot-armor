@@ -7,16 +7,22 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { attachGeneratedPacks, loadPackSourcesDirectory } from "../../pipeline/build_pack.ts";
+import {
+  attachGeneratedPacks,
+  generatePack,
+  loadPackSourcesDirectory,
+  type RawPackSources,
+} from "../../pipeline/build_pack.ts";
 import {
   buildTrending,
   type RawTrendingSources,
   serializeTrending,
 } from "../../pipeline/build_trending.ts";
+import { fandomFirstSeenTermsOf } from "../../pipeline/first_appearances.ts";
 import { loadNegativeCorpusBlocks } from "../../pipeline/negative_corpus.ts";
 import { loadPackWordLists } from "../../pipeline/word_lists.ts";
 import { bundledPacks } from "../../src/packs/bundled-packs.ts";
-import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
+import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const byteIdenticalCase = loadEvalCase("TR-01");
@@ -264,5 +270,51 @@ describe(`${releasesCase.id}: ${releasesCase.statement}`, () => {
       (suggestion) => suggestion.title,
     );
     expect(titles.slice(0, 15)).toEqual(withoutReleases.slice(0, 15));
+  });
+});
+
+const firstSeenCase = loadEvalCase("PK-13");
+
+describe(`${firstSeenCase.id}: ${firstSeenCase.statement}`, () => {
+  const frozenSources = JSON.parse(
+    readFileSync(join(repositoryRoot, stringField(firstSeenCase.input, "pack_sources")), "utf8"),
+  ) as RawPackSources;
+  const generationContext = {
+    wordLists: loadPackWordLists(),
+    corpusBlocks: loadNegativeCorpusBlocks(join(repositoryRoot, "evals/pages/negative")),
+    takenPackIds: [],
+    previousPacks: [],
+  };
+
+  test("Fandom's first-seen episode places a term, the later of it and the guest credit winning", () => {
+    const result = generatePack(
+      {
+        ...frozenSources,
+        fandom_first_titles: firstSeenCase.input.fandom_first_titles as Record<
+          string,
+          string | null
+        >,
+      },
+      generationContext,
+    );
+    const firstAppearance = ("pack" in result ? result.pack.first_appearance : undefined) ?? {};
+    for (const [term, episode] of Object.entries(
+      firstSeenCase.expect.first_appearance as Record<string, string>,
+    )) {
+      expect(firstAppearance[term], term).toBe(episode);
+    }
+    for (const term of stringListField(firstSeenCase.expect, "unplaced")) {
+      expect(firstAppearance[term], term).toBeUndefined();
+    }
+  });
+
+  test("the pipeline asks Fandom about at most 30 strong terms of a TV pack, and none of a film's", () => {
+    const generated = generatePack(frozenSources, generationContext);
+    const pack = "pack" in generated ? generated.pack : undefined;
+    if (pack === undefined) throw new Error("no pack from the frozen sources");
+    expect(fandomFirstSeenTermsOf(pack, frozenSources)).toHaveLength(
+      numberField(firstSeenCase.expect, "largest_fandom_request"),
+    );
+    expect(fandomFirstSeenTermsOf(pack, { ...frozenSources, tvmaze: null })).toEqual([]);
   });
 });

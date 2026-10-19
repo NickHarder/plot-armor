@@ -1,0 +1,18 @@
+id: PK-13
+category: packs
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/unit/trending-pipeline.test.ts
+statement: "A generated TV pack places a term by the later of its first TVmaze guest credit and the episode its Fandom article names as first seen, so a main character no guest list holds is placed, and the pipeline asks Fandom for at most 30 strong terms of a pack."
+failure_mode: "Episode scoping does nothing for a trending show's main characters, or the daily run spends its time limit asking Fandom about every term."
+input:
+  pack_sources: "evals/fixtures/packs/Q23572.json"
+  fandom_first_titles: {"Daenerys Targaryen": "Winter Is Coming", "Brienne of Tarth": "Garden of Bones", "Jon Snow": null}
+expect:
+  first_appearance: {"Daenerys Targaryen": "S1E1", "Brienne of Tarth": "S2E4"}
+  unplaced: ["Jon Snow"]
+  largest_fandom_request: 30
+guards: ["UC-01", "P-04"]
+metrics: ["NS-01", "DR-03"]

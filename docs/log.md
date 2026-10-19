@@ -5,6 +5,10 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: the daily run places generated TV packs' terms by Fandom's first-seen episode too
+  (PK-13): a second pass asks each pack's wiki about up to 30 strong terms, the answers are frozen
+  with the sources (`fandom_first_titles`), and the later of the guest credit and Fandom's episode
+  wins. Before, only TVmaze's guest credits placed terms, which never hold the main characters.
 * **Creation**: Phase 10's seventh slice, hidden scores (UC10, R-16). A team typed under "Hide
   scores" (`sg.scoreTeams`) becomes a pack whose team matches only in a text that holds a score or
   a result word (`src/matcher/scores.ts`), until "I watched the game" (GP-12, MT-06). It needs no

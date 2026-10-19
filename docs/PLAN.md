@@ -362,6 +362,11 @@ stay unplaced and blurred.
 
 The owner approved the draft and it merged (#19).
 
+**First seen, in the daily run:** after a first build, the pipeline asks each generated TV pack's
+Fandom wiki for the first-seen episode of up to 30 of its strong terms, freezes the answers with
+the pack's sources, and builds again, so a trending show's main characters are placed as well as
+its guests, the later of the two sources winning (PK-13).
+
 **Hidden scores, the seventh slice (UC10, R-16):** the person types a team under "Hide scores";
 a block naming it beside a score (two numbers of up to three digits joined by a hyphen or dash)
 or a result word blurs, while times, dates, rankings and the team's news stay readable, until "I
