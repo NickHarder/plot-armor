@@ -25,7 +25,9 @@ const packFiles = readdirSync(communityDirectory)
   .map((fileName) => ({
     fileName,
     text: readFileSync(join(communityDirectory, fileName), "utf8"),
-  }));
+  }))
+  // A file that is not JSON at all; kept inline, since the repository's formatter reads every .json.
+  .concat([{ fileName: "not-json.json", text: "{ this is not json" }]);
 const checkContext = {
   wordLists: loadPackWordLists(),
   corpusBlocks: loadNegativeCorpusBlocks(join(repositoryRoot, "evals/pages/negative")),
