@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Private timeline of Alice Example</title>
+    <style>.feed { color: red; }</style>
+    <script>window.privateToken = "secret-token-123";</script>
+  </head>
+  <body>
+    <!-- A fixture for the page reducer (tests/golden/reduce-page.spec.ts): every private string
+         here must be gone after reduction, and the structure must stay. Invented names only. -->
+    <main class="feed" role="main">
+      <article data-testid="tweet" aria-label="Post by Alice Example">
+        <a href="https://x.com/alice_example/status/1234567890" data-testid="User-Name">@alice_example</a>
+        <div data-testid="tweetText" lang="en">Alice Example went to the lake with Bob Sample today.</div>
+        <img src="https://pbs.example.com/media/alice-private.jpg" alt="Alice and Bob at the lake" width="200" height="100">
+      </article>
+      <shreddit-post post-title="Bob Sample asks about his neighbour" author="bob_sample" slot="post">
+        <div slot="text-body"><p>Bob Sample lives at 12 Example Road.</p></div>
+      </shreddit-post>
+    </main>
+  </body>
+</html>
