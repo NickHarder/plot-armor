@@ -1,0 +1,19 @@
+id: PK-12
+category: packs
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/unit/first-appearances.test.ts
+statement: "A term's drafted first appearance is the earliest TVmaze guest credit or the episode Fandom names as first seen, mapped by title to this show's episodes; when both exist the later wins, and a term neither places, or Fandom places only in another show, stays unplaced."
+failure_mode: "A wrong or too-early episode makes episode scoping show a name the person has not met yet."
+input:
+  episodes: [{season: 1, number: 1, name: "Winter is Coming"}, {season: 1, number: 2, name: "The Kingsroad"}, {season: 3, number: 9, name: "The Rains of Castamere"}]
+  guest_first: {"Hodor": "S1E1", "Walder Frey": "S3E9"}
+  fandom_first_titles: {"Hodor": "Winter Is Coming", "Walder Frey": "The Kingsroad", "Daenerys": "winter is coming", "Rhaenyra": "The Heirs of the Dragon", "Red Wedding": null}
+  terms: ["Hodor", "Walder Frey", "Daenerys", "Rhaenyra", "Red Wedding", "Targaryen"]
+expect:
+  proposed: {"Hodor": "S1E1", "Walder Frey": "S3E9", "Daenerys": "S1E1"}
+  unplaced: ["Rhaenyra", "Red Wedding", "Targaryen"]
+guards: ["UC-01", "P-04"]
+metrics: ["NS-01"]

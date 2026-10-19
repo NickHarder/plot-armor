@@ -1,0 +1,31 @@
+/**
+ * Drafting the curated packs' first appearances (PK-12): from TVmaze's guest credits and Fandom's
+ * "first seen" episode, the later of the two when both exist, so a draft errs toward blurring.
+ */
+import { expect, test } from "vitest";
+import { proposeFirstAppearances } from "../../pipeline/first_appearances.ts";
+import { loadEvalCase, stringListField } from "../support/eval-cases.ts";
+
+const draftCase = loadEvalCase("PK-12");
+
+test(`${draftCase.id}: ${draftCase.statement}`, () => {
+  const episodes = draftCase.input.episodes as { season: number; number: number; name: string }[];
+  const guestEpisodes = Object.entries(draftCase.input.guest_first as Record<string, string>).map(
+    ([character, episode]) => {
+      const [, season, number] = /^S(\d+)E(\d+)$/.exec(episode) ?? [];
+      return { season: Number(season), number: Number(number), character };
+    },
+  );
+  const draft = proposeFirstAppearances(
+    stringListField(draftCase.input, "terms"),
+    episodes.map((episode) => ({
+      ...episode,
+      guest_characters: guestEpisodes
+        .filter((guest) => guest.season === episode.season && guest.number === episode.number)
+        .map((guest) => guest.character),
+    })),
+    draftCase.input.fandom_first_titles as Record<string, string | null>,
+  );
+  expect(draft.proposed).toEqual(draftCase.expect.proposed);
+  expect(draft.unplaced).toEqual(stringListField(draftCase.expect, "unplaced"));
+});
