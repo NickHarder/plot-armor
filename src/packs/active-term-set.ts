@@ -24,10 +24,18 @@ export interface ActiveTermSet {
 /** An active term set with no packs: what a new install protects against. */
 export const emptyActiveTermSet: ActiveTermSet = { formatVersion: 1, packs: [] };
 
-/** Merges the packs whose ids are on the block list, in block-list order; unknown ids are skipped. */
+/** The pack id and title of the person's own terms. */
+export const personalPackId = "personal";
+export const personalPackTitle = "Your terms";
+
+/**
+ * Merges the packs whose ids are on the block list, in block-list order (unknown ids are skipped),
+ * and the person's own terms as one more pack whose terms blur alone.
+ */
 export function mergeActivePacks(
   availablePacks: readonly Pack[],
   blockedPackIds: readonly string[],
+  personalTerms: readonly string[] = [],
 ): ActiveTermSet {
   const activePacks = blockedPackIds
     .map((blockedPackId) => availablePacks.find((pack) => pack.id === blockedPackId))
@@ -41,7 +49,21 @@ export function mergeActivePacks(
       requireContextFor: pack.requireContextFor,
       excludePhrases: pack.excludePhrases,
     }));
-  return { formatVersion: 1, packs: activePacks };
+  const personalPack: ActivePackTerms[] =
+    personalTerms.length === 0
+      ? []
+      : [
+          {
+            packId: personalPackId,
+            title: personalPackTitle,
+            triggers: [],
+            strong: personalTerms,
+            weak: [],
+            requireContextFor: [],
+            excludePhrases: [],
+          },
+        ];
+  return { formatVersion: 1, packs: [...activePacks, ...personalPack] };
 }
 
 /** Returns whether a list holds only strings. */
