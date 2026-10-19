@@ -15,7 +15,7 @@ const repositoryRoot = join(import.meta.dirname, "..", "..");
 const oneRequestCase = loadEvalCase("PV-02");
 const oneTapCase = loadEvalCase("TR-04");
 const generatedPackCase = loadEvalCase("TR-05");
-const fixtureOrigin = "https://forum.spoiler-guard.test";
+const fixtureOrigin = "https://forum.plot-armor.test";
 
 test(`${oneRequestCase.id} and ${oneTapCase.id}: one signed download, then one tap blocks a trending title`, async () => {
   const bundleText = readFileSync(

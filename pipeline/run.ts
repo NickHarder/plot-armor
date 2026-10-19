@@ -8,7 +8,7 @@
  *
  * Trending titles without a curated pack get a generated pack when their sources allow one
  * (pipeline/build_pack.ts); `--previous` reads yesterday's published file so a generated pack
- * cannot lose most of its terms overnight. `--out` signs with SPOILER_GUARD_SIGNING_KEY. The
+ * cannot lose most of its terms overnight. `--out` signs with PLOT_ARMOR_SIGNING_KEY. The
  * sequence of a daily file is its day as YYYYMMDD, so a newer day always has a higher one.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -167,10 +167,10 @@ if (options["community-from"] !== undefined) {
   console.log(`pipeline: ${community.accepted.length} community packs pass their checks`);
 }
 if (options.out !== undefined) {
-  const signingKeyText = process.env.SPOILER_GUARD_SIGNING_KEY;
+  const signingKeyText = process.env.PLOT_ARMOR_SIGNING_KEY;
   if (signingKeyText === undefined || signingKeyText.trim() === "") {
     throw new Error(
-      "SPOILER_GUARD_SIGNING_KEY is not set; the daily file is never published unsigned",
+      "PLOT_ARMOR_SIGNING_KEY is not set; the daily file is never published unsigned",
     );
   }
   const dailyFile = await signDailyPayload(

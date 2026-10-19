@@ -11,7 +11,7 @@ input:
   page: "evals/pages/got-forum-thread.html"
   active_packs: ["game-of-thrones"]
   allow_listed_addresses: ["https://www.chase.com/account/messages", "https://mail.google.com/mail/u/0/#inbox?compose=new", "https://docs.google.com/document/d/eval/edit", "https://online.examplebank.com/home"]
-  ordinary_address: "https://forum.spoiler-guard.test/got-forum-thread.html"
+  ordinary_address: "https://forum.plot-armor.test/got-forum-thread.html"
 expect:
   allow_listed_marked_elements: 0
   ordinary_blurred_labels: ["red-wedding-post", "daenerys-comment", "hodor-link-slug", "image-alt-spoiler"]

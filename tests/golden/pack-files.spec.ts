@@ -12,7 +12,7 @@ import { blurredLabels, waitForSettledPage } from "../support/page-marks.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const sharedPackCase = loadEvalCase("PK-09");
-const fixtureOrigin = "https://forum.spoiler-guard.test";
+const fixtureOrigin = "https://forum.plot-armor.test";
 
 /** Opens the popup. */
 async function openPopup(session: ExtensionSession): Promise<Page> {
@@ -38,7 +38,7 @@ test(`${sharedPackCase.id}: ${sharedPackCase.statement}`, async () => {
   await sharingPopup.click("#export-personal-terms");
   const download = await downloadPromise;
   // Saved outside the profile, which deletes its downloads when it closes.
-  const exportedPath = join(mkdtempSync(join(tmpdir(), "spoiler-guard-pack-file-")), "pack.json");
+  const exportedPath = join(mkdtempSync(join(tmpdir(), "plot-armor-pack-file-")), "pack.json");
   await download.saveAs(exportedPath);
   const exportedPack = JSON.parse(readFileSync(exportedPath, "utf8")) as {
     id: string;

@@ -18,7 +18,7 @@ import { downloadDailyFile, launchExtensionSession } from "../support/extension-
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const performanceCase = loadEvalCase("PF-01");
-const heavyOrigin = "https://heavy.spoiler-guard.test";
+const heavyOrigin = "https://heavy.plot-armor.test";
 const packCount = 20;
 
 test.setTimeout(240_000);
@@ -105,7 +105,7 @@ test(`${performanceCase.id}: ${performanceCase.statement}`, async () => {
   }, packCount);
 
   const plainContext = await chromium.launchPersistentContext(
-    mkdtempSync(join(tmpdir(), "spoiler-guard-plain-")),
+    mkdtempSync(join(tmpdir(), "plot-armor-plain-")),
     { channel: "chromium" },
   );
   await servePages(plainContext);

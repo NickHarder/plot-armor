@@ -1,4 +1,4 @@
-# Runs Spoiler Guard's community check (scripts/check_community_packs.ts) on every pull request:
+# Runs Plot Armor's community check (scripts/check_community_packs.ts) on every pull request:
 # the same rules the daily build applies before signing a pack.
 name: Check packs
 

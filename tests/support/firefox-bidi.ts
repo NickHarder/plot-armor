@@ -52,7 +52,7 @@ export async function launchFirefox(
   firefoxBinary: string,
   addonUuids: Readonly<Record<string, string>>,
 ): Promise<FirefoxSession> {
-  const profileDirectory = mkdtempSync(join(tmpdir(), "spoiler-guard-firefox-profile-"));
+  const profileDirectory = mkdtempSync(join(tmpdir(), "plot-armor-firefox-profile-"));
   writeFileSync(
     join(profileDirectory, "user.js"),
     [

@@ -140,7 +140,7 @@ let pendingWrite: Promise<void> = Promise.resolve(); // the tail of the write qu
 /** Runs a storage write after every write queued before it. */
 function queueWrite(write: () => Promise<void>): void {
   pendingWrite = pendingWrite.then(write).catch((error: unknown) => {
-    console.warn("Spoiler Guard could not store a change", error);
+    console.warn("Plot Armor could not store a change", error);
   });
 }
 
@@ -204,7 +204,7 @@ chrome.runtime.onMessage.addListener((message: unknown, sender) => {
     void chrome.action.setBadgeText({ tabId: senderTabId, text: "!" });
     void chrome.action.setTitle({
       tabId: senderTabId,
-      title: "Spoiler Guard could not protect this page",
+      title: "Plot Armor could not protect this page",
     });
   } else if (isAddAllowRuleMessage(message)) {
     queueWrite(() => storeAllowRule(message));

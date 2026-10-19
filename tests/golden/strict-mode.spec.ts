@@ -12,7 +12,7 @@ import { addPacksThroughPopup, launchExtensionSession } from "../support/extensi
 import { hoverLabel, readHoverCardTextThroughDevTools } from "../support/hover-card.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
-const fixtureOrigin = "https://forum.spoiler-guard.test";
+const fixtureOrigin = "https://forum.plot-armor.test";
 const strictCase = loadEvalCase("GP-08");
 const blockedPackId = stringField(strictCase.input, "blocked_pack");
 

@@ -27,7 +27,7 @@ describe("isAllowListedAddress", () => {
     "https://www.reddit.com/r/gameofthrones",
     "https://www.youtube.com/watch?v=1",
     "https://news.example/banking-reform-explained",
-    "https://forum.spoiler-guard.test/thread",
+    "https://forum.plot-armor.test/thread",
     "https://docs.python.org/3/",
     "not an address",
   ])("%s is not", (address) => {

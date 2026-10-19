@@ -1,4 +1,4 @@
-# Handoff: Spoiler Guard
+# Handoff: Plot Armor
 
 If you are picking this work up, human or model: read this file top to bottom first. The `handoff` skill
 refreshes it; it describes the current state.
@@ -22,7 +22,7 @@ slices are merged too (#11 to #22):
 | Hidden scores (#20) | A team's results blur until "I watched the game" | GP-12, MT-06 |
 | Community packs (#22) | The check, the daily intake and a Community badge; the packs repository waits for the owner | PK-14 |
 
-What waits on the owner: the name; the signing key and GitHub Pages (trending goes live with
+What waits on the owner (the name is chosen: Plot Armor): the signing key and GitHub Pages (trending goes live with
 them); the Chrome Web Store and addons.mozilla.org accounts and the uploads the Release workflow
 drafts; the approvals of the listing, the images, the privacy wording and the documents changed
 since their approval; the packs repository; the recordings for Phase 4b's adapters and PF-01's
@@ -44,19 +44,16 @@ re-measurement; and TR-02 (8 of 20 trending suggestions have a pack, DQ-09).
 3. The owner decides TR-02 (a film cast source, or a restated bar) and PF-01 (a scanner redesign,
    or a restated bar; PERF-05 lists the design).
 4. The owner's release steps (`docs/listing/store-listing.md`, "How a release reaches the store").
-5. The owner creates `NickHarder/shield-guard-packs`; then its files are pushed from
+5. The owner creates `NickHarder/plot-armor-packs`; then its files are pushed from
    `templates/packs-repository/` and community pull requests can start.
 
 ## Open, for the owner
 
-- **You act:** the name. "Spoiler Guard" stays the placeholder (the repository is `shield-guard`);
-  the owner wants to brainstorm the real name before the store listing (creative call).
-- **You act:** on the Mac, `node scripts/make_signing_key.ts`; commit the public key; add the private key as the secret `SPOILER_GUARD_SIGNING_KEY`; set GitHub Pages to deploy from GitHub Actions; run the Trending workflow once (task, on your machine).
+- **You act:** on the Mac, `node scripts/make_signing_key.ts`; commit the public key; add the private key as the secret `PLOT_ARMOR_SIGNING_KEY`; set GitHub Pages to deploy from GitHub Actions; run the Trending workflow once (task, on your machine).
 - **You act:** approve DV-11 to DV-14 in `docs/ARCHITECTURE.md`, DQ-09 and the DQ-01 re-measurement in `docs/audit/data-quality.md` and `docs/AUDIT.md`, and re-approve `docs/PLAN.md` and `docs/guides/evals.md` (approval).
-- **You act:** choose the name, then run `node scripts/make_store_images.ts` to redraw the images with it (creative call).
 - **You act:** register the Chrome Web Store developer account and pay its US$5 fee (paid account).
-- **You act:** create the public repository `NickHarder/shield-guard-packs` (empty) and give the Claude GitHub App access to it; its files are ready in `templates/packs-repository/` (account).
-- **You act:** register an addons.mozilla.org developer account; upload `spoiler-guard-firefox.zip` from the draft release with the source the upload asks for (the repository at the tag; `npm ci && npm run build:firefox`) (account).
+- **You act:** create the public repository `NickHarder/plot-armor-packs` (empty) and give the Claude GitHub App access to it; its files are ready in `templates/packs-repository/` (account).
+- **You act:** register an addons.mozilla.org developer account; upload `plot-armor-firefox.zip` from the draft release with the source the upload asks for (the repository at the tag; `npm ci && npm run build:firefox`) (account).
 - **You act:** approve the listing draft, `docs/listing/store-listing.md`, and the images in `store/images/`; say whether its description should name the Phase 10 features (expiring blocks, pack files, episode scoping, hidden scores, community packs) (creative call).
 - **You act:** approve the privacy page's wording, `src/popup/privacy.html` (creative call).
 - **You act:** approve DV-05's update and DQ-01's Phase 10 note (approval).
@@ -66,8 +63,6 @@ re-measurement; and TR-02 (8 of 20 trending suggestions have a pack, DQ-09).
 - **You act:** on the Mac, `npm run record` (log in to X and Instagram in its window), review with `git diff`, commit `evals/pages/recorded/` (task, on your machine).
 - **You act:** on the Mac, `make bootstrap` now runs `npm ci` and installs Playwright's Chromium
   for the gate's `ts` and `golden` groups (install, on your machine).
-- **You act:** "SpoilerGuard" and "Fandom Spoiler Guard" are taken in the store; the name brainstorm
-  starts from that (creative call).
 - ai-kit has no TypeScript layer: this project adds its own gate groups in Phase 1, so a later
   `copier update` conflicts in `scripts/gate.sh` and `scripts/kit.conf` until the kit gets one. The
   kit's `make trace` also reads no eval suite unless the Python harness is on; this project sets
