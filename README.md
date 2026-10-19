@@ -35,6 +35,9 @@ git add src/worker/keys/daily-signing-public-key.json && git commit -m "feat: th
 Add the printed private key as the repository secret `PLOT_ARMOR_SIGNING_KEY` (Settings →
 Secrets and variables → Actions). Until the key is committed, the extension downloads nothing.
 
+`scripts/owner_setup_mac.sh` does all of this from a Mac in one run (it needs git, Node.js 22
+and the GitHub CLI signed in), and is safe to run again. By hand:
+
 This repository is private, so the signed file and the privacy page are published from a small
 public one, `NickHarder/plot-armor-site` (its files: `templates/site-repository/`):
 

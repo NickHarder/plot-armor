@@ -20,12 +20,14 @@ slices are merged too (#11 to #22):
 | Firefox (#16) | The same code with a Firefox manifest, run in real Firefox in CI | RL-05, RL-06 |
 | Episode scoping (#18, #19, #21) | Names met by your episode stop blurring; curated TV packs placed (owner-approved draft); the daily run places trending TV packs from Fandom | GP-11, PK-11, PK-12, PK-13 |
 | Hidden scores (#20) | A team's results blur until "I watched the game" | GP-12, MT-06 |
-| Community packs (#22) | The check, the daily intake and a Community badge; the packs repository waits for the owner | PK-14 |
+| Community packs (#22) | The check, the daily intake and a Community badge; `plot-armor-packs` is open, its check passing | PK-14 |
 
-What waits on the owner (the name is chosen: Plot Armor): the signing key and the public site repository (trending goes live with
-them); the Chrome Web Store and addons.mozilla.org accounts and the uploads the Release workflow
+Trending is live since 2026-10-19: the signed daily file is at
+`https://nickharder.github.io/plot-armor-site/daily.json`, and the extension's check accepts it
+with the production key. This repository is `plot-armor`, private; `plot-armor-site` and
+`plot-armor-packs` are public. What waits on the owner: the Chrome Web Store and addons.mozilla.org accounts and the uploads the Release workflow
 drafts; the approvals of the listing, the images, the privacy wording and the documents changed
-since their approval; the packs repository; the recordings for Phase 4b's adapters and PF-01's
+since their approval; the recordings for Phase 4b's adapters and PF-01's
 re-measurement; and TR-02 (8 of 20 trending suggestions have a pack, DQ-09).
 
 | Area | State | Proof |
@@ -38,23 +40,18 @@ re-measurement; and TR-02 (8 of 20 trending suggestions have a pack, DQ-09).
 
 ## Next steps, in order
 
-1. The owner renames this repository to `plot-armor` and makes it private, makes the signing key,
-   and sets up the public site repository `plot-armor-site` with its deploy key (README); the
-   Trending workflow's first manual run is then the live check.
+1. Watch the daily Trending run (18:17 UTC); a failed run keeps yesterday's file live.
 2. The owner records pages on the Mac; then Phase 4b, part two.
 3. The owner decides TR-02 (a film cast source, or a restated bar) and PF-01 (a scanner redesign,
    or a restated bar; PERF-05 lists the design).
 4. The owner's release steps (`docs/listing/store-listing.md`, "How a release reaches the store").
-5. The owner creates `NickHarder/plot-armor-packs`; then its files are pushed from
-   `templates/packs-repository/` and community pull requests can start.
+5. Community pull requests in `plot-armor-packs` are reviewed and merged by the owner.
 
 ## Open, for the owner
 
-- **You act:** rename this repository to `plot-armor` and make it private (Settings → General) (account).
-- **You act:** on the Mac, `node scripts/make_signing_key.ts`; commit the public key; add the private key as the secret `PLOT_ARMOR_SIGNING_KEY`; create the public `NickHarder/plot-armor-site`, add its deploy key and the secret `PLOT_ARMOR_SITE_DEPLOY_KEY`, turn on its Pages; run the Trending workflow once (README, "Turn on trending") (task, on your machine).
 - **You act:** approve DV-11 to DV-14 in `docs/ARCHITECTURE.md`, DQ-09 and the DQ-01 re-measurement in `docs/audit/data-quality.md` and `docs/AUDIT.md`, and re-approve `docs/PLAN.md` and `docs/guides/evals.md` (approval).
 - **You act:** register the Chrome Web Store developer account and pay its US$5 fee (paid account).
-- **You act:** create the public repository `NickHarder/plot-armor-packs` (empty) and give the Claude GitHub App access to it; its files are ready in `templates/packs-repository/`; add the read-only token secret `PLOT_ARMOR_READ_TOKEN` there (account).
+- **You act:** review community pull requests in `plot-armor-packs`; renew its `PLOT_ARMOR_READ_TOKEN` before it expires (`scripts/owner_setup_mac.sh` after deleting the secret) (approval).
 - **You act:** register an addons.mozilla.org developer account; upload `plot-armor-firefox.zip` from the draft release with the source the upload asks for (the repository at the tag; `npm ci && npm run build:firefox`) (account).
 - **You act:** approve the listing draft, `docs/listing/store-listing.md`, and the images in `store/images/`; say whether its description should name the Phase 10 features (expiring blocks, pack files, episode scoping, hidden scores, community packs) (creative call).
 - **You act:** approve the privacy page's wording, `src/popup/privacy.html` (creative call).
