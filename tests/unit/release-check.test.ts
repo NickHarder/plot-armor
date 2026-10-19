@@ -159,3 +159,80 @@ describe(`${slurListCase.id}: ${slurListCase.statement}`, () => {
     );
   });
 });
+
+const firefoxManifestCase = loadEvalCase("RL-05");
+
+describe(`${firefoxManifestCase.id}: ${firefoxManifestCase.statement}`, () => {
+  const buildRoot = mkdtempSync(join(tmpdir(), "spoiler-guard-firefox-"));
+  const chromeDirectory = join(buildRoot, "chrome");
+  const firefoxDirectory = join(buildRoot, "firefox");
+  for (const [outDirectory, browserArguments] of [
+    [chromeDirectory, []],
+    [firefoxDirectory, ["--browser", stringField(firefoxManifestCase.input, "browser")]],
+  ] as const) {
+    execFileSync(
+      process.execPath,
+      [
+        join(repositoryRoot, "scripts/build_extension.ts"),
+        "--out",
+        outDirectory,
+        ...browserArguments,
+      ],
+      { stdio: "ignore" },
+    );
+  }
+  const chromeManifest = JSON.parse(
+    readFileSync(join(chromeDirectory, "manifest.json"), "utf8"),
+  ) as Record<string, unknown>;
+  const firefoxManifest = JSON.parse(
+    readFileSync(join(firefoxDirectory, "manifest.json"), "utf8"),
+  ) as Record<string, unknown> & {
+    background: { scripts?: string[]; service_worker?: string };
+    browser_specific_settings: {
+      gecko: {
+        id: string;
+        strict_min_version: string;
+        data_collection_permissions: { required: string[] };
+      };
+    };
+  };
+
+  test("the same permissions, and every other key as Chrome's", () => {
+    expect([...(firefoxManifest.permissions as string[])].sort()).toEqual(
+      stringListField(firefoxManifestCase.expect, "permissions"),
+    );
+    expect(firefoxManifest.host_permissions).toEqual(
+      stringListField(firefoxManifestCase.expect, "host_permissions"),
+    );
+    const { background: _chromeBackground, ...chromeRest } = chromeManifest;
+    const {
+      background: _firefoxBackground,
+      browser_specific_settings: _gecko,
+      ...firefoxRest
+    } = firefoxManifest;
+    expect(firefoxRest).toEqual(chromeRest);
+  });
+
+  test("a background script in place of the service worker, and the Gecko settings", () => {
+    expect(firefoxManifest.background.scripts).toEqual(
+      stringListField(firefoxManifestCase.expect, "background_scripts"),
+    );
+    expect(firefoxManifest.background.service_worker).toBeUndefined();
+    const gecko = firefoxManifest.browser_specific_settings.gecko;
+    expect(gecko.id).toBe(stringField(firefoxManifestCase.expect, "gecko_id"));
+    expect(gecko.strict_min_version).toBe(
+      stringField(firefoxManifestCase.expect, "strict_min_version"),
+    );
+    expect(gecko.data_collection_permissions.required).toEqual(
+      stringListField(firefoxManifestCase.expect, "data_collection_required"),
+    );
+  });
+
+  test("the same files as the Chrome build", () => {
+    const filesOf = (directory: string): string[] =>
+      readdirSync(directory, { recursive: true, encoding: "utf8" }).sort();
+    expect(
+      JSON.stringify(filesOf(firefoxDirectory)) === JSON.stringify(filesOf(chromeDirectory)),
+    ).toBe(firefoxManifestCase.expect.same_files_as_chrome);
+  });
+});

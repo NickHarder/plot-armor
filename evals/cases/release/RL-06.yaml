@@ -1,0 +1,17 @@
+id: RL-06
+category: release
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/measurements/firefox.spec.ts
+statement: "In Firefox 129 or later, the Firefox build installs, a pack added in its popup is merged by the background script, and on the Game of Thrones golden page every block labelled spoiler is blurred and every block labelled innocent is not, as GP-01 asks of Chrome."
+failure_mode: "The Firefox add-on installs but protects nothing, because an API Chrome has behaves differently in Firefox."
+input:
+  popup_entry: "GoT"
+  page: "evals/pages/got-forum-thread.html"
+expect:
+  blurred_labels: ["red-wedding-post", "daenerys-comment", "hodor-link-slug", "image-alt-spoiler"]
+  visible_labels: ["lunch-post", "weather-comment", "unrelated-headline"]
+guards: ["UC-01", "UC-03"]
+metrics: ["NS-01"]
