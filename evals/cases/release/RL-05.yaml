@@ -13,11 +13,12 @@ expect:
   permissions: ["alarms", "scripting", "storage"]
   host_permissions: ["<all_urls>"]
   background_scripts: ["worker.js"]
-  gecko_id: "spoiler-guard@shield-guard"
+  gecko_id: "plot-armor@plot-armor"
   strict_min_version: "140.0"
   data_collection_required: ["none"]
   same_files_as_chrome: true
 history:
+  - {date: 2026-10-19, reason: "Gecko id renamed from spoiler-guard@shield-guard to plot-armor@plot-armor with the owner's choice of name, before any upload to addons.mozilla.org", ref: R-06}
   - {date: 2026-10-19, reason: "minimum version raised from 129.0 to 140.0 before merge: addons-linter 10.14 warns that data_collection_permissions is read only from Firefox 140, which is also the current extended-support release", ref: RL-05}
 guards: ["UC-07", "CMP-02"]
 metrics: ["GR-02"]

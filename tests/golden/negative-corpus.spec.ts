@@ -10,7 +10,7 @@ import { loadEvalCase, numberField, stringField } from "../support/eval-cases.ts
 import { addPacksThroughPopup, launchExtensionSession } from "../support/extension-session.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
-const fixtureOrigin = "https://forum.spoiler-guard.test";
+const fixtureOrigin = "https://forum.plot-armor.test";
 const negativeCorpusCase = loadEvalCase("NG-01");
 
 test(`${negativeCorpusCase.id}: ${negativeCorpusCase.statement}`, async () => {

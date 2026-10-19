@@ -17,7 +17,7 @@ import { blurredLabels, waitForSettledPage } from "../support/page-marks.ts";
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const untilDateCase = loadEvalCase("UI-07");
 const untilWatchedCase = loadEvalCase("UI-08");
-const fixtureOrigin = "https://forum.spoiler-guard.test";
+const fixtureOrigin = "https://forum.plot-armor.test";
 
 /** Starts a session with Game of Thrones blocked through the popup. */
 async function sessionWithGameOfThrones(): Promise<ExtensionSession> {

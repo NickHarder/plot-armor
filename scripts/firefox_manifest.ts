@@ -8,7 +8,7 @@
  */
 
 /** The add-on's id on addons.mozilla.org; changing it after the first upload makes a new add-on. */
-export const geckoAddonId = "spoiler-guard@shield-guard";
+export const geckoAddonId = "plot-armor@plot-armor";
 
 /** Returns the Firefox manifest for a Chrome manifest. */
 export function firefoxManifestOf(

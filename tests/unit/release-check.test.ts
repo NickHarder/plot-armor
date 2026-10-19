@@ -50,7 +50,7 @@ describe(`${manifestCase.id}: ${manifestCase.statement}`, () => {
 });
 
 describe(`${packageCase.id}: ${packageCase.statement}`, () => {
-  const buildDirectory = join(mkdtempSync(join(tmpdir(), "spoiler-guard-release-")), "dist");
+  const buildDirectory = join(mkdtempSync(join(tmpdir(), "plot-armor-release-")), "dist");
   execFileSync(
     "node",
     [join(repositoryRoot, "scripts/build_extension.ts"), "--out", buildDirectory],
@@ -71,7 +71,7 @@ describe(`${packageCase.id}: ${packageCase.statement}`, () => {
     const zipPath = join(tmpdir(), `checked-${process.pid}.zip`);
     packageExtension(buildDirectory, zipPath);
     expect(checkRelease(zipPath, buildDirectory, "v9.9.9").length).toBeGreaterThan(0);
-    const strayDirectory = mkdtempSync(join(tmpdir(), "spoiler-guard-stray-"));
+    const strayDirectory = mkdtempSync(join(tmpdir(), "plot-armor-stray-"));
     writeFileSync(join(strayDirectory, "notes.txt"), "a stray file");
     execFileSync("zip", ["-q", "-j", zipPath, join(strayDirectory, "notes.txt")]);
     expect(checkRelease(zipPath, buildDirectory, releaseTag).length).toBeGreaterThan(0);
@@ -115,7 +115,7 @@ describe(`${listingCase.id}: ${listingCase.statement}`, () => {
 const slurListCase = loadEvalCase("RL-04");
 
 describe(`${slurListCase.id}: ${slurListCase.statement}`, () => {
-  const buildDirectory = join(mkdtempSync(join(tmpdir(), "spoiler-guard-slur-hashes-")), "dist");
+  const buildDirectory = join(mkdtempSync(join(tmpdir(), "plot-armor-slur-hashes-")), "dist");
   execFileSync(
     process.execPath,
     [join(repositoryRoot, "scripts/build_extension.ts"), "--out", buildDirectory],
@@ -163,7 +163,7 @@ describe(`${slurListCase.id}: ${slurListCase.statement}`, () => {
 const firefoxManifestCase = loadEvalCase("RL-05");
 
 describe(`${firefoxManifestCase.id}: ${firefoxManifestCase.statement}`, () => {
-  const buildRoot = mkdtempSync(join(tmpdir(), "spoiler-guard-firefox-"));
+  const buildRoot = mkdtempSync(join(tmpdir(), "plot-armor-firefox-"));
   const chromeDirectory = join(buildRoot, "chrome");
   const firefoxDirectory = join(buildRoot, "firefox");
   for (const [outDirectory, browserArguments] of [

@@ -1,4 +1,4 @@
-# Spoiler Guard
+# Plot Armor
 
 A Chrome extension that blurs spoilers for the shows, films and books you choose, and suggests trending titles to block, with no AI calls.
 

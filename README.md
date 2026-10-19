@@ -1,4 +1,4 @@
-# Spoiler Guard
+# Plot Armor
 
 A Chrome extension that blurs spoilers for the shows, films and books you choose, and suggests trending titles to block, with no AI calls.
 
@@ -21,7 +21,7 @@ npm run build     # writes the unpacked extension into dist/
 In Chrome, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick
 `dist/`. Open the extension's popup, type `GoT`, choose **Add**, then open any page that names
 "Red Wedding": the block is blurred, and a click reveals it. CI builds the same extension as the
-`spoiler-guard` zip on every pull request.
+`plot-armor` zip on every pull request.
 
 ## Turn on trending (once)
 
@@ -32,7 +32,7 @@ node scripts/make_signing_key.ts    # writes the public key into the extension; 
 git add src/worker/keys/daily-signing-public-key.json && git commit -m "feat: the daily signing key"
 ```
 
-Add the printed private key as the repository secret `SPOILER_GUARD_SIGNING_KEY` (Settings →
+Add the printed private key as the repository secret `PLOT_ARMOR_SIGNING_KEY` (Settings →
 Secrets and variables → Actions), set Settings → Pages → Source to "GitHub Actions", then run the
 Trending workflow once from the Actions tab. Until the key is committed, the extension downloads
 nothing. The same file carries the packs generated that day for trending titles without a curated
@@ -50,7 +50,7 @@ npm run canary                      # check the adapters against what was record
 npm run canary -- --live            # the same against the live sites, from the recording profile
 ```
 
-A Chromium window opens with its own profile (in `~/.spoiler-guard/recording-profile`, outside the
+A Chromium window opens with its own profile (in `~/.plot-armor/recording-profile`, outside the
 repository): log in there once, scroll a little on each page, and press Enter in the terminal to
 save it into `evals/pages/recorded/`. Review the files with `git diff` before committing them.
 

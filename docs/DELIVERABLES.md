@@ -33,7 +33,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-03 | The full gate ladder: kickoff, audit, personas, architecture, key metrics, evals (hard) | Decisions | Before code | Not yet | Gates 1–5 | The artifacts committed, in order |
 | R-04 | No product code before the audit (hard) | `docs/METHOD.md` | Before code | Not yet | Gate 1 | `docs/AUDIT.md` committed before `src/` exists |
 | R-05 | Tracer bullet: the GoT pack; "GoT" in the popup; matching text blurs on any page; click to reveal; a unit test and one golden-page eval | Decisions | First | Met | Phase 1 | `make gate` green: the `ts` group (Biome, `tsc`, Vitest: MT-01 to MT-03) and the `golden` group (GP-01 to GP-04, PV-01) |
-| R-06 | A placeholder name, renamed before publishing | Decisions | Store listing | Owner to do | Phase 9 | The owner's choice recorded in the plan |
+| R-06 | A placeholder name, renamed before publishing | Decisions | Store listing | Met: Plot Armor, the owner's choice | Phase 10 | The plan's name rows; the manifest, popup, privacy page, listing and store images carry it |
 | R-07 | UC1: type "GoT", it resolves to Game of Thrones and its pack; the popup shows the term count | Use cases | First | Not yet | Phase 1 (one alias), Phase 2 (the alias table) | Popup test; golden-page eval |
 | R-08 | UC2: "Trending now — block?" suggestions; one tap adds the pack | Use cases | First | Met | Phase 6 | TR-04 in `make gate`: a trending title with a pack is offered and one tap adds it; live once the owner sets up the signing key and Pages |
 | R-09 | UC3: spoilers blurred before the page paints | Use cases; Principles | First | Not yet | Phase 3 | Flash test by frame capture |

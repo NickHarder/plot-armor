@@ -67,14 +67,14 @@ From the brief (2026-10-18), not to be reopened without the owner:[^brief]
 | Repository | `shield-guard` on GitHub; the agent pushes only when told to. |
 | Process | The kit's full gate ladder before the tracer bullet. |
 | Tracer bullet | The Game of Thrones pack: "GoT" in the popup, blur on any page, click to reveal, a unit test and one golden-page eval. |
-| Name | "Spoiler Guard" is a placeholder, renamed before publishing. |
+| Name | "Spoiler Guard" was the placeholder; the owner chose **Plot Armor** on 2026-10-19. Earlier documents keep the placeholder where they quote it. |
 
 Added at kickoff (2026-10-19):
 
 | Decision | Choice |
 |---|---|
 | Where the work runs | Claude Code in the cloud. |
-| Name | The placeholder stays; the owner will brainstorm the name before the store listing. |
+| Name | Plot Armor, the owner's choice of 2026-10-19 from a shortlist checked against existing spoiler blockers; the packs repository is `plot-armor-packs`. |
 | Instagram | First decided at kickoff to wait for the release after the first; brought back into the first release after the personas (see below). The phone app is out of reach of any extension. |
 | TypeScript in the gate | Biome, `tsc` and Vitest go into this project's gate and CI now, in the tracer bullet; ai-kit gets a TypeScript layer of its own later, and until then a `copier update` shows a conflict in `scripts/gate.sh` and `scripts/kit.conf`. |
 | Build | esbuild bundles, `tsc --noEmit` checks the types strictly, and `manifest.json` is written by hand. No extension framework. |
@@ -249,7 +249,7 @@ sees no request. **Files:** `src/content/`, `src/storage/`, `tests/`. **Verify:*
 Wikipedia pageviews by the fixed formula and publishes `trending.json` and packs with a content
 hash; the extension's one daily download.
 
-**You act:** on the Mac, `node scripts/make_signing_key.ts`, commit the public key it writes, and add the private key it prints as the repository secret `SPOILER_GUARD_SIGNING_KEY` (task, on your machine)
+**You act:** on the Mac, `node scripts/make_signing_key.ts`, commit the public key it writes, and add the private key it prints as the repository secret `PLOT_ARMOR_SIGNING_KEY` (task, on your machine)
 
 **You act:** in the repository's settings, set GitHub Pages to deploy from GitHub Actions (approval)
 
@@ -300,7 +300,7 @@ workflow, the listing draft ([the store listing](/listing/store-listing.md)), pl
 store images drawn by `scripts/make_store_images.ts`, and the privacy policy published with the
 daily file.
 
-**You act:** choose the name (creative call)
+The owner chose the name, Plot Armor, on 2026-10-19.
 
 **You act:** register the Chrome Web Store developer account and pay its fee (paid account)
 
@@ -345,7 +345,7 @@ locally with `FIREFOX_BINARY=... npm run check:firefox`. The Release workflow dr
 zip beside Chrome's.
 
 **You act:** register an addons.mozilla.org developer account, then upload
-`spoiler-guard-firefox.zip` from the draft release with the source code it asks for, since the
+`plot-armor-firefox.zip` from the draft release with the source code it asks for, since the
 add-on's scripts are bundled by esbuild: the repository at the release tag and `npm ci && npm run
 build:firefox` as the build steps (account)
 
@@ -374,14 +374,14 @@ watched the game" (GP-12, MT-06). No data source and no league list: any team, i
 the name the person types.
 
 **Reviewed community packs, the eighth slice (R-28):** the owner chose a public repository,
-`NickHarder/shield-guard-packs`, under CC BY-SA 4.0, reviewed by pull request. A pack file there
+`NickHarder/plot-armor-packs`, under CC BY-SA 4.0, reviewed by pull request. A pack file there
 is named after its id, marked `community`, credits its authors, takes no curated pack's id and
 passes every check a pack passes; the repository's workflow runs that check on each pull request
 (`scripts/check_community_packs.ts`), the daily build runs it again before signing
 (`--community-from`), and the extension shows the pack with a Community badge (PK-14, TB-08).
 The repository's files wait in `templates/packs-repository/`.
 
-**You act:** create the public repository `NickHarder/shield-guard-packs` on GitHub (empty), and
+**You act:** create the public repository `NickHarder/plot-armor-packs` on GitHub (empty), and
 give the Claude GitHub App access to it, so the files of `templates/packs-repository/` can be
 pushed; the Claude integration cannot create a repository itself (account)
 

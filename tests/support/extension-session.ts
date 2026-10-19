@@ -30,7 +30,7 @@ export interface RequestRecord {
 
 /** Launches Chromium with the extension and waits for its service worker. */
 export async function launchExtensionSession(): Promise<ExtensionSession> {
-  const userDataDirectory = mkdtempSync(join(tmpdir(), "spoiler-guard-golden-"));
+  const userDataDirectory = mkdtempSync(join(tmpdir(), "plot-armor-golden-"));
   const context = await chromium.launchPersistentContext(userDataDirectory, {
     channel: "chromium",
     args: [

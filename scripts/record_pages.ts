@@ -7,7 +7,7 @@
  *
  *     npm run record -- --site x            one site: x, instagram, google, reddit or youtube
  *     npm run record                        every site
- *     npm run record -- --profile <dir>     the browser profile (default ~/.spoiler-guard/recording-profile)
+ *     npm run record -- --profile <dir>     the browser profile (default ~/.plot-armor/recording-profile)
  *
  * The profile holds the owner's logins; it lives outside the repository and is never committed.
  */
@@ -29,7 +29,7 @@ const scrollStepPixels = 1200;
 const { values: options } = parseArgs({
   options: {
     site: { type: "string" },
-    profile: { type: "string", default: join(homedir(), ".spoiler-guard", "recording-profile") },
+    profile: { type: "string", default: join(homedir(), ".plot-armor", "recording-profile") },
   },
 });
 const pagesToRecord = readRecordedPageList().filter(

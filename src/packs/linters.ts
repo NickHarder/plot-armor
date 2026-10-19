@@ -24,7 +24,7 @@ export interface PackWordLists {
 export const longestSlurPhraseWordCount = 3;
 
 /** Prefixed to a phrase before hashing, so the hashes match no published table of plain hashes. */
-const slurHashSalt = "spoiler-guard-slur-filter:";
+const slurHashSalt = "plot-armor-slur-filter:";
 
 /** The most words a strong or weak term may have; a longer one reads as a sentence. */
 export const longestTermWordCount = 4;

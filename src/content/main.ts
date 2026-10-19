@@ -52,7 +52,7 @@ function failOpen(error: unknown): void {
   hasFailedOpen = true;
   pageObserver.disconnect();
   stopMarking(document);
-  console.warn("Spoiler Guard stopped protecting this page", error);
+  console.warn("Plot Armor stopped protecting this page", error);
   const failureMessage: ProtectionFailedMessage = { type: "protection-failed" };
   void chrome.runtime.sendMessage(failureMessage).catch(() => undefined);
 }

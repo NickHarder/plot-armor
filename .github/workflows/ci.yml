@@ -1,4 +1,4 @@
-# CI for Spoiler Guard.
+# CI for Plot Armor.
 #
 # Every pull request runs every check, whatever it changed: a green run is the proof, with no path
 # filter to second-guess. The jobs do not wait for one another. No job is allowed to fail.
@@ -67,11 +67,11 @@ jobs:
       - run: node scripts/build_extension.ts
       - run: node_modules/.bin/playwright test
       # Reproducible: the same build always gives the same bytes, and the log names its SHA-256.
-      - run: node scripts/package_extension.ts --dist dist --out spoiler-guard.zip
+      - run: node scripts/package_extension.ts --dist dist --out plot-armor.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: spoiler-guard
-          path: spoiler-guard.zip
+          name: plot-armor
+          path: plot-armor.zip
           if-no-files-found: error
 
   # The Firefox add-on (RL-05, RL-06): the same code with a Firefox manifest, installed in the
@@ -90,11 +90,11 @@ jobs:
       - run: firefox --version
       - run: FIREFOX_BINARY="$(command -v firefox)" npm run check:firefox
       - run: npm run build:firefox
-      - run: node scripts/package_extension.ts --dist dist-firefox --out spoiler-guard-firefox.zip
+      - run: node scripts/package_extension.ts --dist dist-firefox --out plot-armor-firefox.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: spoiler-guard-firefox
-          path: spoiler-guard-firefox.zip
+          name: plot-armor-firefox
+          path: plot-armor-firefox.zip
           if-no-files-found: error
 
   # Secrets in the commits this pull request adds (scripts/secrets_scan.sh). Tag and manual runs have
