@@ -5,6 +5,19 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 7 of [the plan](/PLAN.md), generated packs, hidden lists and the linters. The
+  pipeline builds a pack for each trending title without one from structured names only: Fandom's
+  most-linked character and place pages, Wikidata's characters and TVmaze's casts, with first
+  appearances from TVmaze's guest casts; roles, one-word names and places are kept out of the
+  strong terms (DV-12). Packs travel in the signed daily file and the worker keeps a copy of each
+  blocked one (DV-13). The popup shows each pack's badge, its terms only after a warning, by first
+  appearance, a strict-mode switch (DV-14) and Remove. The linters gained spoiler phrases, slurs
+  (a hand-picked subset of LDNOOBW, CC BY 4.0), links and markup, the blast radius on the negative
+  corpus and term loss; they catch 200 of 200 malicious submissions, each by the check written for
+  its harm. The pack-quality checklists showed four curated packs missing main characters; the
+  names were added. Sources for 21 titles were frozen in `evals/fixtures/packs/`: 8 of 20
+  trending suggestions get a pack, because new films hold few names in structured data (DQ-09), so
+  TR-02 goes to the owner.
 * **Creation**: Phase 6 of [the plan](/PLAN.md), trending: the pipeline (`pipeline/`) ranks film and
   TV articles from a week of Wikipedia pageviews by spike over a four-day baseline, halved per day of
   age, doubled for a show TVmaze lists as airing, ties alphabetical, and joins each to a pack by

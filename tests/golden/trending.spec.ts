@@ -122,6 +122,15 @@ test(`${generatedPackCase.id}: ${generatedPackCase.statement}`, async () => {
       JSON.stringify(await chrome.storage.local.get("sg.activeTermSet")).includes(`"${packId}"`),
     addedPack,
   );
+  // The hidden term list (PK-03): no term until the warning is confirmed, then by first appearance.
+  const blockedList = popupPage.locator("#blocked-packs");
+  await expect(blockedList).not.toContainText("Marisol Quintavalle");
+  await popupPage.click(`#show-terms-${addedPack}`);
+  await expect(blockedList).toContainText("This list can spoil");
+  await expect(blockedList).not.toContainText("Marisol Quintavalle");
+  await popupPage.click(`#confirm-terms-${addedPack}`);
+  await expect(blockedList.locator("h3").first()).toHaveText("Season 1");
+  await expect(blockedList).toContainText("Marisol Quintavalle");
   const page = await session.context.newPage();
   await page.goto(`${fixtureOrigin}/weekend.html`);
   await page.waitForFunction(

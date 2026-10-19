@@ -24,7 +24,7 @@ async function pause(milliseconds: number): Promise<void> {
 }
 
 /** Fetches JSON politely; returns undefined for a 404, and throws for any other failure. */
-async function fetchJson(address: string): Promise<unknown> {
+export async function fetchJson(address: string): Promise<unknown> {
   for (let attempt = 0; attempt <= retryLimit; attempt += 1) {
     await pause(pauseBetweenRequestsMilliseconds);
     const response = await fetch(address, {

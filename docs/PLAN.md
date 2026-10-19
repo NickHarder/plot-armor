@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:04:48Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:40:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -268,6 +268,10 @@ the spoiler-phrase and slur linters and the blast-radius test (the common-word l
 200 malicious submissions. **Files:** `pipeline/`, `packs/`, `src/popup/`. **Verify:** `make gate`.
 **Effort:** about 14 hours. **Cost:** $0.
 
+**You act:** decide TR-02, at least 80% of trending suggestions with a pack: on the frozen sources
+8 of 20 have one, because new films hold too few names in keyless structured data
+([DQ-09](/audit/data-quality.md)); a film cast source or a restated bar (approval)
+
 ## Phase 8: privacy page, permissions and performance
 
 The plain privacy page (UC8), `<all_urls>` explained with a sites-only mode, the allow-list of
@@ -295,7 +299,7 @@ and its manifest asks for no permission the plan does not name. **Verify:** the 
 
 ## Phase 10 and on: after the first release
 
-Each a vertical slice, planned when it starts: faster trending (Wikipedia's pageviews arrive three to four days late, which the owner accepts for the first release, [DQ-01](/audit/data-quality.md)), expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
+Each a vertical slice, planned when it starts: TR-02 as the owner decides it ([DQ-09](/audit/data-quality.md)), faster trending (Wikipedia's pageviews arrive three to four days late, which the owner accepts for the first release, [DQ-01](/audit/data-quality.md)), expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
 reviewed community packs (v2).
 
 # Cut order

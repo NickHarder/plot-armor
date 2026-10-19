@@ -10,6 +10,7 @@
     "id",
     "title",
     "aliases",
+    "quality",
     "triggers",
     "strong",
     "weak",
@@ -35,6 +36,10 @@
       "type": "string",
       "pattern": "^Q[1-9][0-9]*$"
     },
+    "quality": {
+      "description": "Where the terms come from, shown as the pack's badge: curated (written and reviewed by hand) or auto (generated from structured data, never plot text).",
+      "enum": ["curated", "auto"]
+    },
     "aliases": {
       "description": "What a person may type in the popup to find this pack.",
       "$ref": "#/$defs/terms"
@@ -58,6 +63,21 @@
     "exclude_phrases": {
       "description": "Phrases that cancel a match inside them, such as \"got it\".",
       "$ref": "#/$defs/terms"
+    },
+    "first_appearance": {
+      "description": "The episode each strong or weak term first appears in, as S<season>E<episode>, so the revealed list can stop before what a person has not seen; terms without one are listed last.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/term"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^S[1-9][0-9]?E[1-9][0-9]{0,2}$"
+      }
+    },
+    "credit": {
+      "description": "The sources a generated pack was built from, credited as their licences require (CMP-03).",
+      "$ref": "#/$defs/term"
     }
   },
   "$defs": {

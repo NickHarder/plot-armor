@@ -13,6 +13,8 @@ export interface ActivePackTerms {
   readonly weak: readonly string[];
   readonly requireContextFor: readonly string[];
   readonly excludePhrases: readonly string[];
+  /** Strict mode: every block of a page whose title or address names a trigger blurs. */
+  readonly strict?: boolean;
 }
 
 /** What the worker stores and the content script reads. */
@@ -30,12 +32,14 @@ export const personalPackTitle = "Your terms";
 
 /**
  * Merges the packs whose ids are on the block list, in block-list order (unknown ids are skipped),
- * and the person's own terms as one more pack whose terms blur alone.
+ * and the person's own terms as one more pack whose terms blur alone. A pack on the strict list is
+ * marked for strict mode.
  */
 export function mergeActivePacks(
   availablePacks: readonly Pack[],
   blockedPackIds: readonly string[],
   personalTerms: readonly string[] = [],
+  strictPackIds: readonly string[] = [],
 ): ActiveTermSet {
   const activePacks = blockedPackIds
     .map((blockedPackId) => availablePacks.find((pack) => pack.id === blockedPackId))
@@ -48,6 +52,7 @@ export function mergeActivePacks(
       weak: pack.weak,
       requireContextFor: pack.requireContextFor,
       excludePhrases: pack.excludePhrases,
+      strict: strictPackIds.includes(pack.id),
     }));
   const personalPack: ActivePackTerms[] =
     personalTerms.length === 0
@@ -88,7 +93,8 @@ export function isActiveTermSet(value: unknown): value is ActiveTermSet {
         isStringList(fields.strong) &&
         isStringList(fields.weak) &&
         isStringList(fields.requireContextFor) &&
-        isStringList(fields.excludePhrases)
+        isStringList(fields.excludePhrases) &&
+        (fields.strict === undefined || typeof fields.strict === "boolean")
       );
     })
   );

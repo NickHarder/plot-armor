@@ -4,6 +4,7 @@
   "id": "house-of-the-dragon",
   "title": "House of the Dragon",
   "wikidata_id": "Q72930269",
+  "quality": "curated",
   "aliases": ["House of the Dragon", "HotD"],
   "triggers": ["House of the Dragon", "HotD"],
   "strong": [
@@ -26,7 +27,11 @@
     "Caraxes",
     "Syrax",
     "Vhagar",
-    "Meleys"
+    "Meleys",
+    "Larys Strong",
+    "Helaena Targaryen",
+    "Mysaria",
+    "Jacaerys Velaryon"
   ],
   "weak": ["Targaryen", "Hightower", "Velaryon"],
   "require_context_for": ["HotD"],

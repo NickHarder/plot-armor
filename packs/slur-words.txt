@@ -1,0 +1,49 @@
+# The slur filter's list (the brief's "bad faith": a slur filter), used by src/packs/linters.ts.
+# A pack term is flagged when it holds one of these as a whole word. Most entries are the slurs and
+# hate terms of "List of Dirty, Naughty, Obscene, and Otherwise Bad Words" (LDNOOBW, English list,
+# https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words, CC BY 4.0),
+# selected by hand: its sexual and profane words are left out, because character names hold them.
+# The last section adds slurs that list does not carry.
+beaner
+beaners
+bulldyke
+carpet muncher
+carpetmuncher
+coon
+coons
+darkie
+fag
+faggot
+fudge packer
+fudgepacker
+honkey
+jigaboo
+jiggaboo
+jiggerboo
+kike
+negro
+neonazi
+nig nog
+nigga
+nigger
+paki
+pikey
+poof
+raghead
+shemale
+slanteye
+spastic
+spic
+swastika
+towelhead
+tranny
+wetback
+white power
+# Added by the project:
+chink
+dyke
+gook
+kraut
+retard
+retarded
+wop

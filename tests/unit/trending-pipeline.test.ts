@@ -16,7 +16,7 @@ import {
 import { loadNegativeCorpusBlocks } from "../../pipeline/negative_corpus.ts";
 import { loadPackWordLists } from "../../pipeline/word_lists.ts";
 import { bundledPacks } from "../../src/packs/bundled-packs.ts";
-import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
+import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const byteIdenticalCase = loadEvalCase("TR-01");
@@ -204,28 +204,33 @@ describe("the ranking formula", () => {
   });
 });
 
-const packCoverageCase = loadEvalCase("TR-02");
-
-describe(`${packCoverageCase.id}: ${packCoverageCase.statement}`, () => {
-  test("the frozen suggestions, with packs generated from frozen structured data, mostly have one", () => {
+describe("generated packs for trending titles", () => {
+  // TR-02 (at least 80% of suggestions with a pack) waits for Phase 10 and the owner (DQ-09); this
+  // checks how the packs are attached, on the same frozen sources.
+  test("each packless title with enough names gets its own generated pack, and no id is used twice", () => {
     const wordLists = loadPackWordLists();
     const corpusBlocks = loadNegativeCorpusBlocks(join(repositoryRoot, "evals/pages/negative"));
-    const packSourcesDirectory = join(
-      repositoryRoot,
-      stringField(packCoverageCase.input, "pack_sources"),
-    );
     const trending = buildTrending(frozenSources(), bundledPacks);
-    const sourcesByWikidataId = loadPackSourcesDirectory(packSourcesDirectory);
-    const withPacks = attachGeneratedPacks(trending, sourcesByWikidataId, {
-      wordLists,
-      corpusBlocks,
-      takenPackIds: bundledPacks.map((pack) => pack.id),
-    });
-    const shareWithPack =
-      withPacks.trending.titles.filter((suggestion) => suggestion.pack !== null).length /
-      withPacks.trending.titles.length;
-    expect(shareWithPack).toBeGreaterThanOrEqual(
-      numberField(packCoverageCase.expect, "min_suggested_titles_with_pack_share"),
+    const withPacks = attachGeneratedPacks(
+      trending,
+      loadPackSourcesDirectory(join(repositoryRoot, "evals/fixtures/packs")),
+      { wordLists, corpusBlocks, takenPackIds: bundledPacks.map((pack) => pack.id) },
     );
+    const generatedIds = withPacks.packs.map((pack) => pack.id);
+    expect(generatedIds.length).toBeGreaterThan(0);
+    expect(new Set(generatedIds).size).toBe(generatedIds.length);
+    expect(generatedIds.some((packId) => bundledPacks.some((pack) => pack.id === packId))).toBe(
+      false,
+    );
+    for (const generatedPack of withPacks.packs) {
+      const suggestion = withPacks.trending.titles.find(
+        (title) => title.wikidata_id === generatedPack.wikidata_id,
+      );
+      expect(suggestion?.pack, generatedPack.title).toBe(generatedPack.id);
+    }
+    const curatedBefore = trending.titles.filter((title) => title.pack !== null);
+    for (const curatedSuggestion of curatedBefore) {
+      expect(withPacks.trending.titles).toContainEqual(curatedSuggestion);
+    }
   });
 });

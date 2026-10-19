@@ -1,20 +1,23 @@
 /**
- * The service worker: merges the blocked packs and the person's own terms into one active term
- * set whenever either changes, stores "Not a spoiler" rules and the week's counts that content
+ * The service worker: merges the blocked packs (bundled or generated) and the person's own terms
+ * into one active term set whenever any of them changes, stores "Not a spoiler" rules and the week's counts that content
  * scripts send (each message checked, trust boundary TB-02), and marks a tab's toolbar icon when
  * its content script failed open. Its one network request is the daily download, on a timer
  * (src/worker/download.ts).
  */
 import { mergeActivePacks } from "../packs/active-term-set.ts";
-import { bundledPacks } from "../packs/bundled-packs.ts";
+import { availablePacksFrom, packDataToKeep } from "../packs/available-packs.ts";
 import { type AllowRule, allowRuleLimit, isAllowRuleList } from "../storage/allow-rules.ts";
 import {
   activeTermSetStorageKey,
   allowRulesStorageKey,
   blockListFrom,
   blockListStorageKey,
+  keptPacksStorageKey,
   personalTermsStorageKey,
+  strictPacksStorageKey,
   stringListFrom,
+  trendingStorageKey,
   weeklyCountsStorageKey,
 } from "../storage/keys.ts";
 import { addToWeeklyCounts, emptyWeeklyCounts, isWeeklyCounts } from "../storage/weekly-counts.ts";
@@ -27,18 +30,31 @@ import {
   isProtectionFailedMessage,
 } from "./messages.ts";
 
-/** Reads the block list and the personal terms, and writes the merged active term set. */
+/**
+ * Reads the block list, the personal terms, the strict list and the available packs, keeps a copy
+ * of each blocked generated pack, and writes the merged active term set.
+ */
 async function refreshActiveTermSet(): Promise<void> {
   const storedItems = await chrome.storage.local.get([
     blockListStorageKey,
     personalTermsStorageKey,
+    strictPacksStorageKey,
+    trendingStorageKey,
+    keptPacksStorageKey,
   ]);
+  const blockedPackIds = blockListFrom(storedItems);
+  const storedTrending: unknown = storedItems[trendingStorageKey];
+  const storedKeptPacks: unknown = storedItems[keptPacksStorageKey];
   const activeTermSet = mergeActivePacks(
-    bundledPacks,
-    blockListFrom(storedItems),
+    availablePacksFrom(storedTrending, storedKeptPacks),
+    blockedPackIds,
     stringListFrom(storedItems, personalTermsStorageKey),
+    stringListFrom(storedItems, strictPacksStorageKey),
   );
-  await chrome.storage.local.set({ [activeTermSetStorageKey]: activeTermSet });
+  await chrome.storage.local.set({
+    [activeTermSetStorageKey]: activeTermSet,
+    [keptPacksStorageKey]: packDataToKeep(blockedPackIds, storedTrending, storedKeptPacks),
+  });
 }
 
 /** Stores a "Not a spoiler" rule once, keeping at most the newest allowRuleLimit rules. */
@@ -113,7 +129,9 @@ chrome.runtime.onStartup.addListener(() => {
 chrome.storage.onChanged.addListener((changes, areaName) => {
   if (
     areaName === "local" &&
-    (blockListStorageKey in changes || personalTermsStorageKey in changes)
+    [blockListStorageKey, personalTermsStorageKey, strictPacksStorageKey, trendingStorageKey].some(
+      (changedKey) => changedKey in changes,
+    )
   ) {
     void refreshActiveTermSet();
   }
