@@ -3,7 +3,7 @@ type: Plan
 title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T02:48:09Z }
 sources:
   - id: brief
@@ -18,6 +18,9 @@ sources:
   - id: ci-workflow
     resource: ../.github/workflows/ci.yml
     title: The CI workflow
+verified:
+  - { by: human:nickharder, at: 2026-10-19T03:05:06Z }
+approved_sha256: c5f0eb9fd9073f0536ab02cc87587420155284c96d9306aa449b1a5e12b359ec
 ---
 
 # Context
