@@ -22,6 +22,15 @@ input {
   padding: 6px;
   width: 100%;
 }
+input[type="checkbox"] {
+  margin: 0 6px 0 0;
+  padding: 0;
+  vertical-align: middle;
+  width: auto;
+}
+.strict {
+  font-weight: 400;
+}
 #pack-resolution {
   min-height: 1.4em;
 }
