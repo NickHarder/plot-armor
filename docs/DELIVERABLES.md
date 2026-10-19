@@ -4,7 +4,7 @@ title: "Deliverables: every requirement of the brief and where it is met"
 description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 tags: [plan, requirements]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:18:35Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T15:24:22Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -45,8 +45,8 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-15 | UC9: custom terms; packs exported and imported as files | Use cases | v1.1 | Not yet | Phase 10 | Planned at that phase |
 | R-16 | UC10: scores hidden until the game is marked watched | Use cases | v2 | Not yet | Phase 10 | Planned at that phase |
 | R-17 | The first release serves Maya and Dev | Personas | First | Not yet | Gate 2 | `docs/USERS.md` names them primary and secondary |
-| R-18 | Packs as versioned JSON: triggers, strong, weak, `require_context_for`, `exclude_phrases` | Architecture 1 | First | Not yet | Phase 1 (schema), Phase 2 (every field) | Schema test; matcher unit tests |
-| R-19 | Matcher: normalization, one Aho-Corasick automaton, word boundaries, excludes, per-container score, attributes and link slugs | Architecture 2 | First | Not yet | Phase 2 | Matcher unit tests at 100% |
+| R-18 | Packs as versioned JSON: triggers, strong, weak, `require_context_for`, `exclude_phrases` | Architecture 1 | First | Met | Phase 1 (schema), Phase 2 (every field) | `packs/schema.json`, `src/packs/validate.ts`; the pack-schema and weak-term tests in `make gate` |
+| R-19 | Matcher: normalization, one Aho-Corasick automaton, word boundaries, excludes, per-container score, attributes and link slugs | Architecture 2 | First | Met | Phase 2 | MT-01 to MT-05 in `make gate`; the generic fallback reads alt, title, aria-label and link slugs |
 | R-20 | Zero flash: `document_start`, containers hidden until scanned (about 150 ms cap), a `MutationObserver`, site adapters, blur by CSS class, never removing nodes | Architecture 3 | First | Not yet | Phases 1, 3, 4 | Flash test; infinite-scroll eval |
 | R-21 | Site adapters: YouTube card, Reddit post, X post, Google result, and a generic nearest-block fallback | Architecture 3 | First | Not yet | Phase 1 (generic), Phases 3–4 (YouTube, Reddit, Google), Phase 4b (X) | Golden pages per site; nightly canaries |
 | R-22 | Instagram on the web: captions, hashtags, comments and alt text blurred by an adapter that finds posts by structure | The owner, 2026-10-19 | First | Not yet | Phase 4b | Instagram golden pages, recorded logged in; nightly canary |
@@ -64,7 +64,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-34 | Performance: scan slices under 8 ms; viewport-only past 50,000 text nodes | Product guardrails | First | Not yet | Phase 8 | Performance eval |
 | R-35 | Content: generated packs use structured cast data only; trending shows titles and a neutral genre | Product guardrails | First | Not yet | Phases 6, 7 | Pack linters; trending fixtures |
 | R-36 | Permissions: `<all_urls>` explained in plain words, with a sites-only mode | Product guardrails | First | Not yet | Phase 8 | The popup's permission screen; listing text |
-| R-37 | Matcher unit tests, 100% | Evals | First | Not yet | Phases 1–2 | Vitest in `make gate` |
+| R-37 | Matcher unit tests, 100% | Evals | First | Met | Phases 1–2 | `tests/unit/` in the gate's `ts` group, every case passing |
 | R-38 | Golden corpus, 300 labelled snapshots: recall at least 98%, precision at least 90% | Evals | First | Not yet | Phase 1 (one page), Phases 3–4 (300) | Golden-page eval in `make gate` |
 | R-39 | Negative corpus, 200 innocent pages: at most 5% of containers blurred | Evals | First | Not yet | Phases 2, 4 | Negative-corpus eval |
 | R-40 | Flash test: 0 flashes on adapter sites | Evals | First | Not yet | Phase 3 | Frame-capture eval |
@@ -76,7 +76,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-46 | Privacy: no request during the corpus run but the daily pack fetch | Evals | First | Not yet | Phase 1 (none at all), Phase 6 (the fetch) | Request log of the corpus run |
 | R-47 | Pack linters reject or flag all 200 malicious submissions | Evals | First | Not yet | Phase 7 | Linter eval |
 | R-48 | Hidden list: no term shown without the reveal confirmation | Evals | First | Not yet | Phase 7 | Hidden-list eval |
-| R-49 | The worked example of *You Can See Everything* behaves as written | Evals | First | Not yet | Phase 2 | Four matcher cases |
+| R-49 | The worked example of *You Can See Everything* behaves as written | Evals | First | Met | Phase 2 | MT-05 (`tests/unit/worked-example.test.ts`) in `make gate` |
 | R-50 | Roadmap step 3: store listing | Roadmap | First | Owner to do | Phase 9 | The published listing |
 | R-51 | Roadmap step 4: expiring blocks, pack sharing, Firefox | Roadmap | v1.1 | Not yet | Phase 10 | Planned at that phase |
 | R-52 | Roadmap step 5: sports, episode-aware scoping, community packs | Roadmap | v2 | Not yet | Phase 10 | Planned at that phase |

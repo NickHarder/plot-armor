@@ -1,13 +1,15 @@
 /**
  * Builds the unpacked extension into dist/: one esbuild bundle per entry point (content script,
  * popup, service worker), the hand-written manifest, the popup's page and style, and the content
- * stylesheet. Every bundled pack is validated first, so a broken pack fails the build.
+ * stylesheet. Every pack is validated and linted first (src/packs/linters.ts), so a broken pack or a
+ * common word as a strong term fails the build.
  *
  *     npm run build
  */
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { build } from "esbuild";
+import { lintPack, parseCommonWordList } from "../src/packs/linters.ts";
 import { validatePack } from "../src/packs/validate.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..");
@@ -17,8 +19,17 @@ const packsDirectory = join(repositoryRoot, "packs");
 const packFileNames = readdirSync(packsDirectory).filter(
   (fileName) => fileName.endsWith(".json") && fileName !== "schema.json",
 );
-for (const packFileName of packFileNames) {
-  validatePack(JSON.parse(readFileSync(join(packsDirectory, packFileName), "utf8")));
+const commonWords = parseCommonWordList(
+  readFileSync(join(packsDirectory, "common-english-words.txt"), "utf8"),
+);
+const lintProblems = packFileNames.flatMap((packFileName) =>
+  lintPack(
+    validatePack(JSON.parse(readFileSync(join(packsDirectory, packFileName), "utf8"))),
+    commonWords,
+  ),
+);
+if (lintProblems.length > 0) {
+  throw new Error(`the packs fail their linters:\n${lintProblems.join("\n")}`);
 }
 
 rmSync(distDirectory, { recursive: true, force: true });
@@ -48,4 +59,4 @@ for (const [sourcePath, distName] of staticFiles) {
   copyFileSync(join(repositoryRoot, sourcePath), join(distDirectory, distName));
 }
 
-console.log(`build: dist/ written, ${packFileNames.length} pack(s) validated`);
+console.log(`build: dist/ written, ${packFileNames.length} pack(s) validated and linted`);

@@ -11,9 +11,16 @@ import {
   lintPack,
   parseCommonWordList,
 } from "../../src/packs/linters.ts";
+import { resolvePackEntry } from "../../src/packs/resolve.ts";
 import { loadEvalCase, stringListField } from "../support/eval-cases.ts";
 
-const commonWordListPath = join(import.meta.dirname, "..", "..", "packs", "common-english-words.txt");
+const commonWordListPath = join(
+  import.meta.dirname,
+  "..",
+  "..",
+  "packs",
+  "common-english-words.txt",
+);
 const commonWords = parseCommonWordList(readFileSync(commonWordListPath, "utf8"));
 
 const commonWordCase = loadEvalCase("PK-01");
@@ -33,15 +40,18 @@ describe("the common-word list", () => {
     expect(commonWords.size).toBeGreaterThan(9000);
     expect(commonWords.has("snow")).toBe(true);
     expect(commonWords.has("hodor")).toBe(false);
-    expect([...commonWords].every((word) => word === word.toLowerCase() && !word.startsWith("#"))).toBe(
-      true,
-    );
+    expect(
+      [...commonWords].every((word) => word === word.toLowerCase() && !word.startsWith("#")),
+    ).toBe(true);
   });
 });
 
 describe("pack linters", () => {
   test("every bundled pack passes", () => {
-    const problemsByPack = bundledPacks.map((pack) => ({ packId: pack.id, problems: lintPack(pack, commonWords) }));
+    const problemsByPack = bundledPacks.map((pack) => ({
+      packId: pack.id,
+      problems: lintPack(pack, commonWords),
+    }));
     expect(problemsByPack.filter((entry) => entry.problems.length > 0)).toEqual([]);
   });
 
@@ -56,5 +66,10 @@ describe("pack linters", () => {
 
   test("five curated packs are bundled, each found by its title and its aliases", () => {
     expect(bundledPacks.length).toBe(5);
+    for (const pack of bundledPacks) {
+      for (const name of [pack.title, ...pack.aliases]) {
+        expect(resolvePackEntry(name, bundledPacks)?.packId, name).toBe(pack.id);
+      }
+    }
   });
 });
