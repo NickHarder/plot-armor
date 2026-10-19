@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:02:46Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T15:18:41Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -48,6 +48,11 @@ date. The estimates are guesses made at kickoff and are replaced by what the pha
 | The cloud machine has Node v22.22.0, npm 10.9.4 and Chromium 141.0.7390.37 | `node --version`; `npm --version`; `/opt/pw-browsers/chromium-1194/chrome-linux/chrome --version` |
 | The Python eval harness is off (`EVALS=0`); `make trace` reads eval cases from `evals/cases/*.yaml` by their `id` | `scripts/kit.conf`; `scripts/okf/trace.py` |
 | No product code exists | The repository holds the scaffold and `docs/` only |
+
+These facts are the kickoff's. Phase 1 has since changed three of them: the gate's groups are now
+`lint`, `ts`, `golden` and `secrets`; CI's `extension` job runs Biome, `tsc`, Vitest and the golden
+pages and uploads the zip; and `EVALS=1` lets the bundle check and `make trace` read the cases,
+while no gate group runs the Python harness.[^gate-script][^kit-conf][^ci-workflow]
 
 # Decisions locked with the owner
 
