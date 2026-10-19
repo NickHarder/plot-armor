@@ -5,6 +5,11 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 10's sixth slice, episode-aware scoping (roadmap step 5). A title can be
+  marked watched up to an episode in the popup (`sg.watchedThrough`); the merge leaves out the
+  terms first seen by then and keeps unplaced terms and the triggers (`src/storage/episode-scope.ts`,
+  GP-11, PK-11). It shows for packs that place names by episode: the generated TV packs do, from
+  TVmaze's guest casts; the curated packs do not yet.
 * **Creation**: Phase 10's fifth slice, Firefox (roadmap step 4). The build writes a Firefox
   manifest when asked (`scripts/firefox_manifest.ts`): a background script in place of the service
   worker, a Gecko id, no data collected, Firefox 140 at least; nothing else differs (RL-05).

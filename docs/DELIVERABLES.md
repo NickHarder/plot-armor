@@ -79,6 +79,6 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-49 | The worked example of *You Can See Everything* behaves as written | Evals | First | Met | Phase 2 | MT-05 (`tests/unit/worked-example.test.ts`) in `make gate` |
 | R-50 | Roadmap step 3: store listing | Roadmap | First | Owner to do: the name, the account, the approvals, the upload | Phase 9 | RL-01 to RL-03 in `make gate`; [the listing draft](/listing/store-listing.md); the Release workflow drafts the zip to upload |
 | R-51 | Roadmap step 4: expiring blocks, pack sharing, Firefox | Roadmap | v1.1 | Met in code: expiring blocks (R-13), pack sharing (R-15) and the Firefox build; publishing on addons.mozilla.org is the owner's | Phase 10 | UI-07, UI-08, PK-09, PK-10 and RL-05 in `make gate`; RL-06 in real Firefox in CI (`npm run check:firefox`) |
-| R-52 | Roadmap step 5: sports, episode-aware scoping, community packs | Roadmap | v2 | Not yet | Phase 10 | Planned at that phase |
+| R-52 | Roadmap step 5: sports, episode-aware scoping, community packs | Roadmap | v2 | Partly: episode-aware scoping met for packs that place their names by episode (the generated TV packs; the curated packs place none yet); sports and community packs not yet | Phase 10 | GP-11 and PK-11 in `make gate`; the rest planned at that phase |
 
 [^brief]: "Spoiler Guard: the product brief"
