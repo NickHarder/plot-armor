@@ -500,7 +500,7 @@ three to the plan's never-cut list on 2026-10-19.
 | `chrome.storage.sync` and a second device | The first release is one Chrome profile on one computer |
 | Managed storage for administrator policies | A work machine under policy is out of scope for the first release |
 | Smart mode with the person's own key | Parked by the owner until the false-negative evals show a gap[^brief] |
-| Expiring blocks, pack files, Firefox, scores, episode scoping, community packs | v1.1 and v2, by the brief and the plan's Phase 10 |
+| Pack files, Firefox, scores, episode scoping, community packs | v1.1 and v2, by the brief and the plan's Phase 10; expiring blocks are built (UI-07, UI-08): an end stored per title in `sg.blockExpiry`, dropped by the service worker on a `chrome.alarms` timer |
 
 # Where this leans on proposed fields
 

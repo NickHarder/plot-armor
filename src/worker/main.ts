@@ -9,9 +9,11 @@
 import { mergeActivePacks } from "../packs/active-term-set.ts";
 import { availablePacksFrom, packDataToKeep } from "../packs/available-packs.ts";
 import { type AllowRule, allowRuleLimit, isAllowRuleList } from "../storage/allow-rules.ts";
+import { isBlockExpiryMap, nextExpiryTime, unexpiredBlockList } from "../storage/block-expiry.ts";
 import {
   activeTermSetStorageKey,
   allowRulesStorageKey,
+  blockExpiryStorageKey,
   blockListFrom,
   blockListStorageKey,
   keptPacksStorageKey,
@@ -44,8 +46,32 @@ async function refreshActiveTermSet(): Promise<void> {
     strictPacksStorageKey,
     trendingStorageKey,
     keptPacksStorageKey,
+    blockExpiryStorageKey,
   ]);
-  const blockedPackIds = blockListFrom(storedItems);
+  const storedExpiries: unknown = storedItems[blockExpiryStorageKey];
+  const expiries = isBlockExpiryMap(storedExpiries) ? storedExpiries : {};
+  const now = new Date();
+  const listedPackIds = blockListFrom(storedItems);
+  const blockedPackIds = unexpiredBlockList(listedPackIds, expiries, now);
+  if (blockedPackIds.length < listedPackIds.length) {
+    // A block whose end has passed leaves the block list, its end and strict mode with it.
+    const endedPackIds = listedPackIds.filter((packId) => !blockedPackIds.includes(packId));
+    await chrome.storage.local.set({
+      [blockListStorageKey]: blockedPackIds,
+      [blockExpiryStorageKey]: Object.fromEntries(
+        Object.entries(expiries).filter(([packId]) => !endedPackIds.includes(packId)),
+      ),
+      [strictPacksStorageKey]: stringListFrom(storedItems, strictPacksStorageKey).filter(
+        (packId) => !endedPackIds.includes(packId),
+      ),
+    });
+  }
+  const nextEnd = nextExpiryTime(blockedPackIds, expiries, now);
+  if (nextEnd === undefined) {
+    await chrome.alarms.clear(blockExpiryAlarmName);
+  } else {
+    await chrome.alarms.create(blockExpiryAlarmName, { when: nextEnd });
+  }
   const storedTrending: unknown = storedItems[trendingStorageKey];
   const storedKeptPacks: unknown = storedItems[keptPacksStorageKey];
   const activeTermSet = mergeActivePacks(
@@ -107,6 +133,9 @@ function queueWrite(write: () => Promise<void>): void {
   });
 }
 
+/** The alarm that ends the next expiring block. */
+const blockExpiryAlarmName = "block-expiry";
+
 /** Registers the content script where the person's sites-only choice says. */
 async function refreshContentScript(): Promise<void> {
   const storedItems = await chrome.storage.local.get(sitesOnlyStorageKey);
@@ -129,6 +158,7 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === dailyDownloadAlarmName) queueWrite(runDailyDownload);
+  if (alarm.name === blockExpiryAlarmName) void refreshActiveTermSet();
 });
 
 chrome.runtime.onStartup.addListener(() => {
@@ -141,9 +171,13 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   if (areaName === "local" && sitesOnlyStorageKey in changes) queueWrite(refreshContentScript);
   if (
     areaName === "local" &&
-    [blockListStorageKey, personalTermsStorageKey, strictPacksStorageKey, trendingStorageKey].some(
-      (changedKey) => changedKey in changes,
-    )
+    [
+      blockListStorageKey,
+      personalTermsStorageKey,
+      strictPacksStorageKey,
+      trendingStorageKey,
+      blockExpiryStorageKey,
+    ].some((changedKey) => changedKey in changes)
   ) {
     void refreshActiveTermSet();
   }
