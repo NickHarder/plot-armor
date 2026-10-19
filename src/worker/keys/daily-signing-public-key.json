@@ -1,7 +1,5 @@
 {
-  "key_ops": [
-    "verify"
-  ],
+  "key_ops": ["verify"],
   "ext": true,
   "kty": "EC",
   "x": "E3wXtG0UT83_wy67oRgsuf-zix5SX3XquoLPrFsPA0M",
