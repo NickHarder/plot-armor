@@ -3,6 +3,7 @@
   "schema_version": 1,
   "id": "breaking-bad",
   "title": "Breaking Bad",
+  "wikidata_id": "Q1079",
   "aliases": ["Breaking Bad"],
   "triggers": ["Breaking Bad", "#BreakingBad"],
   "strong": [

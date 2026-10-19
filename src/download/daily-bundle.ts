@@ -1,0 +1,135 @@
+/**
+ * The daily download (docs/ARCHITECTURE.md, the daily signed download; DV-11): one file holding a
+ * payload and its ECDSA P-256 signature. The service worker uses a payload only if the signature
+ * verifies with the bundled public key, its sequence is newer than the last good one, and it
+ * passes the schema, which allows a title, a genre, a pack and a Wikidata id per suggestion and
+ * nothing else (SEC-02, SEC-03). Anything else is refused, and the last good file stays.
+ */
+
+/** Where the daily file is published: GitHub Pages of the repository (the owner's choice). */
+export const dailyBundleAddress = "https://nickharder.github.io/shield-guard/daily.json";
+
+/** One trending suggestion, as the extension receives it. */
+export interface DailySuggestion {
+  readonly title: string;
+  readonly genre: "tv" | "film";
+  readonly pack: string | null;
+  readonly wikidata_id: string;
+}
+
+/** The signed payload. */
+export interface DailyPayload {
+  readonly format_version: 1;
+  readonly sequence: number;
+  readonly for_date: string;
+  readonly trending: readonly DailySuggestion[];
+}
+
+/** The verdict on a downloaded file. */
+export type DailyVerdict =
+  | { readonly accepted: true; readonly payload: DailyPayload }
+  | { readonly accepted: false; readonly reason: string };
+
+const signatureAlgorithm = { name: "ECDSA", hash: "SHA-256" } as const;
+const longestTitleLength = 200;
+
+/** Returns whether a value has exactly these keys. */
+function hasExactKeys(value: object, keys: readonly string[]): boolean {
+  const valueKeys = Object.keys(value);
+  return valueKeys.length === keys.length && keys.every((key) => valueKeys.includes(key));
+}
+
+/** Returns whether a value is one suggestion with only the allowed fields. */
+function isDailySuggestion(value: unknown): value is DailySuggestion {
+  if (typeof value !== "object" || value === null) return false;
+  const fields = value as Record<string, unknown>;
+  return (
+    hasExactKeys(value, ["title", "genre", "pack", "wikidata_id"]) &&
+    typeof fields.title === "string" &&
+    fields.title.length <= longestTitleLength &&
+    !/[<>]/.test(fields.title) &&
+    (fields.genre === "tv" || fields.genre === "film") &&
+    (fields.pack === null ||
+      (typeof fields.pack === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(fields.pack))) &&
+    typeof fields.wikidata_id === "string" &&
+    /^Q[1-9][0-9]*$/.test(fields.wikidata_id)
+  );
+}
+
+/** Returns whether a parsed payload passes the schema. */
+export function isDailyPayload(value: unknown): value is DailyPayload {
+  if (typeof value !== "object" || value === null) return false;
+  const fields = value as Record<string, unknown>;
+  return (
+    hasExactKeys(value, ["format_version", "sequence", "for_date", "trending"]) &&
+    fields.format_version === 1 &&
+    Number.isSafeInteger(fields.sequence) &&
+    typeof fields.for_date === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(fields.for_date) &&
+    Array.isArray(fields.trending) &&
+    fields.trending.length <= 50 &&
+    fields.trending.every(isDailySuggestion)
+  );
+}
+
+/** Decodes base64 into bytes. */
+function bytesFromBase64(encoded: string): Uint8Array<ArrayBuffer> {
+  const binaryText = atob(encoded);
+  return Uint8Array.from(binaryText, (character) => character.charCodeAt(0));
+}
+
+/** Checks a downloaded file and returns its payload, or why it was refused. */
+export async function acceptDailyBundle(
+  bundleText: string,
+  publicKey: JsonWebKey | undefined,
+  lastGoodSequence: number,
+): Promise<DailyVerdict> {
+  if (publicKey === undefined) return { accepted: false, reason: "no public key is bundled" };
+  let bundle: unknown; // parsed once below; a file that is not JSON is refused
+  try {
+    bundle = JSON.parse(bundleText);
+  } catch {
+    return { accepted: false, reason: "the file is not JSON" };
+  }
+  if (
+    typeof bundle !== "object" ||
+    bundle === null ||
+    !hasExactKeys(bundle, ["payload", "signature"])
+  ) {
+    return { accepted: false, reason: "the file is not a payload and a signature" };
+  }
+  const { payload, signature } = bundle as Record<string, unknown>;
+  if (typeof payload !== "string" || typeof signature !== "string") {
+    return { accepted: false, reason: "the payload or the signature is not text" };
+  }
+  let isSignatureValid = false; // stays false if the key or the signature cannot be read
+  try {
+    const verifyingKey = await crypto.subtle.importKey(
+      "jwk",
+      publicKey,
+      { name: "ECDSA", namedCurve: "P-256" },
+      false,
+      ["verify"],
+    );
+    isSignatureValid = await crypto.subtle.verify(
+      signatureAlgorithm,
+      verifyingKey,
+      bytesFromBase64(signature),
+      new TextEncoder().encode(payload),
+    );
+  } catch {
+    isSignatureValid = false;
+  }
+  if (!isSignatureValid) return { accepted: false, reason: "the signature does not verify" };
+  let parsedPayload: unknown; // the signed text, parsed only after the signature verified
+  try {
+    parsedPayload = JSON.parse(payload);
+  } catch {
+    return { accepted: false, reason: "the payload is not JSON" };
+  }
+  if (!isDailyPayload(parsedPayload))
+    return { accepted: false, reason: "the payload fails the schema" };
+  if (parsedPayload.sequence <= lastGoodSequence)
+    return { accepted: false, reason: "the sequence is not newer" };
+  return { accepted: true, payload: parsedPayload };
+}

@@ -34,6 +34,14 @@ test(`${oneRequestCase.id} and ${oneTapCase.id}: one signed download, then one t
   );
   const serviceWorker =
     session.context.serviceWorkers()[0] ?? (await session.context.waitForEvent("serviceworker"));
+  // Wait until the worker's install handler has run: it schedules the daily alarm too, and would
+  // otherwise replace the one set here with its usual one-minute delay.
+  await serviceWorker.evaluate(async () => {
+    for (let attempt = 0; attempt < 100; attempt += 1) {
+      if ("sg.activeTermSet" in (await chrome.storage.local.get("sg.activeTermSet"))) return;
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  });
   await serviceWorker.evaluate(() =>
     chrome.alarms.create("daily-download", { when: Date.now() + 50 }),
   );

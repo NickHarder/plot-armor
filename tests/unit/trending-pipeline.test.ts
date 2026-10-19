@@ -137,6 +137,43 @@ describe("the ranking formula", () => {
     expect(trending.titles.map((suggestion) => suggestion.genre)).toEqual(["film", "tv", "tv"]);
   });
 
+  test("a person whose description mentions film work is not a film", () => {
+    const trending = buildTrending(
+      syntheticSources([
+        {
+          title: "Some Composer",
+          description: "Indian film composer",
+          latestViews: 9000,
+          baselineViews: 100,
+          item: "Q11",
+        },
+        {
+          title: "Some Director",
+          description: "American film director and producer",
+          latestViews: 9000,
+          baselineViews: 100,
+          item: "Q12",
+        },
+        {
+          title: "A Festival",
+          description: "Annual film festival in France",
+          latestViews: 9000,
+          baselineViews: 100,
+          item: "Q13",
+        },
+        {
+          title: "Real Film",
+          description: "2026 film by Some Director",
+          latestViews: 3000,
+          baselineViews: 100,
+          item: "Q14",
+        },
+      ]),
+      bundledPacks,
+    );
+    expect(trending.titles.map((suggestion) => suggestion.title)).toEqual(["Real Film"]);
+  });
+
   test("a title is matched to its pack by Wikidata id, and a title with no pack says so", () => {
     const trending = buildTrending(
       syntheticSources([

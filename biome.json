@@ -3,6 +3,7 @@
   "files": {
     "includes": [
       "src/**",
+      "pipeline/**",
       "tests/**",
       "packs/**",
       "scripts/*.ts",

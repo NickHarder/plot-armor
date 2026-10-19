@@ -1,0 +1,10 @@
+{
+  "purpose": "test fixtures only; never trusted by a released extension",
+  "key_ops": ["sign"],
+  "ext": true,
+  "kty": "EC",
+  "x": "R8l8ZpJyAwiaZWEt0_XMSAmxEAGAMjAY5O044vqW4_o",
+  "y": "1Hpr9dRgK_rffXKNknEGgAOIPR4siBOVz1RLpr38WKo",
+  "crv": "P-256",
+  "d": "AqZhXJ289Nyfz-nmgVWR_w5t-yvs1hFrcbTcHSZYoyg"
+}

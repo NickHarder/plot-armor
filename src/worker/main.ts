@@ -2,7 +2,8 @@
  * The service worker: merges the blocked packs and the person's own terms into one active term
  * set whenever either changes, stores "Not a spoiler" rules and the week's counts that content
  * scripts send (each message checked, trust boundary TB-02), and marks a tab's toolbar icon when
- * its content script failed open. It makes no network request (the daily download is Phase 6).
+ * its content script failed open. Its one network request is the daily download, on a timer
+ * (src/worker/download.ts).
  */
 import { mergeActivePacks } from "../packs/active-term-set.ts";
 import { bundledPacks } from "../packs/bundled-packs.ts";
@@ -17,6 +18,7 @@ import {
   weeklyCountsStorageKey,
 } from "../storage/keys.ts";
 import { addToWeeklyCounts, emptyWeeklyCounts, isWeeklyCounts } from "../storage/weekly-counts.ts";
+import { dailyDownloadAlarmName, runDailyDownload } from "./download.ts";
 import {
   type AddAllowRuleMessage,
   type CountMessage,
@@ -86,12 +88,26 @@ function queueWrite(write: () => Promise<void>): void {
   });
 }
 
+/** Schedules the daily download: soon after install or start, then once a day. */
+function scheduleDailyDownload(): void {
+  void chrome.alarms.create(dailyDownloadAlarmName, {
+    delayInMinutes: 1,
+    periodInMinutes: 24 * 60,
+  });
+}
+
 chrome.runtime.onInstalled.addListener(() => {
   void refreshActiveTermSet();
+  scheduleDailyDownload();
+});
+
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === dailyDownloadAlarmName) queueWrite(runDailyDownload);
 });
 
 chrome.runtime.onStartup.addListener(() => {
   void refreshActiveTermSet();
+  scheduleDailyDownload();
 });
 
 chrome.storage.onChanged.addListener((changes, areaName) => {

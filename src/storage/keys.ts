@@ -13,6 +13,8 @@ export const personalTermsStorageKey = "sg.personalTerms";
 export const allowRulesStorageKey = "sg.allowRules";
 /** The person's "I watched it — was I spoiled?" answers. */
 export const checkInsStorageKey = "sg.checkIns";
+/** The last good daily file's payload (src/download/daily-bundle.ts). */
+export const trendingStorageKey = "sg.trending";
 /** The person's own week (src/storage/weekly-counts.ts). */
 export const weeklyCountsStorageKey = "sg.weeklyCounts";
 
