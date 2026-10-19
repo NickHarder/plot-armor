@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "another-id",
+  "title": "Harbor Lights",
+  "quality": "community",
+  "aliases": [
+    "Harbor Lights"
+  ],
+  "triggers": [
+    "Harbor Lights",
+    "#HarborLights"
+  ],
+  "strong": [
+    "Ottoline Varga",
+    "Brannock Hale",
+    "Castle Veyra",
+    "Isembard Quell"
+  ],
+  "weak": [
+    "Varga",
+    "Quell"
+  ],
+  "require_context_for": [],
+  "exclude_phrases": [],
+  "first_appearance": {
+    "Ottoline Varga": "S1E1",
+    "Isembard Quell": "S2E3"
+  },
+  "credit": "Ottoline Fan Club contributors (CC BY-SA 4.0)"
+}

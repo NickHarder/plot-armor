@@ -1,0 +1,17 @@
+id: PK-14
+category: packs
+type: boundary
+tier: scenario
+difficulty: edge_case
+phase: "10"
+runner: tests/unit/community-packs.test.ts
+statement: "A community pack is published only when its file is named after its id, it is marked community, it credits its authors, its id is no curated pack's, and it passes every check a pack must pass (schema, linters, blast radius, term loss); the extension then offers it with a Community badge."
+failure_mode: "A pull request to the packs repository replaces a curated pack, publishes terms nobody can credit under CC BY-SA, or slips a common word or a slur into every person's browser."
+input:
+  community_packs: "evals/fixtures/community-packs/"
+expect:
+  accepted: ["harbor-lights"]
+  refused_files: ["common-word.json", "game-of-thrones.json", "misnamed.json", "no-credit.json", "not-json.json", "wrong-quality.json"]
+  badge: "Community"
+guards: ["UC-01", "DQ-06", "AP-01"]
+metrics: ["GR-01", "DR-03"]
