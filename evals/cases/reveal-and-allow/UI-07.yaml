@@ -1,0 +1,18 @@
+id: UI-07
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/expiring-blocks.spec.ts
+statement: "A block set in the popup to last until a date blurs until then, and once the date has passed the service worker drops it from the block list and the page no longer blurs its terms."
+failure_mode: "A person blocks a show until the weekend they watch it, and the blur goes on hiding talk about it for weeks after, or stops before the date."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  blocked_pack: "game-of-thrones"
+expect:
+  blurred_before: ["red-wedding-post"]
+  blurred_after: []
+  block_list_after: []
+guards: ["UC-01"]
+metrics: ["NS-01"]
