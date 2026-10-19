@@ -1,7 +1,8 @@
 /**
  * A probe for the page's own world, installed before the page's scripts: before every paint (in
  * requestAnimationFrame) it records, for each element marked data-eval-spoiler, whether it is
- * readable (visible, with no blur on it or any ancestor), and it records every long task.
+ * readable (visible, with no blur and no zero opacity on it or any ancestor), and it records every
+ * long task.
  */
 
 /** What the probe recorded. */
@@ -35,7 +36,8 @@ export function installFrameProbe(): void {
       ancestor !== null;
       ancestor = ancestor.parentElement
     ) {
-      if (getComputedStyle(ancestor).filter.includes("blur")) return false;
+      const ancestorStyle = getComputedStyle(ancestor);
+      if (ancestorStyle.filter.includes("blur") || ancestorStyle.opacity === "0") return false;
     }
     return true;
   };

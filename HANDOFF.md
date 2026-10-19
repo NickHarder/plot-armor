@@ -43,7 +43,8 @@ suggestions (DQ-09).
 
 1. Watch the daily Trending run (18:17 UTC); a failed run keeps yesterday's file live.
 2. The owner records pages on the Mac; then Phase 4b, part two.
-3. The owner decides PF-01 (a scanner redesign, or a restated bar; PERF-05 lists the design).
+3. The owner decides PF-01 (a restated bar, or more scanner work; PERF-05 has the measurements:
+   p95 88 to 98 ms after the latest cuts, against 30 ms).
 4. The owner's release steps (`docs/listing/store-listing.md`, "How a release reaches the store").
 5. Community pull requests in `plot-armor-packs` are reviewed and merged by the owner.
 

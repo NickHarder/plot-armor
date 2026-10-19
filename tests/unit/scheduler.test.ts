@@ -13,12 +13,16 @@ const scrollCase = loadEvalCase("PF-02");
 interface TestRoot {
   readonly name: string;
   readonly ownerCount: number;
+  /** The part that holds this one, if any, and after how many of its owners its walk passes it. */
+  readonly inside?: { readonly name: string; readonly passedAfterOwners: number };
 }
 
 /** Builds a scheduler whose walks finish one owner per step, each step advancing a fake clock. */
 function schedulerWithFakeClock(millisecondsPerOwner: number) {
   const fakeClock = { nowMilliseconds: 0 };
   const scanStartTimes: number[] = [];
+  const scannedOwners: string[] = [];
+  const walkedRoots: string[] = [];
   const pendingRoots = new Set<string>();
   const markedPending: string[] = [];
   const deferredSlices: (() => void)[] = [];
@@ -26,8 +30,12 @@ function schedulerWithFakeClock(millisecondsPerOwner: number) {
   const scheduler = createScheduler<TestRoot, string>({
     onError: (error) => errors.push(error),
     createWalk: (root) => {
+      walkedRoots.push(root.name);
       let ownersLeft = root.ownerCount; // owners this walk has still to finish
       return {
+        willReach: (target) =>
+          target.inside?.name === root.name &&
+          root.ownerCount - ownersLeft < target.inside.passedAfterOwners,
         advance(isPastDeadline) {
           const finished: string[] = [];
           while (ownersLeft > 0) {
@@ -42,7 +50,11 @@ function schedulerWithFakeClock(millisecondsPerOwner: number) {
         isDone: () => ownersLeft === 0,
       };
     },
-    scanOwned: () => scanStartTimes.push(fakeClock.nowMilliseconds),
+    scanOwned: (owned) => {
+      scanStartTimes.push(fakeClock.nowMilliseconds);
+      scannedOwners.push(owned);
+    },
+    contains: (outer, inner) => inner.inside?.name === outer.name,
     markPending: (root) => {
       pendingRoots.add(root.name);
       markedPending.push(root.name);
@@ -51,7 +63,16 @@ function schedulerWithFakeClock(millisecondsPerOwner: number) {
     now: () => fakeClock.nowMilliseconds,
     deferSlice: (continueQueue) => deferredSlices.push(continueQueue),
   });
-  return { scheduler, scanStartTimes, pendingRoots, markedPending, deferredSlices, errors };
+  return {
+    scheduler,
+    scanStartTimes,
+    scannedOwners,
+    walkedRoots,
+    pendingRoots,
+    markedPending,
+    deferredSlices,
+    errors,
+  };
 }
 
 describe(`${scrollCase.id}: the scan slice bound`, () => {
@@ -96,6 +117,46 @@ describe(`${scrollCase.id}: the scan slice bound`, () => {
     scheduler.runSlice();
     expect(scanStartTimes.length).toBe(2);
     expect(pendingRoots.size).toBe(0);
+  });
+
+  test("a part that a walk under way will still reach is not walked again (PERF-05)", () => {
+    const { scheduler, scannedOwners, walkedRoots, deferredSlices } = schedulerWithFakeClock(3);
+    scheduler.startScanning({ name: "page", ownerCount: 10 });
+    scheduler.runSlice();
+    scheduler.enqueue({
+      name: "post",
+      ownerCount: 2,
+      inside: { name: "page", passedAfterOwners: 8 },
+    });
+    while (deferredSlices.length > 0) deferredSlices.shift()?.();
+    expect(walkedRoots).toEqual(["page"]);
+    expect(scannedOwners.length).toBe(10);
+  });
+
+  test("a part inside a queued walk that has not started is not walked by itself", () => {
+    const { scheduler, walkedRoots } = schedulerWithFakeClock(0);
+    scheduler.startScanning({ name: "page", ownerCount: 3 });
+    scheduler.enqueue({
+      name: "post",
+      ownerCount: 2,
+      inside: { name: "page", passedAfterOwners: 1 },
+    });
+    scheduler.runSlice();
+    expect(walkedRoots).toEqual(["page"]);
+  });
+
+  test("a part the walk has already passed is walked by itself", () => {
+    const { scheduler, scannedOwners, walkedRoots, deferredSlices } = schedulerWithFakeClock(3);
+    scheduler.startScanning({ name: "page", ownerCount: 10 });
+    scheduler.runSlice();
+    scheduler.enqueue({
+      name: "post",
+      ownerCount: 2,
+      inside: { name: "page", passedAfterOwners: 2 },
+    });
+    while (deferredSlices.length > 0) deferredSlices.shift()?.();
+    expect(walkedRoots).toEqual(["page", "post"]);
+    expect(scannedOwners).toContain("post-1");
   });
 
   test("a walk that throws stops the queue and reports once", () => {
