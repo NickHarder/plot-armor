@@ -2,6 +2,10 @@
 okf_version: "0.2"
 ---
 
+# Audit
+
+* [Audit: what Spoiler Guard builds on, before any product code](AUDIT.md) - The hard-gate audit of the platform, sites, data sources and competitors Spoiler Guard depends on (Manifest V3 in Chromium 141, the pages of YouTube, Reddit, X and Google, TVmaze, Wikipedia pageviews, Wikidata, Fandom, and 46 store competitors), with every finding reproduced and the decision it forces on the plan.
+
 # Deliverables
 
 * [Deliverables: every requirement of the brief and where it is met](DELIVERABLES.md) - Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
@@ -16,6 +20,7 @@ okf_version: "0.2"
 
 # Subdirectories
 
+* [audit](audit/index.md) - 6 concepts: Audit Area.
 * [references](references/index.md) - 2 concepts: Brief, Reference.
 
 # History
