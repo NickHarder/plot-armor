@@ -1,0 +1,22 @@
+id: PV-04
+category: privacy
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/unit/report-links.test.ts
+statement: "The popup's report and pack-request links open a prefilled issue on the public packs repository that holds only what the person typed or sees in the popup and the extension's version, never a page address or anything read from a page, and nothing is sent until the person submits it themselves."
+failure_mode: "A feedback feature quietly sends what the person browses, breaking the promise that nothing about them leaves the browser."
+input:
+  typed_title: "Severance"
+  blocked_titles: ["Game of Thrones", "Slow Horses"]
+  extension_version: "0.1.0"
+expect:
+  issue_host: "github.com"
+  issue_path: "/NickHarder/plot-armor-packs/issues/new"
+  query_fields: ["body", "title"]
+  carries: ["Severance", "Game of Thrones", "Slow Horses", "0.1.0"]
+  longest_typed_title: 100
+  network_requests_before_a_click: 0
+guards: ["UC-07", "UC-01"]
+metrics: ["GR-02"]

@@ -67,6 +67,11 @@ import {
 } from "../storage/keys.ts";
 import { isWeeklyCounts } from "../storage/weekly-counts.ts";
 import { packDetailsView } from "./pack-details.ts";
+import {
+  falseBlurReportAddress,
+  missedSpoilerReportAddress,
+  packRequestAddress,
+} from "./report-links.ts";
 
 /** One answer to "I watched it — was I spoiled?". */
 interface CheckIn {
@@ -104,6 +109,10 @@ const personalPackTitleInput = requiredElement<HTMLInputElement>("personal-pack-
 const exportPersonalTermsButton = requiredElement<HTMLButtonElement>("export-personal-terms");
 const importPackInput = requiredElement<HTMLInputElement>("import-pack");
 const importResultOutput = requiredElement<HTMLParagraphElement>("import-result");
+const requestPackLink = requiredElement<HTMLAnchorElement>("request-pack");
+const reportMissedLink = requiredElement<HTMLAnchorElement>("report-missed");
+const reportFalseBlurLink = requiredElement<HTMLAnchorElement>("report-false-blur");
+const extensionVersion = chrome.runtime.getManifest().version;
 
 /** The names people know the adapter sites by. */
 const adapterSiteNames: Readonly<Record<string, string>> = { youtube: "YouTube", reddit: "Reddit" };
@@ -164,6 +173,9 @@ function showResolution(): void {
         : ""
       : `${currentResolution.title} · ${currentResolution.termCount} terms`;
   addPackButton.disabled = currentResolution === undefined;
+  // A title with no pack can be asked for: the request holds only what the person typed (PV-04).
+  requestPackLink.hidden = currentResolution !== undefined || !hasEntry;
+  requestPackLink.href = packRequestAddress(packEntryInput.value, extensionVersion);
 }
 
 /** Returns the stored ends of blocks, or none when nothing readable is stored. */
@@ -614,6 +626,12 @@ async function showStoredState(): Promise<void> {
   const strictPackIds = stringListFrom(storedItems, strictPacksStorageKey);
   const blockExpiries = blockExpiriesFrom(storedItems);
   const watchedThrough = watchedThroughFrom(storedItems);
+  reportMissedLink.href = missedSpoilerReportAddress(
+    blockListFrom(storedItems).map(
+      (packId) => availablePacks.find((pack) => pack.id === packId)?.title ?? packId,
+    ),
+    extensionVersion,
+  );
   blockedPacksList.replaceChildren(
     ...blockListFrom(storedItems).map((packId) =>
       blockedPackItem(packId, strictPackIds, blockExpiries, watchedThrough),
@@ -774,6 +792,7 @@ adapterSitesOutput.textContent = siteAdapters
 sitesOnlyCheckbox.addEventListener("change", () => {
   void chrome.storage.local.set({ [sitesOnlyStorageKey]: sitesOnlyCheckbox.checked });
 });
+reportFalseBlurLink.href = falseBlurReportAddress(extensionVersion);
 packEntryInput.addEventListener("input", showResolution);
 addPackButton.addEventListener("click", () => {
   void addResolvedPack();
