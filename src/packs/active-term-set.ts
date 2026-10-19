@@ -16,6 +16,8 @@ export interface ActivePackTerms {
   readonly excludePhrases: readonly string[];
   /** Strict mode: every block of a page whose title or address names a trigger blurs. */
   readonly strict?: boolean;
+  /** A hidden team's scores: its triggers match only in a text that reads as a result. */
+  readonly scoresOnly?: boolean;
 }
 
 /** What the worker stores and the content script reads. */
@@ -27,6 +29,24 @@ export interface ActiveTermSet {
 /** An active term set with no packs: what a new install protects against. */
 export const emptyActiveTermSet: ActiveTermSet = { formatVersion: 1, packs: [] };
 
+/** Returns the score pack of a team whose scores the person hides (src/matcher/scores.ts). */
+export function scorePackOf(team: string): ActivePackTerms {
+  const teamSlug = team
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+  return {
+    packId: `scores-${teamSlug}`,
+    title: `Scores: ${team}`,
+    triggers: [team],
+    strong: [],
+    weak: [],
+    requireContextFor: [],
+    excludePhrases: [],
+    scoresOnly: true,
+  };
+}
+
 /** The pack id and title of the person's own terms. */
 export const personalPackId = "personal";
 export const personalPackTitle = "Your terms";
@@ -35,7 +55,8 @@ export const personalPackTitle = "Your terms";
  * Merges the packs whose ids are on the block list, in block-list order (unknown ids are skipped),
  * and the person's own terms as one more pack whose terms blur alone. A pack on the strict list is
  * marked for strict mode. A pack watched up to an episode leaves out the strong and weak terms first
- * seen by then (src/storage/episode-scope.ts); its triggers stay.
+ * seen by then (src/storage/episode-scope.ts); its triggers stay. Each team whose scores the
+ * person hides becomes one more pack, matching only beside a score (src/matcher/scores.ts).
  */
 export function mergeActivePacks(
   availablePacks: readonly Pack[],
@@ -43,6 +64,7 @@ export function mergeActivePacks(
   personalTerms: readonly string[] = [],
   strictPackIds: readonly string[] = [],
   watchedThrough: WatchedThroughMap = {},
+  scoreTeams: readonly string[] = [],
 ): ActiveTermSet {
   const activePacks = blockedPackIds
     .map((blockedPackId) => availablePacks.find((pack) => pack.id === blockedPackId))
@@ -74,7 +96,10 @@ export function mergeActivePacks(
             excludePhrases: [],
           },
         ];
-  return { formatVersion: 1, packs: [...activePacks, ...personalPack] };
+  return {
+    formatVersion: 1,
+    packs: [...activePacks, ...personalPack, ...scoreTeams.map((team) => scorePackOf(team))],
+  };
 }
 
 /** Returns whether a list holds only strings. */
@@ -100,7 +125,8 @@ export function isActiveTermSet(value: unknown): value is ActiveTermSet {
         isStringList(fields.weak) &&
         isStringList(fields.requireContextFor) &&
         isStringList(fields.excludePhrases) &&
-        (fields.strict === undefined || typeof fields.strict === "boolean")
+        (fields.strict === undefined || typeof fields.strict === "boolean") &&
+        (fields.scoresOnly === undefined || typeof fields.scoresOnly === "boolean")
       );
     })
   );

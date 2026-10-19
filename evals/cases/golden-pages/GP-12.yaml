@@ -1,0 +1,18 @@
+id: GP-12
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/sports-scores.spec.ts
+statement: "With a team's scores hidden in the popup, a block naming the team beside a score or a result word blurs, while its fixtures, its news and other teams' scores stay visible; marking the game watched ends the hiding."
+failure_mode: "A fan who records the game sees the score in a headline, or every post naming the team blurs and the feature is turned off."
+input:
+  team: "Arsenal"
+  page: "evals/pages/sports-scores-page.html"
+expect:
+  blurred_labels: ["score-line", "result-word"]
+  visible_labels: ["kick-off-time", "team-news", "other-score", "innocent"]
+  blurred_after_watched: []
+guards: ["UC-01", "UC-03"]
+metrics: ["NS-01", "GR-01"]

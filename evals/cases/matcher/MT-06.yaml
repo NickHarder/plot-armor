@@ -1,0 +1,18 @@
+id: MT-06
+category: matcher
+type: boundary
+tier: scenario
+difficulty: edge_case
+phase: "10"
+runner: tests/unit/scores.test.ts
+statement: "A score pack's team matches only in a text that holds a score (two numbers of up to three digits joined by a hyphen or dash) or a result word; a time, a date, a ranking or a team name alone does not count."
+failure_mode: "A kick-off time or a date reads as a score and every fixture blurs, or a dashed score slips through and spoils the game."
+input:
+  team: "Arsenal"
+  holds_score: ["Arsenal 2-1 Chelsea", "Arsenal 24 – 17 Chiefs", "Arsenal won it late", "Spurs beat Arsenal", "Arsenal drew 0—0", "Full time: Arsenal 1–0"]
+  holds_no_score: ["Arsenal kick off at 17:30", "Arsenal, 2026-10-24", "Arsenal top-10 moments", "Arsenal signed a striker", "Arsenal fans winning the chant contest"]
+expect:
+  matched: 6
+  unmatched: 5
+guards: ["UC-01"]
+metrics: ["GR-01"]
