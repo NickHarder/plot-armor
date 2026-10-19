@@ -4,14 +4,13 @@
  * that nothing names a term in the page, no node is removed and no request leaves the browser.
  * Cases GP-01 to GP-04 and PV-01 (evals/cases/).
  */
-import { mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { type BrowserContext, chromium, expect, type Page, test } from "@playwright/test";
+import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
+import { addPacksThroughPopup, launchExtensionSession } from "../support/extension-session.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
-const builtExtensionDirectory = join(repositoryRoot, "dist");
 /** Golden pages are served at this origin, which no real site uses. */
 const fixtureOrigin = "https://forum.spoiler-guard.test";
 
@@ -51,22 +50,13 @@ test.describe
   .serial("the Game of Thrones tracer bullet", () => {
     let extensionContext: BrowserContext;
     let goldenPage: Page;
-    const requestedAddresses: string[] = [];
+    let requestedAddressesOfSession: string[] = [];
 
     test.beforeAll(async () => {
       const goldenPagePath = stringField(blurredAndCleanCase.input, "page");
       const goldenPageHtml = readFileSync(join(repositoryRoot, goldenPagePath), "utf8");
-      const userDataDirectory = mkdtempSync(join(tmpdir(), "spoiler-guard-golden-"));
-      extensionContext = await chromium.launchPersistentContext(userDataDirectory, {
-        channel: "chromium",
-        args: [
-          `--disable-extensions-except=${builtExtensionDirectory}`,
-          `--load-extension=${builtExtensionDirectory}`,
-        ],
-      });
-      extensionContext.on("request", (request) => {
-        requestedAddresses.push(request.url());
-      });
+      const session = await launchExtensionSession();
+      extensionContext = session.context;
       await extensionContext.route(`${fixtureOrigin}/**`, async (route) => {
         const isGoldenPage = route.request().url() === fixtureAddressFor(goldenPagePath);
         await route.fulfill(
@@ -75,24 +65,11 @@ test.describe
             : { status: 404, body: "" },
         );
       });
-      const serviceWorker =
-        extensionContext.serviceWorkers()[0] ??
-        (await extensionContext.waitForEvent("serviceworker"));
-      const extensionId = new URL(serviceWorker.url()).host;
-
-      // The popup is the real input layer: type the entry, read what it resolved to, add it.
-      const popupPage = await extensionContext.newPage();
-      await popupPage.goto(`chrome-extension://${extensionId}/popup.html`);
-      await popupPage.fill("#pack-entry", "GoT");
-      await expect(popupPage.locator("#pack-resolution")).toContainText("Game of Thrones");
-      await expect(popupPage.locator("#pack-resolution")).toContainText(/\d+ terms/);
-      await popupPage.click("#add-pack");
-      await expect(popupPage.locator("#blocked-packs")).toContainText("Game of Thrones");
-      await popupPage.waitForFunction(async () => {
-        const stored = await chrome.storage.local.get("sg.activeTermSet");
-        return JSON.stringify(stored).includes("game-of-thrones");
-      });
-      await popupPage.close();
+      // The popup is the real input layer: "GoT" resolves, is added, and the worker merges it.
+      await addPacksThroughPopup(session, [
+        { popupEntry: "GoT", expectedTitle: "Game of Thrones", expectedPackId: "game-of-thrones" },
+      ]);
+      requestedAddressesOfSession = session.requestedAddresses;
 
       goldenPage = await extensionContext.newPage();
       await goldenPage.goto(fixtureAddressFor(goldenPagePath));
@@ -216,6 +193,7 @@ test.describe
     });
 
     test(`${noRequestCase.id}: ${noRequestCase.statement}`, async () => {
+      const requestedAddresses = requestedAddressesOfSession;
       const requestsLeavingTheBrowser = requestedAddresses.filter(
         (address) =>
           !address.startsWith(`${fixtureOrigin}/`) && !address.startsWith("chrome-extension://"),

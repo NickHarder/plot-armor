@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>you can see everything - YouTube</title>
+    <style>
+      ytd-video-renderer, ytd-compact-video-renderer { display: block; margin: 8px 0; }
+      #thumbnail img { display: block; width: 160px; height: 90px; background: #888; }
+    </style>
+  </head>
+  <body>
+    <!--
+      A hand-written, YouTube-shaped search page (evals/cases/flash/, golden-pages/GP-05). Like the
+      real page, its cards are inserted after first paint (PERF-03) and it navigates without a
+      document load (ARCH-02). Element names and ids follow what the audit read on youtube.com;
+      every text is invented. Cards marked data-eval-spoiler must never paint readable.
+    -->
+    <ytd-app>
+      <div id="contents"></div>
+    </ytd-app>
+    <template id="cards">
+      <ytd-video-renderer data-eval-label="review-card" data-eval-spoiler="true">
+        <a id="thumbnail" href="/watch?v=review"><img alt=""></a>
+        <div id="meta">
+          <h3><a id="video-title" href="/watch?v=review" title="You Can See Everything — review">You Can See Everything — review</a></h3>
+          <ytd-channel-name><a href="/@filmtalk">Film Talk Weekly</a></ytd-channel-name>
+        </div>
+      </ytd-video-renderer>
+      <ytd-video-renderer data-eval-label="innocent-card">
+        <a id="thumbnail" href="/watch?v=stage"><img alt=""></a>
+        <div id="meta">
+          <h3><a id="video-title" href="/watch?v=stage" title="Sherlock Holmes returns to the stage">Sherlock Holmes returns to the stage</a></h3>
+          <ytd-channel-name><a href="/@theatre">Theatre Weekly</a></ytd-channel-name>
+        </div>
+      </ytd-video-renderer>
+      <ytd-video-renderer data-eval-label="pasta-card">
+        <a id="thumbnail" href="/watch?v=pasta"><img alt=""></a>
+        <div id="meta">
+          <h3><a id="video-title" href="/watch?v=pasta" title="Fresh pasta at home in ten minutes">Fresh pasta at home in ten minutes</a></h3>
+          <ytd-channel-name><a href="/@kitchen">Small Kitchen</a></ytd-channel-name>
+        </div>
+      </ytd-video-renderer>
+    </template>
+    <script>
+      // Cards arrive after first paint, as on youtube.com.
+      const cardsArriveAfterMilliseconds = 400;
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          const cardTemplate = document.getElementById("cards");
+          document.getElementById("contents").append(cardTemplate.content.cloneNode(true));
+        }, cardsArriveAfterMilliseconds);
+      });
+      // An in-site navigation: the address changes and new cards replace the old, with no load.
+      window.evalNavigateInSite = async (address) => {
+        const pageHtml = await (await fetch(address)).text();
+        const nextDocument = new DOMParser().parseFromString(pageHtml, "text/html");
+        const nextCards = nextDocument.getElementById("cards").content;
+        history.pushState({}, "", address);
+        const contents = document.getElementById("contents");
+        contents.replaceChildren();
+        await new Promise((resolve) => setTimeout(resolve, cardsArriveAfterMilliseconds));
+        contents.append(document.importNode(nextCards, true));
+      };
+      window.evalDocumentMarker = "loaded once";
+    </script>
+  </body>
+</html>
