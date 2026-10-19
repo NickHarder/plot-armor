@@ -12,6 +12,12 @@ skill has the format.
   page address; nothing is sent until they submit it. The privacy page says so. The golden
   helper that starts a download now waits for the worker's storage API, which a fresh worker can
   lack for a moment (seen once as a GP-11 failure).
+* **Update**: the owner lifted the feature freeze and picked from the feature ideas ("Approved,
+  go with your recommendations. merege on green and dont ask. just keep building until done"):
+  the report and request buttons, the first-run page, the store images, Firefox for Android and
+  sync, in that order.
+* **Creation**: `docs/guides/feature-ideas.md`, a ranked list of features users may want after the
+  first release, on the owner's request, for the owner to review and pick from.
 * **Update**: Plot Armor stays free. The owner dropped the paid plan before it was built ("you
   know what lets just make it free"), and `docs/guides/paid-plan.md` is removed. Kept from its
   design: the daily file accepts top-level keys this version does not know (RL-07), so a later
