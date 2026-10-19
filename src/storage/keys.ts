@@ -7,6 +7,25 @@
 export const blockListStorageKey = "sg.blockList";
 /** The merged terms of the blocked packs, written by the service worker. */
 export const activeTermSetStorageKey = "sg.activeTermSet";
+/** The person's own terms, added in the popup; local edits win over the shared packs' linters. */
+export const personalTermsStorageKey = "sg.personalTerms";
+/** "Not a spoiler" rules (src/storage/allow-rules.ts), written by the service worker only. */
+export const allowRulesStorageKey = "sg.allowRules";
+/** The person's "I watched it — was I spoiled?" answers. */
+export const checkInsStorageKey = "sg.checkIns";
+/** The person's own week (src/storage/weekly-counts.ts). */
+export const weeklyCountsStorageKey = "sg.weeklyCounts";
+
+/** Returns a stored list of strings, or an empty list when it is missing or malformed. */
+export function stringListFrom(
+  storedItems: Readonly<Record<string, unknown>>,
+  storageKey: string,
+): string[] {
+  const storedList = storedItems[storageKey];
+  return Array.isArray(storedList) && storedList.every((item) => typeof item === "string")
+    ? storedList
+    : [];
+}
 
 /** Returns the block list from a storage read, or an empty list when it is missing or malformed. */
 export function blockListFrom(storedItems: Readonly<Record<string, unknown>>): string[] {

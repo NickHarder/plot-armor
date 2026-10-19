@@ -1,0 +1,17 @@
+id: UI-05
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: edge_case
+phase: "5"
+runner: tests/golden/personal-terms.spec.ts
+statement: "A term the person adds in the popup blurs on the next scan, even a common word, because local edits win, and it is never sent anywhere."
+failure_mode: "A personal term is ignored, refused by the pack linters meant for shared packs, or leaves the device."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  personal_term: "noodle"
+expect:
+  blurred_labels: ["lunch-post"]
+  extension_requests: 0
+guards: ["UC-01"]
+metrics: ["DR-01", "GR-02"]

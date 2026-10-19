@@ -11,8 +11,22 @@
       <input id="pack-entry" type="text" autocomplete="off" spellcheck="false" placeholder="GoT">
       <p id="pack-resolution" aria-live="polite"></p>
       <button id="add-pack" type="button" disabled>Add</button>
+
       <h2>Blocked</h2>
       <ul id="blocked-packs"></ul>
+
+      <h2>Your own terms</h2>
+      <div class="row">
+        <input id="personal-term" type="text" autocomplete="off" spellcheck="false" placeholder="A name or word">
+        <button id="add-personal-term" type="button">Add</button>
+      </div>
+      <ul id="personal-terms"></ul>
+
+      <h2>Your week</h2>
+      <p id="protected-watches">Protected watches: 0</p>
+      <p id="weekly-panel">Nothing yet this week.</p>
+      <p><span id="allow-rule-count">0 "Not a spoiler" rules</span> <button id="delete-allow-rules" type="button">Delete all</button></p>
+      <p class="note">All of this stays in your browser.</p>
     </main>
     <script type="module" src="popup.js"></script>
   </body>

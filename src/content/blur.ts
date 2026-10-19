@@ -24,6 +24,11 @@ export function blurContainer(container: Element, reason: TermMatch): void {
   container.classList.add(blurClassName);
 }
 
+/** Returns why a container is blurred, from the isolated world's memory, or undefined. */
+export function blurReasonOf(container: Element): TermMatch | undefined {
+  return blurReasonByContainer.get(container);
+}
+
 /** Clears a container's blur when its text does not match; an adapter card is also marked clear. */
 export function clearContainer(container: Element, marksClear: boolean): void {
   blurReasonByContainer.delete(container);

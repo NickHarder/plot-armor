@@ -1,18 +1,26 @@
 /**
  * The content script, injected at document_start (docs/ARCHITECTURE.md, data flow). It observes
  * every insertion from the first moment, reads the active term set, builds the matcher, blurs each
- * matching container before it paints, and reveals one on a click. On any error it fails open:
- * every mark is removed and the toolbar icon says the page is unprotected.
+ * matching container before it paints, and reveals one on a click or from the hover card, which
+ * also offers "Not a spoiler". On any error it fails open: every mark is removed and the toolbar
+ * icon says the page is unprotected.
  */
 
 import { adapterForHostname } from "../adapters/site-adapter.ts";
 import { buildMatcher, type Matcher } from "../matcher/matcher.ts";
 import { emptyActiveTermSet, isActiveTermSet } from "../packs/active-term-set.ts";
-import { activeTermSetStorageKey } from "../storage/keys.ts";
-import type { ProtectionFailedMessage } from "../worker/messages.ts";
+import { type AllowRule, isAllowRuleList, isBlockAllowed } from "../storage/allow-rules.ts";
+import { activeTermSetStorageKey, allowRulesStorageKey } from "../storage/keys.ts";
+import type { CountedEvent } from "../storage/weekly-counts.ts";
+import type {
+  AddAllowRuleMessage,
+  CountMessage,
+  ProtectionFailedMessage,
+} from "../worker/messages.ts";
 import {
   blurClassName,
   blurContainer,
+  blurReasonOf,
   clearContainer,
   pendingClassName,
   revealContainer,
@@ -21,6 +29,8 @@ import {
 } from "./blur.ts";
 import { createContainerFinder } from "./containers.ts";
 import { containerText } from "./extract.ts";
+import { fingerprintText } from "./fingerprint.ts";
+import { installHoverCard } from "./hover.ts";
 import { createScheduler } from "./scheduler.ts";
 
 let hasFailedOpen = false; // once protection fails on this page, it stays off
@@ -41,16 +51,65 @@ const containerFinder = createContainerFinder(siteAdapter);
 const adapterTextAttributes = siteAdapter?.textAttributes ?? [];
 let currentMatcher: Matcher | undefined; // built once the active term set is read
 
+let currentAllowRules: readonly AllowRule[] = []; // the person's "Not a spoiler" rules
+const packTitleById = new Map<string, string>(); // for the hover card's reason
+let unsentBlurCount = 0; // blurs not yet added to the person's week
+
+/** Sends a message to the service worker; a sleeping or reloaded worker loses nothing on the page. */
+function sendToWorker(message: CountMessage | AddAllowRuleMessage): void {
+  void chrome.runtime.sendMessage(message).catch(() => undefined);
+}
+
+/** Adds an event to the person's week. */
+function countEvent(countedEvent: CountedEvent, amount: number): void {
+  sendToWorker({ type: "count", countedEvent, amount });
+}
+
 /** Scans one container with the current matcher, and blurs or clears it. */
 function scanContainer(container: Element): void {
   container.classList.remove(pendingClassName);
   if (currentMatcher === undefined || container.classList.contains(revealedClassName)) return;
-  const firstMatch = currentMatcher.findMatches(containerText(container, adapterTextAttributes))[0];
-  if (firstMatch === undefined) {
+  const blockText = containerText(container, adapterTextAttributes);
+  const firstMatch = currentMatcher.findMatches(blockText)[0];
+  const isAllowed =
+    firstMatch !== undefined &&
+    isBlockAllowed(currentAllowRules, firstMatch, fingerprintText(blockText));
+  if (firstMatch === undefined || isAllowed) {
     clearContainer(container, containerFinder.isAdapterContainer(container));
   } else {
+    if (!container.classList.contains(blurClassName)) unsentBlurCount += 1;
     blurContainer(container, firstMatch);
   }
+}
+
+/** Reveals one blurred container and counts it. */
+function revealAndCount(container: Element): void {
+  revealContainer(container);
+  countEvent("revealed", 1);
+}
+
+/** Reveals a container and stores a rule for its match and text fingerprint, never its address. */
+function markNotASpoiler(container: Element): void {
+  const blurReason = blurReasonOf(container);
+  revealContainer(container);
+  if (blurReason === undefined) return;
+  const blockFingerprint = fingerprintText(containerText(container, adapterTextAttributes));
+  currentAllowRules = [
+    ...currentAllowRules,
+    {
+      packId: blurReason.packId,
+      term: blurReason.term,
+      fingerprint: blockFingerprint,
+      createdAt: "",
+    },
+  ];
+  sendToWorker({
+    type: "add-allow-rule",
+    packId: blurReason.packId,
+    term: blurReason.term,
+    fingerprint: blockFingerprint,
+  });
+  countEvent("not-a-spoiler", 1);
 }
 
 const scheduler = createScheduler<Element>({
@@ -91,12 +150,20 @@ const pageObserver = new MutationObserver((mutationRecords) => {
 
 /** Reads the active term set and gives the scheduler a matcher built from it. */
 async function loadMatcher(): Promise<void> {
-  const storedItems = await chrome.storage.local.get(activeTermSetStorageKey);
+  const storedItems = await chrome.storage.local.get([
+    activeTermSetStorageKey,
+    allowRulesStorageKey,
+  ]);
   const storedTermSet: unknown = storedItems[activeTermSetStorageKey];
   if (storedTermSet !== undefined && !isActiveTermSet(storedTermSet)) {
     throw new Error("the stored active term set is malformed");
   }
-  currentMatcher = buildMatcher(storedTermSet ?? emptyActiveTermSet);
+  const storedRules: unknown = storedItems[allowRulesStorageKey];
+  currentAllowRules = isAllowRuleList(storedRules) ? storedRules : [];
+  const activeTermSet = storedTermSet ?? emptyActiveTermSet;
+  packTitleById.clear();
+  for (const packTerms of activeTermSet.packs) packTitleById.set(packTerms.packId, packTerms.title);
+  currentMatcher = buildMatcher(activeTermSet);
   scheduler.startScanning();
   enqueueContainersOf(document.documentElement);
   scheduler.runSlice();
@@ -117,14 +184,36 @@ window.addEventListener(
     if (blurredContainer === null) return;
     clickEvent.preventDefault();
     clickEvent.stopImmediatePropagation();
-    revealContainer(blurredContainer);
+    revealAndCount(blurredContainer);
   },
   { capture: true },
 );
 
+installHoverCard({
+  reasonFor: (container) => {
+    const blurReason = blurReasonOf(container);
+    if (blurReason === undefined || hasFailedOpen) return undefined;
+    return `${blurReason.term} · ${packTitleById.get(blurReason.packId) ?? blurReason.packId}`;
+  },
+  onShow: revealAndCount,
+  onNotASpoiler: markNotASpoiler,
+});
+
+// Blurs are added to the person's week in batches, so a long feed does not wake the worker per post.
+const blurCountIntervalMilliseconds = 2000;
+setInterval(() => {
+  if (unsentBlurCount === 0 || hasFailedOpen) return;
+  countEvent("blurred", unsentBlurCount);
+  unsentBlurCount = 0;
+}, blurCountIntervalMilliseconds);
+
 chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === "local" && activeTermSetStorageKey in changes && !hasFailedOpen) {
+  if (areaName !== "local" || hasFailedOpen) return;
+  if (activeTermSetStorageKey in changes) {
     loadMatcher().catch(failOpen);
+  } else if (allowRulesStorageKey in changes) {
+    const changedRules: unknown = changes[allowRulesStorageKey]?.newValue;
+    currentAllowRules = isAllowRuleList(changedRules) ? changedRules : [];
   }
 });
 

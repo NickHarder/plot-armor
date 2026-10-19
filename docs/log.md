@@ -5,6 +5,14 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 5 of [the plan](/PLAN.md), why it blurred and "not a spoiler": the hover card
+  names the term and pack in a closed shadow root the page cannot read (UI-04); "Not a spoiler"
+  stores a term and a fingerprint of the block's text through the service worker, never an address,
+  and the popup lists and deletes the rules (UI-01); the popup adds the person's own terms (UI-05),
+  asks "I watched it, was I spoiled?" and shows the protected-watch count (UI-03), and shows the
+  week's blurs, reveals and rules, all kept on the device. Measured on the cloud machine: lookup
+  1.1 ms, hover 1.1 ms, "Not a spoiler" 3.5 ms (UI-02, under 100 ms). Adding a term from a text
+  selection became the popup field, recorded as DV-10 in [the architecture](/ARCHITECTURE.md).
 * **Creation**: Phase 4b of [the plan](/PLAN.md), part one, the recording tools: `npm run record`
   opens the pages of `scripts/recording/pages.json` in a visible Chromium with its own profile on the
   owner's Mac and saves each reduced to its structure (every text and non-structural attribute value
