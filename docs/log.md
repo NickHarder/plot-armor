@@ -5,6 +5,8 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: the owner re-approved [the plan](/PLAN.md) (Google and the canaries in Phase 4b) and
+  [the evals guide](/guides/evals.md) (GP-07).
 * **Creation**: Phase 4 of [the plan](/PLAN.md), Reddit scrolled: the Reddit adapter (`shreddit-post`,
   with its `post-title` attribute read as text, ARCH-03), 500 posts scrolled with no spoiler readable
   in any frame and no long task over 50 ms (PF-02), the scheduler made testable with a fake clock to
