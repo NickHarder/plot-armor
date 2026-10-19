@@ -1,0 +1,66 @@
+# CI for Spoiler Guard.
+#
+# Every pull request runs every check, whatever it changed: a green run is the proof, with no path
+# filter to second-guess. The jobs do not wait for one another. No job is allowed to fail.
+#
+# Runs for pull requests, version tags and manual runs, never for a plain push: the same checks run on
+# the laptop first, through `make gate`.
+#
+# Every action is named by its commit, with the version beside it. A tag can be moved to other code
+# by whoever owns the action, and a commit cannot. To move to a newer version, change both.
+name: CI
+
+on:
+  pull_request:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+# A new push to a pull request cancels the run it supersedes.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Every skill says when to use it and carries a version (scripts/check_skills.sh).
+  skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - run: scripts/check_skills.sh
+
+  # docs/ is a conformant knowledge bundle (scripts/okf_bundle.py). uv runs the check from the
+  # versions its own lock file pins.
+  okf-bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      UV_FROZEN: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884  # v10.3.0
+      - run: scripts/okf_bundle.py check docs --repository .
+
+
+  # Secrets in the commits this pull request adds (scripts/secrets_scan.sh). Tag and manual runs have
+  # no new commits to scan: every commit reached the default branch through a pull request.
+  gitleaks:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # The whole history, so the pull request's base branch is there to compare against.
+          fetch-depth: 0
+      # The version `make tools` installs, its download checked against the checksum in the script.
+      - run: |
+          scripts/install_tools.sh gitleaks
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: scripts/secrets_scan.sh "origin/$BASE_REF..HEAD"
+        env:
+          BASE_REF: ${{ github.base_ref }}
