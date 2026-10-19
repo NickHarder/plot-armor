@@ -4,14 +4,16 @@ type: boundary
 tier: scenario
 difficulty: edge_case
 phase: "3"
-runner: tests/golden/flash.spec.ts
+runner: tests/golden/youtube.spec.ts
 statement: "After an in-site navigation on YouTube, with no page load, new cards are still blurred before they paint."
 failure_mode: "Protection set up at page load misses cards that arrive after a navigation without reload."
 input:
-  page: "evals/pages/youtube-search-recorded.html"
+  page: "evals/pages/youtube-search.html"
   active_packs: ["you-can-see-everything"]
-  navigate_in_site_to: "evals/pages/youtube-watch-recorded.html"
+  navigate_in_site_to: "evals/pages/youtube-watch.html"
 expect:
   frames_with_matching_card_readable: 0
+history:
+  - {date: 2026-10-19, reason: "hand-written YouTube-shaped pages stand in for recordings, which a cloud machine cannot make (ARCH-05); the runner groups the YouTube cases in one file", ref: ARCH-06}
 guards: ["UC-03", "ARCH-02"]
 metrics: ["DR-02"]

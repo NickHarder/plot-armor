@@ -4,7 +4,7 @@ title: "Architecture: how Spoiler Guard blurs before paint, keeps the block list
 description: The architecture of Spoiler Guard (content script, popup, service worker, daily signed download and the pipeline behind it), with its trust boundaries, one page traced end to end, the verification design, failure per dependency, the latency budget, the deviation register, the traceability matrix and the Game of Thrones tracer bullet.
 tags: [architecture, gate]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:02:46Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T15:42:12Z }
 sources:
   - id: audit
     resource: /AUDIT.md
@@ -386,6 +386,7 @@ the budget:
 | DV-06 | Metrics measured on the device, with reporting as opt-in aggregate counts ([R-31](/DELIVERABLES.md)) | No phase of [the plan](/PLAN.md) builds a reporting endpoint, and any endpoint is a server, which the differentiation of no server ([CPT-01](/audit/competitors.md)) and Lena's zero network calls while browsing rule out for now | Counters kept in `chrome.storage.local` and shown to the person in the popup; no reporting in the first release; the key-metrics gate decides how each metric is read. Needs the owner |
 | DV-07 | Viewport-only mode past 50,000 text nodes, built in Phase 8 ([R-34](/DELIVERABLES.md)) | The audited pages hold at most 774 text nodes at load ([PERF-01](/audit/performance.md)) | Designed, not built, until the performance eval shows a page near the threshold; the 8 ms slices stay |
 | DV-08 | The method: every capability traces to an audit finding ([the method](/METHOD.md)); the plan adds an Instagram adapter that finds posts by structure ([R-22](/DELIVERABLES.md)) | The audit probed YouTube, Reddit, X and Google only ([the audit](/AUDIT.md), how it was run); no finding covers Instagram's markup | Phase 4b opens with a probe on pages recorded on the owner's Mac; its output becomes a finding, which reopens the approved audit area and so needs the owner, before the adapter is built |
+| DV-09 | The DOM receives only `sg-pending`, `sg-clear`, `sg-blur` and `sg-revealed` (this document's components) | With adapter cards hidden by the manifest's stylesheet until marked, failing open by removing the marks would hide every card instead of showing the page as the site sent it (Phase 3, `src/content/blur.ts`) | On failure the content script adds `sg-off` to the root element, and the generated stylesheet hides nothing under it; like the other four, it names no term or pack (TB-01) |
 
 # 8. Traceability matrix
 

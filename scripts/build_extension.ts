@@ -1,14 +1,16 @@
 /**
  * Builds the unpacked extension into dist/: one esbuild bundle per entry point (content script,
- * popup, service worker), the hand-written manifest, the popup's page and style, and the content
- * stylesheet. Every pack is validated and linted first (src/packs/linters.ts), so a broken pack or a
- * common word as a strong term fails the build.
+ * popup, service worker), the hand-written manifest, the popup's page and style, the content
+ * stylesheet, and one stylesheet per site adapter that hides its cards until they are scanned.
+ * Every pack is validated and linted first (src/packs/linters.ts), so a broken pack or a common
+ * word as a strong term fails the build.
  *
  *     npm run build
  */
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { build } from "esbuild";
+import { hiddenUntilScannedStylesheet, siteAdapters } from "../src/adapters/site-adapter.ts";
 import { lintPack, parseCommonWordList } from "../src/packs/linters.ts";
 import { validatePack } from "../src/packs/validate.ts";
 
@@ -57,6 +59,14 @@ const staticFiles: readonly (readonly [string, string])[] = [
 ];
 for (const [sourcePath, distName] of staticFiles) {
   copyFileSync(join(repositoryRoot, sourcePath), join(distDirectory, distName));
+}
+
+// One stylesheet per site adapter, which the manifest injects on that site before any DOM exists.
+for (const siteAdapter of siteAdapters) {
+  writeFileSync(
+    join(distDirectory, `${siteAdapter.siteName}.css`),
+    hiddenUntilScannedStylesheet(siteAdapter),
+  );
 }
 
 console.log(`build: dist/ written, ${packFileNames.length} pack(s) validated and linted`);
