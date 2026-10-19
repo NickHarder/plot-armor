@@ -38,7 +38,8 @@ sources:
     title: "The owner's answers, 2026-10-19"
 verified:
   - { by: human:nickharder, at: 2026-10-19T13:54:51Z }
-approved_sha256: 84d99943eba1635127ffc353a3304fe5dd1246989a666468cb6b10797db7afcf
+  - { by: human:nickharder, at: 2026-10-19T14:02:56Z }
+approved_sha256: eb891be574501d70660cf280a1364b383666ab0e69d98d960c0970eed6699e0f
 ---
 
 # How to read this draft

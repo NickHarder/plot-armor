@@ -4,7 +4,7 @@ title: "Architecture: how Spoiler Guard blurs before paint, keeps the block list
 description: The architecture of Spoiler Guard (content script, popup, service worker, daily signed download and the pipeline behind it), with its trust boundaries, one page traced end to end, the verification design, failure per dependency, the latency budget, the deviation register, the traceability matrix and the Game of Thrones tracer bullet.
 tags: [architecture, gate]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:54:49Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:02:46Z }
 sources:
   - id: audit
     resource: /AUDIT.md
@@ -44,7 +44,8 @@ sources:
     title: "Audit, competitors"
 verified:
   - { by: human:nickharder, at: 2026-10-19T13:54:51Z }
-approved_sha256: 3113fcf773d82bf084eddf4be845bdc1d0e764c7f741ffeb699ff212fc0695da
+  - { by: human:nickharder, at: 2026-10-19T14:02:57Z }
+approved_sha256: 207124ebf9945dd95260f9a1da7583638e742c23698d652316dd5772f397bfec
 ---
 
 # What this draft stands on
@@ -291,7 +292,7 @@ use cases ([the method](/METHOD.md)). All run in `make gate` offline, except the
 | Golden pages | Playwright, Chromium with the unpacked `dist/` loaded | Every labelled spoiler blurred, no innocent block blurred, no node removed or text changed (compared with a run without the extension), a click reveals one block, and the page-world check of TB-01 |
 | Flash | Playwright, with frames from the DevTools screencast and a page-world `requestAnimationFrame` probe that reads each labelled container's computed style | No frame shows a labelled spoiler unblurred, timed from each container's insertion, including after an in-site navigation |
 | Scroll | Playwright on a YouTube-shaped page that inserts 500 items | Every item blurred or cleared before it enters the viewport; no long task over 50 ms |
-| Privacy | Playwright request log for the page, the content script and the service worker | No request but the page's own fixtures; from Phase 6, exactly the daily fetch, served from a fixture |
+| Privacy | Playwright request log for the page, the content script and the service worker | No request but the page's own fixtures; from Phase 6, exactly the daily fetch, served from a fixture, to its one address, with no query and no body ([GR-02](/metrics/GR-02.md)) |
 | Download | Vitest and Playwright with signed fixtures | Bad signature, lowered sequence, swapped file, markup, a common word as a strong term: each refused, and the last good pack kept |
 | Pipeline | Vitest on frozen fixtures | Byte-identical `trending.json` and packs |
 | Canaries | Playwright on recorded pages in CI; the same script live on the owner's Mac | Each page classified first (blocked, login wall, CAPTCHA, expected, [ARCH-05](/audit/architecture.md)); then the adapter's selectors still find containers and text |
@@ -389,26 +390,26 @@ the budget:
 # 8. Traceability matrix
 
 Each capability resolves to a use case of [the users](/USERS.md). The metric column names the
-brief's metrics in words: `docs/metrics/` does not exist yet, so their ids come with the key-metrics
-gate.
+metric of [the key metrics](/KEY_METRICS.md) each capability feeds; where the brief's metric needs
+reporting, it says so (DV-06).
 
 | Use case | Capability | Data | Audit finding | Eval category | Metric |
 |---|---|---|---|---|---|
-| UC-01 | Alias resolution and term count in the popup | Alias table, bundled packs, block list | CPT-01, CPT-02 | Matcher unit tests; pack quality | Activation (pending `docs/metrics/`) |
-| UC-01 | Curated packs, schema-checked and linted | `packs/*.json`, `packs/schema.json` | DQ-06, DQ-07 | Matcher unit tests; pack linters; pack quality | Pack coverage (pending) |
-| UC-01 | Personal terms and auto-pack opt-outs, local edits winning | Personal terms, opt-outs | DQ-06 | Matcher unit tests | Pack coverage (pending) |
-| UC-01 | Generated packs with hidden term list and quality badge | Generated packs, first-appearance tags | DQ-05, DQ-07, DQ-08, SEC-03 | Pack quality; hidden list; pack linters | Pack coverage (pending) |
-| UC-02 | Trending list and one-tap block | `trending.json`, downloaded packs | DQ-01, DQ-02, DQ-04, DQ-05 | Trending pipeline on frozen fixtures | Trending acceptance (pending) |
-| UC-02 | Daily signed download, verified on the device | Signed index, download state | SEC-02, CMP-03, CMP-04, DQ-03 | Download fixtures; privacy | Network calls while browsing (pending) |
-| UC-03 | Observer with per-container hiding before paint | Active term set, page text and attributes | ARCH-01, ARCH-02, PERF-03, CPT-03 | Flash test; infinite scroll; golden corpus | Flash rate (pending) |
-| UC-03 | One automaton, Unicode boundaries, scorer | Merged active term set | PERF-04, ARCH-07, DQ-06 | Matcher unit tests; golden and negative corpora | False-positive reveal rate (pending) |
-| UC-03 | Sliced scanner of added subtrees | Added subtrees | PERF-01, PERF-02 | Infinite scroll; performance | Added main-thread time; scanner long tasks (pending) |
-| UC-03 | Reddit, Google, X and Instagram adapters, generic fallback | `src/adapters/*/selectors.json` | ARCH-03, ARCH-04, ARCH-05 | Golden pages per site; adapter canaries | Flash rate (pending) |
-| UC-03 | Fail open with a visible badge | Error state per tab | ARCH-01 | Golden pages with an injected error | Breakage reports (pending) |
-| UC-04 | Hover naming term and pack; reveal one block | `WeakMap` of blur reasons | SEC-01 | Golden pages (reveal, page-world check) | False-positive reveal rate (pending) |
-| UC-05 | "Not a spoiler" as a fingerprint rule; list and delete | Allow-rules | CMP-05 | Allow-rule test; privacy | False-positive reveal rate (pending) |
-| UC-06 | YouTube card adapter, card and thumbnail blurred whole | YouTube selectors | ARCH-06, PERF-03, CPT-02 | YouTube golden pages; flash test; adapter canaries | Flash rate (pending) |
-| UC-07 | Privacy page, narrow install permissions, credits | Privacy page, manifest | CMP-01, CMP-02, CMP-03, CMP-06, SEC-01 | Privacy; release check | Network calls while browsing; uninstalls within 7 days (pending) |
+| UC-01 | Alias resolution and term count in the popup | Alias table, bundled packs, block list | CPT-01, CPT-02 | Matcher unit tests; pack quality | None: activation needs reporting (DV-06) |
+| UC-01 | Curated packs, schema-checked and linted | `packs/*.json`, `packs/schema.json` | DQ-06, DQ-07 | Matcher unit tests; pack linters; pack quality | [DR-03](/metrics/DR-03.md) |
+| UC-01 | Personal terms and auto-pack opt-outs, local edits winning | Personal terms, opt-outs | DQ-06 | Matcher unit tests | [DR-03](/metrics/DR-03.md) |
+| UC-01 | Generated packs with hidden term list and quality badge | Generated packs, first-appearance tags | DQ-05, DQ-07, DQ-08, SEC-03 | Pack quality; hidden list; pack linters | [DR-03](/metrics/DR-03.md) |
+| UC-02 | Trending list and one-tap block | `trending.json`, downloaded packs | DQ-01, DQ-02, DQ-04, DQ-05 | Trending pipeline on frozen fixtures | [DR-03](/metrics/DR-03.md); acceptance needs reporting (DV-06) |
+| UC-02 | Daily signed download, verified on the device | Signed index, download state | SEC-02, CMP-03, CMP-04, DQ-03 | Download fixtures; privacy | [GR-02](/metrics/GR-02.md) |
+| UC-03 | Observer with per-container hiding before paint | Active term set, page text and attributes | ARCH-01, ARCH-02, PERF-03, CPT-03 | Flash test; infinite scroll; golden corpus | [DR-02](/metrics/DR-02.md) |
+| UC-03 | One automaton, Unicode boundaries, scorer | Merged active term set | PERF-04, ARCH-07, DQ-06 | Matcher unit tests; golden and negative corpora | [GR-01](/metrics/GR-01.md) |
+| UC-03 | Sliced scanner of added subtrees | Added subtrees | PERF-01, PERF-02 | Infinite scroll; performance | [GR-03](/metrics/GR-03.md) |
+| UC-03 | Reddit, Google, X and Instagram adapters, generic fallback | `src/adapters/*/selectors.json` | ARCH-03, ARCH-04, ARCH-05 | Golden pages per site; adapter canaries | [DR-02](/metrics/DR-02.md) |
+| UC-03 | Fail open with a visible badge | Error state per tab | ARCH-01 | Golden pages with an injected error | None: breakage reports need reporting (DV-06) |
+| UC-04 | Hover naming term and pack; reveal one block | `WeakMap` of blur reasons | SEC-01 | Golden pages (reveal, page-world check) | [GR-01](/metrics/GR-01.md) |
+| UC-05 | "Not a spoiler" as a fingerprint rule; list and delete | Allow-rules | CMP-05 | Allow-rule test; privacy | [GR-01](/metrics/GR-01.md) |
+| UC-06 | YouTube card adapter, card and thumbnail blurred whole | YouTube selectors | ARCH-06, PERF-03, CPT-02 | YouTube golden pages; flash test; adapter canaries | [DR-02](/metrics/DR-02.md) |
+| UC-07 | Privacy page, narrow install permissions, credits | Privacy page, manifest | CMP-01, CMP-02, CMP-03, CMP-06, SEC-01 | Privacy; release check | [GR-02](/metrics/GR-02.md); uninstalls need reporting (DV-06) |
 
 # 9. Tracer bullet
 

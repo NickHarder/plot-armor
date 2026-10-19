@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:54:49Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:02:46Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -21,7 +21,8 @@ sources:
 verified:
   - { by: human:nickharder, at: 2026-10-19T03:05:06Z }
   - { by: human:nickharder, at: 2026-10-19T13:54:50Z }
-approved_sha256: 1ed784fe1764bcac995305834cde7dddf27c21a9cac56fbb71501132338d4b10
+  - { by: human:nickharder, at: 2026-10-19T14:02:56Z }
+approved_sha256: 4f1a1e1da32973d7ce7bc95201b597a0aebe7e0314f62bb76b731478da713860
 ---
 
 # Context
@@ -98,6 +99,15 @@ Added after the architecture (2026-10-19), the owner taking the recommendations 
 | Instagram (DV-08) | Phase 4b opens with a probe of Instagram's recorded pages, which adds its finding to the audit. |
 | Never cut | Three additions: no term in the page, the signature check, and the canaries' blocked-or-broken classification. |
 | Daily JSON | Published on GitHub Pages of the repository. |
+
+Added after the key metrics (2026-10-19), the owner taking the recommendations of
+[the key metrics](/KEY_METRICS.md):
+
+| Decision | Choice |
+|---|---|
+| The north star's check-in | A local "I watched it — was I spoiled?" prompt in Phase 5, with each person's own count in the popup; nothing sent. |
+| Starting targets | NS-01's 0.98 (from an assumed 5 spoiler pages per watch) and DR-03's 0.80 stand as starting values; the labelled corpus of Phases 3–4 settles the tension between NS-01 and DR-01. |
+| Weekly panel | The popup shows the person's own week of blurs and reveals in Phase 5; nothing sent. |
 
 # Invariants
 
@@ -211,7 +221,10 @@ in; the canaries. **Files:** `src/adapters/`, `evals/`. **Verify:** `make gate`;
 ## Phase 5: why it blurred, and "not a spoiler"
 
 Hover names the term and pack (UC4); "Not a spoiler" makes a local allow-rule (UC5); selecting text
-adds a term, and local edits win.
+adds a term, and local edits win. Two readings for the person, kept on the device and never sent: a
+"I watched it — was I spoiled?" check-in, whose count of protected watches is the person's own view
+of the north star ([NS-01](/metrics/NS-01.md)), and a weekly panel of the blocks blurred, revealed
+and marked "Not a spoiler".
 
 **Tests and eval cases, written first:** the hover and allow-rule tests; the privacy eval still
 sees no request. **Files:** `src/content/`, `src/storage/`, `tests/`. **Verify:** `make gate`.
