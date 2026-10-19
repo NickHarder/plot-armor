@@ -1,0 +1,14 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+# Eval reports from `make evals` (the committed record is evals/baseline.json)
+evals/out/
+# Personal, per-machine agent settings
+.claude/settings.local.json

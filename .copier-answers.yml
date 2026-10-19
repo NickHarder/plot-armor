@@ -1,0 +1,15 @@
+# Written by Copier; `copier update` reads it. Do not edit by hand.
+_commit: v0.15.2
+_src_path: gh:NickHarder/ai-kit
+ci_provider: github
+description: A Chrome extension that blurs spoilers for the shows, films and books
+    you choose, and suggests trending titles to block, with no AI calls.
+enable_demo: false
+enable_semgrep_ci: false
+github_owner_handle: NickHarder
+owner_id: nickharder
+project_name: Spoiler Guard
+project_slug: spoiler-guard
+python_service: false
+skill_run_cap_tokens: 1000000
+vendor_skills: true
