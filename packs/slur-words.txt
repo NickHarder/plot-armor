@@ -1,4 +1,5 @@
-# The slur filter's list (the brief's "bad faith": a slur filter), used by src/packs/linters.ts.
+# The slur filter's list (the brief's "bad faith": a slur filter), used by src/packs/linters.ts; the extension
+# ships it only as salted SHA-256 hashes (word-lists/slur-hashes.txt, RL-04), never as this file.
 # A pack term is flagged when it holds one of these as a whole word. Most entries are the slurs and
 # hate terms of "List of Dirty, Naughty, Obscene, and Otherwise Bad Words" (LDNOOBW, English list,
 # https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words, CC BY 4.0),

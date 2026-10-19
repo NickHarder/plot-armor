@@ -61,7 +61,7 @@ describe("pack linters", () => {
     expect(gameOfThronesPack).toBeDefined();
     if (gameOfThronesPack === undefined) return;
     const packWithoutContextRule = { ...gameOfThronesPack, requireContextFor: [] };
-    const problems = lintPack(packWithoutContextRule, { commonWords, slurWords: new Set() });
+    const problems = lintPack(packWithoutContextRule, { commonWords, slurHashes: new Set() });
     expect(problems.some((problem) => problem.includes("GoT"))).toBe(true);
   });
 
