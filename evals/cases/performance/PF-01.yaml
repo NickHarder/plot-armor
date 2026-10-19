@@ -10,6 +10,8 @@ failure_mode: "The scanner makes pages feel slow, which a person blames on the s
 input:
   corpus: "evals/pages/heavy/"
   active_packs: "twenty-pack-set"
+  daily_bundle: "evals/fixtures/performance/daily.json"
+  loads_per_page: 3
 expect:
   max_added_main_thread_milliseconds_p95: 30
 guards: ["UC-03"]

@@ -9,41 +9,13 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { dailyBundleAddress } from "../../src/download/daily-bundle.ts";
 import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
-import { launchExtensionSession } from "../support/extension-session.ts";
+import { downloadDailyFile, launchExtensionSession } from "../support/extension-session.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const oneRequestCase = loadEvalCase("PV-02");
 const oneTapCase = loadEvalCase("TR-04");
 const generatedPackCase = loadEvalCase("TR-05");
 const fixtureOrigin = "https://forum.spoiler-guard.test";
-
-/** Serves the signed daily file, waits for the worker's install handler, and starts the download. */
-async function downloadDailyFile(
-  session: Awaited<ReturnType<typeof launchExtensionSession>>,
-  bundleText: string,
-): Promise<void> {
-  await session.context.route(dailyBundleAddress, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: bundleText,
-      headers: { "access-control-allow-origin": "*" },
-    }),
-  );
-  const serviceWorker =
-    session.context.serviceWorkers()[0] ?? (await session.context.waitForEvent("serviceworker"));
-  // Wait until the worker's install handler has run: it schedules the daily alarm too, and would
-  // otherwise replace the one set here with its usual one-minute delay.
-  await serviceWorker.evaluate(async () => {
-    for (let attempt = 0; attempt < 100; attempt += 1) {
-      if ("sg.activeTermSet" in (await chrome.storage.local.get("sg.activeTermSet"))) return;
-      await new Promise((resolve) => setTimeout(resolve, 50));
-    }
-  });
-  await serviceWorker.evaluate(() =>
-    chrome.alarms.create("daily-download", { when: Date.now() + 50 }),
-  );
-}
 
 test(`${oneRequestCase.id} and ${oneTapCase.id}: one signed download, then one tap blocks a trending title`, async () => {
   const bundleText = readFileSync(
