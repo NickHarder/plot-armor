@@ -38,11 +38,20 @@ jobs:
       # Yesterday's file, so a generated pack cannot lose most of its terms overnight; none on the
       # first run.
       - run: curl --fail --silent --show-error --location --output "$RUNNER_TEMP/previous.json" https://nickharder.github.io/shield-guard/daily.json || true
+      # The reviewed community packs (R-28): the public packs repository's main branch, checked again
+      # here before anything is signed (pipeline/community_packs.ts). Until that repository exists,
+      # or if it cannot be read, the day goes out without community packs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: NickHarder/shield-guard-packs
+          path: community
+          persist-credentials: false
+        continue-on-error: true
       # The raw answers stay on the runner; only the signed file is published.
       - run: >-
           node pipeline/run.ts --fetch-to "$RUNNER_TEMP/raw-sources.json"
           --fetch-packs-to "$RUNNER_TEMP/pack-sources" --previous "$RUNNER_TEMP/previous.json"
-          --out site/daily.json
+          --community-from community/packs --out site/daily.json
         env:
           SPOILER_GUARD_SIGNING_KEY: ${{ secrets.SPOILER_GUARD_SIGNING_KEY }}
       # The privacy policy the store listing links to, the same page the extension carries.

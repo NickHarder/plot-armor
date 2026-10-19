@@ -112,8 +112,8 @@ export function validatePack(value: unknown): Pack {
     throw new PackValidationError("require_context_for may name only triggers");
   }
   const quality = value.quality;
-  if (quality !== "curated" && quality !== "auto") {
-    throw new PackValidationError("quality must be curated or auto");
+  if (quality !== "curated" && quality !== "auto" && quality !== "community") {
+    throw new PackValidationError("quality must be curated, auto or community");
   }
   const strong = validTermList(value, "strong");
   const weak = validTermList(value, "weak");
