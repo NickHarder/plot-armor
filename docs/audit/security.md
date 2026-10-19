@@ -3,7 +3,7 @@ type: Audit Area
 title: "Audit, security: what the page can see of the extension, the daily download, and untrusted source text"
 description: What a site's own scripts can read of a content script's work, how the daily pack download can be tampered with, the HTML that arrives inside the keyless sources, and the state of secrets in a repository with no code yet.
 tags: [audit, security]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T03:28:47Z }
 sources:
   - id: mv3-probe
@@ -18,6 +18,9 @@ sources:
   - id: plan
     resource: /PLAN.md
     title: "Plan: Spoiler Guard, from the gate ladder to the first release"
+verified:
+  - { by: human:nickharder, at: 2026-10-19T13:31:07Z }
+approved_sha256: 7c49c2b2ef038cf69e574635fb2d6531a30cd5d2b1f29b9bad367e9469e4bc7d
 ---
 
 # What this area covers

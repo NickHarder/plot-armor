@@ -3,7 +3,7 @@ type: Audit
 title: "Audit: what Spoiler Guard builds on, before any product code"
 description: The hard-gate audit of the platform, sites, data sources and competitors Spoiler Guard depends on (Manifest V3 in Chromium 141, the pages of YouTube, Reddit, X and Google, TVmaze, Wikipedia pageviews, Wikidata, Fandom, and 46 store competitors), with every finding reproduced and the decision it forces on the plan.
 tags: [audit, gate]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T03:41:11Z }
 sources:
   - id: brief
@@ -15,6 +15,9 @@ sources:
   - id: method
     resource: /METHOD.md
     title: "Method: gated, skill-driven delivery"
+verified:
+  - { by: human:nickharder, at: 2026-10-19T13:31:06Z }
+approved_sha256: 8938e3a22e3482718d4994da7f01693d12eebd705a91dc71e23ab836f8219755
 ---
 
 # Summary
