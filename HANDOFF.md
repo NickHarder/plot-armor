@@ -7,38 +7,34 @@ Last updated: 2026-10-19, from a Claude Code cloud session. The work runs in the
 
 ## Where things stand
 
-Gates 0 to 5 are approved, and Phases 1 to 5 and Phase 4b's recording tools are merged (pull
-requests #1 to #7); Phases 7 to 9 are pull requests #8 to #10. Phase 10's first slice, the scanner redesign, is
-pull request #11 (PF-01's p95 from 186 to 105 ms; the bar stays at 30 ms and is measured again on
-the owner's recordings). Phase 10's second slice, faster trending, is pull request #12:
-the run follows the pageviews' publication, and the week's widely covered film releases take up
-to five places (TR-06). Phase 10's third slice, expiring blocks, is pull request #13 (UI-07, UI-08). The fourth,
-packs shared as files, is pull request #14 (PK-09, PK-10). The slur list shipping only as
-hashes, at the owner's request, is pull request #15 (RL-04). Firefox, the fifth slice, is pull request
-#16 (RL-05, RL-06); roadmap step 4 is done in code. Episode-aware scoping, the sixth slice, is
-pull request #18 (GP-11, PK-11). First appearances for the four curated TV packs are pull request
-#19 (PK-12), and hidden scores, the seventh slice, pull request #20 (GP-12, MT-06). The daily
-run placing generated TV packs' terms by Fandom's first-seen episode is pull request #21 (PK-13).
-**Reviewed community packs, the eighth slice, are merged with this change** (PK-14): the check,
-the daily build's intake and the Community badge; the packs repository waits for the owner. Phase 9
-brought the release check, a reproducible package, the Release
-workflow, the listing draft, placeholder icons and store images. Phase 8 brought the privacy page, sites-only mode, the allow-list, and
-the performance eval, whose bar (PF-01) measured p95 186 ms against 30 ms and waits for the owner
-(PERF-05). Phase 7 brought packs generated from structured names and carried in
-the signed daily file, the hidden term list by first appearance, the quality badge, strict mode,
-and the bad-faith checks. TR-02 (80% of suggestions with a pack) measured 40% and waits for the
-owner (DQ-09). Trending goes live once the owner makes the signing key and turns on GitHub Pages.
-Phase 4b's adapters still wait for the owner's recordings. The first release now waits on the owner: the name, the
-developer account, the approvals, the signing key, and the upload of the zip the Release workflow
-drafts. Phase 10 follows, planned as each slice starts.
+Gates 0 to 5 are approved. Phases 1 to 9 are merged (pull requests #1 to #10), and Phase 10's
+slices are merged too (#11 to #22):
+
+| Slice | What it gives | Proof |
+|---|---|---|
+| Scanner redesign (#11) | One walk per changed part of the page; p95 186 to 105 ms | GP-10, PF-01 (bar 30 ms, the owner's) |
+| Faster trending (#12) | The run follows the pageviews; the week's film releases join | TR-06 |
+| Expiring blocks (#13) | Until a chosen day, or until marked watched | UI-07, UI-08 |
+| Pack files (#14) | Export a pack or your own terms; import a friend's after the checks | PK-09, PK-10 |
+| Slur list as hashes (#15) | The extension ships no slur in plain text | RL-04 |
+| Firefox (#16) | The same code with a Firefox manifest, run in real Firefox in CI | RL-05, RL-06 |
+| Episode scoping (#18, #19, #21) | Names met by your episode stop blurring; curated TV packs placed (owner-approved draft); the daily run places trending TV packs from Fandom | GP-11, PK-11, PK-12, PK-13 |
+| Hidden scores (#20) | A team's results blur until "I watched the game" | GP-12, MT-06 |
+| Community packs (#22) | The check, the daily intake and a Community badge; the packs repository waits for the owner | PK-14 |
+
+What waits on the owner: the name; the signing key and GitHub Pages (trending goes live with
+them); the Chrome Web Store and addons.mozilla.org accounts and the uploads the Release workflow
+drafts; the approvals of the listing, the images, the privacy wording and the documents changed
+since their approval; the packs repository; the recordings for Phase 4b's adapters and PF-01's
+re-measurement; and TR-02 (8 of 20 trending suggestions have a pack, DQ-09).
 
 | Area | State | Proof |
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
 | Gate | Green: lint, ts (Biome, `tsc`, 131 Vitest tests), golden (31 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
-| Gate ladder | Gates 0–5 approved; Phases 1–8 and Phase 4b's tools built; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
-| Product code | The tracer bullet: `src/` (matcher, packs, storage, worker, popup, content script), `packs/game-of-thrones.json`, `manifest.json` | `make gate`; `npm run build`, then load `dist/` unpacked |
+| Gate ladder | Gates 0–5 approved; Phases 1–10 and Phase 4b's tools built; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
+| Product code | `src/` (matcher, packs, storage, worker, popup, content script, site adapters), five curated packs in `packs/`, `pipeline/` (trending, generated and community packs, signing), `manifest.json` and the Firefox manifest of `scripts/firefox_manifest.ts` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
 ## Next steps, in order
 
@@ -48,6 +44,8 @@ drafts. Phase 10 follows, planned as each slice starts.
 3. The owner decides TR-02 (a film cast source, or a restated bar) and PF-01 (a scanner redesign,
    or a restated bar; PERF-05 lists the design).
 4. The owner's release steps (`docs/listing/store-listing.md`, "How a release reaches the store").
+5. The owner creates `NickHarder/shield-guard-packs`; then its files are pushed from
+   `templates/packs-repository/` and community pull requests can start.
 
 ## Open, for the owner
 
@@ -59,7 +57,7 @@ drafts. Phase 10 follows, planned as each slice starts.
 - **You act:** register the Chrome Web Store developer account and pay its US$5 fee (paid account).
 - **You act:** create the public repository `NickHarder/shield-guard-packs` (empty) and give the Claude GitHub App access to it; its files are ready in `templates/packs-repository/` (account).
 - **You act:** register an addons.mozilla.org developer account; upload `spoiler-guard-firefox.zip` from the draft release with the source the upload asks for (the repository at the tag; `npm ci && npm run build:firefox`) (account).
-- **You act:** approve the listing draft, `docs/listing/store-listing.md`, and the images in `store/images/` (creative call).
+- **You act:** approve the listing draft, `docs/listing/store-listing.md`, and the images in `store/images/`; say whether its description should name the Phase 10 features (expiring blocks, pack files, episode scoping, hidden scores, community packs) (creative call).
 - **You act:** approve the privacy page's wording, `src/popup/privacy.html` (creative call).
 - **You act:** approve DV-05's update and DQ-01's Phase 10 note (approval).
 - **You act:** approve DV-03's outcome and DV-07's note in `docs/ARCHITECTURE.md`, and PERF-05 with its AUDIT row (approval).

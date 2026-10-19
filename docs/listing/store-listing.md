@@ -4,7 +4,7 @@ title: "Store listing: what the Chrome Web Store form asks, drafted for the owne
 description: The draft of every field of the Chrome Web Store listing for Spoiler Guard (name, summary, description, images, single purpose, permission justifications, data disclosures, privacy policy), and how a release reaches the store; the owner chooses the name and approves the rest.
 tags: [listing, release]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:40:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T21:50:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -66,7 +66,7 @@ Blur spoilers, on the pages a person reads, for the shows and films that person 
 
 | Permission | Why it is needed |
 |---|---|
-| `storage` | Keeps the person's blocked titles, own terms, "Not a spoiler" rules, counts and the last daily file in the browser; nothing is synced or sent |
+| `storage` | Keeps the person's blocked titles, own terms, strict-mode choices, when each block ends, the episode watched up to, the teams whose scores are hidden, packs imported from files, "Not a spoiler" rules, counts and the last daily file in the browser; nothing is synced or sent |
 | `alarms` | Starts the one daily download of the public trending file, on a timer that has nothing to do with browsing |
 | `scripting` | Registers the content script on every site, or only on YouTube and Reddit in sites-only mode, and never on banks, email or document editors |
 | `<all_urls>` | A spoiler can appear on any page; the content script reads a page's text to compare it with the blocked titles inside the browser, and changes the page only by blurring parts of it |
