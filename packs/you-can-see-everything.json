@@ -1,0 +1,12 @@
+{
+  "$schema": "./schema.json",
+  "schema_version": 1,
+  "id": "you-can-see-everything",
+  "title": "You Can See Everything",
+  "aliases": ["You Can See Everything", "YCSE"],
+  "triggers": ["You Can See Everything"],
+  "strong": ["Nathan Fielder", "Elizabeth Holmes"],
+  "weak": ["Fielder", "Holmes", "Theranos"],
+  "require_context_for": ["You Can See Everything"],
+  "exclude_phrases": []
+}

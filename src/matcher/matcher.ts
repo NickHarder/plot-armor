@@ -3,7 +3,8 @@
  * (docs/ARCHITECTURE.md, data flow steps 8 to 10). A strong term or a trigger matches alone, as a
  * whole word or phrase. A trigger that is also an ordinary word ("got") matches only as a hashtag,
  * in the exact casing the pack lists, or beside another term of the same pack. An exclude phrase
- * ("got it") cancels any match inside it. Weak terms are matched from Phase 2.
+ * ("got it") cancels any match inside it. A weak term matches only beside an accepted strong term
+ * or trigger of the same pack in the same text.
  */
 import type { ActiveTermSet } from "../packs/active-term-set.ts";
 import { buildAutomaton } from "./automaton.ts";
@@ -24,7 +25,7 @@ export interface Matcher {
 interface PatternMeaning {
   readonly displayTerm: string;
   readonly packId: string;
-  readonly role: "matching" | "exclude";
+  readonly role: "matching" | "weak" | "exclude";
   readonly requiresContext: boolean;
 }
 
@@ -55,6 +56,12 @@ function listPatternMeanings(activeTermSet: ActiveTermSet): PatternMeaning[] {
       displayTerm: strongTerm,
       packId: packTerms.packId,
       role: "matching" as const,
+      requiresContext: false,
+    })),
+    ...packTerms.weak.map((weakTerm) => ({
+      displayTerm: weakTerm,
+      packId: packTerms.packId,
+      role: "weak" as const,
       requiresContext: false,
     })),
     ...packTerms.excludePhrases.map((excludePhrase) => ({
@@ -91,15 +98,15 @@ export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
             : [{ meaning, startIndex: hit.startIndex, endIndex: hit.endIndex }];
         });
       const excludeHits = boundedHits.filter((hit) => hit.meaning.role === "exclude");
+      const isExcluded = (hit: BoundedHit): boolean =>
+        excludeHits.some(
+          (excludeHit) =>
+            excludeHit.meaning.packId === hit.meaning.packId &&
+            excludeHit.startIndex <= hit.startIndex &&
+            hit.endIndex <= excludeHit.endIndex,
+        );
       const matchingHits = boundedHits.filter(
-        (hit) =>
-          hit.meaning.role === "matching" &&
-          !excludeHits.some(
-            (excludeHit) =>
-              excludeHit.meaning.packId === hit.meaning.packId &&
-              excludeHit.startIndex <= hit.startIndex &&
-              hit.endIndex <= excludeHit.endIndex,
-          ),
+        (hit) => hit.meaning.role === "matching" && !isExcluded(hit),
       );
       const packIdsWithUnambiguousHits = new Set(
         matchingHits.filter((hit) => !hit.meaning.requiresContext).map((hit) => hit.meaning.packId),
@@ -113,8 +120,15 @@ export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
           originalText.slice(originalStart, originalEnd) === hit.meaning.displayTerm;
         return isHashtag || hasListedCasing || packIdsWithUnambiguousHits.has(hit.meaning.packId);
       });
+      const packIdsWithAcceptedHits = new Set(acceptedHits.map((hit) => hit.meaning.packId));
+      const acceptedWeakHits = boundedHits.filter(
+        (hit) =>
+          hit.meaning.role === "weak" &&
+          !isExcluded(hit) &&
+          packIdsWithAcceptedHits.has(hit.meaning.packId),
+      );
       const uniqueMatches = new Map<string, TermMatch>();
-      for (const acceptedHit of acceptedHits) {
+      for (const acceptedHit of [...acceptedHits, ...acceptedWeakHits]) {
         const matchKey = `${acceptedHit.meaning.packId}\u0000${acceptedHit.meaning.displayTerm}`;
         uniqueMatches.set(matchKey, {
           term: acceptedHit.meaning.displayTerm,

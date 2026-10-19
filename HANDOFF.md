@@ -7,34 +7,33 @@ Last updated: 2026-10-19, from a Claude Code cloud session. The work runs in the
 
 ## Where things stand
 
-Gates 0 to 5 are approved, and **Phase 1, the tracer bullet, is built and green**: type "GoT" in
-the popup, it resolves to Game of Thrones and its term count, the service worker merges the pack,
-and the content script blurs every labelled spoiler on the golden page before it paints, leaves
-innocent text alone, reveals one block on a click, writes no term into the page and makes no
-request. `make gate` runs it all (groups `lint`, `ts`, `golden`, `secrets`), and CI's `extension`
-job runs the same and uploads the zip. The branch waits for the owner's go to open its pull
-request. The next phase is **Phase 2, the matcher stops over-blocking**.
+Gates 0 to 5 are approved. Phase 1, the tracer bullet, is in pull request #1
+(`feat/kit-and-tracer-bullet`), open and waiting on its first CI run and the owner. **Phase 2, the
+matcher stops over-blocking, is built and green** on `feat/matcher-over-blocking`, stacked on #1:
+weak terms, ligature folding, five curated packs, and the common-word linter in the build. Its
+pull request opens once #1 is merged. The next phase is **Phase 3, YouTube with zero flash**.
 
 | Area | State | Proof |
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint, ts (Biome, `tsc`, 10 Vitest tests), golden (5 Playwright tests in Chromium), secrets | `make gate` |
-| Gate ladder | Gates 0–5 approved; Phase 1 (tracer bullet) green; Phase 2 next | `make docs-status`; `make trace` |
+| Gate | Green: lint, ts (Biome, `tsc`, 19 Vitest tests), golden (5 Playwright tests in Chromium), secrets | `make gate` |
+| Gate ladder | Gates 0–5 approved; Phase 1 in PR #1; Phase 2 green on its branch; Phase 3 next | `make docs-status`; `make trace` |
 | Product code | The tracer bullet: `src/` (matcher, packs, storage, worker, popup, content script), `packs/game-of-thrones.json`, `manifest.json` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
 ## Next steps, in order
 
-1. The owner says to open the pull request for `feat/kit-and-tracer-bullet`; CI's first run of
-   the `extension` job is the proof on GitHub's machines.
-2. Phase 2 of the plan: every pack field, the scorer, attributes and link slugs, five curated packs,
-   the common-word linter, the worked example (MT-04, MT-05, PK-01 first, red).
+1. Pull request #1 green on CI and merged by the owner; then Phase 2's pull request, from
+   `feat/matcher-over-blocking`.
+2. Phase 3 of the plan: YouTube with zero flash (FL-01, FL-02, GP-05 first, red), the manifest CSS
+   hiding from insertion, the YouTube adapter, a hand-written YouTube-shaped golden page.
 
 ## Open, for the owner
 
 - **You act:** the name. "Spoiler Guard" stays the placeholder (the repository is `shield-guard`);
   the owner wants to brainstorm the real name before the store listing (creative call).
-- **You act:** say to open the pull request for this branch (push).
+- **You act:** merge pull request #1 once CI is green (approval).
+- **You act:** re-approve `docs/PLAN.md`; the look-ahead added a paragraph on the kickoff facts Phase 1 changed (approval).
 - **You act:** on the Mac, `make bootstrap` now runs `npm ci` and installs Playwright's Chromium
   for the gate's `ts` and `golden` groups (install, on your machine).
 - **You act:** "SpoilerGuard" and "Fandom Spoiler Guard" are taken in the store; the name brainstorm
