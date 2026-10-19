@@ -1,0 +1,342 @@
+{
+  "wikidata_id": "Q101096725",
+  "label": "Severance",
+  "aliases": [],
+  "characters": [
+    "Burt G.",
+    "Dylan G.",
+    "Gemma Scout",
+    "Harmony Cobel",
+    "Helena Eagan",
+    "Helly R.",
+    "Irving B.",
+    "Lumon Industries",
+    "Macrodata Refinement",
+    "Mark S.",
+    "Miss Huang",
+    "Peter Kilmer",
+    "Seth Milchick",
+    "innie",
+    "outie"
+  ],
+  "tvmaze": {
+    "show_id": "44933",
+    "cast_characters": [
+      "Burt Goodman",
+      "Devon Scout-Hale",
+      "Dylan George",
+      "Harmony Cobel / Mrs. Selvig",
+      "Helly Riggs",
+      "Irving Bailiff",
+      "Mark Scout",
+      "Miss Huang",
+      "Ms. Casey",
+      "Ricken Lazlo Hale",
+      "Seth Milchick"
+    ],
+    "episodes": [
+      {
+        "season": 1,
+        "number": 1,
+        "name": "Good News About Hell",
+        "guest_characters": [
+          "Danise",
+          "Doug Graner",
+          "Florence",
+          "Judd",
+          "Kier Eagan",
+          "Nature Documentary Voice",
+          "Patton",
+          "Petey Kilmer",
+          "Rebeck"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 2,
+        "name": "Half Loop",
+        "guest_characters": [
+          "Alexa",
+          "Doug Graner",
+          "Kier Eagan",
+          "Petey Kilmer",
+          "WMC Activist 1"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 3,
+        "name": "In Perpetuity",
+        "guest_characters": [
+          "Checkout Girl",
+          "Cop Voiceover",
+          "Doug Graner",
+          "Felicia",
+          "Jame Eagan",
+          "Judd",
+          "Kier Eagan",
+          "Myrtle Eagan",
+          "Natalie Kalen",
+          "Petey Kilmer",
+          "Steven",
+          "Weather Channel Voiceover"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 4,
+        "name": "The You You Are",
+        "guest_characters": [
+          "Bartender",
+          "Doug Graner",
+          "Elizabeth",
+          "Felicia",
+          "June Kilmer",
+          "Kier Eagan",
+          "Nina",
+          "Petey Kilmer"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 5,
+        "name": "The Grim Barbarity of Optics and Design",
+        "guest_characters": [
+          "Alexa",
+          "Doug Graner",
+          "Elizabeth",
+          "Felicia",
+          "Florence",
+          "Gabby Arteta",
+          "Goat Wrangler",
+          "Judd"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 6,
+        "name": "Hide and Seek",
+        "guest_characters": [
+          "Alexa",
+          "Angelo Arteta",
+          "Asal Regabhi",
+          "Bass",
+          "Doug Graner",
+          "Drummer",
+          "Elizabeth",
+          "Felicia",
+          "Gabby Arteta",
+          "Guitarist",
+          "Guy at Venue",
+          "Jim George",
+          "June Kilmer",
+          "Kier Eagan",
+          "Lead Singer",
+          "Waiter"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 7,
+        "name": "Defiant Jazz",
+        "guest_characters": [
+          "Alexa",
+          "Asal Regabhi",
+          "Doug Graner",
+          "Elizabeth",
+          "Felicia",
+          "Judd",
+          "Kier Eagan",
+          "Natalie Kalen"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 8,
+        "name": "What's for Dinner?",
+        "guest_characters": [
+          "Choreographer",
+          "Danise",
+          "Jame Eagan",
+          "Kier Eagan",
+          "Man in Sheep's Head Mask",
+          "Natalie Kalen",
+          "Patton",
+          "Rebeck",
+          "Woman in Bride Mask",
+          "Woman in Jester Mask",
+          "Woman in Old Woman Mask"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 9,
+        "name": "The We We Are",
+        "guest_characters": [
+          "Angelo Arteta",
+          "Balf",
+          "Cecil",
+          "Danise",
+          "Event Coordinator",
+          "Gabby Arteta",
+          "Jame Eagan",
+          "Kier Eagan",
+          "Natalie Kalen",
+          "Patton",
+          "Rebeck"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 1,
+        "name": "Hello, Ms. Cobel",
+        "guest_characters": [
+          "Dario R.",
+          "Gwendolyn Y.",
+          "Lumon Building",
+          "Man in Hallway",
+          "Mark W.",
+          "Water Tower"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 2,
+        "name": "Goodbye, Mrs. Selvig",
+        "guest_characters": [
+          "Dario R.",
+          "Gwendolyn Y.",
+          "Jame Eagan",
+          "Judd",
+          "Lumon Security Guard #1",
+          "Lumon Security Guard #2",
+          "Mark W.",
+          "Mr. Drummond",
+          "Mr. Saliba",
+          "Natalie Kalen",
+          "Patton",
+          "Rebeck",
+          "Waitress"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 3,
+        "name": "Who Is Alive?",
+        "guest_characters": [
+          "Asal Regabhi",
+          "Felicia",
+          "Florence",
+          "Goat Man",
+          "Gretchen George",
+          "Jim George",
+          "Judd",
+          "Lorne",
+          "Merrick George",
+          "Natalie Kalen",
+          "Petey Kilmer",
+          "Wyatt"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 4,
+        "name": "Woe's Hollow",
+        "guest_characters": [
+          "Kier Eagan",
+          "Shadow Dylan",
+          "Shadow Helly",
+          "Shadow Irving",
+          "Shadow Mark",
+          "Woe"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 5,
+        "name": "Trojan's Horse",
+        "guest_characters": [
+          "Asal Regabhi",
+          "Dr. Mauer",
+          "Elizabeth",
+          "Felicia",
+          "Judd",
+          "Kier Eagan",
+          "Mr. Drummond",
+          "Natalie Kalen"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 6,
+        "name": "Attila",
+        "guest_characters": [
+          "Asal Regabhi",
+          "Cecil Fields",
+          "Gretchen George",
+          "Jim George",
+          "Kier Eagan",
+          "Merrick George",
+          "Mr. Drummond"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 7,
+        "name": "Chikhai Bardo",
+        "guest_characters": [
+          "Asal Regabhi",
+          "Cecily",
+          "Dr. Mauer",
+          "Mark Watcher",
+          "Mr. Drummond"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 8,
+        "name": "Sweet Vitriol",
+        "guest_characters": [
+          "Celestine \"Sissy\" Cobel",
+          "Dot",
+          "Ether Addict",
+          "Hampton",
+          "Kier Eagan",
+          "Magnus",
+          "Rose"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 9,
+        "name": "The After Hours",
+        "guest_characters": [
+          "Dr. Mauer",
+          "Gate Guard",
+          "Gretchen George",
+          "Jame Eagan",
+          "Kier Eagan",
+          "Mr. Drummond"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 10,
+        "name": "Cold Harbor",
+        "guest_characters": [
+          "Bukayo",
+          "Cecily",
+          "Dr. Mauer",
+          "Gretchen George",
+          "Jame Eagan",
+          "Jim George",
+          "Kier Eagan",
+          "Lorne",
+          "Merrick George",
+          "Mr. Drummond"
+        ]
+      }
+    ]
+  },
+  "fandom": null
+}

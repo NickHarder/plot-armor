@@ -1,0 +1,3003 @@
+{
+  "wikidata_id": "Q112761982",
+  "label": "The Bear",
+  "aliases": [],
+  "characters": [
+    "Andrea Terry",
+    "Carmy Berzatto",
+    "Donna Berzatto",
+    "Ebra",
+    "Gary \"Sweeps\" Woods",
+    "Jimmy Kalinowski",
+    "Marcus Brooks",
+    "Natalie Berzatto",
+    "Pete Katinsky",
+    "Richie Jerimovich",
+    "Sydney Adamu",
+    "Tiffany Jerimovich",
+    "Tina Marrero"
+  ],
+  "tvmaze": {
+    "show_id": "54198",
+    "cast_characters": [
+      "Carmen \"Carmy\" Berzatto",
+      "Ebraheim",
+      "Marcus Brooks",
+      "Natalie \"Sugar\" Berzatto",
+      "Neil Fak",
+      "Richard \"Richie\" Jerimovich",
+      "Sydney Adamu",
+      "Tina Marrero"
+    ],
+    "episodes": [
+      {
+        "season": 1,
+        "number": 1,
+        "name": "System",
+        "guest_characters": [
+          "Angel",
+          "Chi-Chi",
+          "Delivery Guy",
+          "Ebraheim",
+          "Evil Carrot",
+          "Gary \"Sweeps\" Woods",
+          "Manny",
+          "Neil Fak",
+          "Nerd 1",
+          "Nerd 2",
+          "Nerd 3",
+          "Phil Ramis",
+          "Robot"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 2,
+        "name": "Hands",
+        "guest_characters": [
+          "Angel",
+          "Cashier",
+          "Chef David Fields",
+          "Chi-Chi",
+          "Commis",
+          "Ebraheim",
+          "Female Employee",
+          "Gary \"Sweeps\" Woods",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny",
+          "Nancy Chore",
+          "Neil Fak",
+          "Pete"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 3,
+        "name": "Brigade",
+        "guest_characters": [
+          "Angel",
+          "Chef David Fields",
+          "Chi-Chi",
+          "Ebraheim",
+          "Gary \"Sweeps\" Woods",
+          "Manny",
+          "Moderator",
+          "Sysco",
+          "Tracy"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 4,
+        "name": "Dogs",
+        "guest_characters": [
+          "Adult #1",
+          "Adult #2",
+          "Angel",
+          "Chester",
+          "Cousin Frank",
+          "Debbie",
+          "Ebraheim",
+          "Gary \"Sweeps\" Woods",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny",
+          "Neil Fak",
+          "Nicky",
+          "Pete",
+          "Phil",
+          "Very Old Man"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 5,
+        "name": "Sheridan",
+        "guest_characters": [
+          "Angel",
+          "Chester",
+          "Ebraheim",
+          "Gary \"Sweeps\" Woods",
+          "Manny",
+          "Neil Fak",
+          "Pete"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 6,
+        "name": "Ceres",
+        "guest_characters": [
+          "Angel",
+          "Crooked John",
+          "Ebraheim",
+          "Erica",
+          "Gary \"Sweeps\" Woods",
+          "Man",
+          "Manny",
+          "Michael Berzatto",
+          "Mr. Carl"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 7,
+        "name": "Review",
+        "guest_characters": [
+          "Angel",
+          "Ebraheim",
+          "Gary \"Sweeps\" Woods",
+          "Louie",
+          "Manny",
+          "Neil Fak"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 8,
+        "name": "Braciole",
+        "guest_characters": [
+          "Angel",
+          "Chef David Fields",
+          "Chester",
+          "Delivery Guy",
+          "Ebraheim",
+          "Gary \"Sweeps\" Woods",
+          "Guard #1",
+          "Guard #2",
+          "Guard #3",
+          "Joey",
+          "Manny",
+          "Michael Berzatto",
+          "Neil Fak",
+          "Pete",
+          "Tracy"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 1,
+        "name": "Beef",
+        "guest_characters": [
+          "Angel",
+          "Angela Brooks",
+          "Ebraheim",
+          "Gary \"Sweeps\" Woods",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 2,
+        "name": "Pasta",
+        "guest_characters": [
+          "Angel",
+          "Claire",
+          "Ebraheim",
+          "Emmanuel Adamu",
+          "Gary \"Sweeps\" Woods",
+          "Instructor",
+          "Manny"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 3,
+        "name": "Sundae",
+        "guest_characters": [
+          "Angel",
+          "Angry Chef",
+          "Chef Dylan",
+          "Chef Posey",
+          "Chef Rob",
+          "Claire",
+          "Donnie Madia",
+          "Dumpling Chef #1",
+          "Dumpling Chef #2",
+          "Ebraheim",
+          "Eva",
+          "General Manager",
+          "Kasama Cashier",
+          "Kasama Waiter",
+          "Manny",
+          "Nayia"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 4,
+        "name": "Honeydew",
+        "guest_characters": [
+          "Angel",
+          "Angela Brooks",
+          "Chef Luca",
+          "Chester",
+          "Cyclist",
+          "Gary \"Sweeps\" Woods",
+          "Interviewee #1",
+          "Interviewee #2",
+          "Josh",
+          "Kristy",
+          "Manny"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 5,
+        "name": "Pop",
+        "guest_characters": [
+          "Alex",
+          "Claire",
+          "Ebraheim",
+          "Gary \"Sweeps\" Woods",
+          "Instructor",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Kelly",
+          "Kyle",
+          "New Electrician",
+          "Partygoer #1",
+          "Partygoer #2",
+          "Plumber",
+          "Richie's Electrician",
+          "Student #1",
+          "Student #2",
+          "Tim Drywall Guy"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 6,
+        "name": "Fishes",
+        "guest_characters": [
+          "Carol",
+          "Cousin Michelle",
+          "Donna Berzatto",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Michael Berzatto",
+          "Pete",
+          "Stevie",
+          "Theodore Fak",
+          "Tiffany Jerimovich",
+          "Uncle Lee"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 7,
+        "name": "Forks",
+        "guest_characters": [
+          "Chef Adam Shapiro",
+          "Chef Andrea Terry",
+          "Ever Commis",
+          "Ever Diner",
+          "Ever Guest",
+          "Ever Server",
+          "Garrett",
+          "Guest Friend #1",
+          "Guest Friend #2",
+          "Jessica",
+          "Jill",
+          "Pequod's Employee",
+          "Rene",
+          "Tiffany Jerimovich",
+          "Tim"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 8,
+        "name": "Bolognese",
+        "guest_characters": [
+          "Angela Brooks",
+          "Calder",
+          "Claire",
+          "Connor",
+          "Daniela",
+          "Delivery Man",
+          "Ebraheim",
+          "Emmanuel Adamu",
+          "Examiner",
+          "Gary \"Sweeps\" Woods",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Josh",
+          "Pete"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 9,
+        "name": "Omelette",
+        "guest_characters": [
+          "Angel",
+          "Chester",
+          "Claire",
+          "Connor",
+          "Daniela",
+          "Ebraheim",
+          "Emmanuel Adamu",
+          "Gary \"Sweeps\" Woods",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Josh",
+          "Manny",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 10,
+        "name": "The Bear",
+        "guest_characters": [
+          "Angel",
+          "Carol",
+          "Chef David Fields",
+          "Chester",
+          "Claire",
+          "Connor",
+          "Daniela",
+          "Donna Berzatto",
+          "Donnie Madia",
+          "Ebraheim",
+          "Emmanuel Adamu",
+          "Gary \"Sweeps\" Woods",
+          "Handyman",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Josh",
+          "Kelly",
+          "Manny",
+          "Pete",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 1,
+        "name": "Tomorrow",
+        "guest_characters": [
+          "Chef Adam Shapiro",
+          "Chef Andrea Terry",
+          "Chef David Fields",
+          "Chef Luca",
+          "Claire",
+          "Daniel Boulud",
+          "Dave Beran",
+          "David Marrero",
+          "Ebraheim",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Kelly",
+          "Little Boy",
+          "Michael Berzatto",
+          "René Redzepi",
+          "Server",
+          "Stevie",
+          "Theodore Fak",
+          "Tiffany Jerimovich"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 2,
+        "name": "Next",
+        "guest_characters": [
+          "Chi-Chi",
+          "Ebraheim",
+          "Emmanuel Adamu",
+          "Gary \"Sweeps\" Woods",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 3,
+        "name": "Doors",
+        "guest_characters": [
+          "Angel",
+          "Chester",
+          "Ebraheim",
+          "Gary \"Sweeps\" Woods",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny",
+          "Patron",
+          "TBD",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 4,
+        "name": "Violet",
+        "guest_characters": [
+          "Chef Adam Shapiro",
+          "Chi-Chi",
+          "Claire",
+          "Ebraheim",
+          "Emmanuel Adamu",
+          "Eva",
+          "Frank",
+          "Jerry Boone",
+          "Pete",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 5,
+        "name": "Children",
+        "guest_characters": [
+          "Angel",
+          "Ebraheim",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny",
+          "Nicholas \"Computer\" Marshall",
+          "Photographer",
+          "Sammy Fak",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 6,
+        "name": "Napkins",
+        "guest_characters": [
+          "Alma",
+          "Chi-Chi",
+          "Chuckie",
+          "Clothing Store Manager",
+          "Co-Worker",
+          "David Marrero",
+          "Ebraheim",
+          "HR Manager",
+          "Hatchet Man",
+          "MLM Pitch Man",
+          "Michael Berzatto",
+          "Realty Office Manager",
+          "Shift Manager",
+          "Store Clerk",
+          "Young Man"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 7,
+        "name": "Legacy",
+        "guest_characters": [
+          "Angel",
+          "Chairperson",
+          "Chef Adam Shapiro",
+          "Chi-Chi",
+          "Chuckie",
+          "Claire",
+          "Customer 1",
+          "Customer 2",
+          "Customer 3",
+          "Davide Baroncini",
+          "Ebraheim",
+          "Gary \"Sweeps\" Woods",
+          "Gary Fak",
+          "Guy outside The Bear",
+          "Manny",
+          "Recovery Group Member",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 8,
+        "name": "Ice Chips",
+        "guest_characters": [
+          "Donna Berzatto",
+          "Dr. Levin",
+          "Driver",
+          "Nurse 1",
+          "Nurse Choe",
+          "Pete",
+          "TBD",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 9,
+        "name": "Apologies",
+        "guest_characters": [
+          "Claire",
+          "Eva",
+          "Gary \"Sweeps\" Woods",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Pete",
+          "Theodore Fak",
+          "Tiffany Jerimovich"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 10,
+        "name": "Forever",
+        "guest_characters": [
+          "Anna Posey",
+          "Chef Adam Shapiro",
+          "Chef Andrea Terry",
+          "Chef David Fields",
+          "Chef Luca",
+          "Chef Thomas",
+          "Christina Tosi",
+          "Claire",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Genie Kwon",
+          "Grant Achatz",
+          "Jessica",
+          "Kevin Boehm",
+          "Malcolm Livingston II",
+          "Rene",
+          "Rosio Sanchez",
+          "Theodore Fak",
+          "Will Guidara",
+          "Wylie Dufresne"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 1,
+        "name": "Groundhogs",
+        "guest_characters": [
+          "Angel",
+          "Chef Adam Shapiro",
+          "Chi-Chi",
+          "Chuckie",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny",
+          "Michael Berzatto",
+          "Nicholas \"Computer\" Marshall",
+          "Pete",
+          "Rene",
+          "Tiffany Jerimovich"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 2,
+        "name": "Soubise",
+        "guest_characters": [
+          "Alpana Singh",
+          "Chi-Chi",
+          "Chuckie",
+          "Donnie Madia",
+          "Emmanuel Adamu",
+          "Farmer",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Nicholas \"Computer\" Marshall",
+          "Pete",
+          "Rene",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 3,
+        "name": "Scallop",
+        "guest_characters": [
+          "Albert Schnur",
+          "Angel",
+          "Chi-Chi",
+          "Chuckie",
+          "Claire",
+          "Donna Berzatto",
+          "Emmanuel Adamu",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Kelly",
+          "Manny",
+          "Mr. Clark",
+          "Rene",
+          "Theodore Fak",
+          "Tiffany Jerimovich",
+          "VIP Dad",
+          "VIP Daughter",
+          "VIP Mom",
+          "VIP Son"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 4,
+        "name": "Worms",
+        "guest_characters": [
+          "Chantel",
+          "Chef Adam Shapiro",
+          "TJ"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 5,
+        "name": "Replicants",
+        "guest_characters": [
+          "Albert Schnur",
+          "Chef Luca",
+          "Chester",
+          "Chi-Chi",
+          "Chuckie",
+          "David Marrero",
+          "Emmanuel Adamu",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Georgie",
+          "Jessica",
+          "Rene",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 6,
+        "name": "Sophie",
+        "guest_characters": [
+          "Chef Luca",
+          "Chi-Chi",
+          "Chuckie",
+          "Claire",
+          "Emmanuel Adamu",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Nurse",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 7,
+        "name": "Bears",
+        "guest_characters": [
+          "Chester",
+          "Claire",
+          "Cousin Michelle",
+          "Donna Berzatto",
+          "Eva",
+          "Francie Fak",
+          "Frank",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Kelly",
+          "Kyle",
+          "Pete",
+          "Stevie",
+          "TBD",
+          "Theodore Fak",
+          "Tiffany Jerimovich",
+          "Uncle Lee"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 8,
+        "name": "Green",
+        "guest_characters": [
+          "Chef Adam Shapiro",
+          "Chef Luca",
+          "Chi-Chi",
+          "Chuckie",
+          "Claire",
+          "Emmanuel Adamu",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Nicholas \"Computer\" Marshall",
+          "Pete",
+          "Rene",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 9,
+        "name": "Tonnato",
+        "guest_characters": [
+          "Albert Schnur",
+          "Angel",
+          "Chef Luca",
+          "Chester",
+          "Chi-Chi",
+          "Chuckie",
+          "Donna Berzatto",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny",
+          "Nicholas \"Computer\" Marshall",
+          "Pete",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 10,
+        "name": "Goodbye",
+        "guest_characters": []
+      },
+      {
+        "season": 5,
+        "number": 1,
+        "name": "Soda",
+        "guest_characters": [
+          "Chef Luca",
+          "Cop",
+          "David Marrero",
+          "Donna Berzatto",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Nicholas \"Computer\" Marshall",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 2,
+        "name": "Lamb",
+        "guest_characters": [
+          "Angel",
+          "Chef Luca",
+          "Chi-Chi",
+          "Chuckie",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny",
+          "Nicholas \"Computer\" Marshall",
+          "Rene",
+          "TBD",
+          "Terry \"Cheese\" Cheddario",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 3,
+        "name": "Mint",
+        "guest_characters": [
+          "Chef Luca",
+          "Donna Berzatto",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Terry \"Cheese\" Cheddario",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 4,
+        "name": "Ribs",
+        "guest_characters": [
+          "Angel",
+          "Chef Luca",
+          "Chi-Chi",
+          "Chuckie",
+          "Clerk",
+          "Controller",
+          "Donna Berzatto",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny",
+          "Nicholas \"Computer\" Marshall",
+          "Rene",
+          "Stephen",
+          "Terry \"Cheese\" Cheddario",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 5,
+        "name": "Raspberries",
+        "guest_characters": [
+          "Chef Luca",
+          "Chef Rob",
+          "Chester",
+          "Chuckie",
+          "Donna Berzatto",
+          "Donnie Madia",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Mary Heyman",
+          "Nicholas \"Computer\" Marshall",
+          "Pete",
+          "Rene",
+          "TBD",
+          "Terry \"Cheese\" Cheddario",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 6,
+        "name": "Focaccia",
+        "guest_characters": [
+          "Allan Mitchell",
+          "Angel",
+          "Annette",
+          "Chef Luca",
+          "Chi-Chi",
+          "Chuckie",
+          "Dr. Cahill",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny",
+          "Mr. D",
+          "Mr. Thomas",
+          "Mrs. Mitchell",
+          "Nicholas \"Computer\" Marshall",
+          "Paul",
+          "Pete",
+          "Rene",
+          "Terry \"Cheese\" Cheddario",
+          "Theodore Fak"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 7,
+        "name": "Caramel",
+        "guest_characters": [
+          "Allan Mitchell",
+          "Angel",
+          "Annette",
+          "Bear Diner",
+          "Chef Frank",
+          "Chef Luca",
+          "Chi-Chi",
+          "Chuckie",
+          "Davide Baroncini",
+          "Donna Berzatto",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Guard #1",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Manny",
+          "Mr. Brooks",
+          "Mr. Dearborn",
+          "Mrs. Mitchell",
+          "Nicholas \"Computer\" Marshall",
+          "Other Uncle Frank",
+          "Paul",
+          "Pete",
+          "Rene",
+          "TBD",
+          "Terry \"Cheese\" Cheddario",
+          "Theodore Fak",
+          "Tom Skilling"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 8,
+        "name": "The Original Beef of Chicagoland",
+        "guest_characters": [
+          "Angel",
+          "Chef Luca",
+          "Chester",
+          "Chi-Chi",
+          "Chuckie",
+          "Claire",
+          "David Marrero",
+          "Donna Berzatto",
+          "Emmanuel Adamu",
+          "Eva",
+          "Floral Designer",
+          "Frank",
+          "Garrett",
+          "Gary \"Sweeps\" Woods",
+          "Jessica",
+          "Jimmy \"Cicero\" Kalinowski",
+          "Kelly",
+          "Manny",
+          "Mr. Clark",
+          "Nicholas \"Computer\" Marshall",
+          "Pete",
+          "Plumber",
+          "Rene",
+          "Stevie",
+          "Sue",
+          "TBD",
+          "Terry \"Cheese\" Cheddario",
+          "Theodore Fak",
+          "Tiffany Jerimovich",
+          "Uncle Lee"
+        ]
+      }
+    ]
+  },
+  "fandom": {
+    "wiki_id": "the-bear",
+    "ranked": [
+      {
+        "title": "The Bear",
+        "links": 185,
+        "categories": [
+          "Browse",
+          "Series"
+        ]
+      },
+      {
+        "title": "Season 2",
+        "links": 90,
+        "categories": [
+          "Season 2",
+          "Seasons"
+        ]
+      },
+      {
+        "title": "Season 4",
+        "links": 83,
+        "categories": [
+          "Season 4",
+          "Seasons"
+        ]
+      },
+      {
+        "title": "Season 3",
+        "links": 82,
+        "categories": [
+          "Season 3",
+          "Seasons"
+        ]
+      },
+      {
+        "title": "FX",
+        "links": 79,
+        "categories": [
+          "Networks"
+        ]
+      },
+      {
+        "title": "Carmen Berzatto",
+        "links": 75,
+        "categories": [
+          "Characters",
+          "Main Characters",
+          "Male Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters",
+          "Season 5 Characters"
+        ]
+      },
+      {
+        "title": "Richard Jerimovich",
+        "links": 74,
+        "categories": [
+          "Characters",
+          "Main Characters",
+          "Male Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters",
+          "Season 5 Characters"
+        ]
+      },
+      {
+        "title": "Season 1",
+        "links": 71,
+        "categories": [
+          "Season 1",
+          "Seasons"
+        ]
+      },
+      {
+        "title": "Natalie Berzatto",
+        "links": 67,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Main Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters",
+          "Season 5 Characters"
+        ]
+      },
+      {
+        "title": "Sydney Adamu",
+        "links": 64,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Main Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters",
+          "Season 5 Characters"
+        ]
+      },
+      {
+        "title": "Neil Fak",
+        "links": 59,
+        "categories": [
+          "Characters",
+          "Main Characters",
+          "Male Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters",
+          "Season 5 Characters"
+        ]
+      },
+      {
+        "title": "Ebraheim",
+        "links": 53,
+        "categories": [
+          "Characters",
+          "Main Characters",
+          "Male Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters",
+          "Season 5 Characters"
+        ]
+      },
+      {
+        "title": "Ebon Moss-Bachrach",
+        "links": 50,
+        "categories": [
+          "Cast",
+          "Main Cast",
+          "Male Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Ayo Edebiri",
+        "links": 50,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Main Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast",
+          "Season 4 Cast",
+          "Season 5 Cast"
+        ]
+      },
+      {
+        "title": "Liza Colón-Zayas",
+        "links": 49,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Main Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast",
+          "Season 4 Cast",
+          "Season 5 Cast"
+        ]
+      },
+      {
+        "title": "Lionel Boyce",
+        "links": 49,
+        "categories": [
+          "Cast",
+          "Main Cast",
+          "Male Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast",
+          "Season 4 Cast",
+          "Season 5 Cast"
+        ]
+      },
+      {
+        "title": "Jeremy Allen White",
+        "links": 49,
+        "categories": [
+          "Cast",
+          "Main Cast",
+          "Male Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Christopher Storer",
+        "links": 49,
+        "categories": [
+          "Creators",
+          "Crew",
+          "Directors",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Abby Elliott",
+        "links": 48,
+        "categories": [
+          "Cast"
+        ]
+      },
+      {
+        "title": "Matty Matheson",
+        "links": 47,
+        "categories": [
+          "Cast",
+          "Crew",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Edwin Lee Gibson",
+        "links": 45,
+        "categories": [
+          "Cast",
+          "Main Cast",
+          "Male Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Hulu",
+        "links": 44,
+        "categories": [
+          "Networks"
+        ]
+      },
+      {
+        "title": "Tonnato",
+        "links": 39,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 4 Episodes",
+          "Written by Christopher Storer",
+          "Written by Joanna Calo"
+        ]
+      },
+      {
+        "title": "Tina Marrero",
+        "links": 37,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Main Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters",
+          "Season 5 Characters"
+        ]
+      },
+      {
+        "title": "Michael Berzatto",
+        "links": 37,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Pete",
+        "links": 36,
+        "categories": []
+      },
+      {
+        "title": "Fishes",
+        "links": 36,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 2 Episodes",
+          "Written by Christopher Storer",
+          "Written by Joanna Calo"
+        ]
+      },
+      {
+        "title": "Bears",
+        "links": 36,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 4 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Worms",
+        "links": 35,
+        "categories": [
+          "Directed by Janicza Bravo",
+          "Episodes",
+          "Season 4 Episodes",
+          "Written by Ayo Edebiri",
+          "Written by Catherine Schetina",
+          "Written by Lionel Boyce"
+        ]
+      },
+      {
+        "title": "Soubise",
+        "links": 35,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 4 Episodes",
+          "Written by Catherine Schetina"
+        ]
+      },
+      {
+        "title": "Green",
+        "links": 35,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 4 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Sophie",
+        "links": 34,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 4 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Season 5",
+        "links": 34,
+        "categories": [
+          "Season 5",
+          "Seasons"
+        ]
+      },
+      {
+        "title": "Scallop",
+        "links": 34,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 4 Episodes",
+          "Written by Catherine Schetina",
+          "Written by Christopher Storer",
+          "Written by Rene Gube"
+        ]
+      },
+      {
+        "title": "Replicants",
+        "links": 34,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 4 Episodes",
+          "Written by Catherine Schetina",
+          "Written by Christopher Storer",
+          "Written by Karen Joseph Adcock"
+        ]
+      },
+      {
+        "title": "Next",
+        "links": 34,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 3 Episodes",
+          "Written by Christopher Storer",
+          "Written by Courtney Storer"
+        ]
+      },
+      {
+        "title": "Marcus Brooks",
+        "links": 34,
+        "categories": [
+          "Characters",
+          "Main Characters",
+          "Male Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters",
+          "Season 5 Characters"
+        ]
+      },
+      {
+        "title": "Groundhogs",
+        "links": 34,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Premieres",
+          "Season 4 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Goodbye",
+        "links": 34,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Finales",
+          "Season 4 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Forks",
+        "links": 34,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 2 Episodes",
+          "Written by Alex Russell"
+        ]
+      },
+      {
+        "title": "Forever",
+        "links": 33,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Finales",
+          "Season 3 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Doors",
+        "links": 33,
+        "categories": [
+          "Directed by Duccio Fabbri",
+          "Episodes",
+          "Season 3 Episodes",
+          "Written by Christopher Storer",
+          "Written by Will Guidara"
+        ]
+      },
+      {
+        "title": "Violet",
+        "links": 32,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 3 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Tomorrow",
+        "links": 32,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Premieres",
+          "Season 3 Episodes",
+          "Written by Christopher Storer",
+          "Written by Matty Matheson"
+        ]
+      },
+      {
+        "title": "Napkins",
+        "links": 32,
+        "categories": [
+          "Directed by Ayo Edebiri",
+          "Episodes",
+          "Season 3 Episodes",
+          "Written by Joanna Calo"
+        ]
+      },
+      {
+        "title": "Legacy",
+        "links": 32,
+        "categories": [
+          "Directed by Joanna Calo",
+          "Episodes",
+          "Season 3 Episodes",
+          "Written by Alex Russell"
+        ]
+      },
+      {
+        "title": "Ice Chips",
+        "links": 32,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 3 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Gary Woods",
+        "links": 32,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Children",
+        "links": 32,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 3 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Apologies",
+        "links": 32,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 3 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "The Bear (episode)",
+        "links": 31,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Finales",
+          "Season 2 Episodes",
+          "Written by Kelly Galuska"
+        ]
+      },
+      {
+        "title": "Sundae",
+        "links": 30,
+        "categories": [
+          "Directed by Joanna Calo",
+          "Episodes",
+          "Season 2 Episodes",
+          "Written by Catherine Schetina",
+          "Written by Karen Joseph Adcock"
+        ]
+      },
+      {
+        "title": "Pasta",
+        "links": 30,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 2 Episodes",
+          "Written by Joanna Calo"
+        ]
+      },
+      {
+        "title": "Omelette",
+        "links": 30,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 2 Episodes",
+          "Written by Christopher Storer",
+          "Written by Joanna Calo"
+        ]
+      },
+      {
+        "title": "Manny",
+        "links": 29,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Honeydew",
+        "links": 29,
+        "categories": [
+          "Directed by Ramy Youssef",
+          "Episodes",
+          "Season 2 Episodes",
+          "Written by Stacy Osei-Kuffour"
+        ]
+      },
+      {
+        "title": "Corey Hendrix",
+        "links": 29,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Bolognese",
+        "links": 29,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 2 Episodes",
+          "Written by Rene Gube"
+        ]
+      },
+      {
+        "title": "Beef",
+        "links": 29,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Premieres",
+          "Season 2 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "System",
+        "links": 28,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Premieres",
+          "Season 1 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Richard Esteras",
+        "links": 28,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Pop",
+        "links": 28,
+        "categories": [
+          "Directed by Joanna Calo",
+          "Episodes",
+          "Season 2 Episodes",
+          "Written by Sofya Levitsky-Weitz"
+        ]
+      },
+      {
+        "title": "Tina",
+        "links": 27,
+        "categories": []
+      },
+      {
+        "title": "Marcus",
+        "links": 27,
+        "categories": []
+      },
+      {
+        "title": "Jose M. Cervantes",
+        "links": 27,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Chris Witaske",
+        "links": 27,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Ceres",
+        "links": 27,
+        "categories": [
+          "Directed by Joanna Calo",
+          "Episodes",
+          "Season 1 Episodes",
+          "Written by Catherine Schetina",
+          "Written by Rene Gube"
+        ]
+      },
+      {
+        "title": "Angel",
+        "links": 27,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters"
+        ]
+      },
+      {
+        "title": "Theodore Fak",
+        "links": 26,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "James Kalinowski",
+        "links": 26,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Review",
+        "links": 25,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 1 Episodes",
+          "Written by Joanna Calo"
+        ]
+      },
+      {
+        "title": "Hands",
+        "links": 25,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 1 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Brigade",
+        "links": 25,
+        "categories": [
+          "Directed by Joanna Calo",
+          "Episodes",
+          "Season 1 Episodes",
+          "Written by Christopher Storer"
+        ]
+      },
+      {
+        "title": "Dogs",
+        "links": 24,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 1 Episodes",
+          "Written by Sofya Levitsky-Weitz"
+        ]
+      },
+      {
+        "title": "Braciole",
+        "links": 24,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Finales",
+          "Season 1 Episodes",
+          "Written by Christopher Storer",
+          "Written by Joanna Calo"
+        ]
+      },
+      {
+        "title": "The Original Beef of Chicagoland",
+        "links": 23,
+        "categories": [
+          "Locations",
+          "Restaurants"
+        ]
+      },
+      {
+        "title": "Sheridan",
+        "links": 22,
+        "categories": [
+          "Directed by Joanna Calo",
+          "Episodes",
+          "Season 1 Episodes",
+          "Written by Karen Joseph Adcock"
+        ]
+      },
+      {
+        "title": "Ricky Staffieri",
+        "links": 21,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 2 Cast"
+        ]
+      },
+      {
+        "title": "Oliver Platt",
+        "links": 21,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Claire Dunlap",
+        "links": 20,
+        "categories": [
+          "Characters",
+          "Recurring Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Tiffany Jerimovich",
+        "links": 19,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Guest Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Joanna Calo",
+        "links": 19,
+        "categories": [
+          "Crew",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Donna Berzatto",
+        "links": 19,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Recurring Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "The Original Beef of Chicagoland (episode)",
+        "links": 18,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Finales",
+          "Season 5 Episodes",
+          "Written by Christopher Storer",
+          "Written by Rachel Wiggins"
+        ]
+      },
+      {
+        "title": "The Bear (restaurant)",
+        "links": 18,
+        "categories": [
+          "Locations",
+          "Restaurants"
+        ]
+      },
+      {
+        "title": "Rene Gube",
+        "links": 17,
+        "categories": [
+          "Crew",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Lamb",
+        "links": 17,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 5 Episodes",
+          "Written by Karen Joseph Adcock",
+          "Written by Rachel Wiggins",
+          "Written by Rene Gube"
+        ]
+      },
+      {
+        "title": "Jessica",
+        "links": 17,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Recurring Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Caramel",
+        "links": 17,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 5 Episodes",
+          "Written by Christopher Storer",
+          "Written by Nicole Kohut",
+          "Written by Rachel Wiggins"
+        ]
+      },
+      {
+        "title": "Soda",
+        "links": 16,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Premieres",
+          "Season 5 Episodes",
+          "Written by Christopher Storer",
+          "Written by Rachel Wiggins"
+        ]
+      },
+      {
+        "title": "Ribs",
+        "links": 16,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 5 Episodes",
+          "Written by Catherine Schetina",
+          "Written by Rachel Wiggins"
+        ]
+      },
+      {
+        "title": "Raspberries",
+        "links": 16,
+        "categories": [
+          "Directed by Duccio Fabbri",
+          "Episodes",
+          "Season 5 Episodes",
+          "Written by Rachel Wiggins"
+        ]
+      },
+      {
+        "title": "Mint",
+        "links": 16,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 5 Episodes",
+          "Written by Karen Joseph Adcock",
+          "Written by Rachel Wiggins"
+        ]
+      },
+      {
+        "title": "Luca",
+        "links": 16,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 2 Characters",
+          "Season 3 Characters"
+        ]
+      },
+      {
+        "title": "Gary",
+        "links": 16,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Written by Ebon Moss-Bachrach",
+          "Written by Jon Bernthal"
+        ]
+      },
+      {
+        "title": "Focaccia",
+        "links": 16,
+        "categories": [
+          "Directed by Christopher Storer",
+          "Episodes",
+          "Season 5 Episodes",
+          "Written by Rachel Wiggins",
+          "Written by Rene Gube"
+        ]
+      },
+      {
+        "title": "Garrett",
+        "links": 15,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Molly Gordon",
+        "links": 14,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Recurring Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Christopher Zucchero",
+        "links": 14,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Minor Cast",
+          "Season 1 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Chi-Chi",
+        "links": 14,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Minor Characters",
+          "Season 1 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Sarah Ramos",
+        "links": 13,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Guest Cast",
+          "Season 2 Cast"
+        ]
+      },
+      {
+        "title": "Jon Bernthal",
+        "links": 13,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Gillian Jacobs",
+        "links": 13,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Recurring Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Catherine Schetina",
+        "links": 13,
+        "categories": [
+          "Crew",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Will Poulter",
+        "links": 12,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Emmanuel Adamu",
+        "links": 12,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 2 Characters",
+          "Season 3 Characters"
+        ]
+      },
+      {
+        "title": "Cicero",
+        "links": 12,
+        "categories": []
+      },
+      {
+        "title": "Chester",
+        "links": 12,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Minor Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Andrew Lopez",
+        "links": 12,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Nicholas Marshall",
+        "links": 11,
+        "categories": [
+          "Characters",
+          "Guest Characters",
+          "Male Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Karen Joseph Adcock",
+        "links": 11,
+        "categories": [
+          "Crew",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Jamie Lee Curtis",
+        "links": 11,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Recurring Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Adam Shapiro",
+        "links": 11,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Robert Townsend",
+        "links": 10,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Rachel Wiggins",
+        "links": 10,
+        "categories": [
+          "Writers"
+        ]
+      },
+      {
+        "title": "Albert Schnurr",
+        "links": 10,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Minor Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Michelle Berzatto",
+        "links": 9,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Recurring Characters",
+          "Season 2 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Eva Jerimovich",
+        "links": 9,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Guest Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Carmen Christopher",
+        "links": 9,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Brian Koppelman",
+        "links": 9,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Stevie",
+        "links": 8,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Rob Reiner",
+        "links": 8,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 4 Cast",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Rene",
+        "links": 8,
+        "categories": [
+          "Characters",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Lee Lane",
+        "links": 8,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 2 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "David Marrero",
+        "links": 8,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 3 Characters",
+          "Season 4 Characters",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "John Mulaney",
+        "links": 7,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Frank",
+        "links": 7,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Minor Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Francie Fak",
+        "links": 7,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Guest Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "David Zayas",
+        "links": 7,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "David Fields",
+        "links": 7,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Carmy",
+        "links": 7,
+        "categories": []
+      },
+      {
+        "title": "Andrea Terry",
+        "links": 7,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Recurring Characters",
+          "Season 2 Characters",
+          "Season 3 Characters"
+        ]
+      },
+      {
+        "title": "Adam",
+        "links": 7,
+        "categories": []
+      },
+      {
+        "title": "Sophie (character)",
+        "links": 6,
+        "categories": []
+      },
+      {
+        "title": "Sofya Levitsky-Weitz",
+        "links": 6,
+        "categories": [
+          "Crew",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Olivia Colman",
+        "links": 6,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Guest Cast",
+          "Season 2 Cast"
+        ]
+      },
+      {
+        "title": "Joel McHale",
+        "links": 6,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 1 Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Duccio Fabbri",
+        "links": 6,
+        "categories": [
+          "Crew",
+          "Directors"
+        ]
+      },
+      {
+        "title": "Bob Odenkirk",
+        "links": 6,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 2 Cast"
+        ]
+      },
+      {
+        "title": "Adam Shapiro (character)",
+        "links": 6,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Sarah Paulson",
+        "links": 5,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Guest Cast",
+          "Season 2 Cast"
+        ]
+      },
+      {
+        "title": "Sammy Fak",
+        "links": 5,
+        "categories": [
+          "Characters",
+          "Guest Characters",
+          "Male Characters",
+          "Season 3 Characters"
+        ]
+      },
+      {
+        "title": "Mitra Jouhari",
+        "links": 5,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Guest Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Kelly",
+        "links": 5,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Guest Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Gary Fak",
+        "links": 5,
+        "categories": []
+      },
+      {
+        "title": "Courtney Storer",
+        "links": 5,
+        "categories": [
+          "Crew",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Alex Russell",
+        "links": 5,
+        "categories": [
+          "Crew",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Will Guidara",
+        "links": 4,
+        "categories": [
+          "Crew",
+          "Writers"
+        ]
+      },
+      {
+        "title": "TJ",
+        "links": 4,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Guest Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Pete Katinsky",
+        "links": 4,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 1 Characters",
+          "Season 2 Characters",
+          "Season 3 Characters",
+          "Season 4 Characters",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Paulie James",
+        "links": 4,
+        "categories": [
+          "Cast",
+          "Season 4 Cast"
+        ]
+      },
+      {
+        "title": "Neil Sr.",
+        "links": 4,
+        "categories": []
+      },
+      {
+        "title": "Mr. Carl",
+        "links": 4,
+        "categories": [
+          "Characters",
+          "Guest Characters",
+          "Male Characters",
+          "Season 1 Characters"
+        ]
+      },
+      {
+        "title": "Louie Marrero",
+        "links": 4,
+        "categories": [
+          "Characters",
+          "Guest Characters",
+          "Male Characters",
+          "Season 1 Characters"
+        ]
+      },
+      {
+        "title": "Kelly Galuska",
+        "links": 4,
+        "categories": [
+          "Crew",
+          "Writers"
+        ]
+      },
+      {
+        "title": "John",
+        "links": 4,
+        "categories": [
+          "Characters",
+          "Guest Characters",
+          "Male Characters",
+          "Season 1 Characters"
+        ]
+      },
+      {
+        "title": "Ever",
+        "links": 4,
+        "categories": [
+          "Locations",
+          "Restaurants"
+        ]
+      },
+      {
+        "title": "Erica",
+        "links": 4,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Guest Characters",
+          "Season 1 Characters"
+        ]
+      },
+      {
+        "title": "Computer",
+        "links": 4,
+        "categories": []
+      },
+      {
+        "title": "Chuckie",
+        "links": 4,
+        "categories": [
+          "Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Chantel",
+        "links": 4,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Guest Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Avery Fak",
+        "links": 4,
+        "categories": []
+      },
+      {
+        "title": "Annabelle Toomey",
+        "links": 4,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Guest Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Verdana",
+        "links": 3,
+        "categories": [
+          "Locations",
+          "Restaurants"
+        ]
+      },
+      {
+        "title": "Tracy",
+        "links": 3,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Minor Characters",
+          "Season 1 Characters"
+        ]
+      },
+      {
+        "title": "Sugar",
+        "links": 3,
+        "categories": []
+      },
+      {
+        "title": "Steven",
+        "links": 3,
+        "categories": []
+      },
+      {
+        "title": "Stacy Osei-Kuffour",
+        "links": 3,
+        "categories": [
+          "Crew",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Sophie Katinsky",
+        "links": 3,
+        "categories": [
+          "Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Ramy Youssef",
+        "links": 3,
+        "categories": [
+          "Crew",
+          "Directors"
+        ]
+      },
+      {
+        "title": "Phil Ramis",
+        "links": 3,
+        "categories": [
+          "Characters",
+          "Guest Characters",
+          "Male Characters",
+          "Season 1 Characters"
+        ]
+      },
+      {
+        "title": "Nicole Kohut",
+        "links": 3,
+        "categories": [
+          "Writers"
+        ]
+      },
+      {
+        "title": "Nayia",
+        "links": 3,
+        "categories": [
+          "Characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Nancy Chore",
+        "links": 3,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Guest Characters",
+          "Season 1 Characters"
+        ]
+      },
+      {
+        "title": "Millie Hurley",
+        "links": 3,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Minor Cast",
+          "Season 1 Cast"
+        ]
+      },
+      {
+        "title": "Josh Hartnett",
+        "links": 3,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Janicza Bravo",
+        "links": 3,
+        "categories": []
+      },
+      {
+        "title": "Greg Poljacik",
+        "links": 3,
+        "categories": [
+          "Cast"
+        ]
+      },
+      {
+        "title": "Brie Larson",
+        "links": 3,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Guest Cast",
+          "Season 4 Cast"
+        ]
+      },
+      {
+        "title": "Angela Brooks",
+        "links": 3,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Minor Characters",
+          "Season 2 Characters"
+        ]
+      },
+      {
+        "title": "Will Bennett",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Vasily Deris",
+        "links": 2,
+        "categories": [
+          "Cast"
+        ]
+      },
+      {
+        "title": "Tyson Bidner",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Terry",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Richard Cotovsky",
+        "links": 2,
+        "categories": [
+          "Cast"
+        ]
+      },
+      {
+        "title": "Phil",
+        "links": 2,
+        "categories": [
+          "Characters",
+          "Guest Characters",
+          "Male Characters",
+          "Season 1 Characters"
+        ]
+      },
+      {
+        "title": "Pedro Henrique",
+        "links": 2,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 1 Cast"
+        ]
+      },
+      {
+        "title": "Patrick Dunham",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Nate Matteson",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Louie",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Kate Berlant",
+        "links": 2,
+        "categories": [
+          "Cast",
+          "Season 4 Cast"
+        ]
+      },
+      {
+        "title": "Kai Young",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Josh Senior",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Josh",
+        "links": 2,
+        "categories": [
+          "Characters",
+          "Male Characters",
+          "Recurring Characters",
+          "Season 2 Characters"
+        ]
+      },
+      {
+        "title": "John Cena",
+        "links": 2,
+        "categories": [
+          "Cast",
+          "Guest Cast",
+          "Male Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Hiro Murai",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Georgie",
+        "links": 2,
+        "categories": [
+          "Characters",
+          "Female Characters",
+          "Minor Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "David Folsom",
+        "links": 2,
+        "categories": [
+          "Cast"
+        ]
+      },
+      {
+        "title": "Danielle Deadwyler",
+        "links": 2,
+        "categories": [
+          "Cast",
+          "Season 4 Cast"
+        ]
+      },
+      {
+        "title": "Cooper Wehde",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Chris McClure",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Chef Adam Shapiro",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Carrie Holt de Lama",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Arion King",
+        "links": 2,
+        "categories": [
+          "Cast",
+          "Season 4 Cast"
+        ]
+      },
+      {
+        "title": "Amy Morton",
+        "links": 2,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Guest Cast",
+          "Season 1 Cast"
+        ]
+      },
+      {
+        "title": "Alpana Singh (character)",
+        "links": 2,
+        "categories": [
+          "Characters",
+          "Season 4 Characters"
+        ]
+      },
+      {
+        "title": "Alpana Singh",
+        "links": 2,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Guest Cast",
+          "Season 4 Cast",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Alpana",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Alexander O'Keefe",
+        "links": 2,
+        "categories": []
+      },
+      {
+        "title": "Alex Moffat",
+        "links": 2,
+        "categories": [
+          "Cast",
+          "Male Cast",
+          "Recurring Cast",
+          "Season 2 Cast",
+          "Season 3 Cast"
+        ]
+      },
+      {
+        "title": "Abby Pierce",
+        "links": 2,
+        "categories": [
+          "Cast",
+          "Female Cast",
+          "Guest Cast",
+          "Season 1 Cast"
+        ]
+      },
+      {
+        "title": "Aaron Crippen",
+        "links": 2,
+        "categories": []
+      }
+    ]
+  }
+}
