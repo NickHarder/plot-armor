@@ -15,7 +15,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { build } from "esbuild";
-import { loadPackWordLists } from "../pipeline/word_lists.ts";
+import { loadPackWordLists, slurHashListText } from "../pipeline/word_lists.ts";
 import { hiddenUntilScannedStylesheet, siteAdapters } from "../src/adapters/site-adapter.ts";
 import { lintPack } from "../src/packs/linters.ts";
 import { validatePack } from "../src/packs/validate.ts";
@@ -82,14 +82,14 @@ const staticFiles: readonly (readonly [string, string])[] = [
 for (const [sourcePath, distName] of staticFiles) {
   copyFileSync(join(repositoryRoot, sourcePath), join(distDirectory, distName));
 }
-// The linters' word lists, which the popup reads to check a pack file before importing it.
+// The linters' word lists, which the popup reads to check a pack file before importing it; the
+// slur list only as hashes (RL-04).
 mkdirSync(join(distDirectory, "word-lists"), { recursive: true });
-for (const wordListFile of ["common-english-words.txt", "slur-words.txt"]) {
-  copyFileSync(
-    join(repositoryRoot, "packs", wordListFile),
-    join(distDirectory, "word-lists", wordListFile),
-  );
-}
+copyFileSync(
+  join(repositoryRoot, "packs/common-english-words.txt"),
+  join(distDirectory, "word-lists/common-english-words.txt"),
+);
+writeFileSync(join(distDirectory, "word-lists/slur-hashes.txt"), slurHashListText());
 mkdirSync(join(distDirectory, "icons"), { recursive: true });
 for (const iconFile of readdirSync(join(repositoryRoot, "src/icons"))) {
   copyFileSync(join(repositoryRoot, "src/icons", iconFile), join(distDirectory, "icons", iconFile));
