@@ -1,0 +1,9 @@
+# Metric
+
+* [Added main-thread time per page load, p95](GR-03.md) - The 95th percentile of main-thread time the extension adds to a page load, over the performance eval's 20 heavy pages with 20 packs active; the guardrail on the cost of blurring before paint, measured on the CI machine rather than on users' devices.
+* [Flash-free first paint](DR-02.md) - The share of blurred spoiler containers whose first painted frame already carries the blur, banded apart for adapter sites and the generic fallback; the brief's flash rate read from the eval's frames rather than from users.
+* [Innocent containers blurred](GR-01.md) - The share of containers on the negative corpus of innocent pages that the matcher blurs, per container; the guardrail against over-blocking, standing in for the brief's false-positive reveal rate, which needs people's reveals.
+* [Network requests while browsing](GR-02.md) - The number of requests the extension makes during a run of the page corpus, other than the daily pack fetch; exactly zero, read from the privacy eval's request log on every push.
+* [Pack coverage of trending titles](DR-03.md) - The share of titles in the trending list built from the frozen fixtures that ship a pack passing its quality checklist; the brief's pack coverage measured over titles the pipeline produces, since blocks on people's devices are never collected.
+* [Protected Watches per week](NS-01.md) - The north star; the brief counts titles watched unspoiled across users, which the first release cannot collect, so it is measured as the share of corpus pages on which every labelled spoiler is blurred in the first frame that holds it.
+* [Spoiler recall](DR-01.md) - The share of containers labelled as spoilers in the golden corpus that the matcher blurs, per container, which stands for "her spoilers are found" in place of anything counted on people's devices.

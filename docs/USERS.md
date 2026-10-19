@@ -4,7 +4,7 @@ title: "Users: who Spoiler Guard serves, the moments it serves them in, and its 
 description: The personas (Maya and Dev served by the first release; Lena, Priya and Sam as boundaries), the actors the product refuses, the moments in their day, and the use cases UC-01 to UC-07 with the alternative each one beats, drawn from the brief, the plan and the approved audit.
 tags: [users, gate]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:54:49Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:56:52Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -292,7 +292,7 @@ this over what they open today?"
 | Refusal behaviors | An ambiguous trigger ("got") matches only in context (`require_context_for`), and `exclude_phrases` holds ("got it").[^brief] An unknown title gets no invented pack: a generated pack carries its quality badge, and the term list stays hidden until she confirms the reveal.[^brief] |
 | Several turns or chained tools | No. One entry, one lookup, no model call. |
 | The eval categories that guard it | Matcher unit tests; golden-page corpus; pack quality; hidden list.[^brief] |
-| The metric that proves it worked | Activation (a block within 24 hours of install) and pack coverage, in the brief's list. Their ids come at the key-metrics gate.[^brief] |
+| The metric that proves it worked | [DR-03](/metrics/DR-03.md), pack coverage of trending titles, and [DR-01](/metrics/DR-01.md), spoiler recall. The brief's activation needs reporting, which the first release does not have; [the key metrics](/KEY_METRICS.md) say why. |
 
 ### UC-02: Block a trending title in one tap
 
@@ -307,7 +307,7 @@ this over what they open today?"
 | Refusal behaviors | It shows only the title and a neutral genre tag, and a genre only when one is known ([DQ-04](/audit/data-quality.md)). It drops non-article pages ([DQ-02](/audit/data-quality.md)). A pack that fails its signature, schema or linters is not used, and the last good file stays ([SEC-02](/audit/security.md)).[^data-quality][^security] |
 | Several turns or chained tools | No. One tap. The pipeline runs offline, the day before. |
 | The eval categories that guard it | Trending pipeline on frozen fixtures; privacy (only the daily fetch).[^brief] |
-| The metric that proves it worked | Trending acceptance (tapped ÷ shown), in the brief's list. Its id comes at the key-metrics gate.[^brief] |
+| The metric that proves it worked | [DR-03](/metrics/DR-03.md), pack coverage of trending titles. The brief's trending acceptance needs reporting, which the first release does not have; [the key metrics](/KEY_METRICS.md) say why. |
 
 ### UC-03: Spoilers are blurred before they paint, on every page of a tab
 
@@ -322,7 +322,7 @@ this over what they open today?"
 | Refusal behaviors | It never deletes or rewrites content, never blurs an input or text being typed, and fails open. Banking, email compose and document editors are allow-listed.[^plan][^brief] |
 | Several turns or chained tools | No. Each container is scanned when it is inserted. |
 | The eval categories that guard it | Flash test (frame capture, including after in-site navigation); infinite scroll, 500 items; golden and negative corpora; performance.[^brief][^audit] |
-| The metric that proves it worked | Flash rate, among the brief's guardrails, and the north star, Protected Watches per week. Their ids come at the key-metrics gate.[^brief] |
+| The metric that proves it worked | [NS-01](/metrics/NS-01.md), Protected Watches per week, through [DR-01](/metrics/DR-01.md) and [DR-02](/metrics/DR-02.md) (flash-free first paint), within [GR-03](/metrics/GR-03.md) (added main-thread time). |
 
 ### UC-04: See why a block is blurred, and reveal it
 
@@ -337,7 +337,7 @@ this over what they open today?"
 | Refusal behaviors | It reveals only that element. The hover is drawn in a closed shadow root, and no term goes into an attribute or text node.[^security] |
 | Several turns or chained tools | No. |
 | The eval categories that guard it | Golden-page eval (the reveal, and no term in the DOM); reveal test.[^plan][^security] |
-| The metric that proves it worked | False-positive reveal rate, among the brief's guardrails. Its id comes at the key-metrics gate.[^brief] |
+| The metric that proves it worked | [GR-01](/metrics/GR-01.md), innocent containers blurred, standing in for the brief's false-positive reveal rate. |
 
 ### UC-05: Mark a blur "Not a spoiler" and keep it visible
 
@@ -352,7 +352,7 @@ this over what they open today?"
 | Refusal behaviors | It sends nothing. The popup lists the rules and deletes one or all. Whether a rule stores the domain or only the container is for the architecture ([CMP-05](/audit/compliance.md)).[^compliance] |
 | Several turns or chained tools | No. |
 | The eval categories that guard it | Allow-rule test; privacy.[^plan] |
-| The metric that proves it worked | False-positive reveal rate, in the brief's list. Its id comes at the key-metrics gate.[^brief] |
+| The metric that proves it worked | [GR-01](/metrics/GR-01.md), innocent containers blurred, standing in for the brief's false-positive reveal rate. |
 
 ### UC-06: A matching YouTube card blurs whole, thumbnail included
 
@@ -367,7 +367,7 @@ this over what they open today?"
 | Refusal behaviors | It never removes the card; it blurs by CSS class.[^plan] |
 | Several turns or chained tools | No. |
 | The eval categories that guard it | YouTube golden pages; flash test; adapter canaries on recorded pages.[^plan] |
-| The metric that proves it worked | Flash rate and the north star, in the brief's list. Their ids come at the key-metrics gate.[^brief] |
+| The metric that proves it worked | [DR-02](/metrics/DR-02.md), flash-free first paint, and [NS-01](/metrics/NS-01.md). |
 
 ### UC-07: Check what it reads, stores and sends, before and after installing
 
@@ -382,7 +382,7 @@ this over what they open today?"
 | Refusal behaviors | Telemetry is off by default. The page states the residual leak of [SEC-01](/audit/security.md) and credits TVmaze and Fandom ([CMP-03](/audit/compliance.md)).[^security][^compliance] |
 | Several turns or chained tools | No. |
 | The eval categories that guard it | Privacy (requests during the corpus run: none but the daily fetch).[^brief] |
-| The metric that proves it worked | Network calls while browsing (exactly 0) and uninstalls within 7 days, among the brief's guardrails. Their ids come at the key-metrics gate.[^brief] |
+| The metric that proves it worked | [GR-02](/metrics/GR-02.md), network requests while browsing, exactly 0. The brief's uninstalls within 7 days needs reporting; [the key metrics](/KEY_METRICS.md) say why. |
 
 ## Considered and cut
 

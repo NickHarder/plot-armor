@@ -5,6 +5,15 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: [the key metrics](/KEY_METRICS.md), Gate 4, with one concept per metric under
+  `metrics/`. The north star is NS-01, its drivers DR-01 to DR-03 and its guardrails GR-01 to GR-03.
+  The owner chose no metric reporting in the first release (DV-06), so every metric is measured in
+  the deterministic eval suite, never collected from users. The north star is read as a share of
+  corpus pages protected in the first frame. Seven of the brief's targets cannot be measured across
+  users, among them activation, trending acceptance, retention, uninstalls and breakage reports;
+  each is listed with what stands in, or with nothing. No value is written: no eval exists yet.
+* **Update**: [the users](/USERS.md) name each use case's metric by its id, as the key-metrics gate
+  asks; this reopens their approval.
 * **Update**: the owner approved [the plan](/PLAN.md), [the users](/USERS.md) and
   [the architecture](/ARCHITECTURE.md), taking its recommendations: the five adapter sites at
   install (DV-03), no metric reporting (DV-06), an Instagram probe first (DV-08), three never-cut

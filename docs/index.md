@@ -14,6 +14,10 @@ okf_version: "0.2"
 
 * [Deliverables: every requirement of the brief and where it is met](DELIVERABLES.md) - Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 
+# Key Metrics
+
+* [Key metrics: Protected Watches per week, what drives it and what guards it](KEY_METRICS.md) - The north star of Spoiler Guard, its three drivers and three guardrails, each measured in the deterministic eval suite because the first release reports nothing from users (DV-06), with the brief's targets that cannot be measured across users, what stands in for each, and where each metric shows and alerts.
+
 # Method
 
 * [Method: gated, skill-driven delivery](METHOD.md) - The gates this project moves through, the skill behind each one, and the build order.
@@ -29,6 +33,7 @@ okf_version: "0.2"
 # Subdirectories
 
 * [audit](audit/index.md) - 6 concepts: Audit Area.
+* [metrics](metrics/index.md) - 7 concepts: Metric.
 * [references](references/index.md) - 2 concepts: Brief, Reference.
 
 # History
