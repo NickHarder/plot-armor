@@ -5108,7 +5108,20 @@
       "exclude_phrases": [
         "got it",
         "got to"
-      ]
+      ],
+      "first_appearance": {
+        "Daenerys": "S1E1",
+        "Jon Snow": "S1E1",
+        "Hodor": "S1E1",
+        "Cersei": "S1E1",
+        "Tyrion": "S1E1",
+        "Arya Stark": "S1E1",
+        "Sansa Stark": "S1E1",
+        "Bran Stark": "S1E1",
+        "Ned Stark": "S1E1",
+        "Eddard Stark": "S1E1",
+        "Theon Greyjoy": "S1E1"
+      }
     }
   },
   {
@@ -5150,7 +5163,19 @@
       "require_context_for": [
         "HotD"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Rhaenyra": "S1E1",
+        "Rhaenyra Targaryen": "S1E1",
+        "Daemon Targaryen": "S1E1",
+        "Viserys": "S1E1",
+        "Viserys Targaryen": "S2E6",
+        "Alicent": "S1E1",
+        "Alicent Hightower": "S1E1",
+        "Otto Hightower": "S3E2",
+        "Aemond Targaryen": "S1E6",
+        "Corlys Velaryon": "S1E1"
+      }
     }
   },
   {
@@ -5190,7 +5215,18 @@
       "require_context_for": [
         "Breaking Bad"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Walter White": "S1E1",
+        "Jesse Pinkman": "S1E1",
+        "Skyler White": "S1E1",
+        "Hank Schrader": "S1E1",
+        "Marie Schrader": "S1E1",
+        "Saul Goodman": "S2E8",
+        "Gus Fring": "S2E11",
+        "Gustavo Fring": "S2E11",
+        "Heisenberg": "S1E6"
+      }
     }
   },
   {
@@ -5232,7 +5268,21 @@
         "Adriana"
       ],
       "require_context_for": [],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Tony Soprano": "S1E1",
+        "Carmela Soprano": "S1E1",
+        "A.J. Soprano": "S1E1",
+        "Junior Soprano": "S1E1",
+        "Livia Soprano": "S1E1",
+        "Janice Soprano": "S1E7",
+        "Christopher Moltisanti": "S6E21",
+        "Paulie Walnuts": "S1E1",
+        "Paulie Gualtieri": "S1E1",
+        "Silvio Dante": "S1E1",
+        "Melfi": "S1E1",
+        "Carmela": "S1E1"
+      }
     }
   },
   {
@@ -5262,7 +5312,8 @@
       "require_context_for": [
         "You Can See Everything"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {}
     }
   },
   {
@@ -5301,7 +5352,14 @@
       "exclude_phrases": [
         "got it",
         "got to"
-      ]
+      ],
+      "first_appearance": {
+        "Daenerys": "S1E1",
+        "Jon Snow": "S1E1",
+        "Hodor": "S1E1",
+        "Cersei": "S1E1",
+        "Tyrion": "S1E1"
+      }
     }
   },
   {
@@ -5338,7 +5396,16 @@
       "require_context_for": [
         "HotD"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Rhaenyra": "S1E1",
+        "Rhaenyra Targaryen": "S1E1",
+        "Daemon Targaryen": "S1E1",
+        "Viserys": "S1E1",
+        "Viserys Targaryen": "S2E6",
+        "Alicent": "S1E1",
+        "Alicent Hightower": "S1E1"
+      }
     }
   },
   {
@@ -5374,7 +5441,14 @@
       "require_context_for": [
         "Breaking Bad"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Walter White": "S1E1",
+        "Jesse Pinkman": "S1E1",
+        "Skyler White": "S1E1",
+        "Hank Schrader": "S1E1",
+        "Heisenberg": "S1E6"
+      }
     }
   },
   {
@@ -5411,7 +5485,17 @@
         "Adriana"
       ],
       "require_context_for": [],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Tony Soprano": "S1E1",
+        "Carmela Soprano": "S1E1",
+        "A.J. Soprano": "S1E1",
+        "Junior Soprano": "S1E1",
+        "Livia Soprano": "S1E1",
+        "Janice Soprano": "S1E7",
+        "Melfi": "S1E1",
+        "Carmela": "S1E1"
+      }
     }
   },
   {
@@ -5439,7 +5523,8 @@
       "require_context_for": [
         "You Can See Everything"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {}
     }
   },
   {
@@ -5472,7 +5557,10 @@
       "exclude_phrases": [
         "got it",
         "got to"
-      ]
+      ],
+      "first_appearance": {
+        "Daenerys": "S1E1"
+      }
     }
   },
   {
@@ -5504,7 +5592,11 @@
       "require_context_for": [
         "HotD"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Rhaenyra": "S1E1",
+        "Rhaenyra Targaryen": "S1E1"
+      }
     }
   },
   {
@@ -5536,7 +5628,11 @@
       "require_context_for": [
         "Breaking Bad"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Walter White": "S1E1",
+        "Heisenberg": "S1E6"
+      }
     }
   },
   {
@@ -5568,7 +5664,13 @@
         "Adriana"
       ],
       "require_context_for": [],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Tony Soprano": "S1E1",
+        "Carmela Soprano": "S1E1",
+        "Melfi": "S1E1",
+        "Carmela": "S1E1"
+      }
     }
   },
   {
@@ -5596,7 +5698,8 @@
       "require_context_for": [
         "You Can See Everything"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {}
     }
   },
   {
@@ -5625,7 +5728,8 @@
       "exclude_phrases": [
         "got it",
         "got to"
-      ]
+      ],
+      "first_appearance": {}
     }
   },
   {
@@ -5654,7 +5758,8 @@
       "require_context_for": [
         "HotD"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {}
     }
   },
   {
@@ -5684,7 +5789,10 @@
       "require_context_for": [
         "Breaking Bad"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Heisenberg": "S1E6"
+      }
     }
   },
   {
@@ -5713,7 +5821,11 @@
         "Adriana"
       ],
       "require_context_for": [],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Melfi": "S1E1",
+        "Carmela": "S1E1"
+      }
     }
   },
   {
@@ -5741,7 +5853,8 @@
       "require_context_for": [
         "You Can See Everything"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {}
     }
   },
   {
@@ -5793,7 +5906,24 @@
       "exclude_phrases": [
         "got it",
         "got to"
-      ]
+      ],
+      "first_appearance": {
+        "Daenerys": "S1E1",
+        "Jon Snow": "S1E1",
+        "Hodor": "S1E1",
+        "Cersei": "S1E1",
+        "Tyrion": "S1E1",
+        "Arya Stark": "S1E1",
+        "Sansa Stark": "S1E1",
+        "Bran Stark": "S1E1",
+        "Ned Stark": "S1E1",
+        "Eddard Stark": "S1E1",
+        "Theon Greyjoy": "S1E1",
+        "Ramsay Bolton": "S3E2",
+        "Brienne of Tarth": "S2E3",
+        "Littlefinger": "S1E3",
+        "Night King": "S4E4"
+      }
     }
   },
   {
@@ -5839,7 +5969,21 @@
       "require_context_for": [
         "HotD"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Rhaenyra": "S1E1",
+        "Rhaenyra Targaryen": "S1E1",
+        "Daemon Targaryen": "S1E1",
+        "Viserys": "S1E1",
+        "Viserys Targaryen": "S2E6",
+        "Alicent": "S1E1",
+        "Alicent Hightower": "S1E1",
+        "Otto Hightower": "S3E2",
+        "Aemond Targaryen": "S1E6",
+        "Corlys Velaryon": "S1E1",
+        "Criston Cole": "S1E1",
+        "Laenor Velaryon": "S1E1"
+      }
     }
   },
   {
@@ -5882,7 +6026,20 @@
       "require_context_for": [
         "Breaking Bad"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Walter White": "S1E1",
+        "Jesse Pinkman": "S1E1",
+        "Skyler White": "S1E1",
+        "Hank Schrader": "S1E1",
+        "Marie Schrader": "S1E1",
+        "Saul Goodman": "S2E8",
+        "Gus Fring": "S2E11",
+        "Gustavo Fring": "S2E11",
+        "Mike Ehrmantraut": "S2E13",
+        "Todd Alquist": "S5E3",
+        "Heisenberg": "S1E6"
+      }
     }
   },
   {
@@ -5929,7 +6086,26 @@
         "Adriana"
       ],
       "require_context_for": [],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {
+        "Tony Soprano": "S1E1",
+        "Carmela Soprano": "S1E1",
+        "A.J. Soprano": "S1E1",
+        "Junior Soprano": "S1E1",
+        "Livia Soprano": "S1E1",
+        "Janice Soprano": "S1E7",
+        "Christopher Moltisanti": "S6E21",
+        "Paulie Walnuts": "S1E1",
+        "Paulie Gualtieri": "S1E1",
+        "Silvio Dante": "S1E1",
+        "Jennifer Melfi": "S1E1",
+        "Dr. Melfi": "S1E1",
+        "Adriana La Cerva": "S1E1",
+        "Bobby Baccalieri": "S2E2",
+        "Phil Leotardo": "S5E1",
+        "Melfi": "S1E1",
+        "Carmela": "S1E1"
+      }
     }
   },
   {
@@ -5959,7 +6135,8 @@
       "require_context_for": [
         "You Can See Everything"
       ],
-      "exclude_phrases": []
+      "exclude_phrases": [],
+      "first_appearance": {}
     }
   }
 ]

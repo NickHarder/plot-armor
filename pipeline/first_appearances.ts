@@ -47,6 +47,32 @@ function laterEpisode(first: string | undefined, second: string | undefined): st
   return firstComesLater ? first : second;
 }
 
+/**
+ * Returns the episode a Fandom title names in this show: by its whole title, by an episode code
+ * ("2x11"), by the title without a trailing qualifier ("King of the Narrow Sea (episode)"), or by
+ * the qualifier itself ("The Sopranos (Pilot)"); undefined when it names none of them.
+ */
+function episodeOfTitle(
+  fandomTitle: string,
+  episodeByTitle: ReadonlyMap<string, string>,
+): string | undefined {
+  const episodeCode = /^(\d{1,2})x(\d{1,3})$/.exec(fandomTitle.trim());
+  if (episodeCode !== null) {
+    const codedEpisode = `S${Number(episodeCode[1])}E${Number(episodeCode[2])}`;
+    return [...episodeByTitle.values()].includes(codedEpisode) ? codedEpisode : undefined;
+  }
+  const qualified = /^(.*?)\s*\(([^()]+)\)\s*$/.exec(fandomTitle);
+  const candidates = [
+    fandomTitle,
+    ...(qualified === null ? [] : [qualified[1] ?? "", qualified[2] ?? ""]),
+  ];
+  for (const candidate of candidates) {
+    const episode = episodeByTitle.get(titleKeyOf(candidate));
+    if (episode !== undefined) return episode;
+  }
+  return undefined;
+}
+
 /** Proposes each term's first appearance from the show's episodes and Fandom's first-seen titles. */
 export function proposeFirstAppearances(
   terms: readonly string[],
@@ -72,7 +98,7 @@ export function proposeFirstAppearances(
     const tvmazeGuestEpisode = earliestGuestEpisode.get(normalizeTerm(term));
     const fandomTitle = fandomFirstTitles[term];
     const fandomEpisode =
-      typeof fandomTitle === "string" ? episodeByTitle.get(titleKeyOf(fandomTitle)) : undefined;
+      typeof fandomTitle === "string" ? episodeOfTitle(fandomTitle, episodeByTitle) : undefined;
     return {
       term,
       tvmazeGuestEpisode,
