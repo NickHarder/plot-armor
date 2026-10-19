@@ -1,0 +1,21 @@
+id: GP-11
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/episode-scoping.spec.ts
+statement: "With a blocked title watched up to an episode, set in the popup, a block naming a character first seen at or before that episode stays visible, while a block naming a character first seen later, or one with no known first appearance, is blurred."
+failure_mode: "A person halfway through a show sees every post about characters they already know blurred, gives up on the block, and is then spoiled; or scoping shows a name from an episode they have not seen."
+input:
+  daily_bundle: "evals/fixtures/download/daily.json"
+  blocked_pack: "a-generated-show"
+  watched_season: 1
+  watched_episode: 5
+  page: "evals/pages/episode-scoped-page.html"
+expect:
+  watched_through: "S1E5"
+  blurred_labels: ["later-character", "unknown-appearance"]
+  visible_labels: ["met-character", "innocent"]
+guards: ["UC-01", "P-04"]
+metrics: ["NS-01", "GR-01"]

@@ -2,6 +2,7 @@
  * The active term set: the terms of the packs on the person's block list, merged by the service
  * worker and read by every content script (docs/ARCHITECTURE.md, components).
  */
+import { parseEpisode, termsNotYetMet, type WatchedThroughMap } from "../storage/episode-scope.ts";
 import type { Pack } from "./pack.ts";
 
 /** The terms of one active pack that the matcher needs. */
@@ -33,27 +34,32 @@ export const personalPackTitle = "Your terms";
 /**
  * Merges the packs whose ids are on the block list, in block-list order (unknown ids are skipped),
  * and the person's own terms as one more pack whose terms blur alone. A pack on the strict list is
- * marked for strict mode.
+ * marked for strict mode. A pack watched up to an episode leaves out the strong and weak terms first
+ * seen by then (src/storage/episode-scope.ts); its triggers stay.
  */
 export function mergeActivePacks(
   availablePacks: readonly Pack[],
   blockedPackIds: readonly string[],
   personalTerms: readonly string[] = [],
   strictPackIds: readonly string[] = [],
+  watchedThrough: WatchedThroughMap = {},
 ): ActiveTermSet {
   const activePacks = blockedPackIds
     .map((blockedPackId) => availablePacks.find((pack) => pack.id === blockedPackId))
     .filter((pack): pack is Pack => pack !== undefined)
-    .map((pack) => ({
-      packId: pack.id,
-      title: pack.title,
-      triggers: pack.triggers,
-      strong: pack.strong,
-      weak: pack.weak,
-      requireContextFor: pack.requireContextFor,
-      excludePhrases: pack.excludePhrases,
-      strict: strictPackIds.includes(pack.id),
-    }));
+    .map((pack) => {
+      const watchedPosition = parseEpisode(watchedThrough[pack.id] ?? "");
+      return {
+        packId: pack.id,
+        title: pack.title,
+        triggers: pack.triggers,
+        strong: termsNotYetMet(pack.strong, pack.firstAppearance, watchedPosition),
+        weak: termsNotYetMet(pack.weak, pack.firstAppearance, watchedPosition),
+        requireContextFor: pack.requireContextFor,
+        excludePhrases: pack.excludePhrases,
+        strict: strictPackIds.includes(pack.id),
+      };
+    });
   const personalPack: ActivePackTerms[] =
     personalTerms.length === 0
       ? []

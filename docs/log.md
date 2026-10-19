@@ -11,6 +11,19 @@ skill has the format.
   `scripts/make_malicious_submissions.ts` now keeps; every one is still flagged, and PK-06's counts
   (200 submissions, 200 rejected or flagged, no curated pack flagged) do not change. The script
   exports its builder, and writes the file only when run.
+* **Creation**: Phase 10's sixth slice, episode-aware scoping (roadmap step 5). A title can be
+  marked watched up to an episode in the popup (`sg.watchedThrough`); the merge leaves out the
+  terms first seen by then and keeps unplaced terms and the triggers (`src/storage/episode-scope.ts`,
+  GP-11, PK-11). It shows for packs that place names by episode: the generated TV packs do, from
+  TVmaze's guest casts; the curated packs do not yet.
+* **Creation**: Phase 10's fifth slice, Firefox (roadmap step 4). The build writes a Firefox
+  manifest when asked (`scripts/firefox_manifest.ts`): a background script in place of the service
+  worker, a Gecko id, no data collected, Firefox 140 at least; nothing else differs (RL-05).
+  Playwright's own Firefox cannot load an add-on, so RL-06 drives a real Firefox over WebDriver
+  BiDi, which opens an add-on's page only with `--remote-allow-system-access` and in a tab the
+  session made; it passed in Firefox 158 and runs in a new CI job. The minimum was 129 until
+  addons-linter 10.14 warned that the data-collection declaration needs 140. Publishing waits for
+  the owner's addons.mozilla.org account.
 * **Change**: the slur filter's list ships only as salted SHA-256 hashes, at the owner's request
   ("so people can't easily see the slurs"). The linters hash each run of up to three words of a
   term and look it up (`src/packs/sha256.ts`, synchronous, checked against Node's); the build writes

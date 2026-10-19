@@ -10,6 +10,7 @@ import { mergeActivePacks } from "../packs/active-term-set.ts";
 import { availablePacksFrom, packDataToKeep } from "../packs/available-packs.ts";
 import { type AllowRule, allowRuleLimit, isAllowRuleList } from "../storage/allow-rules.ts";
 import { isBlockExpiryMap, nextExpiryTime, unexpiredBlockList } from "../storage/block-expiry.ts";
+import { isWatchedThroughMap } from "../storage/episode-scope.ts";
 import {
   activeTermSetStorageKey,
   allowRulesStorageKey,
@@ -23,6 +24,7 @@ import {
   strictPacksStorageKey,
   stringListFrom,
   trendingStorageKey,
+  watchedThroughStorageKey,
   weeklyCountsStorageKey,
 } from "../storage/keys.ts";
 import { addToWeeklyCounts, emptyWeeklyCounts, isWeeklyCounts } from "../storage/weekly-counts.ts";
@@ -50,6 +52,7 @@ async function refreshActiveTermSet(): Promise<void> {
     keptPacksStorageKey,
     importedPacksStorageKey,
     blockExpiryStorageKey,
+    watchedThroughStorageKey,
   ]);
   const storedExpiries: unknown = storedItems[blockExpiryStorageKey];
   const expiries = isBlockExpiryMap(storedExpiries) ? storedExpiries : {};
@@ -77,11 +80,13 @@ async function refreshActiveTermSet(): Promise<void> {
   }
   const storedTrending: unknown = storedItems[trendingStorageKey];
   const storedKeptPacks: unknown = storedItems[keptPacksStorageKey];
+  const storedWatchedThrough: unknown = storedItems[watchedThroughStorageKey];
   const activeTermSet = mergeActivePacks(
     availablePacksFrom(storedTrending, storedKeptPacks, storedItems[importedPacksStorageKey]),
     blockedPackIds,
     stringListFrom(storedItems, personalTermsStorageKey),
     stringListFrom(storedItems, strictPacksStorageKey),
+    isWatchedThroughMap(storedWatchedThrough) ? storedWatchedThrough : {},
   );
   await chrome.storage.local.set({
     [activeTermSetStorageKey]: activeTermSet,
@@ -181,6 +186,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
       trendingStorageKey,
       blockExpiryStorageKey,
       importedPacksStorageKey,
+      watchedThroughStorageKey,
     ].some((changedKey) => changedKey in changes)
   ) {
     void refreshActiveTermSet();
