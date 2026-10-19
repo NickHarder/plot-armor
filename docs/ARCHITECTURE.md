@@ -4,7 +4,7 @@ title: "Architecture: how Spoiler Guard blurs before paint, keeps the block list
 description: The architecture of Spoiler Guard (content script, popup, service worker, daily signed download and the pipeline behind it), with its trust boundaries, one page traced end to end, the verification design, failure per dependency, the latency budget, the deviation register, the traceability matrix and the Game of Thrones tracer bullet.
 tags: [architecture, gate]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T16:42:26Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:04:48Z }
 sources:
   - id: audit
     resource: /AUDIT.md
@@ -46,7 +46,8 @@ verified:
   - { by: human:nickharder, at: 2026-10-19T13:54:51Z }
   - { by: human:nickharder, at: 2026-10-19T14:02:57Z }
   - { by: human:nickharder, at: 2026-10-19T15:49:47Z }
-approved_sha256: 90fe16ec28b2e57394aa5b9b6328fe3706529b5296c3aafdc2d52cccb7856210
+  - { by: human:nickharder, at: 2026-10-19T16:45:10Z }
+approved_sha256: e02ea114d7a8ea048bf5d44e3fb28e1f672e9e855f3c337f66689f018aec8226
 ---
 
 # What this draft stands on
@@ -389,6 +390,7 @@ the budget:
 | DV-08 | The method: every capability traces to an audit finding ([the method](/METHOD.md)); the plan adds an Instagram adapter that finds posts by structure ([R-22](/DELIVERABLES.md)) | The audit probed YouTube, Reddit, X and Google only ([the audit](/AUDIT.md), how it was run); no finding covers Instagram's markup | Phase 4b opens with a probe on pages recorded on the owner's Mac; its output becomes a finding, which reopens the approved audit area and so needs the owner, before the adapter is built |
 | DV-09 | The DOM receives only `sg-pending`, `sg-clear`, `sg-blur` and `sg-revealed` (this document's components) | With adapter cards hidden by the manifest's stylesheet until marked, failing open by removing the marks would hide every card instead of showing the page as the site sent it (Phase 3, `src/content/blur.ts`) | On failure the content script adds `sg-off` to the root element, and the generated stylesheet hides nothing under it; like the other four, it names no term or pack (TB-01) |
 | DV-10 | Users add a term by selecting text, then "Add to pack" ([R-27](/DELIVERABLES.md)) | Adding from a selection needs a context-menu item, and Playwright cannot press a native context menu, so the path could not be tested end to end (Phase 5) | The popup's "Your own terms" field adds a term that blurs alone, even a common word, kept on the device (UI-05); the selection route can follow as a context-menu item tested by its handler |
+| DV-11 | CI signs an index of every published file, and the worker fetches the index, then each file (this document's decisions) | The privacy guardrail allows exactly one request a day ([GR-02](/metrics/GR-02.md), PV-02), and the first release publishes one small payload (Phase 6) | One file, `daily.json`, holds the payload text and its ECDSA `P-256` signature over that text; the sequence is the day as YYYYMMDD. Packs join the same payload in Phase 7; if it outgrows one file, the index returns as a second request |
 
 # 8. Traceability matrix
 

@@ -4,7 +4,7 @@ title: "Deliverables: every requirement of the brief and where it is met"
 description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 tags: [plan, requirements]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T16:42:26Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:04:48Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -35,7 +35,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-05 | Tracer bullet: the GoT pack; "GoT" in the popup; matching text blurs on any page; click to reveal; a unit test and one golden-page eval | Decisions | First | Met | Phase 1 | `make gate` green: the `ts` group (Biome, `tsc`, Vitest: MT-01 to MT-03) and the `golden` group (GP-01 to GP-04, PV-01) |
 | R-06 | A placeholder name, renamed before publishing | Decisions | Store listing | Owner to do | Phase 9 | The owner's choice recorded in the plan |
 | R-07 | UC1: type "GoT", it resolves to Game of Thrones and its pack; the popup shows the term count | Use cases | First | Not yet | Phase 1 (one alias), Phase 2 (the alias table) | Popup test; golden-page eval |
-| R-08 | UC2: "Trending now — block?" suggestions; one tap adds the pack | Use cases | First | Not yet | Phase 6 | Trending pipeline eval on frozen fixtures; popup test |
+| R-08 | UC2: "Trending now — block?" suggestions; one tap adds the pack | Use cases | First | Met | Phase 6 | TR-04 in `make gate`: a trending title with a pack is offered and one tap adds it; live once the owner sets up the signing key and Pages |
 | R-09 | UC3: spoilers blurred before the page paints | Use cases; Principles | First | Not yet | Phase 3 | Flash test by frame capture |
 | R-10 | UC4: hover names the term and pack behind a blur; click reveals that element | Use cases | First | Met | Phase 1 (click), Phase 5 (hover) | GP-02 (click) and UI-04 (hover card in a closed shadow root) in `make gate` |
 | R-11 | UC5: "Not a spoiler" adds a local allow-rule, never sent anywhere | Use cases | First | Met | Phase 5 | UI-01 in `make gate`: the rule survives a reload, holds a term and a fingerprint, no address, and is deleted from the popup |
@@ -71,9 +71,9 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-41 | Infinite scroll, 500 items, all blurred before the viewport | Evals | First | Met | Phase 4 | PF-02 in `make gate`: 500 posts on a Reddit-shaped feed, no spoiler readable in any frame, no long task over 50 ms; the slice bound by `tests/unit/scheduler.test.ts` |
 | R-42 | Performance on 20 heavy pages with 20 packs: p95 at most 30 ms, at most 30 MB | Evals | First | Not yet | Phase 8 | Performance eval |
 | R-43 | Pack quality: curated at least 95% of a checklist, auto at least 70% | Evals | First | Not yet | Phase 7 | Pack quality eval |
-| R-44 | Trending pipeline on frozen fixtures: byte-identical; at least 5 fresh titles live | Evals | First | Not yet | Phase 6 | Fixture eval; live check |
+| R-44 | Trending pipeline on frozen fixtures: byte-identical; at least 5 fresh titles live | Evals | First | Not yet | Phase 6 | TR-01 (byte-identical on frozen 2026-10-19 sources) and TR-03 in `make gate`; at least 5 fresh titles with packs waits for generated packs (Phase 7) |
 | R-45 | Adapter canaries, nightly, alert on any failure | Evals | First | Not yet | Phase 4b | A scheduled workflow over recorded pages, and a live run on the owner's Mac |
-| R-46 | Privacy: no request during the corpus run but the daily pack fetch | Evals | First | Not yet | Phase 1 (none at all), Phase 6 (the fetch) | Request log of the corpus run |
+| R-46 | Privacy: no request during the corpus run but the daily pack fetch | Evals | First | Met | Phase 1 (none at all), Phase 6 (the fetch) | PV-01 and PV-02 in `make gate`: none but the one daily GET, with no query and no body |
 | R-47 | Pack linters reject or flag all 200 malicious submissions | Evals | First | Not yet | Phase 7 | Linter eval |
 | R-48 | Hidden list: no term shown without the reveal confirmation | Evals | First | Not yet | Phase 7 | Hidden-list eval |
 | R-49 | The worked example of *You Can See Everything* behaves as written | Evals | First | Met | Phase 2 | MT-05 (`tests/unit/worked-example.test.ts`) in `make gate` |

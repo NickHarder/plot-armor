@@ -3,6 +3,7 @@
   "schema_version": 1,
   "id": "game-of-thrones",
   "title": "Game of Thrones",
+  "wikidata_id": "Q23572",
   "aliases": ["GoT", "Game of Thrones", "Thrones"],
   "triggers": ["Game of Thrones", "GoT"],
   "strong": [

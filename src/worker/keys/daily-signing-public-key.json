@@ -1,0 +1,3 @@
+{
+  "status": "no production key yet: the owner runs node scripts/make_signing_key.ts, and until then no daily file is downloaded"
+}

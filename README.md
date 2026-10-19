@@ -23,6 +23,20 @@ In Chrome, open `chrome://extensions`, turn on Developer mode, choose **Load unp
 "Red Wedding": the block is blurred, and a click reveals it. CI builds the same extension as the
 `spoiler-guard` zip on every pull request.
 
+## Turn on trending (once)
+
+The daily trending file is signed in CI and checked by the extension, so the key is yours to make:
+
+```bash
+node scripts/make_signing_key.ts    # writes the public key into the extension; prints the private key
+git add src/worker/keys/daily-signing-public-key.json && git commit -m "feat: the daily signing key"
+```
+
+Add the printed private key as the repository secret `SPOILER_GUARD_SIGNING_KEY` (Settings →
+Secrets and variables → Actions), set Settings → Pages → Source to "GitHub Actions", then run the
+Trending workflow once from the Actions tab. Until the key is committed, the extension downloads
+nothing.
+
 ## Record real pages (on your Mac)
 
 The adapters for X, Instagram and Google are written against real pages, which only a logged-in

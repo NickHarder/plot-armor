@@ -7,32 +7,34 @@ Last updated: 2026-10-19, from a Claude Code cloud session. The work runs in the
 
 ## Where things stand
 
-Gates 0 to 5 are approved, and Phases 1 to 4 and Phase 4b's recording tools are merged (pull
-requests #1 to #5). **Phase 5, why it blurred and "not a spoiler", is merged with this change**: the
-hover card, "Not a spoiler" rules, personal terms, the check-in and the weekly panel. Phase 4b's
-adapters still **wait for the owner's recordings**. The next phase is **Phase 6, trending**, or
-Phase 4b part two as soon as recordings land.
+Gates 0 to 5 are approved, and Phases 1 to 5 and Phase 4b's recording tools are merged (pull
+requests #1 to #6). **Phase 6, trending, is merged with this change**: the pipeline on frozen real
+sources, the signed daily file, the worker's daily download and the popup's one-tap suggestions.
+Trending goes live once the owner makes the signing key and turns on GitHub Pages. Phase 4b's
+adapters still wait for the owner's recordings. The next phase is **Phase 7, generated packs**.
 
 | Area | State | Proof |
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint, ts (Biome, `tsc`, 39 Vitest tests), golden (18 Playwright tests in Chromium), secrets | `make gate` |
-| Gate ladder | Gates 0–5 approved; Phases 1–5 and Phase 4b's tools merged; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
+| Gate | Green: lint, ts (Biome, `tsc`, 48 Vitest tests), golden (19 Playwright tests in Chromium), secrets | `make gate` |
+| Gate ladder | Gates 0–5 approved; Phases 1–6 and Phase 4b's tools merged; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
 | Product code | The tracer bullet: `src/` (matcher, packs, storage, worker, popup, content script), `packs/game-of-thrones.json`, `manifest.json` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
 ## Next steps, in order
 
-1. The owner records pages on the Mac (`npm run record`, README) and commits them; then Phase 4b,
-   part two: the Instagram probe (DV-08), the Google, X and Instagram adapters, the nightly canaries.
-2. Phase 6 of the plan: trending suggestions (TR-01 to TR-03, PK-02, PV-02 first, red), the daily
-   signed download, GitHub Pages.
+1. The owner makes the signing key, adds the secret and turns on GitHub Pages (README); the
+   Trending workflow's first manual run is then the live check.
+2. The owner records pages on the Mac; then Phase 4b, part two.
+3. Phase 7 of the plan: generated packs from structured cast data, the hidden term list, the
+   spoiler-phrase and slur linters, TR-02's pack coverage.
 
 ## Open, for the owner
 
 - **You act:** the name. "Spoiler Guard" stays the placeholder (the repository is `shield-guard`);
   the owner wants to brainstorm the real name before the store listing (creative call).
-- **You act:** approve DV-10 in `docs/ARCHITECTURE.md` and re-approve `docs/guides/evals.md` (UI-04, UI-05 added) (approval).
+- **You act:** on the Mac, `node scripts/make_signing_key.ts`; commit the public key; add the private key as the secret `SPOILER_GUARD_SIGNING_KEY`; set GitHub Pages to deploy from GitHub Actions; run the Trending workflow once (task, on your machine).
+- **You act:** approve DV-11 in `docs/ARCHITECTURE.md`, the DQ-01 re-measurement in `docs/audit/data-quality.md`, and re-approve `docs/PLAN.md` and `docs/guides/evals.md` (approval).
 - **You act:** on the Mac, `npm run record` (log in to X and Instagram in its window), review with `git diff`, commit `evals/pages/recorded/` (task, on your machine).
 - **You act:** on the Mac, `make bootstrap` now runs `npm ci` and installs Playwright's Chromium
   for the gate's `ts` and `golden` groups (install, on your machine).
