@@ -1,0 +1,6 @@
+{
+  "siteName": "reddit",
+  "hostnames": ["www.reddit.com", "reddit.com"],
+  "containerSelectors": ["shreddit-post"],
+  "textAttributes": ["post-title"]
+}

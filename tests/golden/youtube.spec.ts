@@ -13,6 +13,7 @@ import {
   type ExtensionSession,
   launchExtensionSession,
 } from "../support/extension-session.ts";
+import { installFrameProbe, readFrameRecord, waitForFrameWith } from "../support/frame-probe.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const searchAddress = "https://www.youtube.com/results?search_query=you+can+see+everything";
@@ -21,52 +22,6 @@ const watchAddress = "https://www.youtube.com/watch?v=eval-watch-page";
 const firstPaintCase = loadEvalCase("FL-01");
 const inSiteNavigationCase = loadEvalCase("FL-02");
 const wholeCardCase = loadEvalCase("GP-05");
-
-/** What the frame probe recorded, per card label. */
-interface FlashRecord {
-  readonly framesSeenByLabel: Record<string, number>;
-  readonly framesReadableByLabel: Record<string, number>;
-}
-
-/** Installed in every page before its own scripts: counts readable frames of each spoiler card. */
-function installFrameProbe(): void {
-  const probeState = {
-    framesSeenByLabel: {} as Record<string, number>,
-    framesReadableByLabel: {} as Record<string, number>,
-  };
-  (window as unknown as { evalFlashRecord: typeof probeState }).evalFlashRecord = probeState;
-  const isReadable = (cardElement: Element): boolean => {
-    const cardStyle = getComputedStyle(cardElement);
-    if (cardStyle.visibility !== "visible" || cardStyle.display === "none") return false;
-    for (
-      let ancestor: Element | null = cardElement;
-      ancestor !== null;
-      ancestor = ancestor.parentElement
-    ) {
-      if (getComputedStyle(ancestor).filter.includes("blur")) return false;
-    }
-    return true;
-  };
-  const inspectFrame = (): void => {
-    for (const spoilerCard of document.querySelectorAll("[data-eval-spoiler]")) {
-      const cardLabel = spoilerCard.getAttribute("data-eval-label") ?? "unlabelled";
-      probeState.framesSeenByLabel[cardLabel] = (probeState.framesSeenByLabel[cardLabel] ?? 0) + 1;
-      if (isReadable(spoilerCard)) {
-        probeState.framesReadableByLabel[cardLabel] =
-          (probeState.framesReadableByLabel[cardLabel] ?? 0) + 1;
-      }
-    }
-    requestAnimationFrame(inspectFrame);
-  };
-  requestAnimationFrame(inspectFrame);
-}
-
-/** Returns the frame probe's record from the page's own world. */
-async function readFlashRecord(page: Page): Promise<FlashRecord> {
-  return page.evaluate(
-    () => (window as unknown as { evalFlashRecord: FlashRecord }).evalFlashRecord,
-  );
-}
 
 /** Returns whether a labelled card ends blurred, and whether it ends visible to the person. */
 async function finalCardState(
@@ -137,7 +92,8 @@ test.describe
     });
 
     test(`${firstPaintCase.id}: ${firstPaintCase.statement}`, async () => {
-      const flashRecord = await readFlashRecord(youtubePage);
+      await waitForFrameWith(youtubePage, "review-card");
+      const flashRecord = await readFrameRecord(youtubePage);
       expect(flashRecord.framesSeenByLabel["review-card"] ?? 0).toBeGreaterThan(0);
       expect(flashRecord.framesReadableByLabel["review-card"] ?? 0).toBe(
         numberField(firstPaintCase.expect, "frames_with_matching_card_readable"),
@@ -189,7 +145,8 @@ test.describe
       );
       expect(documentMarker, "no document loaded during the navigation").toBe("loaded once");
       expect(youtubePage.url()).toBe(watchAddress);
-      const flashRecord = await readFlashRecord(youtubePage);
+      await waitForFrameWith(youtubePage, "ending-card");
+      const flashRecord = await readFrameRecord(youtubePage);
       expect(flashRecord.framesSeenByLabel["ending-card"] ?? 0).toBeGreaterThan(0);
       expect(flashRecord.framesReadableByLabel["ending-card"] ?? 0).toBe(
         numberField(inSiteNavigationCase.expect, "frames_with_matching_card_readable"),
