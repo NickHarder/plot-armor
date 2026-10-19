@@ -1,10 +1,12 @@
 # The daily trending file (docs/PLAN.md, Phases 6 and 7): fetches the keyless sources, ranks the
 # titles and generates packs for those without a curated one (pipeline/), signs the payload with
-# the PLOT_ARMOR_SIGNING_KEY secret, and publishes the one signed file to GitHub Pages, where the
-# extension downloads it once a day.
+# the PLOT_ARMOR_SIGNING_KEY secret, and pushes the one signed file, with the privacy page, to the
+# public site repository NickHarder/plot-armor-site, whose GitHub Pages serve them; this repository
+# is private, so it publishes nothing itself.
 #
-# Needs, once, from the owner: the secret (node scripts/make_signing_key.ts) and GitHub Pages set to
-# deploy from GitHub Actions. Without the secret the run fails rather than publish an unsigned file.
+# Needs, once, from the owner (README, "Turn on trending"): the signing secret, and the site
+# repository's deploy key as the secret PLOT_ARMOR_SITE_DEPLOY_KEY. Without either the run fails
+# rather than publish an unsigned file or nothing.
 #
 # Every action is named by its commit, with the version beside it.
 name: Trending
@@ -37,7 +39,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       # Yesterday's file, so a generated pack cannot lose most of its terms overnight; none on the
       # first run.
-      - run: curl --fail --silent --show-error --location --output "$RUNNER_TEMP/previous.json" https://nickharder.github.io/shield-guard/daily.json || true
+      - run: curl --fail --silent --show-error --location --output "$RUNNER_TEMP/previous.json" https://nickharder.github.io/plot-armor-site/daily.json || true
       # The reviewed community packs (R-28): the public packs repository's main branch, checked again
       # here before anything is signed (pipeline/community_packs.ts). Until that repository exists,
       # or if it cannot be read, the day goes out without community packs.
@@ -56,21 +58,23 @@ jobs:
           PLOT_ARMOR_SIGNING_KEY: ${{ secrets.PLOT_ARMOR_SIGNING_KEY }}
       # The privacy policy the store listing links to, the same page the extension carries.
       - run: cp src/popup/privacy.html site/privacy.html
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+      # The site repository, written with its deploy key: the only key that can push there.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          path: site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
+          repository: NickHarder/plot-armor-site
+          path: site-repository
+          ssh-key: ${{ secrets.PLOT_ARMOR_SITE_DEPLOY_KEY }}
+      - name: Publish the signed file and the privacy page
+        working-directory: site-repository
+        run: |
+          cp ../site/daily.json ../site/privacy.html .
+          touch .nojekyll
+          git config user.name "plot-armor-trending"
+          git config user.email "plot-armor-trending@users.noreply.github.com"
+          git add daily.json privacy.html .nojekyll
+          if git diff --cached --quiet; then
+            echo "Nothing changed since the last publish."
+          else
+            git commit --quiet --message "publish: the daily file of $(date -u +%Y-%m-%d)"
+            git push --quiet
+          fi

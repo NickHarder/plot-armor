@@ -105,7 +105,7 @@ Added after the architecture (2026-10-19), the owner taking the recommendations 
 | Metric reporting (DV-06) | None in the first release: the counters stay on the device, where the person can see them. |
 | Instagram (DV-08) | Phase 4b opens with a probe of Instagram's recorded pages, which adds its finding to the audit. |
 | Never cut | Three additions: no term in the page, the signature check, and the canaries' blocked-or-broken classification. |
-| Daily JSON | Published on GitHub Pages of the repository. |
+| Daily JSON | Published on GitHub Pages of the public site repository `plot-armor-site`, since the code repository is private (the owner's choice, 2026-10-19). |
 | Google and canaries (2026-10-19, Phase 4) | Move to Phase 4b with the recordings: Google's results were never audited (ARCH-05), and a canary needs recorded pages. The generic fallback covers Google until then. |
 
 Added after the key metrics (2026-10-19), the owner taking the recommendations of
@@ -251,7 +251,7 @@ hash; the extension's one daily download.
 
 **You act:** on the Mac, `node scripts/make_signing_key.ts`, commit the public key it writes, and add the private key it prints as the repository secret `PLOT_ARMOR_SIGNING_KEY` (task, on your machine)
 
-**You act:** in the repository's settings, set GitHub Pages to deploy from GitHub Actions (approval)
+**You act:** create the public site repository `NickHarder/plot-armor-site`, give it a deploy key whose private half is the secret `PLOT_ARMOR_SITE_DEPLOY_KEY`, and turn on its Pages (README, "Turn on trending") (account)
 
 **Tests and eval cases, written first:** the pipeline on frozen fixtures, byte for byte; the privacy
 eval allows exactly the daily fetch. **Files:** `pipeline/`, `.github/workflows/`, `src/popup/`.
@@ -383,7 +383,12 @@ The repository's files wait in `templates/packs-repository/`.
 
 **You act:** create the public repository `NickHarder/plot-armor-packs` on GitHub (empty), and
 give the Claude GitHub App access to it, so the files of `templates/packs-repository/` can be
-pushed; the Claude integration cannot create a repository itself (account)
+pushed; the Claude integration cannot create a repository itself. Since the code repository is
+private, add there a fine-grained token that can only read `NickHarder/plot-armor`'s contents, as
+the secret `PLOT_ARMOR_READ_TOKEN` (account)
+
+**You act:** rename this repository to `plot-armor` and make it private (Settings → General), the
+owner's choice of 2026-10-19 (account)
 
 **You act:** review and merge community pull requests there, or name the curators who will
 (approval)

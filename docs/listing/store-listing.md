@@ -37,7 +37,7 @@ to the manifest on every push.
 | Icon | `src/icons/icon-128.png`, a placeholder until the design pass |
 | Screenshots (1280x800) | `store/images/screenshot-1-blurred.png`, `screenshot-2-why.png`, `screenshot-3-block.png` |
 | Small promo tile (440x280) | `store/images/promo-tile-440x280.png` |
-| Privacy policy | https://nickharder.github.io/shield-guard/privacy.html, published with the daily file once GitHub Pages is on |
+| Privacy policy | https://nickharder.github.io/plot-armor-site/privacy.html, published with the daily file once GitHub Pages is on |
 
 The images are drawn by `node scripts/make_store_images.ts` on an invented page
 (`store/demo-page.html`), so they can be drawn again after the rename in one command.
