@@ -22,6 +22,7 @@ import {
   type RawPackSources,
 } from "./build_pack.ts";
 import { buildTrending, type RawTrendingSources, serializeTrending } from "./build_trending.ts";
+import { fandomFirstSeenTermsOf, fetchFandomFirstTitles } from "./first_appearances.ts";
 import { loadNegativeCorpusBlocks } from "./negative_corpus.ts";
 import { fetchPackSources } from "./pack_sources.ts";
 import { signDailyPayload } from "./sign.ts";
@@ -93,12 +94,43 @@ if (options["packs-from"] !== undefined) {
     }
   }
 }
-const generated = attachGeneratedPacks(rankedTrending, packSources, {
+const generationContext = {
   wordLists: loadPackWordLists(),
   corpusBlocks: loadNegativeCorpusBlocks(join(import.meta.dirname, "..", "evals/pages/negative")),
   takenPackIds: bundledPacks.map((pack) => pack.id),
   previousPacks: previousGeneratedPacks(options.previous),
-});
+};
+const firstBuild = attachGeneratedPacks(rankedTrending, packSources, generationContext);
+if (options["packs-from"] === undefined) {
+  // A second pass: each generated TV pack's strong terms are looked up on its Fandom wiki, whose
+  // first-seen episode places the main characters no guest list holds (PK-13).
+  for (const pack of firstBuild.packs) {
+    const sources = packSources.get(pack.wikidata_id);
+    const fandomWikiId = sources?.fandom?.wiki_id;
+    if (sources === undefined || fandomWikiId === undefined) continue;
+    const termsToAsk = fandomFirstSeenTermsOf(pack, sources);
+    if (termsToAsk.length === 0) continue;
+    let fandomFirstTitles: Record<string, string | null>; // a refusing wiki leaves the guest credits
+    try {
+      fandomFirstTitles = await fetchFandomFirstTitles(fandomWikiId, termsToAsk);
+    } catch (error) {
+      console.log(`pipeline: no first-seen episodes for ${pack.wikidata_id}: ${String(error)}`);
+      continue;
+    }
+    const enrichedSources = { ...sources, fandom_first_titles: fandomFirstTitles };
+    packSources.set(pack.wikidata_id, enrichedSources);
+    if (options["fetch-packs-to"] !== undefined) {
+      writeOutput(
+        join(options["fetch-packs-to"], `${pack.wikidata_id}.json`),
+        `${JSON.stringify(enrichedSources, null, 2)}\n`,
+      );
+    }
+  }
+}
+const generated =
+  options["packs-from"] === undefined
+    ? attachGeneratedPacks(rankedTrending, packSources, generationContext)
+    : firstBuild;
 for (const refusal of generated.refusals) console.log(`pipeline: no pack: ${refusal}`);
 const trendingFile = generated.trending;
 console.log(

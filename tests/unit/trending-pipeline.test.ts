@@ -297,7 +297,7 @@ describe(`${firstSeenCase.id}: ${firstSeenCase.statement}`, () => {
       },
       generationContext,
     );
-    const firstAppearance = result.pack?.first_appearance ?? {};
+    const firstAppearance = ("pack" in result ? result.pack.first_appearance : undefined) ?? {};
     for (const [term, episode] of Object.entries(
       firstSeenCase.expect.first_appearance as Record<string, string>,
     )) {
@@ -309,7 +309,8 @@ describe(`${firstSeenCase.id}: ${firstSeenCase.statement}`, () => {
   });
 
   test("the pipeline asks Fandom about at most 30 strong terms of a TV pack, and none of a film's", () => {
-    const pack = generatePack(frozenSources, generationContext).pack;
+    const generated = generatePack(frozenSources, generationContext);
+    const pack = "pack" in generated ? generated.pack : undefined;
     if (pack === undefined) throw new Error("no pack from the frozen sources");
     expect(fandomFirstSeenTermsOf(pack, frozenSources)).toHaveLength(
       numberField(firstSeenCase.expect, "largest_fandom_request"),

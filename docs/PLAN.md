@@ -360,8 +360,12 @@ corrections that only move an episode later (`scripts/draft_first_appearances.ts
 frozen in `evals/fixtures/first-appearances/`, PK-12). Places, houses, events and bare surnames
 stay unplaced and blurred.
 
-**You act:** review the drafted first appearances in the four curated TV packs before their pull
-request merges: a wrong, too-early episode would show a name before it is met (approval)
+The owner approved the draft and it merged (#19).
+
+**First seen, in the daily run:** after a first build, the pipeline asks each generated TV pack's
+Fandom wiki for the first-seen episode of up to 30 of its strong terms, freezes the answers with
+the pack's sources, and builds again, so a trending show's main characters are placed as well as
+its guests, the later of the two sources winning (PK-13).
 
 Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), sports scores and
 reviewed community packs (v2).

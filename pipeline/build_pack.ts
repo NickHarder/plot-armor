@@ -12,6 +12,7 @@
  * auto badge, its terms' first appearances where TVmaze's guest casts give them, and its credits.
  * A pure function of its inputs, like the trending ranking.
  */
+
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildMatcher } from "../src/matcher/matcher.ts";
@@ -27,6 +28,7 @@ import type { Pack } from "../src/packs/pack.ts";
 import { validatePack } from "../src/packs/validate.ts";
 import type { TrendingFile } from "./build_trending.ts";
 import { checkPackSubmission } from "./check_pack.ts";
+import { episodeOfTitle, episodeTitleIndex, laterEpisode } from "./first_appearances.ts";
 
 /** One TVmaze episode: its number and its guest characters' names. */
 export interface TvmazeEpisode {
@@ -55,6 +57,8 @@ export interface RawPackSources {
     readonly episodes: readonly TvmazeEpisode[];
   } | null;
   readonly fandom: { readonly wiki_id: string; readonly ranked: readonly FandomArticle[] } | null;
+  /** The episode title each term's Fandom article names as first seen, asked after a first build. */
+  readonly fandom_first_titles?: Readonly<Record<string, string | null>>;
 }
 
 /** A generated pack, as written to the daily file: the schema's shape (packs/schema.json). */
@@ -334,6 +338,7 @@ export function generatePack(
 
   const { names, usedSources } = rankedNames(sources);
   const appearances = firstAppearances(sources);
+  const episodeTitles = episodeTitleIndex(sources.tvmaze?.episodes ?? []);
   const seenKeys = new Set<string>(triggers.map((trigger) => normalizeTerm(trigger)));
   const strong: string[] = [];
   const weak: string[] = [];
@@ -417,7 +422,11 @@ export function generatePack(
   ): PackFile => {
     const firstAppearance: Record<string, string> = {};
     for (const term of [...strongTerms, ...weakTerms]) {
-      const episode = appearances.get(normalizeTerm(term));
+      const fandomTitle = sources.fandom_first_titles?.[term];
+      const episode = laterEpisode(
+        appearances.get(normalizeTerm(term)),
+        typeof fandomTitle === "string" ? episodeOfTitle(fandomTitle, episodeTitles) : undefined,
+      );
       if (episode !== undefined) firstAppearance[term] = episode;
     }
     return {

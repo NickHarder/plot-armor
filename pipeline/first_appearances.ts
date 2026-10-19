@@ -8,7 +8,7 @@
  */
 import { normalizeTerm } from "../src/matcher/normalize.ts";
 import { parseEpisode } from "../src/storage/episode-scope.ts";
-import type { TvmazeEpisode } from "./build_pack.ts";
+import type { PackFile, RawPackSources, TvmazeEpisode } from "./build_pack.ts";
 import { fetchJson } from "./sources.ts";
 
 /** One term's evidence and what the draft makes of it. */
@@ -34,8 +34,14 @@ function titleKeyOf(title: string): string {
     .trim();
 }
 
+/** The most strong terms of one generated pack the daily run asks Fandom about, at 1.1 s a request. */
+export const fandomFirstSeenTermLimit = 30;
+
 /** Returns the later of two episodes, either of which may be missing. */
-function laterEpisode(first: string | undefined, second: string | undefined): string | undefined {
+export function laterEpisode(
+  first: string | undefined,
+  second: string | undefined,
+): string | undefined {
   const firstPosition = parseEpisode(first ?? "");
   const secondPosition = parseEpisode(second ?? "");
   if (firstPosition === undefined) return secondPosition === undefined ? undefined : second;
@@ -52,7 +58,7 @@ function laterEpisode(first: string | undefined, second: string | undefined): st
  * ("2x11"), by the title without a trailing qualifier ("King of the Narrow Sea (episode)"), or by
  * the qualifier itself ("The Sopranos (Pilot)"); undefined when it names none of them.
  */
-function episodeOfTitle(
+export function episodeOfTitle(
   fandomTitle: string,
   episodeByTitle: ReadonlyMap<string, string>,
 ): string | undefined {
@@ -73,6 +79,30 @@ function episodeOfTitle(
   return undefined;
 }
 
+/** Returns a show's episodes by title, in the form titles are compared in; the first of a title wins. */
+export function episodeTitleIndex(episodes: readonly TvmazeEpisode[]): Map<string, string> {
+  const episodeByTitle = new Map<string, string>();
+  const episodesInOrder = [...episodes]
+    .filter((episode) => episode.season >= 1 && episode.number >= 1)
+    .sort((first, second) => first.season - second.season || first.number - second.number);
+  for (const episode of episodesInOrder) {
+    const titleKey = titleKeyOf(episode.name);
+    if (!episodeByTitle.has(titleKey)) {
+      episodeByTitle.set(titleKey, `S${episode.season}E${episode.number}`);
+    }
+  }
+  return episodeByTitle;
+}
+
+/**
+ * Returns the strong terms of a generated pack the daily run asks Fandom about: the first 30, and
+ * none when the show has no episodes to map a title to or no Fandom wiki to ask.
+ */
+export function fandomFirstSeenTermsOf(pack: PackFile, sources: RawPackSources): string[] {
+  if ((sources.tvmaze?.episodes.length ?? 0) === 0 || sources.fandom === null) return [];
+  return pack.strong.slice(0, fandomFirstSeenTermLimit);
+}
+
 /** Proposes each term's first appearance from the show's episodes and Fandom's first-seen titles. */
 export function proposeFirstAppearances(
   terms: readonly string[],
@@ -82,13 +112,10 @@ export function proposeFirstAppearances(
   const episodesInOrder = [...episodes]
     .filter((episode) => episode.season >= 1 && episode.number >= 1)
     .sort((first, second) => first.season - second.season || first.number - second.number);
-  const episodeByTitle = new Map<string, string>();
+  const episodeByTitle = episodeTitleIndex(episodes);
   const earliestGuestEpisode = new Map<string, string>();
   for (const episode of episodesInOrder) {
     const episodeName = `S${episode.season}E${episode.number}`;
-    if (episode.name !== undefined && !episodeByTitle.has(titleKeyOf(episode.name))) {
-      episodeByTitle.set(titleKeyOf(episode.name), episodeName);
-    }
     for (const guestCharacter of episode.guest_characters) {
       const guestKey = normalizeTerm(guestCharacter);
       if (!earliestGuestEpisode.has(guestKey)) earliestGuestEpisode.set(guestKey, episodeName);
