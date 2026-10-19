@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: [the users](/USERS.md), the persona gate, drafted after the owner approved the
+  audit. It defines the project's own use cases, UC-01 to UC-07, from the brief's first-release use
+  cases. Maya and Dev are served; Lena, Priya and Sam mark boundaries. Two anti-personas, from
+  SEC-01 and SEC-02, mark the actors the product refuses. The differentiation follows CPT-01, so
+  there is no "only one" claim. Fields the brief and audit do not answer are left as questions for
+  the owner, not invented.
 * **Update**: [the plan](/PLAN.md) takes the owner's answers to the audit: X leaves the first
   release, canaries run on recorded pages, the differentiation drops "only one to expand a title",
   and the common-word linter moves to Phase 2. The owner approved [the audit](/AUDIT.md).
