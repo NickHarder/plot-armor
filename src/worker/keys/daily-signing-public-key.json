@@ -1,3 +1,8 @@
 {
-  "status": "no production key yet: the owner runs node scripts/make_signing_key.ts, and until then no daily file is downloaded"
+  "key_ops": ["verify"],
+  "ext": true,
+  "kty": "EC",
+  "x": "E3wXtG0UT83_wy67oRgsuf-zix5SX3XquoLPrFsPA0M",
+  "y": "D20qvJXTSftHQ0f3WM5xyMeWk40_tfScc6iQXE-h3wc",
+  "crv": "P-256"
 }
