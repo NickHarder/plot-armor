@@ -1,0 +1,16 @@
+id: RL-02
+category: release
+type: invariant
+tier: scenario
+difficulty: edge_case
+phase: "9"
+runner: tests/unit/release-check.test.ts
+statement: "Packaging the same source twice gives byte-identical zips, the release check accepts the zip only when its version matches the release tag and its files are the build's and nothing else, so the zip CI builds is the one uploaded."
+failure_mode: "The uploaded zip differs from what CI tested (a local build, a stray file, a source map, a wrong version), and no one can tell."
+input:
+  release_tag: "v0.1.0"
+expect:
+  identical_packages: true
+  refused: ["a wrong tag", "a stray file", "a source map"]
+guards: ["UC-07", "SEC-02"]
+metrics: ["GR-02"]
