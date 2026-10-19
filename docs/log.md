@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: three cuts to the scanner's cost (PERF-05). A pending part is transparent instead of
+  invisible, so showing it restyles one element, not the page; the frame probe of the latency
+  eval now counts a transparent ancestor as unreadable too. The automaton is built in typed arrays
+  only, with each step inline (identical hits, in the same order). A part that the walk under way
+  will still reach is not walked again, so each block is scanned once. PF-01's p95 is 88 to 98 ms
+  from 105 to 121 ms; the bar stays the owner's to restate or keep.
 * **Update**: TR-02 is met with a film cast source, not a restated bar. Generated packs now also
   read the English Wikipedia article's cast list (`pipeline/wikipedia_cast.ts`): only the role of
   each bulleted "Actor as Character" line, never a description or the prose around it (SEC-03),

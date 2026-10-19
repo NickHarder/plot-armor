@@ -2,9 +2,11 @@
  * Injected by Chromium before the page has any DOM (manifest.json). Only these fixed classes are
  * written into a page; why a block is blurred never is (docs/ARCHITECTURE.md, SEC-01).
  * sg-revealed carries no style: it only keeps a revealed block from being blurred again.
+ * A pending part is transparent rather than invisible: opacity is not inherited, so showing it again
+ * restyles one element, where visibility would restyle every element inside it (PERF-05).
  */
 .sg-pending {
-  visibility: hidden !important;
+  opacity: 0 !important;
 }
 
 .sg-blur {
