@@ -4,9 +4,11 @@
  * guest credits and, for each strong and weak term, the episode its Fandom article names as first
  * seen; it freezes that evidence in evals/fixtures/first-appearances/<pack id>.json, writes the
  * proposals into the pack's first_appearance, and prints the evidence as a table. With
- * --from-fixtures it redraws from the frozen evidence without a request.
+ * --from-fixtures it redraws from the frozen evidence without a request; with --fandom-only it
+ * keeps the frozen TVmaze episodes and fetches Fandom again.
  *
  *     node scripts/draft_first_appearances.ts
+ *     node scripts/draft_first_appearances.ts --fandom-only
  *     node scripts/draft_first_appearances.ts --from-fixtures
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,8 +23,16 @@ const repositoryRoot = join(import.meta.dirname, "..");
 const packsDirectory = join(repositoryRoot, "packs");
 const evidenceDirectory = join(repositoryRoot, "evals/fixtures/first-appearances");
 const { values: options } = parseArgs({
-  options: { "from-fixtures": { type: "boolean", default: false } },
+  options: {
+    "from-fixtures": { type: "boolean", default: false },
+    "fandom-only": { type: "boolean", default: false },
+  },
 });
+
+/** The English Fandom wiki of a show that Wikidata names none for, where its characters live. */
+const fandomWikiFallbacks: Readonly<Record<string, string>> = {
+  "house-of-the-dragon": "gameofthrones",
+};
 
 /** The frozen evidence for one pack. */
 interface FirstAppearanceEvidenceFile {
@@ -41,7 +51,7 @@ async function fetchEvidence(
   terms: readonly string[],
 ): Promise<FirstAppearanceEvidenceFile> {
   const sources = await fetchPackSources(wikidataId);
-  const fandomWiki = sources.fandom?.wiki_id ?? null;
+  const fandomWiki = sources.fandom?.wiki_id ?? fandomWikiFallbacks[packId] ?? null;
   return {
     pack_id: packId,
     wikidata_id: wikidataId,
@@ -63,18 +73,30 @@ for (const packFileName of packFileNames) {
   if (pack.wikidataId === undefined) continue;
   const terms = [...new Set([...pack.strong, ...pack.weak])];
   const evidencePath = join(evidenceDirectory, `${pack.id}.json`);
-  const evidence: FirstAppearanceEvidenceFile = options["from-fixtures"]
-    ? existsSync(evidencePath)
-      ? (JSON.parse(readFileSync(evidencePath, "utf8")) as FirstAppearanceEvidenceFile)
-      : {
-          pack_id: pack.id,
-          wikidata_id: pack.wikidataId,
-          tvmaze_show_id: null,
-          fandom_wiki: null,
-          episodes: [],
-          fandom_first_titles: {},
+  const frozenEvidence = existsSync(evidencePath)
+    ? (JSON.parse(readFileSync(evidencePath, "utf8")) as FirstAppearanceEvidenceFile)
+    : undefined;
+  const fandomOnlyWiki = frozenEvidence?.fandom_wiki ?? fandomWikiFallbacks[pack.id] ?? null;
+  const evidence: FirstAppearanceEvidenceFile =
+    options["fandom-only"] && frozenEvidence !== undefined
+      ? {
+          ...frozenEvidence,
+          fandom_wiki: fandomOnlyWiki,
+          fandom_first_titles:
+            fandomOnlyWiki === null ? {} : await fetchFandomFirstTitles(fandomOnlyWiki, terms),
         }
-    : await fetchEvidence(pack.id, pack.wikidataId, terms);
+      : options["from-fixtures"]
+        ? frozenEvidence !== undefined
+          ? frozenEvidence
+          : {
+              pack_id: pack.id,
+              wikidata_id: pack.wikidataId,
+              tvmaze_show_id: null,
+              fandom_wiki: null,
+              episodes: [],
+              fandom_first_titles: {},
+            }
+        : await fetchEvidence(pack.id, pack.wikidataId, terms);
   if (!options["from-fixtures"]) {
     writeFileSync(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`);
   }

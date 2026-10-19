@@ -3,7 +3,7 @@
  * "first seen" episode, the later of the two when both exist, so a draft errs toward blurring.
  */
 import { expect, test } from "vitest";
-import { proposeFirstAppearances } from "../../pipeline/first_appearances.ts";
+import { firstSeenTitleOf, proposeFirstAppearances } from "../../pipeline/first_appearances.ts";
 import { loadEvalCase, stringListField } from "../support/eval-cases.ts";
 
 const draftCase = loadEvalCase("PK-12");
@@ -28,4 +28,12 @@ test(`${draftCase.id}: ${draftCase.statement}`, () => {
   );
   expect(draft.proposed).toEqual(draftCase.expect.proposed);
   expect(draft.unplaced).toEqual(stringListField(draftCase.expect, "unplaced"));
+});
+
+test("the first-seen title is read from a link, a quoted link, or an episode template", () => {
+  expect(firstSeenTitleOf('| First       = "[[Winter Is Coming]]"')).toBe("Winter Is Coming");
+  expect(firstSeenTitleOf("|First Appearance = {{ep|Pilot}}")).toBe("Pilot");
+  expect(firstSeenTitleOf("| first = [[Lord Snow|Lord Snow (episode)]]")).toBe("Lord Snow");
+  expect(firstSeenTitleOf("|BCS First Appearance = {{ep|Breaking Bad}}")).toBeNull();
+  expect(firstSeenTitleOf("|Name = Walter White")).toBeNull();
 });
