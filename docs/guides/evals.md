@@ -4,7 +4,7 @@ title: "The eval suite: deterministic TypeScript tests, one YAML case each"
 description: How Spoiler Guard's evals are written and run, the schema of a case in evals/cases/, the tiers and floors, and the cases each phase of the plan brings to life.
 tags: [evals, testing]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T20:30:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T21:00:00Z }
 sources:
   - id: thresholds
     resource: ../../evals/thresholds.yaml
@@ -80,7 +80,7 @@ check off.
 | 7 | PK-03, PK-04, PK-05, PK-06, PK-07, PK-08, GP-08, TR-05 |
 | 8 | UI-06, GP-09, PV-03 |
 | 9 | RL-01, RL-02, RL-03 |
-| 10 | GP-10 |
+| 10 | GP-10, TR-06 |
 | 10, the owner to decide | TR-02 ([DQ-09](/audit/data-quality.md): 8 of 20 frozen suggestions have a pack); PF-01 ([PERF-05](/audit/performance.md): p95 105 ms after the redesign; run with `npm run measure:performance`) |
 
 # Coverage, and the cells to write next
@@ -94,7 +94,7 @@ check off.
 | flash | FL-01 | — | FL-02 |
 | negative-corpus | — | NG-01 | — |
 | performance | PF-01 | — | PF-02 |
-| trending | TR-01, TR-02, TR-03, TR-04, TR-05 | — | — |
+| trending | TR-01, TR-02, TR-03, TR-04, TR-05 | TR-06 | — |
 | reveal-and-allow | UI-01, UI-02, UI-03, UI-04, UI-06 | — | UI-05 |
 | release | RL-01, RL-03 | — | RL-02 |
 

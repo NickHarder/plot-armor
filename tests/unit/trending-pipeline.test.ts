@@ -234,3 +234,35 @@ describe("generated packs for trending titles", () => {
     }
   });
 });
+
+const releasesCase = loadEvalCase("TR-06");
+
+describe(`${releasesCase.id}: ${releasesCase.statement}`, () => {
+  const sourcesWithReleases = JSON.parse(
+    readFileSync(join(repositoryRoot, stringField(releasesCase.input, "fixture")), "utf8"),
+  ) as RawTrendingSources;
+  const titles = buildTrending(sourcesWithReleases, bundledPacks).titles.map(
+    (suggestion) => suggestion.title,
+  );
+
+  test("the week's widely covered releases take the last five places, by coverage", () => {
+    expect(titles.length).toBe(Number(releasesCase.expect.title_count));
+    expect(titles.slice(-5)).toEqual(stringListField(releasesCase.expect, "release_titles_last"));
+  });
+
+  test("a release already ranked is not repeated, and a thinly covered one is not added", () => {
+    for (const rankedTitle of stringListField(releasesCase.expect, "each_once")) {
+      expect(titles.filter((title) => title === rankedTitle).length, rankedTitle).toBe(1);
+    }
+    for (const thinTitle of stringListField(releasesCase.expect, "not_added")) {
+      expect(titles, thinTitle).not.toContain(thinTitle);
+    }
+  });
+
+  test("the first fifteen are the pageview ranking's first fifteen", () => {
+    const withoutReleases = buildTrending(frozenSources(), bundledPacks).titles.map(
+      (suggestion) => suggestion.title,
+    );
+    expect(titles.slice(0, 15)).toEqual(withoutReleases.slice(0, 15));
+  });
+});

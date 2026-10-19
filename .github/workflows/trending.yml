@@ -11,7 +11,9 @@ name: Trending
 
 on:
   schedule:
-    - cron: "17 6 * * *"
+    # In the evening (UTC), once yesterday's pageviews are published (DQ-01's re-measurement), so
+    # the ranking is one day old rather than two.
+    - cron: "17 18 * * *"
   workflow_dispatch:
 
 permissions:
