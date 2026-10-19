@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Nested blocks</title>
+  </head>
+  <body>
+    <!-- A golden page for the walk's owners (evals/cases/golden-pages/GP-10): a term blurs the
+         nearest block of its own text; an outer block blurs only for text of its own. -->
+    <main>
+      <article data-eval-label="article">
+        <h3 data-eval-label="headline">A long weekend of television</h3>
+        <p data-eval-label="named-paragraph">Jon Snow had the best arc of anyone.</p>
+        <p data-eval-label="innocent-paragraph">The snacks were excellent too.</p>
+      </article>
+      <ul>
+        <li data-eval-label="outer-item">Daenerys is my favourite character.
+          <ul><li data-eval-label="inner-item">I watched it with my sister.</li></ul>
+        </li>
+        <li data-eval-label="plain-item">Nothing to see in this one.</li>
+      </ul>
+    </main>
+  </body>
+</html>

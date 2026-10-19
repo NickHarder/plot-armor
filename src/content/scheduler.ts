@@ -1,85 +1,119 @@
 /**
- * The scheduler (docs/ARCHITECTURE.md, data flow step 6): scans queued containers in slices. Once
- * a slice has used 8 ms it starts no further scan and continues in a later task (the brief's scan
- * slices under 8 ms; PF-02). A container waiting for a later slice, or for the matcher, is marked
- * pending, which hides it: a brief blank, never a visible spoiler. One scanned in the slice that
- * queued it is never marked: the observer's slice runs before the next paint, and a mark added and
- * removed at once only makes the browser restyle the page (PF-01). The scan itself, the pending
- * mark, the clock and the deferral are handed in, so the slicing is tested with a fake clock.
+ * The scheduler (docs/ARCHITECTURE.md, data flow step 6): walks the queued parts of the page in
+ * slices (src/content/walker.ts). Once a slice has used 8 ms it walks no further and continues in
+ * a later task (the brief's scan slices under 8 ms; PF-02). A part waiting for a later slice, or for
+ * the matcher, is marked pending, which hides it: a brief blank, never a visible spoiler. A part
+ * walked whole in the slice that queued it is never marked: the observer's slice runs before the
+ * next paint (PF-01). The walks, the marks, the clock and the deferral are handed in, so the
+ * slicing is tested with a fake clock.
  */
 
-/** The longest a slice keeps starting scans, in milliseconds. */
+/** The longest a slice keeps walking, in milliseconds. */
 export const sliceBudgetMilliseconds = 8;
 
+/** One walk as the scheduler drives it. */
+export interface SchedulableWalk<OwnedType> {
+  advance(isPastDeadline: () => boolean): OwnedType[];
+  isDone(): boolean;
+}
+
 /** What the scheduler needs from the page. */
-export interface SchedulerDependencies<ContainerType> {
-  /** Called once if a scan throws; the queue is dropped. */
+export interface SchedulerDependencies<RootType, OwnedType> {
+  /** Called once if a walk or a scan throws; the queue is dropped. */
   readonly onError: (error: unknown) => void;
-  /** Scans one container and marks it blurred or clear. */
-  readonly scanContainer: (container: ContainerType) => void;
-  /** Hides a container until its scan. */
-  readonly markPending: (container: ContainerType) => void;
+  /** Starts the walk over a queued part of the page. */
+  readonly createWalk: (root: RootType) => SchedulableWalk<OwnedType>;
+  /** Matches one finished owner and marks it blurred or clear. */
+  readonly scanOwned: (owned: OwnedType) => void;
+  /** Hides a part until its walk ends, and shows it again. */
+  readonly markPending: (root: RootType) => void;
+  readonly clearPending: (root: RootType) => void;
   /** The current time, in milliseconds. */
   readonly now: () => number;
   /** Runs the next slice in a later task. */
   readonly deferSlice: (continueQueue: () => void) => void;
 }
 
-/** Queues containers and scans them in slices. */
-export interface Scheduler<ContainerType> {
-  enqueue(container: ContainerType): void;
-  /** Called once the matcher is ready; until then nothing is scanned. */
-  startScanning(): void;
-  /** Scans queued containers until the budget is used; the rest wait for a later task. */
+/** Queues parts of the page and walks them in slices. */
+export interface Scheduler<RootType> {
+  enqueue(root: RootType): void;
+  /** Called once the matcher is ready, with the part that holds everything queued so far. */
+  startScanning(wholePage: RootType): void;
+  /** Walks queued parts until the budget is used; the rest wait for a later task. */
   runSlice(): void;
 }
 
 /** Creates a scheduler over the given dependencies. */
-export function createScheduler<ContainerType>(
-  dependencies: SchedulerDependencies<ContainerType>,
-): Scheduler<ContainerType> {
-  const queuedContainers = new Set<ContainerType>();
-  const pendingContainers = new Set<ContainerType>(); // the queued ones already marked
+export function createScheduler<RootType, OwnedType>(
+  dependencies: SchedulerDependencies<RootType, OwnedType>,
+): Scheduler<RootType> {
+  const queuedRoots = new Set<RootType>();
+  const startedWalks = new Map<RootType, SchedulableWalk<OwnedType>>();
+  const pendingRoots = new Set<RootType>(); // the queued ones already marked
   let isScanning = false; // false until the matcher is ready
   let isSliceDeferred = false; // whether a later task will continue the queue
-  let hasFailed = false; // once a scan throws, nothing more is scanned
+  let hasFailed = false; // once a walk throws, nothing more is walked
 
-  /** Marks a queued container pending once. */
-  function markPending(container: ContainerType): void {
-    if (pendingContainers.has(container)) return;
-    pendingContainers.add(container);
-    dependencies.markPending(container);
+  /** Marks a queued part pending once. */
+  function markPending(root: RootType): void {
+    if (pendingRoots.has(root)) return;
+    pendingRoots.add(root);
+    dependencies.markPending(root);
   }
 
-  const scheduler: Scheduler<ContainerType> = {
-    enqueue(container: ContainerType): void {
-      if (hasFailed || queuedContainers.has(container)) return;
-      queuedContainers.add(container);
-      if (!isScanning) markPending(container);
+  /** Forgets a part, showing it again if it was hidden. */
+  function finish(root: RootType): void {
+    queuedRoots.delete(root);
+    startedWalks.delete(root);
+    if (pendingRoots.delete(root)) dependencies.clearPending(root);
+  }
+
+  const scheduler: Scheduler<RootType> = {
+    enqueue(root: RootType): void {
+      if (hasFailed || (queuedRoots.has(root) && !startedWalks.has(root))) return;
+      if (startedWalks.has(root)) {
+        // A walk already under way may have passed the change: walk the part again from the start.
+        startedWalks.delete(root);
+      }
+      queuedRoots.add(root);
+      if (!isScanning) markPending(root);
     },
-    startScanning(): void {
+    startScanning(wholePage: RootType): void {
       isScanning = true;
+      // One walk of the whole page replaces every part queued while the matcher loaded; their
+      // marks stay until it has passed them.
+      const waitingRoots = [...queuedRoots];
+      queuedRoots.clear();
+      queuedRoots.add(wholePage);
+      for (const waitingRoot of waitingRoots) {
+        if (pendingRoots.delete(waitingRoot)) dependencies.clearPending(waitingRoot);
+      }
+      markPending(wholePage);
     },
     runSlice(): void {
       if (!isScanning || hasFailed) return;
       const sliceStartMilliseconds = dependencies.now();
+      const isPastDeadline = (): boolean =>
+        dependencies.now() - sliceStartMilliseconds >= sliceBudgetMilliseconds;
       try {
-        for (const container of queuedContainers) {
-          if (dependencies.now() - sliceStartMilliseconds >= sliceBudgetMilliseconds) break;
-          queuedContainers.delete(container);
-          pendingContainers.delete(container);
-          dependencies.scanContainer(container);
+        for (const root of queuedRoots) {
+          if (isPastDeadline()) break;
+          const walk = startedWalks.get(root) ?? dependencies.createWalk(root);
+          startedWalks.set(root, walk);
+          for (const owned of walk.advance(isPastDeadline)) dependencies.scanOwned(owned);
+          if (walk.isDone()) finish(root);
         }
       } catch (error) {
         hasFailed = true;
-        queuedContainers.clear();
-        pendingContainers.clear();
+        queuedRoots.clear();
+        startedWalks.clear();
+        pendingRoots.clear();
         dependencies.onError(error);
         return;
       }
       // What this slice could not reach waits hidden for the next.
-      for (const container of queuedContainers) markPending(container);
-      if (queuedContainers.size > 0 && !isSliceDeferred) {
+      for (const root of queuedRoots) markPending(root);
+      if (queuedRoots.size > 0 && !isSliceDeferred) {
         isSliceDeferred = true;
         dependencies.deferSlice(() => {
           isSliceDeferred = false;

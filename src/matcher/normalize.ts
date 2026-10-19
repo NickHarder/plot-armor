@@ -96,12 +96,19 @@ export function normalizeWithOffsets(originalText: string): NormalizedText {
   return normalize(originalText, true);
 }
 
-/** Normalizes text without recording offsets: what a scan needs until it finds a hit. */
+const nonAsciiPattern = /[\u0080-\uffff]/;
+const asciiWhitespaceRunPattern = /[\t\n\v\f\r ]+/g;
+
+/**
+ * Normalizes text without recording offsets: what a scan needs until it finds a hit. ASCII text,
+ * the usual case, goes through the browser's own string functions, with the same result.
+ */
 export function normalizeText(originalText: string): string {
-  return normalize(originalText, false).normalizedText;
+  if (nonAsciiPattern.test(originalText)) return normalize(originalText, false).normalizedText;
+  return originalText.replace(asciiWhitespaceRunPattern, " ").toLowerCase().replaceAll("`", "'");
 }
 
 /** Normalizes a term from a pack, trimmed, for building the automaton. */
 export function normalizeTerm(term: string): string {
-  return normalizeWithOffsets(term).normalizedText.trim();
+  return normalizeText(term).trim();
 }
