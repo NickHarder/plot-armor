@@ -1,7 +1,8 @@
 /**
  * The service worker: merges the blocked packs (bundled or generated) and the person's own terms
  * into one active term set whenever any of them changes, stores "Not a spoiler" rules and the week's counts that content
- * scripts send (each message checked, trust boundary TB-02), and marks a tab's toolbar icon when
+ * scripts send (each message checked, trust boundary TB-02), registers the content script where the
+ * person's sites-only choice says (DV-03), and marks a tab's toolbar icon when
  * its content script failed open. Its one network request is the daily download, on a timer
  * (src/worker/download.ts).
  */
@@ -15,12 +16,14 @@ import {
   blockListStorageKey,
   keptPacksStorageKey,
   personalTermsStorageKey,
+  sitesOnlyStorageKey,
   strictPacksStorageKey,
   stringListFrom,
   trendingStorageKey,
   weeklyCountsStorageKey,
 } from "../storage/keys.ts";
 import { addToWeeklyCounts, emptyWeeklyCounts, isWeeklyCounts } from "../storage/weekly-counts.ts";
+import { registerContentScript } from "./content-scripts.ts";
 import { dailyDownloadAlarmName, runDailyDownload } from "./download.ts";
 import {
   type AddAllowRuleMessage,
@@ -104,6 +107,12 @@ function queueWrite(write: () => Promise<void>): void {
   });
 }
 
+/** Registers the content script where the person's sites-only choice says. */
+async function refreshContentScript(): Promise<void> {
+  const storedItems = await chrome.storage.local.get(sitesOnlyStorageKey);
+  await registerContentScript(storedItems[sitesOnlyStorageKey] === true);
+}
+
 /** Schedules the daily download: soon after install or start, then once a day. */
 function scheduleDailyDownload(): void {
   void chrome.alarms.create(dailyDownloadAlarmName, {
@@ -113,6 +122,7 @@ function scheduleDailyDownload(): void {
 }
 
 chrome.runtime.onInstalled.addListener(() => {
+  queueWrite(refreshContentScript);
   void refreshActiveTermSet();
   scheduleDailyDownload();
 });
@@ -122,11 +132,13 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 });
 
 chrome.runtime.onStartup.addListener(() => {
+  queueWrite(refreshContentScript);
   void refreshActiveTermSet();
   scheduleDailyDownload();
 });
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === "local" && sitesOnlyStorageKey in changes) queueWrite(refreshContentScript);
   if (
     areaName === "local" &&
     [blockListStorageKey, personalTermsStorageKey, strictPacksStorageKey, trendingStorageKey].some(

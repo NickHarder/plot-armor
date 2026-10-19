@@ -1,0 +1,17 @@
+id: PV-03
+category: privacy
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "8"
+runner: tests/golden/privacy-page.spec.ts
+statement: "The popup links to a privacy page inside the extension that says what is read, stored and sent, states the residual leak that a blurred block is visible as blurred, credits the data sources, explains every-site access in plain words, and loads nothing from the network."
+failure_mode: "A person cannot check the privacy claim before trusting it, or the page makes a claim the extension does not keep, which blocks the store listing."
+input:
+  page: "privacy.html"
+expect:
+  sections: ["What it reads", "What it keeps", "What it sends", "What a site can still see", "Why every site", "Where the packs come from"]
+  mentions: ["is blurred", "TVmaze", "Fandom", "Wikidata", "wordfreq", "Sites-only"]
+  network_requests: 0
+guards: ["UC-07", "CMP-01", "CMP-03", "SEC-01"]
+metrics: ["GR-02"]

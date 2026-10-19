@@ -21,6 +21,7 @@ import type {
   CountMessage,
   ProtectionFailedMessage,
 } from "../worker/messages.ts";
+import { isAllowListedAddress } from "./allow-list.ts";
 import {
   blurClassName,
   blurContainer,
@@ -85,7 +86,8 @@ function strictMatchForPage(): TermMatch | undefined {
 
 /** Scans one container with the current matcher, and blurs or clears it. */
 function scanContainer(container: Element): void {
-  container.classList.remove(pendingClassName);
+  // Removing an absent class still rewrites the attribute, and every rewrite costs a restyle.
+  if (container.classList.contains(pendingClassName)) container.classList.remove(pendingClassName);
   if (currentMatcher === undefined || container.classList.contains(revealedClassName)) return;
   const blockText = containerText(container, adapterTextAttributes);
   // On a page about a strict title, every block with text blurs, named by the trigger.
@@ -141,28 +143,21 @@ const scheduler = createScheduler<Element>({
   deferSlice: (continueQueue) => setTimeout(continueQueue, 0),
 });
 
-/** Queues the container of a node and the containers inside it. */
-function enqueueContainersOf(node: Node): void {
-  const ownContainer = containerFinder.findContainer(node);
-  if (ownContainer !== undefined) scheduler.enqueue(ownContainer);
-  if (node instanceof Element) {
-    for (const innerBlock of node.querySelectorAll(containerFinder.scanSelector)) {
-      const innerContainer = containerFinder.findContainer(innerBlock);
-      if (innerContainer !== undefined) scheduler.enqueue(innerContainer);
-    }
+/** Queues the containers of changed nodes and of the blocks inside them. */
+function enqueueContainersOf(changedNodes: Iterable<Node>): void {
+  for (const container of containerFinder.findContainersOf(changedNodes)) {
+    scheduler.enqueue(container);
   }
 }
 
 const pageObserver = new MutationObserver((mutationRecords) => {
   try {
+    const changedNodes: Node[] = [];
     for (const mutationRecord of mutationRecords) {
-      if (mutationRecord.type === "characterData") {
-        enqueueContainersOf(mutationRecord.target);
-      }
-      for (const addedNode of mutationRecord.addedNodes) {
-        enqueueContainersOf(addedNode);
-      }
+      if (mutationRecord.type === "characterData") changedNodes.push(mutationRecord.target);
+      changedNodes.push(...mutationRecord.addedNodes);
     }
+    enqueueContainersOf(changedNodes);
     scheduler.runSlice();
   } catch (error) {
     failOpen(error);
@@ -188,56 +183,63 @@ async function loadMatcher(): Promise<void> {
   strictCheckKey = "";
   currentMatcher = buildMatcher(activeTermSet);
   scheduler.startScanning();
-  enqueueContainersOf(document.documentElement);
+  enqueueContainersOf([document.documentElement]);
   scheduler.runSlice();
 }
 
-pageObserver.observe(document.documentElement, {
-  childList: true,
-  subtree: true,
-  characterData: true,
-});
+/** Observes the page from its first moment and installs the reveal, hover and storage listeners. */
+function startProtecting(): void {
+  pageObserver.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
 
-// A click on a blurred block reveals it, and does not follow a link inside it.
-window.addEventListener(
-  "click",
-  (clickEvent) => {
-    if (hasFailedOpen || !(clickEvent.target instanceof Element)) return;
-    const blurredContainer = clickEvent.target.closest(`.${blurClassName}`);
-    if (blurredContainer === null) return;
-    clickEvent.preventDefault();
-    clickEvent.stopImmediatePropagation();
-    revealAndCount(blurredContainer);
-  },
-  { capture: true },
-);
+  // A click on a blurred block reveals it, and does not follow a link inside it.
+  window.addEventListener(
+    "click",
+    (clickEvent) => {
+      if (hasFailedOpen || !(clickEvent.target instanceof Element)) return;
+      const blurredContainer = clickEvent.target.closest(`.${blurClassName}`);
+      if (blurredContainer === null) return;
+      clickEvent.preventDefault();
+      clickEvent.stopImmediatePropagation();
+      revealAndCount(blurredContainer);
+    },
+    { capture: true },
+  );
 
-installHoverCard({
-  reasonFor: (container) => {
-    const blurReason = blurReasonOf(container);
-    if (blurReason === undefined || hasFailedOpen) return undefined;
-    return `${blurReason.term} · ${packTitleById.get(blurReason.packId) ?? blurReason.packId}`;
-  },
-  onShow: revealAndCount,
-  onNotASpoiler: markNotASpoiler,
-});
+  installHoverCard({
+    reasonFor: (container) => {
+      const blurReason = blurReasonOf(container);
+      if (blurReason === undefined || hasFailedOpen) return undefined;
+      return `${blurReason.term} · ${packTitleById.get(blurReason.packId) ?? blurReason.packId}`;
+    },
+    onShow: revealAndCount,
+    onNotASpoiler: markNotASpoiler,
+  });
 
-// Blurs are added to the person's week in batches, so a long feed does not wake the worker per post.
-const blurCountIntervalMilliseconds = 2000;
-setInterval(() => {
-  if (unsentBlurCount === 0 || hasFailedOpen) return;
-  countEvent("blurred", unsentBlurCount);
-  unsentBlurCount = 0;
-}, blurCountIntervalMilliseconds);
+  // Blurs are added to the person's week in batches, so a long feed does not wake the worker per post.
+  const blurCountIntervalMilliseconds = 2000;
+  setInterval(() => {
+    if (unsentBlurCount === 0 || hasFailedOpen) return;
+    countEvent("blurred", unsentBlurCount);
+    unsentBlurCount = 0;
+  }, blurCountIntervalMilliseconds);
 
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName !== "local" || hasFailedOpen) return;
-  if (activeTermSetStorageKey in changes) {
-    loadMatcher().catch(failOpen);
-  } else if (allowRulesStorageKey in changes) {
-    const changedRules: unknown = changes[allowRulesStorageKey]?.newValue;
-    currentAllowRules = isAllowRuleList(changedRules) ? changedRules : [];
-  }
-});
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName !== "local" || hasFailedOpen) return;
+    if (activeTermSetStorageKey in changes) {
+      loadMatcher().catch(failOpen);
+    } else if (allowRulesStorageKey in changes) {
+      const changedRules: unknown = changes[allowRulesStorageKey]?.newValue;
+      currentAllowRules = isAllowRuleList(changedRules) ? changedRules : [];
+    }
+  });
 
-loadMatcher().catch(failOpen);
+  loadMatcher().catch(failOpen);
+}
+
+// The service worker never injects this script on an allow-listed site; if it runs there anyway,
+// it touches nothing.
+if (!isAllowListedAddress(location.href)) startProtecting();
