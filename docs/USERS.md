@@ -3,8 +3,8 @@ type: Users
 title: "Users: who Spoiler Guard serves, the moments it serves them in, and its use cases"
 description: The personas (Maya and Dev served by the first release; Lena, Priya and Sam as boundaries), the actors the product refuses, the moments in their day, and the use cases UC-01 to UC-07 with the alternative each one beats, drawn from the brief, the plan and the approved audit.
 tags: [users, gate]
-status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:44:17Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:54:49Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -36,6 +36,9 @@ sources:
   - id: owner
     resource: The owner's answers in the Claude Code session of 2026-10-19
     title: "The owner's answers, 2026-10-19"
+verified:
+  - { by: human:nickharder, at: 2026-10-19T13:54:51Z }
+approved_sha256: 84d99943eba1635127ffc353a3304fe5dd1246989a666468cb6b10797db7afcf
 ---
 
 # How to read this draft
@@ -43,7 +46,7 @@ sources:
 Every field the templates ask for is here. Where [the brief](/references/brief.md),
 [the plan](/PLAN.md) or [the audit](/AUDIT.md) answers it, the answer is written with its source.
 Where none of them does, the field reads **Proposed:**: an answer the agent proposed on
-2026-10-19 at the owner's request, for the owner to correct, and never evidence. The define-personas skill sends a draft back for an empty field, and a guessed one
+2026-10-19 at the owner's request, and accepted by the owner the same day; never evidence. The define-personas skill sends a draft back for an empty field, and a guessed one
 would look filled when it is not. [What waits on the owner](#what-waits-on-the-owner) at the end
 groups these questions.
 

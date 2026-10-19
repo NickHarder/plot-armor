@@ -5,6 +5,10 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: the owner approved [the plan](/PLAN.md), [the users](/USERS.md) and
+  [the architecture](/ARCHITECTURE.md), taking its recommendations: the five adapter sites at
+  install (DV-03), no metric reporting (DV-06), an Instagram probe first (DV-08), three never-cut
+  additions, and GitHub Pages for the daily JSON.
 * **Creation**: [the architecture](/ARCHITECTURE.md), Gate 3, drafted at the owner's request on
   the approved audit and on the users and amended plan as committed drafts. Blur before paint rests
   on the observer, per container, because YouTube does not reload and its cards arrive after first
