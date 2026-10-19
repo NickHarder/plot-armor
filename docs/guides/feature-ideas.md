@@ -4,7 +4,7 @@ title: "Features users may want after the first release, for the owner to pick"
 description: A ranked list of features Plot Armor's users would plausibly want after the first release, each with who it serves, why, its size and how to tell whether people want it, for the owner to choose from once real users exist.
 tags: [plan, roadmap]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T23:40:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T23:45:00Z }
 ---
 
 # How to read this
@@ -19,6 +19,11 @@ Sizes: **S** is under a day, **M** is two to four days, **L** is a week or more.
 **What I would pick first:** the four in "Before anything else", then curated packs for the
 shows people actually block, then Firefox for Android and sync. Everything after that should wait
 for what the first users say.
+
+**The owner's choice (2026-10-19):** "Approved, go with your recommendations. merege on green and
+dont ask. just keep building until done". Built in this order: the report and request buttons,
+the first-run page, the store images, Firefox for Android, sync. Curated packs for the shows people
+block most wait for the first users' requests, since nothing else says which shows those are.
 
 # Before anything else: learning what users want
 

@@ -45,15 +45,13 @@ suggestions (DQ-09).
 2. The owner records pages on the Mac; then Phase 4b, part two.
 3. The owner decides PF-01 (a restated bar, or more scanner work; PERF-05 has the measurements:
    p95 88 to 98 ms after the latest cuts, against 30 ms).
-4. Build the dormant paid plan before the release tag (`docs/guides/paid-plan.md`, the owner's
-   answers of 2026-10-19: extras only, signed licence keys, disclosed now); the daily file must
-   accept fields it does not know before version 1 ships.
+4. Feature freeze: no new feature until the first release ships (the owner, 2026-10-19). Plot
+   Armor stays free; no paid plan.
 5. The owner's release steps (`docs/listing/store-listing.md`, "How a release reaches the store").
 6. Community pull requests in `plot-armor-packs` are reviewed and merged by the owner.
 
 ## Open, for the owner
 
-- **You act:** approve the paid plan's disclosure lines for the listing and the privacy page, in `docs/guides/paid-plan.md` (creative call).
 - **You act:** approve DV-11 to DV-14 in `docs/ARCHITECTURE.md`, DQ-09 and the DQ-01 re-measurement in `docs/audit/data-quality.md` and `docs/AUDIT.md`, and re-approve `docs/PLAN.md` and `docs/guides/evals.md` (approval).
 - **You act:** register the Chrome Web Store developer account and pay its US$5 fee (paid account).
 - **You act:** review community pull requests in `plot-armor-packs`; renew its `PLOT_ARMOR_READ_TOKEN` before it expires (`scripts/owner_setup_mac.sh` after deleting the secret) (approval).

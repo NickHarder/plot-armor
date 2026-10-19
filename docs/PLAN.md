@@ -393,13 +393,14 @@ after deleting the secret (approval)
 **You act:** review and merge community pull requests there, or name the curators who will
 (approval)
 
-Still to come, each a vertical slice planned when it starts: the dormant paid plan, which must be
-in the first release so the owner can turn it on for every version ([the paid plan](/guides/paid-plan.md));
-PF-01 as the owner decides it ([PERF-05](/audit/performance.md)); and curators' impact counts and
-trust levels (v2).
+Still to come, each a vertical slice planned when it starts: PF-01 as the owner decides it
+([PERF-05](/audit/performance.md)), and curators' impact counts and trust levels (v2).
 
-**You act:** approve the paid plan's disclosure lines for the listing and the privacy page, in
-`docs/guides/paid-plan.md` (creative call)
+Plot Armor stays free: the owner chose on 2026-10-19 not to build a paid plan ("you know what lets
+just make it free"). No new feature is started until the first release ships; what comes after it
+is chosen from what its users do. The one change kept from the paid plan's design: the extension
+accepts top-level fields of the daily file it does not know, so a later release can add to the
+file without cutting installed versions off (RL-07).
 
 # Cut order
 
