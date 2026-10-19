@@ -397,8 +397,9 @@ Still to come, each a vertical slice planned when it starts: PF-01 as the owner 
 ([PERF-05](/audit/performance.md)), and curators' impact counts and trust levels (v2).
 
 Plot Armor stays free: the owner chose on 2026-10-19 not to build a paid plan ("you know what lets
-just make it free"). No new feature is started until the first release ships; what comes after it
-is chosen from what its users do. The one change kept from the paid plan's design: the extension
+just make it free"). The owner then lifted the feature freeze and picked from
+[the feature ideas](/guides/feature-ideas.md): the report and request buttons, the first-run page,
+the store images, Firefox for Android and sync. The one change kept from the paid plan's design: the extension
 accepts top-level fields of the daily file it does not know, so a later release can add to the
 file without cutting installed versions off (RL-07).
 
