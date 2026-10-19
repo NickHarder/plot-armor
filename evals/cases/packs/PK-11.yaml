@@ -1,0 +1,19 @@
+id: PK-11
+category: packs
+type: invariant
+tier: scenario
+difficulty: edge_case
+phase: "10"
+runner: tests/unit/episode-scope.test.ts
+statement: "Merging a pack watched up to an episode drops exactly the strong and weak terms first seen at or before it, comparing seasons and episodes as numbers; terms with no first appearance and the title's triggers always stay, and a malformed or missing episode changes nothing."
+failure_mode: "S1E10 sorts before S1E9 as text and a later name is shown, or scoping drops the title's triggers and every post naming the show goes unblurred."
+input:
+  first_appearance: {"Opening Hero": "S1E1", "Ninth Guest": "S1E9", "Tenth Guest": "S1E10", "Second Season Rival": "S2E1"}
+  strong: ["Opening Hero", "Ninth Guest", "Tenth Guest", "Second Season Rival", "Unknown Origin"]
+  watched_through: "S1E9"
+expect:
+  strong_after: ["Tenth Guest", "Second Season Rival", "Unknown Origin"]
+  triggers_kept: true
+  malformed_inputs: ["", "S0E1", "S1E0", "s1e9", "Season 1", "S1E9x"]
+guards: ["UC-01", "P-04"]
+metrics: ["NS-01"]

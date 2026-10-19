@@ -501,7 +501,7 @@ three to the plan's never-cut list on 2026-10-19.
 | `chrome.storage.sync` and a second device | The first release is one Chrome profile on one computer |
 | Managed storage for administrator policies | A work machine under policy is out of scope for the first release |
 | Smart mode with the person's own key | Parked by the owner until the false-negative evals show a gap[^brief] |
-| Scores, episode scoping, community packs | v2, by the brief and the plan's Phase 10. Built in Phase 10: expiring blocks (UI-07, UI-08), an end stored per title in `sg.blockExpiry` and dropped by the service worker on a `chrome.alarms` timer; pack files (PK-09, PK-10, TB-07), imported packs kept in `sg.importedPacks`; Firefox (RL-05, RL-06), the same code with a Firefox manifest |
+| Scores, community packs | v2, by the brief and the plan's Phase 10. Built in Phase 10: episode-aware scoping (GP-11, PK-11), a last watched episode per title in `sg.watchedThrough`, by which the merge leaves out the names already met; expiring blocks (UI-07, UI-08), an end stored per title in `sg.blockExpiry` and dropped by the service worker on a `chrome.alarms` timer; pack files (PK-09, PK-10, TB-07), imported packs kept in `sg.importedPacks`; Firefox (RL-05, RL-06), the same code with a Firefox manifest |
 
 # Where this leans on proposed fields
 

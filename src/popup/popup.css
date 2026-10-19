@@ -94,3 +94,14 @@ input[type="file"] {
   font-size: 12px;
   padding: 4px 0;
 }
+.watched-through {
+  font-size: 12px;
+  margin: 2px 0 6px;
+}
+.watched-through .note {
+  margin: 2px 0 0;
+}
+input.episode-number {
+  padding: 2px 4px;
+  width: 3.5em;
+}
