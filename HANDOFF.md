@@ -8,9 +8,11 @@ Last updated: 2026-10-19, from a Claude Code cloud session. The work runs in the
 ## Where things stand
 
 Gates 0 to 5 are approved, and Phases 1 to 5 and Phase 4b's recording tools are merged (pull
-requests #1 to #7); Phases 7 to 9 are pull requests #8 to #10. **Phase 10's first slice, the scanner redesign, is
-merged with this change**: one walk per changed part of the page, each text read once (DV-15),
-which brought PF-01's p95 from 186 to 105 ms; the 30 ms bar still waits for the owner. Phase 9
+requests #1 to #7); Phases 7 to 9 are pull requests #8 to #10. Phase 10's first slice, the scanner redesign, is
+pull request #11 (PF-01's p95 from 186 to 105 ms; the bar stays at 30 ms and is measured again on
+the owner's recordings). **Phase 10's second slice, faster trending, is merged with this change**:
+the run follows the pageviews' publication, and the week's widely covered film releases take up
+to five places (TR-06). Phase 9
 brought the release check, a reproducible package, the Release
 workflow, the listing draft, placeholder icons and store images. Phase 8 brought the privacy page, sites-only mode, the allow-list, and
 the performance eval, whose bar (PF-01) measured p95 186 ms against 30 ms and waits for the owner
@@ -26,7 +28,7 @@ drafts. Phase 10 follows, planned as each slice starts.
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint, ts (Biome, `tsc`, 97 Vitest tests), golden (26 Playwright tests in Chromium), secrets | `make gate` |
+| Gate | Green: lint, ts (Biome, `tsc`, 100 Vitest tests), golden (26 Playwright tests in Chromium), secrets | `make gate` |
 | Gate ladder | Gates 0–5 approved; Phases 1–8 and Phase 4b's tools built; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
 | Product code | The tracer bullet: `src/` (matcher, packs, storage, worker, popup, content script), `packs/game-of-thrones.json`, `manifest.json` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
@@ -49,8 +51,7 @@ drafts. Phase 10 follows, planned as each slice starts.
 - **You act:** register the Chrome Web Store developer account and pay its US$5 fee (paid account).
 - **You act:** approve the listing draft, `docs/listing/store-listing.md`, and the images in `store/images/` (creative call).
 - **You act:** approve the privacy page's wording, `src/popup/privacy.html` (creative call).
-- **You act:** decide PF-01: after the redesign the scanner adds p95 105 ms per heavy page against 30 ms (PERF-05): a further design change, or a restated bar (approval).
-- **You act:** approve DV-15 in `docs/ARCHITECTURE.md` and PERF-05's re-measurement (approval).
+- **You act:** approve DV-05's update and DQ-01's Phase 10 note (approval).
 - **You act:** approve DV-03's outcome and DV-07's note in `docs/ARCHITECTURE.md`, and PERF-05 with its AUDIT row (approval).
 - **You act:** decide TR-02: on the frozen sources 8 of 20 trending suggestions have a pack; a film cast source or a restated bar (approval).
 - **You act:** read the pack-quality checklists (`evals/fixtures/pack-quality/checklists.yaml`) and the slur list (`packs/slur-words.txt`), both written by hand (approval).

@@ -4,7 +4,7 @@ title: "Audit, data quality: TVmaze, Wikipedia pageviews, Wikidata and Fandom, p
 description: Null rates, duplicates, implausible values, date sanity, publishing lag, coverage and refusals of the four keyless sources the trending pipeline and the generated packs would read, from the committed profile script.
 tags: [audit, data-quality, trending, packs]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:40:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T21:00:00Z }
 sources:
   - id: data-profile
     resource: data_profile.py
@@ -36,6 +36,7 @@ schedule numbers are for 2026-10-18 and were the same in all three runs. The com
 - **Impact on the project:** a pageview spike is visible three to four days after it starts. Dev's win condition, "nudged to block it the week it trends", is met only for a film whose interest lasts past its opening days; a film that trends over a weekend is suggested midweek, when reviews are already out. The ranking formula's "recency decay" is measured from a day that is already old.
 - **Mitigation:** the personas and key metrics state the lag; TV titles also rank from TVmaze's same-day schedule; films may use a release-date source when one is found that is keyless. Trending acceptance is measured knowing that a suggestion arrives late.
 - **Measured again, 2026-10-19 16:50 UTC:** the day 2026-10-18 answered 200, so by that evening the lag was one day, not four; the audit's run at about 03:00 UTC saw the 16th to the 18th answer 404. The pipeline uses the latest published day, so a run late in the UTC day suggests titles one day old (`pipeline/sources.ts`; `evals/fixtures/trending/raw-sources.json`, latest day 2026-10-18).
+- **Answered in Phase 10:** the daily run moved to 18:17 UTC, after the previous day's pageviews appear, and films released in the past week that Wikipedias in at least ten languages cover take up to five of the twenty places (TR-06), from one Wikidata query with no lag. On the frozen 2026-10-18 sources, 19 films were dated in the week; Fjord (28 Wikipedias), La bola negra (21), Fatherland and Teenage Sex and Death at Camp Miasma (18) joined the list before their pageviews, and Whalefall moved from the pageview places to the releases.
 
 ### [DQ-02] A quarter of the top-pageview titles are film or television, and three of the top ten are not articles
 - **Severity:** medium

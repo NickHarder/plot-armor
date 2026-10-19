@@ -1,6 +1,7 @@
 /**
  * Fetches the trending sources (docs/ARCHITECTURE.md, TB-04): Wikipedia's top pageviews for a week,
- * Wikipedia's page summary of each candidate article, and TVmaze's US schedule. All keyless. One
+ * Wikipedia's page summary of each candidate article, TVmaze's US schedule, and the week's film
+ * releases from Wikidata (DQ-01: the pageviews arrive late; a release date does not). All keyless. One
  * request at a time, with a pause between them and Retry-After honoured, as the audit found these
  * services rate-limit (DQ-03). The answers are kept raw, so a run can be frozen as a fixture.
  */
@@ -8,6 +9,7 @@ import {
   type ArticleSummary,
   type ArticleViews,
   candidateArticlesOf,
+  type FilmRelease,
   pageviewDaysOf,
   type RawTrendingSources,
 } from "./build_trending.ts";
@@ -87,6 +89,41 @@ async function fetchAiringShowNames(day: string): Promise<string[]> {
     .filter((showName) => showName.length > 0);
 }
 
+/** The days before the run whose film releases are read: a week, the latest pageview day's included. */
+const releaseWindowDays = 7;
+
+/**
+ * Returns the films Wikidata dates as released from a week before the run through the run's day,
+ * covered by at least five Wikipedias (the ranking keeps those covered by ten or more). One query.
+ * A refusal returns none, so the pageview ranking still publishes (DQ-03).
+ */
+async function fetchFilmReleases(today: string): Promise<FilmRelease[]> {
+  const query = `SELECT ?work ?workLabel ?date ?links WHERE {
+  ?work wdt:P31 wd:Q11424; wdt:P577 ?date; wikibase:sitelinks ?links.
+  FILTER(?date >= "${dayBefore(today, releaseWindowDays)}T00:00:00Z"^^xsd:dateTime && ?date <= "${today}T23:59:59Z"^^xsd:dateTime)
+  FILTER(?links >= 5)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}`;
+  try {
+    const answer = (await fetchJson(
+      `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`,
+    )) as { results?: { bindings?: Record<string, { value: string }>[] } };
+    return (answer?.results?.bindings ?? [])
+      .map((binding) => ({
+        wikidata_id: (binding.work?.value ?? "").split("/").pop() ?? "",
+        title: binding.workLabel?.value ?? "",
+        date: (binding.date?.value ?? "").slice(0, 10),
+        sitelinks: Number(binding.links?.value ?? 0),
+      }))
+      .sort(
+        (left, right) =>
+          left.wikidata_id.localeCompare(right.wikidata_id) || left.date.localeCompare(right.date),
+      );
+  } catch {
+    return [];
+  }
+}
+
 /** Fetches every raw answer the ranking needs, for the latest published day on or before today. */
 export async function fetchTrendingSources(today: string): Promise<RawTrendingSources> {
   let latestDay = ""; // the newest day whose top list is published
@@ -110,5 +147,6 @@ export async function fetchTrendingSources(today: string): Promise<RawTrendingSo
       ...(await fetchAiringShowNames(today)),
     ]),
   ].sort();
-  return { latestDay, pageviewsByDay, summaries, airingShowNames };
+  const releases = await fetchFilmReleases(today);
+  return { latestDay, pageviewsByDay, summaries, airingShowNames, releases };
 }
