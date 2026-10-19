@@ -1,0 +1,18 @@
+/*
+ * Injected by Chromium before the page has any DOM (manifest.json). Only these fixed classes are
+ * written into a page; why a block is blurred never is (docs/ARCHITECTURE.md, SEC-01).
+ * sg-revealed carries no style: it only keeps a revealed block from being blurred again.
+ */
+.sg-pending {
+  visibility: hidden !important;
+}
+
+.sg-blur {
+  filter: blur(0.6em) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
+.sg-blur * {
+  pointer-events: none !important;
+}

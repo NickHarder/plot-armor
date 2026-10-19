@@ -4,7 +4,7 @@ title: "Deliverables: every requirement of the brief and where it is met"
 description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 tags: [plan, requirements]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:44:17Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:18:35Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -32,7 +32,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-02 | Only free, keyless APIs; no network call while browsing; one daily download of static JSON | Decisions; Principles | First | Not yet | Phase 6 | Privacy eval over the corpus run |
 | R-03 | The full gate ladder: kickoff, audit, personas, architecture, key metrics, evals (hard) | Decisions | Before code | Not yet | Gates 1–5 | The artifacts committed, in order |
 | R-04 | No product code before the audit (hard) | `docs/METHOD.md` | Before code | Not yet | Gate 1 | `docs/AUDIT.md` committed before `src/` exists |
-| R-05 | Tracer bullet: the GoT pack; "GoT" in the popup; matching text blurs on any page; click to reveal; a unit test and one golden-page eval | Decisions | First | Not yet | Phase 1 | `make gate` green with the unit test and the golden-page eval |
+| R-05 | Tracer bullet: the GoT pack; "GoT" in the popup; matching text blurs on any page; click to reveal; a unit test and one golden-page eval | Decisions | First | Met | Phase 1 | `make gate` green: the `ts` group (Biome, `tsc`, Vitest: MT-01 to MT-03) and the `golden` group (GP-01 to GP-04, PV-01) |
 | R-06 | A placeholder name, renamed before publishing | Decisions | Store listing | Owner to do | Phase 9 | The owner's choice recorded in the plan |
 | R-07 | UC1: type "GoT", it resolves to Game of Thrones and its pack; the popup shows the term count | Use cases | First | Not yet | Phase 1 (one alias), Phase 2 (the alias table) | Popup test; golden-page eval |
 | R-08 | UC2: "Trending now — block?" suggestions; one tap adds the pack | Use cases | First | Not yet | Phase 6 | Trending pipeline eval on frozen fixtures; popup test |

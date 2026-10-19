@@ -8,7 +8,13 @@ import { describe, expect, test } from "vitest";
 import { bundledPacks } from "../../src/packs/bundled-packs.ts";
 import { PackValidationError, validatePack } from "../../src/packs/validate.ts";
 
-const gameOfThronesPackPath = join(import.meta.dirname, "..", "..", "packs", "game-of-thrones.json");
+const gameOfThronesPackPath = join(
+  import.meta.dirname,
+  "..",
+  "..",
+  "packs",
+  "game-of-thrones.json",
+);
 
 describe("pack schema", () => {
   test("the Game of Thrones pack on disk passes validation", () => {
