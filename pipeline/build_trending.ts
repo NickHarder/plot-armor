@@ -2,7 +2,10 @@
  * The trending ranking (docs/ARCHITECTURE.md, components; the brief's fixed formula): from a week
  * of Wikipedia's top pageviews, the film and TV articles of the three latest days are scored by
  * their spike over the four days before, halved for each day of age; a show TVmaze lists as airing
- * counts double. Ties are broken alphabetically. Each title is joined to a pack by its Wikidata id
+ * counts double. Ties are broken alphabetically. Because the pageviews arrive a day or more late
+ * (DQ-01), films released in the past week that Wikipedias in at least ten languages cover take up
+ * to five of the twenty places, after the first fifteen, ranked by that count. Each title is
+ * joined to a pack by its Wikidata id
  * and written with its title, genre, pack and id only, never a summary (SEC-03). A pure function of
  * its inputs, so the same raw answers always give the same bytes (TR-01).
  */
@@ -22,6 +25,15 @@ export interface ArticleSummary {
   readonly wikibaseItem: string | undefined;
 }
 
+/** A film released in the week before the run, as Wikidata dates it. */
+export interface FilmRelease {
+  readonly wikidata_id: string;
+  readonly title: string;
+  readonly date: string;
+  /** How many Wikipedias (and sister sites) have a page on it: how widely it is covered. */
+  readonly sitelinks: number;
+}
+
 /** The raw answers of the sources, as fetched (pipeline/sources.ts) or frozen (evals/fixtures/trending/). */
 export interface RawTrendingSources {
   /** The latest day with published pageviews, as YYYY-MM-DD. */
@@ -32,6 +44,8 @@ export interface RawTrendingSources {
   readonly summaries: Readonly<Record<string, ArticleSummary>>;
   /** The names of the shows TVmaze lists as airing around the latest day. */
   readonly airingShowNames: readonly string[];
+  /** Films released in the week up to the run; absent in sources frozen before releases were read. */
+  readonly releases?: readonly FilmRelease[];
 }
 
 /** One trending suggestion: the only fields the extension receives. */
@@ -54,6 +68,10 @@ const candidateDayCount = 3;
 const baselineDayCount = 4;
 const candidatesPerDay = 100;
 const airingMultiplier = 2;
+/** The most places releases take, and the fewest pageview places they leave. */
+const releasePlaceLimit = 5;
+/** The fewest Wikipedias that must cover a release for it to be suggested before its pageviews. */
+const minimumReleaseSitelinks = 10;
 const tvDescriptionPattern =
   /\b(tv series|television series|miniseries|sitcom|web series|television program)\b/i;
 // "film" names a film only when no role or institution follows it ("film composer", "film festival").
@@ -120,6 +138,46 @@ export function candidateArticlesOf(
   return [...new Set(candidates)].sort();
 }
 
+/**
+ * Returns the week's widely covered releases that the first fifteen pageview titles do not hold,
+ * most covered first, ties alphabetical, at most five. A release the pageview ranking holds further
+ * down keeps its pageview entry, so it is never lost and never listed twice. A film Wikidata dates
+ * more than once counts once.
+ */
+function freshReleases(
+  releases: readonly FilmRelease[],
+  rankedSuggestions: readonly TrendingSuggestion[],
+  packByWikidataId: ReadonlyMap<string | undefined, string>,
+): TrendingSuggestion[] {
+  const leadingIds = new Set(
+    rankedSuggestions
+      .slice(0, suggestionLimit - releasePlaceLimit)
+      .map((suggestion) => suggestion.wikidata_id),
+  );
+  const releaseById = new Map<string, FilmRelease>();
+  for (const release of releases) {
+    if (release.sitelinks < minimumReleaseSitelinks || leadingIds.has(release.wikidata_id))
+      continue;
+    if (!/^Q[1-9][0-9]*$/.test(release.wikidata_id) || release.title.length === 0) continue;
+    releaseById.set(release.wikidata_id, release);
+  }
+  return [...releaseById.values()]
+    .sort(
+      (left, right) =>
+        right.sitelinks - left.sitelinks || left.title.localeCompare(right.title, "en"),
+    )
+    .slice(0, releasePlaceLimit)
+    .map(
+      (release) =>
+        rankedSuggestions.find((suggestion) => suggestion.wikidata_id === release.wikidata_id) ?? {
+          title: release.title,
+          genre: "film" as const,
+          pack: packByWikidataId.get(release.wikidata_id) ?? null,
+          wikidata_id: release.wikidata_id,
+        },
+    );
+}
+
 /** Builds the trending file from the raw source answers. */
 export function buildTrending(sources: RawTrendingSources, packs: readonly Pack[]): TrendingFile {
   const viewsOn = (article: string, day: string): number => {
@@ -172,7 +230,20 @@ export function buildTrending(sources: RawTrendingSources, packs: readonly Pack[
     )
     .slice(0, suggestionLimit)
     .map((scored) => scored.suggestion);
-  return { format_version: 1, for_date: sources.latestDay, titles: rankedSuggestions };
+  const releaseSuggestions = freshReleases(
+    sources.releases ?? [],
+    rankedSuggestions,
+    packByWikidataId,
+  );
+  const releaseIds = new Set(releaseSuggestions.map((suggestion) => suggestion.wikidata_id));
+  const pageviewSuggestions = rankedSuggestions
+    .filter((suggestion) => !releaseIds.has(suggestion.wikidata_id))
+    .slice(0, suggestionLimit - releaseSuggestions.length);
+  return {
+    format_version: 1,
+    for_date: sources.latestDay,
+    titles: [...pageviewSuggestions, ...releaseSuggestions],
+  };
 }
 
 /** Serializes the trending file the same way every time. */

@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 10's second slice, faster trending (the owner asked for "ideally sooner" at
+  the persona gate). The daily run moved to 18:17 UTC, after the previous day's pageviews are
+  published (DQ-01), and films released in the past week that ten or more Wikipedias cover take
+  up to five of the twenty places, ranked by that count, from one Wikidata query (TR-06, DV-05).
+  Writing TR-06 found a flaw in the first rule (a release ranked low by pageviews vanished), fixed
+  before merge. PF-01 stays at 30 ms, to be measured again on the owner's recorded pages.
 * **Creation**: Phase 10's first slice, the scanner redesign, the owner having approved going on
   with PF-01's redesign. Each changed part of the page is walked once and each text read by its
   nearest block or card (DV-15, `src/content/walker.ts`); the page waits hidden whole until the
