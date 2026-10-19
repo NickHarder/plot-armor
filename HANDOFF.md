@@ -7,29 +7,26 @@ Last updated: 2026-10-19, from a Claude Code cloud session. The work runs in the
 
 ## Where things stand
 
-Gates 0 and 1 are approved: [docs/PLAN.md](docs/PLAN.md), [docs/DELIVERABLES.md](docs/DELIVERABLES.md)
-and [docs/AUDIT.md](docs/AUDIT.md) with its areas. The plan has since taken the owner's answers to
-the audit and the personas (X and Instagram are back in the first release, as Phase 4b), so it
-**waits for re-approval**. Gate 2, [docs/USERS.md](docs/USERS.md), is drafted with the owner's
-answers and marked **Proposed:** fields. Gate 3, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), is
-drafted on top of those drafts, with a deviation register (DV-01 to DV-08). All three wait for the
-owner. The next gate is `define-key-metrics`.
+Gates 0 to 3 are approved: [docs/PLAN.md](docs/PLAN.md), [docs/DELIVERABLES.md](docs/DELIVERABLES.md),
+[docs/AUDIT.md](docs/AUDIT.md), [docs/USERS.md](docs/USERS.md) and
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). `USERS.md` then gained the metric ids, so it waits for
+re-approval. Gate 4 is drafted: [docs/KEY_METRICS.md](docs/KEY_METRICS.md) and `docs/metrics/`
+(NS-01, DR-01 to DR-03, GR-01 to GR-03), all measured in the deterministic eval suite, none collected
+from users (DV-06), with open questions for the owner. The next gate is `write-evals`.
 
 | Area | State | Proof |
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
 | Gate | Green: lint (15 skills, bundle check clean) and secrets (gitleaks, no leaks) | `make gate` |
-| Gate ladder | Gates 0–1 approved; plan re-approval, Gate 2 (users) and Gate 3 (architecture) wait on the owner; Gate 4 (key metrics) next | `make docs-status` |
+| Gate ladder | Gates 0–3 approved (USERS.md re-approval for its metric ids); Gate 4 (key metrics) drafted, waits on the owner; Gate 5 (evals) next | `make docs-status` |
 | Product code | None, by design: none before `docs/AUDIT.md` | — |
 
 ## Next steps, in order
 
-1. The owner corrects the **Proposed:** fields of `docs/USERS.md`, decides the architecture's open
-   points (DV-03 install permissions, DV-06 no metric reporting, DV-08 an Instagram probe, three
-   additions to "never cut", where the daily JSON is published), and approves the plan, the users and
-   the architecture.
-2. Then `define-key-metrics`, then `write-evals`.
+1. The owner answers the key metrics' questions and approves `docs/KEY_METRICS.md`, its metrics and
+   the re-touched `docs/USERS.md`.
+2. Then `write-evals`.
 3. Phase 1 of the plan, the tracer bullet: the Game of Thrones pack, "GoT" in the popup, blur on any
    page, click to reveal, test first, one golden-page eval, with Biome, `tsc` and Vitest added to the
    gate and CI.
@@ -38,10 +35,10 @@ owner. The next gate is `define-key-metrics`.
 
 - **You act:** the name. "Spoiler Guard" stays the placeholder (the repository is `shield-guard`);
   the owner wants to brainstorm the real name before the store listing (creative call).
-- **You act:** re-approve `docs/PLAN.md`, correct and approve `docs/USERS.md`, and approve
-  `docs/ARCHITECTURE.md` (approval).
-- **You act:** the architecture's deviations DV-03, DV-06 and DV-08, its three proposed "never cut"
-  additions, and where the daily JSON is published (approval).
+- **You act:** answer the key metrics' questions (the north star's check-in, the 5-pages-per-watch
+  assumption behind 0.98, the per-page against per-container conflict, DR-03's starting 0.80, a
+  local popup panel in Phase 5), then approve `docs/KEY_METRICS.md`, `docs/metrics/` and
+  `docs/USERS.md` (approval).
 - **You act:** "SpoilerGuard" and "Fandom Spoiler Guard" are taken in the store; the name brainstorm
   starts from that (creative call).
 - ai-kit has no TypeScript layer: this project adds its own gate groups in Phase 1, so a later
