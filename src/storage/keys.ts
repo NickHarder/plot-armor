@@ -19,6 +19,8 @@ export const trendingStorageKey = "sg.trending";
 export const weeklyCountsStorageKey = "sg.weeklyCounts";
 /** Copies of the generated packs the person blocked, kept after they leave the daily file. */
 export const keptPacksStorageKey = "sg.keptPacks";
+/** The packs the person imported from files, as raw data, checked again when read (src/packs/pack-files.ts). */
+export const importedPacksStorageKey = "sg.importedPacks";
 /** When each blocked title's block ends (src/storage/block-expiry.ts). */
 export const blockExpiryStorageKey = "sg.blockExpiry";
 /** Sites-only mode: the content script runs on the adapter sites only (DV-03). */

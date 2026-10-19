@@ -5,7 +5,9 @@
  * person's own terms; asks "I watched it — was I spoiled?" for each blocked title and shows the
  * protected-watch count (the person's own view of NS-01); shows the week's counts and the
  * "Not a spoiler" rules, which it can delete. A blocked title can end on a chosen day or when it is
- * marked watched (UC7, src/storage/block-expiry.ts). Everything stays in chrome.storage.local, and every
+ * marked watched (UC7, src/storage/block-expiry.ts). Packs are shared as files: a blocked pack or the
+ * person's own terms are exported, and a friend's file is checked and imported (UC9,
+ * src/packs/pack-files.ts). Everything stays in chrome.storage.local, and every
  * text is written with textContent (trust boundary TB-06).
  */
 
@@ -13,8 +15,17 @@ import { siteAdapters } from "../adapters/site-adapter.ts";
 import { isDailyPayload } from "../download/daily-bundle.ts";
 import { availablePacksFrom } from "../packs/available-packs.ts";
 import { bundledPacks } from "../packs/bundled-packs.ts";
+import { lintPack, type PackWordLists, parseCommonWordList } from "../packs/linters.ts";
 import type { Pack } from "../packs/pack.ts";
+import {
+  checkPackFile,
+  importedPackLimit,
+  largestPackFileBytes,
+  packFileText,
+  personalPackData,
+} from "../packs/pack-files.ts";
 import { type PackResolution, resolvePackEntry } from "../packs/resolve.ts";
+import { PackValidationError, validatePack } from "../packs/validate.ts";
 import { isAllowRuleList } from "../storage/allow-rules.ts";
 import {
   type BlockExpiry,
@@ -28,6 +39,7 @@ import {
   blockListFrom,
   blockListStorageKey,
   checkInsStorageKey,
+  importedPacksStorageKey,
   keptPacksStorageKey,
   personalTermsStorageKey,
   sitesOnlyStorageKey,
@@ -68,6 +80,10 @@ const allowRuleCountOutput = requiredElement<HTMLSpanElement>("allow-rule-count"
 const deleteAllowRulesButton = requiredElement<HTMLButtonElement>("delete-allow-rules");
 const sitesOnlyCheckbox = requiredElement<HTMLInputElement>("sites-only");
 const adapterSitesOutput = requiredElement<HTMLSpanElement>("adapter-sites");
+const personalPackTitleInput = requiredElement<HTMLInputElement>("personal-pack-title");
+const exportPersonalTermsButton = requiredElement<HTMLButtonElement>("export-personal-terms");
+const importPackInput = requiredElement<HTMLInputElement>("import-pack");
+const importResultOutput = requiredElement<HTMLParagraphElement>("import-result");
 
 /** The names people know the adapter sites by. */
 const adapterSiteNames: Readonly<Record<string, string>> = { youtube: "YouTube", reddit: "Reddit" };
@@ -77,6 +93,31 @@ let availablePacks: readonly Pack[] = bundledPacks; // bundled, downloaded and k
 const confirmingPackIds = new Set<string>(); // packs whose reveal warning is showing
 const revealedPackIds = new Set<string>(); // packs whose terms the person chose to see
 const choosingDayPackIds = new Set<string>(); // packs whose "until a date" waits for its day
+let wordListsLoading: Promise<PackWordLists> | undefined; // read once, when a file is first checked
+
+/** Returns the linters' word lists, shipped beside the popup (scripts/build_extension.ts). */
+function loadWordLists(): Promise<PackWordLists> {
+  wordListsLoading ??= Promise.all(
+    ["common-english-words.txt", "slur-words.txt"].map(async (wordListFile) => {
+      const response = await fetch(chrome.runtime.getURL(`word-lists/${wordListFile}`));
+      return parseCommonWordList(await response.text());
+    }),
+  ).then(([commonWords = new Set<string>(), slurWords = new Set<string>()]) => ({
+    commonWords,
+    slurWords,
+  }));
+  return wordListsLoading;
+}
+
+/** Hands the person a file to save, from text the popup made. */
+function downloadPackFile(fileName: string, fileText: string): void {
+  const fileAddress = URL.createObjectURL(new Blob([fileText], { type: "application/json" }));
+  const downloadLink = document.createElement("a");
+  downloadLink.href = fileAddress;
+  downloadLink.download = fileName;
+  downloadLink.click();
+  setTimeout(() => URL.revokeObjectURL(fileAddress), 60_000);
+}
 
 /** Returns whether a stored value is a list of check-ins. */
 function isCheckInList(value: unknown): value is CheckIn[] {
@@ -147,10 +188,16 @@ async function removePack(packId: string): Promise<void> {
     blockListStorageKey,
     strictPacksStorageKey,
     blockExpiryStorageKey,
+    importedPacksStorageKey,
   ]);
   const { [packId]: _removedExpiry, ...otherExpiries } = blockExpiriesFrom(storedItems);
+  const storedImportedPacks: unknown = storedItems[importedPacksStorageKey];
   choosingDayPackIds.delete(packId);
   await chrome.storage.local.set({
+    [importedPacksStorageKey]: (Array.isArray(storedImportedPacks)
+      ? storedImportedPacks
+      : []
+    ).filter((packData: unknown) => (packData as { id?: unknown } | null)?.id !== packId),
     [blockListStorageKey]: blockListFrom(storedItems).filter((blockedId) => blockedId !== packId),
     [strictPacksStorageKey]: stringListFrom(storedItems, strictPacksStorageKey).filter(
       (strictId) => strictId !== packId,
@@ -319,7 +366,7 @@ function blockedPackItem(
   listItem.append(titleLine);
   if (pack !== undefined) {
     const badge = document.createElement("span");
-    badge.className = `badge badge-${pack.quality}`;
+    badge.className = `badge badge-${pack.imported === true ? "imported" : pack.quality}`;
     badge.id = `badge-${packId}`;
     badge.textContent = packDetailsView(pack, false).badgeLabel;
     listItem.append(badge);
@@ -329,6 +376,14 @@ function blockedPackItem(
       void removePack(packId);
     }),
   );
+  if (pack !== undefined) {
+    listItem.append(
+      " ",
+      actionButton(`export-${packId}`, "Export", () => {
+        downloadPackFile(`${pack.id}.json`, packFileText(pack));
+      }),
+    );
+  }
   const strictLabel = document.createElement("label");
   strictLabel.className = "strict";
   const strictCheckbox = document.createElement("input");
@@ -418,11 +473,13 @@ async function showStoredState(): Promise<void> {
     strictPacksStorageKey,
     sitesOnlyStorageKey,
     blockExpiryStorageKey,
+    importedPacksStorageKey,
   ]);
   sitesOnlyCheckbox.checked = storedItems[sitesOnlyStorageKey] === true;
   availablePacks = availablePacksFrom(
     storedItems[trendingStorageKey],
     storedItems[keptPacksStorageKey],
+    storedItems[importedPacksStorageKey],
   );
   showResolution();
   showTrending(storedItems[trendingStorageKey]);
@@ -473,6 +530,77 @@ async function addPersonalTerm(): Promise<void> {
   personalTermInput.value = "";
 }
 
+/** Exports the person's own terms as a pack under the typed title, once it would pass the import. */
+async function exportPersonalTerms(): Promise<void> {
+  const storedItems = await chrome.storage.local.get(personalTermsStorageKey);
+  const personalTerms = stringListFrom(storedItems, personalTermsStorageKey);
+  if (personalTerms.length === 0) {
+    importResultOutput.textContent = "Add some of your own terms first.";
+    return;
+  }
+  let pack: Pack; // the exported pack; assigned inside the try, since validation can throw
+  try {
+    pack = validatePack(personalPackData(personalPackTitleInput.value, personalTerms));
+  } catch (error) {
+    importResultOutput.textContent =
+      error instanceof PackValidationError && error.message.startsWith("id")
+        ? "Give the pack a title with letters or digits."
+        : "Not exported: a term or the title is too long or holds markup.";
+    return;
+  }
+  if (availablePacks.some((knownPack) => knownPack.id === pack.id)) {
+    importResultOutput.textContent = `"${pack.title}" is a pack you can already block; choose another title.`;
+    return;
+  }
+  const lintProblems = lintPack(pack, await loadWordLists());
+  if (lintProblems.length > 0) {
+    importResultOutput.textContent = `Not exported, a friend's import would refuse it: ${lintProblems.slice(0, 3).join("; ")}`;
+    return;
+  }
+  downloadPackFile(`${pack.id}.json`, packFileText(pack));
+  importResultOutput.textContent = `Exported ${pack.title} · ${pack.strong.length} terms.`;
+}
+
+/** Checks the chosen file and, when it passes, keeps the pack and blocks it. */
+async function importPackFile(): Promise<void> {
+  const chosenFile = importPackInput.files?.[0];
+  importPackInput.value = "";
+  if (chosenFile === undefined) return;
+  if (chosenFile.size > largestPackFileBytes) {
+    importResultOutput.textContent =
+      "Not imported: the file is larger than a pack can be (256 KB).";
+    return;
+  }
+  const check = checkPackFile(await chosenFile.text(), await loadWordLists(), availablePacks);
+  if (check.outcome === "refused") {
+    importResultOutput.textContent = `Not imported: ${check.problems.slice(0, 3).join("; ")}`;
+    return;
+  }
+  if (check.outcome === "already-available") {
+    const knownPack = availablePacks.find((candidate) => candidate.id === check.packId);
+    await addPackToBlockList(check.packId);
+    importResultOutput.textContent = `You already have ${knownPack?.title ?? check.packId}; your copy is now blocked.`;
+    return;
+  }
+  const storedItems = await chrome.storage.local.get([
+    blockListStorageKey,
+    importedPacksStorageKey,
+  ]);
+  const storedImportedPacks: unknown = storedItems[importedPacksStorageKey];
+  const otherImportedPacks = (Array.isArray(storedImportedPacks) ? storedImportedPacks : []).filter(
+    (packData: unknown) => (packData as { id?: unknown } | null)?.id !== check.pack.id,
+  );
+  const blockedPackIds = blockListFrom(storedItems);
+  // One write, so the service worker reads the pack and the block list together.
+  await chrome.storage.local.set({
+    [importedPacksStorageKey]: [...otherImportedPacks, check.packData].slice(-importedPackLimit),
+    [blockListStorageKey]: blockedPackIds.includes(check.pack.id)
+      ? blockedPackIds
+      : [...blockedPackIds, check.pack.id],
+  });
+  importResultOutput.textContent = `Imported ${check.pack.title} · ${check.pack.strong.length + check.pack.weak.length} terms; it is now blocked.`;
+}
+
 adapterSitesOutput.textContent = siteAdapters
   .map((adapter) => adapterSiteNames[adapter.siteName] ?? adapter.siteName)
   .join(" and ");
@@ -485,6 +613,12 @@ addPackButton.addEventListener("click", () => {
 });
 addPersonalTermButton.addEventListener("click", () => {
   void addPersonalTerm();
+});
+exportPersonalTermsButton.addEventListener("click", () => {
+  void exportPersonalTerms();
+});
+importPackInput.addEventListener("change", () => {
+  void importPackFile();
 });
 deleteAllowRulesButton.addEventListener("click", () => {
   void chrome.storage.local.remove(allowRulesStorageKey);

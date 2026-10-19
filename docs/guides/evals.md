@@ -80,7 +80,7 @@ check off.
 | 7 | PK-03, PK-04, PK-05, PK-06, PK-07, PK-08, GP-08, TR-05 |
 | 8 | UI-06, GP-09, PV-03 |
 | 9 | RL-01, RL-02, RL-03 |
-| 10 | GP-10, TR-06, UI-07, UI-08 |
+| 10 | GP-10, TR-06, UI-07, UI-08, PK-09, PK-10 |
 | 10, the owner to decide | TR-02 ([DQ-09](/audit/data-quality.md): 8 of 20 frozen suggestions have a pack); PF-01 ([PERF-05](/audit/performance.md): p95 105 ms after the redesign; run with `npm run measure:performance`) |
 
 # Coverage, and the cells to write next
@@ -90,7 +90,7 @@ check off.
 | golden-pages | GP-01, GP-02, GP-03, GP-05, GP-06, GP-07, GP-08 | GP-10 | GP-04, GP-09 |
 | matcher | MT-01, MT-03 | MT-02, MT-05 | MT-04 |
 | privacy | PV-01, PV-02, PV-03 | — | — |
-| packs | PK-03, PK-04, PK-08 | PK-05, PK-07 | PK-01, PK-02, PK-06 |
+| packs | PK-03, PK-04, PK-08, PK-09 | PK-05, PK-07 | PK-01, PK-02, PK-06, PK-10 |
 | flash | FL-01 | — | FL-02 |
 | negative-corpus | — | NG-01 | — |
 | performance | PF-01 | — | PF-02 |
