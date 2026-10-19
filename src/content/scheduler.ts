@@ -18,8 +18,14 @@ export interface Scheduler {
   runSlice(): void;
 }
 
-/** Creates a scheduler; onError is called, once, if a scan throws. */
-export function createScheduler(onError: (error: unknown) => void): Scheduler {
+/**
+ * Creates a scheduler; onError is called, once, if a scan throws. A container for which
+ * isAdapterContainer is true is marked clear when it does not match, so the stylesheet shows it.
+ */
+export function createScheduler(
+  onError: (error: unknown) => void,
+  isAdapterContainer: (container: Element) => boolean,
+): Scheduler {
   const queuedContainers = new Set<Element>();
   let currentMatcher: Matcher | undefined; // undefined until the active term set is read
   let isSliceScheduled = false; // whether a later task will continue the queue
@@ -30,7 +36,7 @@ export function createScheduler(onError: (error: unknown) => void): Scheduler {
     if (container.classList.contains(revealedClassName)) return;
     const firstMatch = matcher.findMatches(containerText(container))[0];
     if (firstMatch === undefined) {
-      clearContainer(container);
+      clearContainer(container, isAdapterContainer(container));
     } else {
       blurContainer(container, firstMatch);
     }

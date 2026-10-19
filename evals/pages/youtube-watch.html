@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Watch - YouTube</title>
+  </head>
+  <body>
+    <!--
+      The hand-written watch page's related-video cards (evals/cases/flash/FL-02). The search page
+      fetches this file and inserts these cards without a document load, as youtube.com does.
+    -->
+    <template id="cards">
+      <ytd-compact-video-renderer data-eval-label="ending-card" data-eval-spoiler="true">
+        <a id="thumbnail" href="/watch?v=ending"><img alt=""></a>
+        <h3><span id="video-title" title="You Can See Everything — ending explained">You Can See Everything — ending explained</span></h3>
+        <ytd-channel-name><a href="/@recaps">Recap Corner</a></ytd-channel-name>
+      </ytd-compact-video-renderer>
+      <ytd-compact-video-renderer data-eval-label="bread-card">
+        <a id="thumbnail" href="/watch?v=bread"><img alt=""></a>
+        <h3><span id="video-title" title="Sourdough for beginners">Sourdough for beginners</span></h3>
+        <ytd-channel-name><a href="/@kitchen">Small Kitchen</a></ytd-channel-name>
+      </ytd-compact-video-renderer>
+    </template>
+  </body>
+</html>

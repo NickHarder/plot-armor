@@ -4,12 +4,14 @@
  * matching container before it paints, and reveals one on a click. On any error it fails open:
  * every mark is removed and the toolbar icon says the page is unprotected.
  */
+
+import { adapterForHostname } from "../adapters/site-adapter.ts";
 import { buildMatcher } from "../matcher/matcher.ts";
 import { emptyActiveTermSet, isActiveTermSet } from "../packs/active-term-set.ts";
 import { activeTermSetStorageKey } from "../storage/keys.ts";
 import type { ProtectionFailedMessage } from "../worker/messages.ts";
-import { blurClassName, removeEveryMark, revealContainer } from "./blur.ts";
-import { blockContainerSelector, findContainer } from "./containers.ts";
+import { blurClassName, revealContainer, stopMarking } from "./blur.ts";
+import { createContainerFinder } from "./containers.ts";
 import { createScheduler } from "./scheduler.ts";
 
 let hasFailedOpen = false; // once protection fails on this page, it stays off
@@ -19,21 +21,24 @@ function failOpen(error: unknown): void {
   if (hasFailedOpen) return;
   hasFailedOpen = true;
   pageObserver.disconnect();
-  removeEveryMark(document);
+  stopMarking(document);
   console.warn("Spoiler Guard stopped protecting this page", error);
   const failureMessage: ProtectionFailedMessage = { type: "protection-failed" };
   void chrome.runtime.sendMessage(failureMessage).catch(() => undefined);
 }
 
-const scheduler = createScheduler(failOpen);
+const containerFinder = createContainerFinder(adapterForHostname(location.hostname));
+const scheduler = createScheduler(failOpen, (container) =>
+  containerFinder.isAdapterContainer(container),
+);
 
 /** Queues the container of a node and the containers inside it. */
 function enqueueContainersOf(node: Node): void {
-  const ownContainer = findContainer(node);
+  const ownContainer = containerFinder.findContainer(node);
   if (ownContainer !== undefined) scheduler.enqueue(ownContainer);
   if (node instanceof Element) {
-    for (const innerBlock of node.querySelectorAll(blockContainerSelector)) {
-      const innerContainer = findContainer(innerBlock);
+    for (const innerBlock of node.querySelectorAll(containerFinder.scanSelector)) {
+      const innerContainer = containerFinder.findContainer(innerBlock);
       if (innerContainer !== undefined) scheduler.enqueue(innerContainer);
     }
   }

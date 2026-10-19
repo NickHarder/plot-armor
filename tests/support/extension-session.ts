@@ -1,0 +1,68 @@
+/**
+ * Starts Chromium with the unpacked extension from dist/, logs every request, and adds packs
+ * through the real popup, so each golden-page test crosses the same layers a person does.
+ */
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { type BrowserContext, chromium, expect } from "@playwright/test";
+
+const builtExtensionDirectory = join(import.meta.dirname, "..", "..", "dist");
+
+/** A running browser with the extension loaded. */
+export interface ExtensionSession {
+  readonly context: BrowserContext;
+  readonly extensionId: string;
+  /** Every address any page or the service worker requested, in order. */
+  readonly requestedAddresses: string[];
+}
+
+/** Launches Chromium with the extension and waits for its service worker. */
+export async function launchExtensionSession(): Promise<ExtensionSession> {
+  const userDataDirectory = mkdtempSync(join(tmpdir(), "spoiler-guard-golden-"));
+  const context = await chromium.launchPersistentContext(userDataDirectory, {
+    channel: "chromium",
+    args: [
+      `--disable-extensions-except=${builtExtensionDirectory}`,
+      `--load-extension=${builtExtensionDirectory}`,
+    ],
+  });
+  const requestedAddresses: string[] = [];
+  context.on("request", (request) => {
+    requestedAddresses.push(request.url());
+  });
+  const serviceWorker =
+    context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
+  const extensionId = new URL(serviceWorker.url()).host;
+  return { context, extensionId, requestedAddresses };
+}
+
+/** One pack to add: what the person types, and the title and id it must resolve to. */
+export interface PackToAdd {
+  readonly popupEntry: string;
+  readonly expectedTitle: string;
+  readonly expectedPackId: string;
+}
+
+/** Types each entry into the popup, checks what it resolved to, adds it, and waits for the merge. */
+export async function addPacksThroughPopup(
+  session: ExtensionSession,
+  packsToAdd: readonly PackToAdd[],
+): Promise<void> {
+  const popupPage = await session.context.newPage();
+  await popupPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
+  for (const packToAdd of packsToAdd) {
+    await popupPage.fill("#pack-entry", packToAdd.popupEntry);
+    await expect(popupPage.locator("#pack-resolution")).toContainText(packToAdd.expectedTitle);
+    await expect(popupPage.locator("#pack-resolution")).toContainText(/\d+ terms/);
+    await popupPage.click("#add-pack");
+    await expect(popupPage.locator("#blocked-packs")).toContainText(packToAdd.expectedTitle);
+  }
+  const expectedPackIds = packsToAdd.map((packToAdd) => packToAdd.expectedPackId);
+  await popupPage.waitForFunction(async (packIds) => {
+    const stored = await chrome.storage.local.get("sg.activeTermSet");
+    const storedText = JSON.stringify(stored);
+    return packIds.every((packId) => storedText.includes(`"${packId}"`));
+  }, expectedPackIds);
+  await popupPage.close();
+}

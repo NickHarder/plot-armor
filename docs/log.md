@@ -5,6 +5,18 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 3 of [the plan](/PLAN.md), YouTube with zero flash: the YouTube adapter
+  (`src/adapters/youtube/selectors.json`), a stylesheet generated from it that hides each card from
+  its first style computation until it is scanned, and the outermost card blurred whole. FL-01,
+  FL-02 and GP-05 were written first and seen red. The pages are hand-written YouTube-shaped
+  stand-ins, since a cloud machine cannot record youtube.com (ARCH-05). A page-world probe reads
+  every frame before paint; with the stylesheet removed and the blur delayed it counted 6 readable
+  frames, so it sees a flash when there is one. Failing open now marks the root `sg-off`, recorded
+  as DV-09 in [the architecture](/ARCHITECTURE.md). Not covered yet: YouTube comment threads (each
+  holds a reply box, which the content script never blurs), and a revealed card that YouTube reuses
+  for another video stays revealed.
+* **Update**: the owner re-approved [the plan](/PLAN.md), confirmed wordfreq as the common-word
+  list, and accepted the four pack titles of Phase 2.
 * **Creation**: Phase 2 of [the plan](/PLAN.md), the matcher stops over-blocking: weak terms match
   only beside a strong term or trigger of their pack, normalization spells out æ, ø and ß, four
   more curated packs (House of the Dragon, Breaking Bad, The Sopranos, You Can See Everything), and

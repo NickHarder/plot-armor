@@ -1,0 +1,12 @@
+{
+  "siteName": "youtube",
+  "hostnames": ["www.youtube.com", "m.youtube.com"],
+  "containerSelectors": [
+    "ytd-rich-item-renderer",
+    "ytd-rich-grid-media",
+    "yt-lockup-view-model",
+    "ytd-video-renderer",
+    "ytd-compact-video-renderer",
+    "ytd-grid-video-renderer"
+  ]
+}
