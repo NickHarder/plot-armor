@@ -1,0 +1,21 @@
+id: RL-05
+category: release
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/unit/release-check.test.ts
+statement: "The Firefox build is the Chrome build with a Firefox manifest: the same files and the same permissions, a background script in place of the service worker, and a Gecko id, minimum version and data-collection declaration of none."
+failure_mode: "The Firefox add-on asks for more than the Chrome extension, drifts from the code Chrome runs, or is refused by addons.mozilla.org for a missing id or data-collection declaration."
+input:
+  browser: "firefox"
+expect:
+  permissions: ["alarms", "scripting", "storage"]
+  host_permissions: ["<all_urls>"]
+  background_scripts: ["worker.js"]
+  gecko_id: "spoiler-guard@shield-guard"
+  strict_min_version: "129.0"
+  data_collection_required: ["none"]
+  same_files_as_chrome: true
+guards: ["UC-07", "CMP-02"]
+metrics: ["GR-02"]
