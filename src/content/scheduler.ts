@@ -4,17 +4,20 @@
  * a later task (the brief's scan slices under 8 ms; PF-02). A part waiting for a later slice, or for
  * the matcher, is marked pending, which hides it: a brief blank, never a visible spoiler. A part
  * walked whole in the slice that queued it is never marked: the observer's slice runs before the
- * next paint (PF-01). The walks, the marks, the clock and the deferral are handed in, so the
- * slicing is tested with a fake clock.
+ * next paint (PF-01). A part that a queued walk will still reach is not queued again, so text the
+ * page adds while the first walk is under way is read once (PERF-05). The walks, the marks, the
+ * clock and the deferral are handed in, so the slicing is tested with a fake clock.
  */
 
 /** The longest a slice keeps walking, in milliseconds. */
 export const sliceBudgetMilliseconds = 8;
 
 /** One walk as the scheduler drives it. */
-export interface SchedulableWalk<OwnedType> {
+export interface SchedulableWalk<RootType, OwnedType> {
   advance(isPastDeadline: () => boolean): OwnedType[];
   isDone(): boolean;
+  /** Whether the walk has yet to read a part of the page, all of it. */
+  willReach(root: RootType): boolean;
 }
 
 /** What the scheduler needs from the page. */
@@ -22,7 +25,9 @@ export interface SchedulerDependencies<RootType, OwnedType> {
   /** Called once if a walk or a scan throws; the queue is dropped. */
   readonly onError: (error: unknown) => void;
   /** Starts the walk over a queued part of the page. */
-  readonly createWalk: (root: RootType) => SchedulableWalk<OwnedType>;
+  readonly createWalk: (root: RootType) => SchedulableWalk<RootType, OwnedType>;
+  /** Whether one part of the page holds another (a part does not hold itself). */
+  readonly contains: (outer: RootType, inner: RootType) => boolean;
   /** Matches one finished owner and marks it blurred or clear. */
   readonly scanOwned: (owned: OwnedType) => void;
   /** Hides a part until its walk ends, and shows it again. */
@@ -48,7 +53,7 @@ export function createScheduler<RootType, OwnedType>(
   dependencies: SchedulerDependencies<RootType, OwnedType>,
 ): Scheduler<RootType> {
   const queuedRoots = new Set<RootType>();
-  const startedWalks = new Map<RootType, SchedulableWalk<OwnedType>>();
+  const startedWalks = new Map<RootType, SchedulableWalk<RootType, OwnedType>>();
   const pendingRoots = new Set<RootType>(); // the queued ones already marked
   let isScanning = false; // false until the matcher is ready
   let isSliceDeferred = false; // whether a later task will continue the queue
@@ -61,6 +66,18 @@ export function createScheduler<RootType, OwnedType>(
     dependencies.markPending(root);
   }
 
+  /** Returns whether a queued walk, started or not, will read the whole of a part. */
+  function isCoveredByQueuedWalk(root: RootType): boolean {
+    for (const queuedRoot of queuedRoots) {
+      if (queuedRoot === root) continue;
+      const walk = startedWalks.get(queuedRoot);
+      const willRead =
+        walk === undefined ? dependencies.contains(queuedRoot, root) : walk.willReach(root);
+      if (willRead) return true;
+    }
+    return false;
+  }
+
   /** Forgets a part, showing it again if it was hidden. */
   function finish(root: RootType): void {
     queuedRoots.delete(root);
@@ -71,6 +88,7 @@ export function createScheduler<RootType, OwnedType>(
   const scheduler: Scheduler<RootType> = {
     enqueue(root: RootType): void {
       if (hasFailed || (queuedRoots.has(root) && !startedWalks.has(root))) return;
+      if (isScanning && isCoveredByQueuedWalk(root)) return;
       if (startedWalks.has(root)) {
         // A walk already under way may have passed the change: walk the part again from the start.
         startedWalks.delete(root);

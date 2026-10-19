@@ -151,6 +151,7 @@ function markNotASpoiler(container: Element): void {
 const scheduler = createScheduler<Element, OwnedText>({
   onError: failOpen,
   createWalk: (root) => createPageWalk(root, ownerRules),
+  contains: (outer, inner) => outer !== inner && outer.contains(inner),
   scanOwned,
   markPending: (root) => root.classList.add(pendingClassName),
   clearPending: (root) => root.classList.remove(pendingClassName),

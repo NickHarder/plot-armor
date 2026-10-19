@@ -97,7 +97,7 @@ repository's root. The probes are audit tooling, not product code, and live besi
 | [mv3_document_start_probe.ts](audit/probes/mv3_document_start_probe.ts) | A test extension at `document_start` on a page that streams a spoiler | ARCH-01, ARCH-08, SEC-01 |
 | [site_dom_probe.ts](audit/probes/site_dom_probe.ts) | The four sites' containers, sizes, timing, scroll churn and navigation | ARCH, PERF-01 to PERF-03 |
 | [matcher_cost_probe.ts](audit/probes/matcher_cost_probe.ts) | Matching 6,000 seeded terms over a page of measured size | PERF-04 |
-| PERF-05 | high | With 20 packs, the scanner adds 71 to 206 ms per heavy page; p95 186 ms against 30 ms (Phase 8), 105 ms after the redesign (Phase 10) | PF-01 to the owner: a further design change or a restated bar |
+| PERF-05 | high | With 20 packs, the scanner adds 71 to 206 ms per heavy page; p95 186 ms against 30 ms (Phase 8), 105 ms after the redesign, 88 to 98 ms after three further cuts (Phase 10) | PF-01 to the owner: a further design change or a restated bar |
 | [permission_warning_probe.ts](audit/probes/permission_warning_probe.ts) | Chromium's own install warnings for each permission choice | CMP-02 |
 | [competitor_probe.py](audit/probes/competitor_probe.py) | Every listing found by nine store searches, and its published package | CPT, CMP-06 |
 
