@@ -5,6 +5,8 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: the owner approved DV-10 in [the architecture](/ARCHITECTURE.md) and re-approved
+  [the evals guide](/guides/evals.md) (UI-04, UI-05).
 * **Creation**: Phase 5 of [the plan](/PLAN.md), why it blurred and "not a spoiler": the hover card
   names the term and pack in a closed shadow root the page cannot read (UI-04); "Not a spoiler"
   stores a term and a fingerprint of the block's text through the service worker, never an address,

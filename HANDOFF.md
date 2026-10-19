@@ -32,7 +32,6 @@ Phase 4b part two as soon as recordings land.
 
 - **You act:** the name. "Spoiler Guard" stays the placeholder (the repository is `shield-guard`);
   the owner wants to brainstorm the real name before the store listing (creative call).
-- **You act:** approve DV-10 in `docs/ARCHITECTURE.md` and re-approve `docs/guides/evals.md` (UI-04, UI-05 added) (approval).
 - **You act:** on the Mac, `npm run record` (log in to X and Instagram in its window), review with `git diff`, commit `evals/pages/recorded/` (task, on your machine).
 - **You act:** on the Mac, `make bootstrap` now runs `npm ci` and installs Playwright's Chromium
   for the gate's `ts` and `golden` groups (install, on your machine).
