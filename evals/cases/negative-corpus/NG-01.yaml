@@ -5,12 +5,14 @@ tier: scenario
 difficulty: ambiguous
 phase: "4"
 runner: tests/golden/negative-corpus.spec.ts
-statement: "Across the negative corpus of innocent pages, with 20 packs active, at most 5% of containers are blurred."
+statement: "Across the negative corpus of innocent pages, with every bundled pack active, at most 5% of containers are blurred."
 failure_mode: "Over-blocking: the extension blurs so much that people reveal everything or uninstall."
 input:
   corpus: "evals/pages/negative/"
-  active_packs: "twenty-pack-set"
+  active_packs: "all-bundled-packs"
 expect:
   max_blurred_container_share: 0.05
+history:
+  - {date: 2026-10-19, reason: "every bundled pack (five) stands in for the twenty-pack set until generated packs exist (Phase 7); the corpus starts hand-written and grows toward 200 pages", ref: DQ-06}
 guards: ["UC-03"]
 metrics: ["GR-01"]

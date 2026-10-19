@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>r/television</title>
+    <style>
+      shreddit-post { display: block; min-height: 72px; margin: 8px 0; border: 1px solid #ccc; }
+    </style>
+  </head>
+  <body>
+    <!--
+      A hand-written, Reddit-shaped feed (evals/cases/golden-pages/GP-07, performance/PF-02). As the
+      audit read on reddit.com (ARCH-03), each post is a shreddit-post whose title is in its
+      post-title attribute and whose text is in the light DOM. Scrolling inserts posts in batches of
+      25 up to 500, about one in seven naming a Game of Thrones term. Every text is invented.
+    -->
+    <shreddit-feed id="feed">
+      <shreddit-post data-eval-label="title-attribute-post" data-eval-spoiler="true" post-title="Still not over the Red Wedding">
+        <a slot="full-post-link" href="/r/television/comments/aa01/discussion">Open the discussion</a>
+        <div slot="text-body"><p>Thoughts after the rewatch?</p></div>
+      </shreddit-post>
+      <shreddit-post data-eval-label="body-post" data-eval-spoiler="true" post-title="Weekly rewatch thread">
+        <a slot="full-post-link" href="/r/television/comments/aa02/weekly">Open the thread</a>
+        <div slot="text-body"><p>The Hodor scene still gets me every single time.</p></div>
+      </shreddit-post>
+      <shreddit-post data-eval-label="innocent-post" post-title="Best noodle places downtown">
+        <a slot="full-post-link" href="/r/food/comments/aa03/noodles">Open the thread</a>
+        <div slot="text-body"><p>Looking for somewhere open late on a weekday.</p></div>
+      </shreddit-post>
+    </shreddit-feed>
+    <script>
+      const spoilerTitles = ["Winterfell in winter", "Jon Snow at the wall", "Cersei's best scene", "Tyrion's speech", "Arya Stark training"];
+      const innocentTitles = ["My cat learned to open doors", "Quiet coffee shops to work from", "First marathon recap", "Repotting a fiddle leaf fig", "Budget tips for a road trip", "Which sci-fi books changed your mind"];
+      const totalGeneratedPosts = 500;
+      const postsPerBatch = 25;
+      let generatedPostCount = 0;
+      const feed = document.getElementById("feed");
+      function appendBatch() {
+        const batch = document.createDocumentFragment();
+        for (let batchIndex = 0; batchIndex < postsPerBatch && generatedPostCount < totalGeneratedPosts; batchIndex += 1) {
+          const postNumber = generatedPostCount;
+          const isSpoiler = postNumber % 7 === 3;
+          const post = document.createElement("shreddit-post");
+          const title = isSpoiler
+            ? spoilerTitles[postNumber % spoilerTitles.length]
+            : innocentTitles[postNumber % innocentTitles.length];
+          post.setAttribute("post-title", title);
+          post.setAttribute("data-eval-generated", "true");
+          post.setAttribute("data-eval-label", (isSpoiler ? "scroll-spoiler-" : "scroll-innocent-") + postNumber);
+          if (isSpoiler) post.setAttribute("data-eval-spoiler", "true");
+          const body = document.createElement("div");
+          body.setAttribute("slot", "text-body");
+          body.textContent = "Post number " + postNumber + " in the feed.";
+          post.append(body);
+          batch.append(post);
+          generatedPostCount += 1;
+        }
+        feed.append(batch);
+      }
+      window.addEventListener("scroll", () => {
+        const nearTheEnd = window.scrollY + window.innerHeight > document.body.scrollHeight - 1200;
+        if (nearTheEnd && generatedPostCount < totalGeneratedPosts) appendBatch();
+      });
+    </script>
+  </body>
+</html>
