@@ -3,8 +3,8 @@ type: Key Metrics
 title: "Key metrics: Protected Watches per week, what drives it and what guards it"
 description: The north star of Spoiler Guard, its three drivers and three guardrails, each measured in the deterministic eval suite because the first release reports nothing from users (DV-06), with the brief's targets that cannot be measured across users, what stands in for each, and where each metric shows and alerts.
 tags: [metrics, gate]
-status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:56:52Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:02:46Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -21,6 +21,9 @@ sources:
   - id: competitors
     resource: /audit/competitors.md
     title: "Audit, competitors"
+verified:
+  - { by: human:nickharder, at: 2026-10-19T14:02:57Z }
+approved_sha256: d7b82263f28ba9cbb48988496b02c809d471d0f46d6cc7e26ebe984ae4edda34
 ---
 
 # How to read this
@@ -77,9 +80,10 @@ carries no value until a run is accepted by `make attest`.
 | GR-02 | Requests per run | One request is one leak |
 | GR-03 | Milliseconds per load, p95 | Measured on the CI machine, faster than a slower laptop |
 
-**One tension, for the owner.** NS-01 at 0.98 per page and DR-01 at 0.98 per container agree only
-when a page holds about one labelled spoiler. When Phases 3 and 4 label the corpus and its average
-k is known, either recall rises to 0.98^(1/k) or the north star's band moves.
+**One tension, settled by the corpus.** NS-01 at 0.98 per page and DR-01 at 0.98 per container
+agree only when a page holds about one labelled spoiler. When Phases 3 and 4 label the corpus and its
+average k is known, either recall rises to 0.98^(1/k) or the north star's band moves; the owner chose
+on 2026-10-19 to keep both until then, and to keep 0.98 and DR-03's 0.80 as starting values.
 
 # 4. Considered and rejected
 

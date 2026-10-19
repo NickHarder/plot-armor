@@ -5,6 +5,10 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: the owner approved [the key metrics](/KEY_METRICS.md) with its recommendations: a local
+  "was I spoiled?" check-in and a weekly panel in Phase 5 ([the plan](/PLAN.md)), starting targets
+  kept until the corpus is labelled; [the architecture](/ARCHITECTURE.md) gains the metric ids and
+  the daily fetch's no-query, no-body check.
 * **Creation**: [the key metrics](/KEY_METRICS.md), Gate 4, with one concept per metric under
   `metrics/`. The north star is NS-01, its drivers DR-01 to DR-03 and its guardrails GR-01 to GR-03.
   The owner chose no metric reporting in the first release (DV-06), so every metric is measured in
