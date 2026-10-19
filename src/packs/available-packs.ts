@@ -1,0 +1,67 @@
+/**
+ * The packs a person can block: the curated packs bundled in the extension, the generated packs of
+ * the last good daily file (src/download/daily-bundle.ts), and the kept copies of generated packs
+ * the person blocked, so a blocked title stays protected after it leaves the trending list. A
+ * bundled pack always wins over a generated pack with the same id, and the daily file's version
+ * of a generated pack wins over a kept copy.
+ */
+import { isDailyPayload } from "../download/daily-bundle.ts";
+import { bundledPacks } from "./bundled-packs.ts";
+import type { Pack } from "./pack.ts";
+import { validatePack } from "./validate.ts";
+
+/** One generated pack as stored: its raw data, checked again whenever it is read. */
+type StoredPackData = unknown;
+
+/** Returns the generated pack data of a stored daily payload, or none when it is not one. */
+function downloadedPackDataFrom(storedTrending: unknown): StoredPackData[] {
+  return isDailyPayload(storedTrending) ? [...storedTrending.packs] : [];
+}
+
+/** Returns the stored data as an auto pack whose id no bundled pack uses, or undefined. */
+function generatedPackOf(packData: StoredPackData): Pack | undefined {
+  try {
+    const pack = validatePack(packData);
+    const isBundledId = bundledPacks.some((bundledPack) => bundledPack.id === pack.id);
+    return pack.quality === "auto" && !isBundledId ? pack : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Returns the generated packs, the daily file's first, then kept copies of other ids. */
+function generatedPacksFrom(storedTrending: unknown, storedKeptPacks: unknown): Pack[] {
+  const keptPackData = Array.isArray(storedKeptPacks) ? storedKeptPacks : [];
+  const generatedPacks: Pack[] = [];
+  for (const packData of [...downloadedPackDataFrom(storedTrending), ...keptPackData]) {
+    const pack = generatedPackOf(packData);
+    if (pack !== undefined && !generatedPacks.some((known) => known.id === pack.id)) {
+      generatedPacks.push(pack);
+    }
+  }
+  return generatedPacks;
+}
+
+/** Returns every pack a person can block, the bundled ones first. */
+export function availablePacksFrom(storedTrending: unknown, storedKeptPacks: unknown): Pack[] {
+  return [...bundledPacks, ...generatedPacksFrom(storedTrending, storedKeptPacks)];
+}
+
+/**
+ * Returns the raw data to keep for the blocked generated packs: the daily file's version when it
+ * has one, otherwise the copy kept before.
+ */
+export function packDataToKeep(
+  blockedPackIds: readonly string[],
+  storedTrending: unknown,
+  storedKeptPacks: unknown,
+): StoredPackData[] {
+  const keptPackData = Array.isArray(storedKeptPacks) ? storedKeptPacks : [];
+  const candidates = [...downloadedPackDataFrom(storedTrending), ...keptPackData];
+  return blockedPackIds.flatMap((blockedPackId) => {
+    const packData = candidates.find(
+      (candidate) => generatedPackOf(candidate)?.id === blockedPackId,
+    );
+    return packData === undefined ? [] : [packData];
+  });
+}

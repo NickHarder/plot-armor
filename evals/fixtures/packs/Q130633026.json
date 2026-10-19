@@ -1,0 +1,180 @@
+{
+  "wikidata_id": "Q130633026",
+  "label": "East of Eden",
+  "aliases": [],
+  "characters": [],
+  "tvmaze": {
+    "show_id": "79399",
+    "cast_characters": [
+      "Adam Trask",
+      "Cathy Ames",
+      "Charles Trask",
+      "Faye",
+      "Lee",
+      "Samuel Hamilton"
+    ],
+    "episodes": [
+      {
+        "season": 1,
+        "number": 1,
+        "name": "Brothers",
+        "guest_characters": [
+          "Adolescent Adam Trask",
+          "Adolescent Charles Trask",
+          "Alice Trask",
+          "Annabel",
+          "Billy Bly",
+          "Cyrus Trask",
+          "George Croft",
+          "Hewes",
+          "Mr. Brooks",
+          "Pastor",
+          "Patrick McNally",
+          "Young Adam Trask",
+          "Young Charles Trask",
+          "Young Private"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 2,
+        "name": "Cathy",
+        "guest_characters": [
+          "Adolescent Cathy",
+          "Bill Ames",
+          "Dr. Garb",
+          "Elizabeth Ames",
+          "Henry Prady",
+          "High School Girl 1",
+          "High School Girl 2",
+          "High School Girl 3",
+          "James Grew",
+          "Justice of the Peace",
+          "Lavinia Marks",
+          "Mr. Edwards",
+          "Mrs. Garb",
+          "Mrs. Prady",
+          "Neighborhood Boy",
+          "Rich Teenage Boy",
+          "Sheriff Giles",
+          "Young Cathy Ames"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 3,
+        "name": "In the Valley",
+        "guest_characters": [
+          "Dr. Tilson",
+          "Liza Hamilton",
+          "Louis Lippo",
+          "Mrs. Garb",
+          "Photographer",
+          "Photographer's Wife",
+          "Porter",
+          "Rabbit Holman",
+          "Sheriff Quinn",
+          "Young Brunette Sex Worker"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 4,
+        "name": "Kate",
+        "guest_characters": [
+          "Alex",
+          "Alice",
+          "Another Man 1",
+          "Another Man 2",
+          "Cotton Eye Joe",
+          "Dr. Wilde",
+          "Elevator Operator",
+          "Ethel",
+          "Georgia",
+          "Grace",
+          "Jean",
+          "John",
+          "Male Client",
+          "Man",
+          "May",
+          "Molly",
+          "Mr. Bacon",
+          "Mr. Shaw",
+          "Mr. Wang",
+          "Sheriff Quinn",
+          "Young Male Client"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 5,
+        "name": "Departure",
+        "guest_characters": [
+          "Anne",
+          "Bei",
+          "George Lapierre",
+          "Joe Valery",
+          "Liza Hamilton",
+          "Mr. Bacon",
+          "Mrs. Bacon",
+          "Postman",
+          "Salinas Priest",
+          "Will Hamilton",
+          "Young Abra Bacon",
+          "Young Aron Trask",
+          "Young Cal Trask"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 6,
+        "name": "The Great Try",
+        "guest_characters": [
+          "Abra Bacon",
+          "Aron Trask",
+          "Businessman",
+          "Cal Trask",
+          "Dark Haired Man",
+          "Ethel",
+          "Faye",
+          "High School Kid",
+          "Joe Valery",
+          "Judge",
+          "Marvelle",
+          "Mr. Bacon",
+          "Mrs. Bacon",
+          "Older Lau",
+          "Rabbit Holman",
+          "Will Hamilton",
+          "Young Abra Bacon",
+          "Young Aron Trask",
+          "Young Cal Trask",
+          "Young Salesman"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 7,
+        "name": "Timshel",
+        "guest_characters": [
+          "Abra Bacon",
+          "Adolescent Cathy",
+          "Aron Trask",
+          "Bill Ames",
+          "Cal Trask",
+          "Doctor Murphy",
+          "Ernest Steinbeck",
+          "Faye",
+          "Joe Valery",
+          "Lois",
+          "Mr. Edwards",
+          "Neighborhood Boy",
+          "Sheriff Quinn",
+          "Sherman Thacher",
+          "Young Cathy Ames"
+        ]
+      }
+    ]
+  },
+  "fandom": null
+}

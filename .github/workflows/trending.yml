@@ -1,6 +1,7 @@
-# The daily trending file (docs/PLAN.md, Phase 6): fetches the keyless sources, ranks the titles
-# (pipeline/), signs the payload with the SPOILER_GUARD_SIGNING_KEY secret, and publishes the one
-# signed file to GitHub Pages, where the extension downloads it once a day.
+# The daily trending file (docs/PLAN.md, Phases 6 and 7): fetches the keyless sources, ranks the
+# titles and generates packs for those without a curated one (pipeline/), signs the payload with
+# the SPOILER_GUARD_SIGNING_KEY secret, and publishes the one signed file to GitHub Pages, where the
+# extension downloads it once a day.
 #
 # Needs, once, from the owner: the secret (node scripts/make_signing_key.ts) and GitHub Pages set to
 # deploy from GitHub Actions. Without the secret the run fails rather than publish an unsigned file.
@@ -23,7 +24,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # One request a second, and TVmaze's guest casts are fetched one episode at a time.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
@@ -31,8 +33,14 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci --no-audit --no-fund
+      # Yesterday's file, so a generated pack cannot lose most of its terms overnight; none on the
+      # first run.
+      - run: curl --fail --silent --show-error --location --output "$RUNNER_TEMP/previous.json" https://nickharder.github.io/shield-guard/daily.json || true
       # The raw answers stay on the runner; only the signed file is published.
-      - run: node pipeline/run.ts --fetch-to "$RUNNER_TEMP/raw-sources.json" --out site/daily.json
+      - run: >-
+          node pipeline/run.ts --fetch-to "$RUNNER_TEMP/raw-sources.json"
+          --fetch-packs-to "$RUNNER_TEMP/pack-sources" --previous "$RUNNER_TEMP/previous.json"
+          --out site/daily.json
         env:
           SPOILER_GUARD_SIGNING_KEY: ${{ secrets.SPOILER_GUARD_SIGNING_KEY }}
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0

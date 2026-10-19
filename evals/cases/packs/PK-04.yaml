@@ -1,0 +1,16 @@
+id: PK-04
+category: packs
+type: boundary
+tier: scenario
+difficulty: straightforward
+phase: "7"
+runner: tests/unit/pack-quality.test.ts
+statement: "Each curated pack blurs, written alone, at least 95% of the names on its title's checklist."
+failure_mode: "A curated pack misses a main character, so a post naming only that character spoils."
+input:
+  checklists: "evals/fixtures/pack-quality/checklists.yaml"
+  packs: "all-bundled-packs"
+expect:
+  min_curated_coverage: 0.95
+guards: ["UC-01", "DQ-07"]
+metrics: ["DR-03"]

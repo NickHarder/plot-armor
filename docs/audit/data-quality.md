@@ -4,7 +4,7 @@ title: "Audit, data quality: TVmaze, Wikipedia pageviews, Wikidata and Fandom, p
 description: Null rates, duplicates, implausible values, date sanity, publishing lag, coverage and refusals of the four keyless sources the trending pipeline and the generated packs would read, from the committed profile script.
 tags: [audit, data-quality, trending, packs]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:04:48Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:40:00Z }
 sources:
   - id: data-profile
     resource: data_profile.py
@@ -85,6 +85,13 @@ schedule numbers are for 2026-10-18 and were the same in all three runs. The com
 - **Reproduction:** `python3 -I docs/audit/data_profile.py | jq '.fandom_game_of_thrones'`. Output: 5,602 articles; the category returns 500 members on its first page and has more (594 in the wiki's category list); 8.2% of the first page are titles with a parenthesis, such as "Aggo (The North Remembers)" and "Baratheon soldier (Mother's Mercy)"; licence CC-BY-SA.
 - **Impact on the project:** layer B can reach the brief's cap of 300 terms for a major show, but some of its titles name an extra by the episode they appear in, which would add episode titles and generic roles ("Baratheon soldier") as terms.
 - **Mitigation:** the pack builder pages through the whole category, strips parentheses, drops generic roles through the common-word linter, and ranks by inbound links as the brief says.
+
+### [DQ-09] New films hold too few character names in the keyless structured sources for a pack
+- **Severity:** high
+- **Location:** Wikidata's query service (characters through P674, P1441 and the P453 roles of P161), TVmaze (`/shows/{id}/cast`, `/episodes/{id}/guestcast`, through Wikidata's P8600) and Fandom (`api.php` most-linked pages, through Wikidata's P4073), for the trending titles frozen in `evals/fixtures/trending/`
+- **Reproduction:** `node scripts/fetch_pack_sources.ts` froze the sources into `evals/fixtures/packs/` on 2026-10-19 (17:20 to 17:33Z); `node pipeline/run.ts --from evals/fixtures/trending/raw-sources.json --packs-from evals/fixtures/packs` prints "7 packs generated; 8 of 20 trending titles have a pack". Of the 19 titles without a curated pack, the 4 TV shows all reach a pack from TVmaze's casts (Slow Horses 113 strong terms, East of Eden 41, Below 39, Carrie 29) and 3 of 15 films from Wikidata (Spider-Man: Brand New Day 11, Backrooms 8, Street Fighter 6); 10 films have no character in Wikidata and 2 have three; none of the 19 has a Fandom wiki on Wikidata. Wikipedia's page HTML, where cast lists live, answered 429 to this cloud machine, and its cast lists are prose, not structured data.
+- **Impact on the project:** TR-02's bar (80% of suggestions with a pack) cannot be met from structured data while the list is mostly new films; the generated packs reach every trending show and a fifth of the films. The checklist titles do well: the Game of Thrones pack covers 80% of its checklist and Breaking Bad's 100% (PK-05).
+- **Mitigation:** trending offers only titles with a pack, so a tap always blocks names, not a title alone; TR-02 moves to Phase 10 for the owner to decide between a film cast source and a restated bar.
 
 [^data-profile]: The profile of the keyless data sources
 [^brief]: "Spoiler Guard: the product brief"

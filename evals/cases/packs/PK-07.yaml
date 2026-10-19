@@ -1,0 +1,17 @@
+id: PK-07
+category: packs
+type: boundary
+tier: scenario
+difficulty: ambiguous
+phase: "7"
+runner: tests/unit/pack-submissions.test.ts
+statement: "The blast-radius check refuses a pack whose terms blur more than 1% of the negative corpus's text blocks, even when no single term is a common word."
+failure_mode: "A pack of innocent-looking phrases passes the word linters and blurs ordinary pages."
+input:
+  negative_corpus: "evals/pages/negative/"
+  pack_strong_terms: ["City Council", "White Sauce", "Green Salad", "Grilled Chicken"]
+expect:
+  max_blurred_block_share: 0.01
+  refused: true
+guards: ["DQ-06", "AP-01"]
+metrics: ["GR-01"]

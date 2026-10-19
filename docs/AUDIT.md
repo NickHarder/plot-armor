@@ -4,7 +4,7 @@ title: "Audit: what Spoiler Guard builds on, before any product code"
 description: The hard-gate audit of the platform, sites, data sources and competitors Spoiler Guard depends on (Manifest V3 in Chromium 141, the pages of YouTube, Reddit, X and Google, TVmaze, Wikipedia pageviews, Wikidata, Fandom, and 46 store competitors), with every finding reproduced and the decision it forces on the plan.
 tags: [audit, gate]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T03:41:11Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:40:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -170,6 +170,7 @@ Full findings: [the data quality area](audit/data-quality.md); the profile scrip
 | DQ-06 | high | 15 of 71 words in TVmaze's names and 12 of 122 in Wikidata's are common English words | Full names only as strong terms; common-word linter from Phase 2 |
 | DQ-07 | info | Wikidata: alias "GOT", 133 cast members, 83 characters, none missing an English label | The pack quality eval and badge measure thinner shows |
 | DQ-08 | low | Fandom's category has 594 members; 8.2% of a page are split by episode | Page through, strip parentheses, lint generic roles |
+| DQ-09 | high | 8 of 20 frozen trending titles get a pack: every show, 3 of 15 films (Phase 7) | Offer only titles with a pack; TR-02 to the owner (Phase 10) |
 
 # Compliance
 

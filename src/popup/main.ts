@@ -1,6 +1,7 @@
 /**
- * The popup: resolves what the person types to a pack and adds it to the block list; offers the
- * trending titles that have a pack, one tap each (UC-02); adds the
+ * The popup: resolves what the person types to a pack and adds it to the block list; shows each
+ * blocked pack's badge, its terms only after a confirmation (they can spoil), a strict-mode switch
+ * and a Remove button; offers the trending titles that have a pack, one tap each (UC-02); adds the
  * person's own terms; asks "I watched it — was I spoiled?" for each blocked title and shows the
  * protected-watch count (the person's own view of NS-01); shows the week's counts and the
  * "Not a spoiler" rules, which it can delete. Everything stays in chrome.storage.local, and every
@@ -8,7 +9,9 @@
  */
 
 import { isDailyPayload } from "../download/daily-bundle.ts";
+import { availablePacksFrom } from "../packs/available-packs.ts";
 import { bundledPacks } from "../packs/bundled-packs.ts";
+import type { Pack } from "../packs/pack.ts";
 import { type PackResolution, resolvePackEntry } from "../packs/resolve.ts";
 import { isAllowRuleList } from "../storage/allow-rules.ts";
 import {
@@ -16,12 +19,15 @@ import {
   blockListFrom,
   blockListStorageKey,
   checkInsStorageKey,
+  keptPacksStorageKey,
   personalTermsStorageKey,
+  strictPacksStorageKey,
   stringListFrom,
   trendingStorageKey,
   weeklyCountsStorageKey,
 } from "../storage/keys.ts";
 import { isWeeklyCounts } from "../storage/weekly-counts.ts";
+import { packDetailsView } from "./pack-details.ts";
 
 /** One answer to "I watched it — was I spoiled?". */
 interface CheckIn {
@@ -52,6 +58,9 @@ const allowRuleCountOutput = requiredElement<HTMLSpanElement>("allow-rule-count"
 const deleteAllowRulesButton = requiredElement<HTMLButtonElement>("delete-allow-rules");
 
 let currentResolution: PackResolution | undefined; // what the entry resolves to right now
+let availablePacks: readonly Pack[] = bundledPacks; // bundled, downloaded and kept packs
+const confirmingPackIds = new Set<string>(); // packs whose reveal warning is showing
+const revealedPackIds = new Set<string>(); // packs whose terms the person chose to see
 
 /** Returns whether a stored value is a list of check-ins. */
 function isCheckInList(value: unknown): value is CheckIn[] {
@@ -69,7 +78,7 @@ function isCheckInList(value: unknown): value is CheckIn[] {
 
 /** Shows what the current entry resolves to, and enables Add only for a real pack. */
 function showResolution(): void {
-  currentResolution = resolvePackEntry(packEntryInput.value, bundledPacks);
+  currentResolution = resolvePackEntry(packEntryInput.value, availablePacks);
   const hasEntry = packEntryInput.value.trim().length > 0;
   packResolutionOutput.textContent =
     currentResolution === undefined
@@ -89,10 +98,132 @@ async function recordCheckIn(packId: string, spoiled: boolean): Promise<void> {
   await chrome.storage.local.set({ [checkInsStorageKey]: [...currentCheckIns, newCheckIn] });
 }
 
-/** Returns a blocked title's list item, with its check-in question. */
-function blockedPackItem(packId: string): HTMLLIElement {
+/** Returns a button with an id, a label and a click action. */
+function actionButton(buttonId: string, label: string, onClick: () => void): HTMLButtonElement {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = buttonId;
+  button.textContent = label;
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+/** Removes a pack from the block list and from strict mode. */
+async function removePack(packId: string): Promise<void> {
+  const storedItems = await chrome.storage.local.get([blockListStorageKey, strictPacksStorageKey]);
+  await chrome.storage.local.set({
+    [blockListStorageKey]: blockListFrom(storedItems).filter((blockedId) => blockedId !== packId),
+    [strictPacksStorageKey]: stringListFrom(storedItems, strictPacksStorageKey).filter(
+      (strictId) => strictId !== packId,
+    ),
+  });
+}
+
+/** Turns strict mode on or off for a pack. */
+async function setStrictMode(packId: string, isStrict: boolean): Promise<void> {
+  const storedItems = await chrome.storage.local.get(strictPacksStorageKey);
+  const strictPackIds = stringListFrom(storedItems, strictPacksStorageKey).filter(
+    (strictId) => strictId !== packId,
+  );
+  await chrome.storage.local.set({
+    [strictPacksStorageKey]: isStrict ? [...strictPackIds, packId] : strictPackIds,
+  });
+}
+
+/** Returns the pack's details: the terms button, its warning, or the revealed list. */
+function packTermsBlock(pack: Pack): HTMLDivElement {
+  const termsBlock = document.createElement("div");
+  termsBlock.className = "pack-terms";
+  const view = packDetailsView(pack, revealedPackIds.has(pack.id));
+  if (revealedPackIds.has(pack.id)) {
+    for (const group of view.groups) {
+      const heading = document.createElement("h3");
+      heading.textContent = group.heading;
+      const termList = document.createElement("ul");
+      termList.className = "term-list";
+      termList.replaceChildren(
+        ...group.terms.map((term) => {
+          const termItem = document.createElement("li");
+          termItem.textContent = term;
+          return termItem;
+        }),
+      );
+      termsBlock.append(heading, termList);
+    }
+    termsBlock.append(
+      actionButton(`hide-terms-${pack.id}`, "Hide terms", () => {
+        revealedPackIds.delete(pack.id);
+        void showStoredState();
+      }),
+    );
+  } else if (confirmingPackIds.has(pack.id)) {
+    const warning = document.createElement("p");
+    warning.className = "note";
+    warning.textContent =
+      "This list can spoil: it names characters, some from late in the story. Show it?";
+    termsBlock.append(
+      warning,
+      actionButton(`confirm-terms-${pack.id}`, "Show anyway", () => {
+        confirmingPackIds.delete(pack.id);
+        revealedPackIds.add(pack.id);
+        void showStoredState();
+      }),
+      actionButton(`cancel-terms-${pack.id}`, "Cancel", () => {
+        confirmingPackIds.delete(pack.id);
+        void showStoredState();
+      }),
+    );
+  } else {
+    termsBlock.append(
+      actionButton(`show-terms-${pack.id}`, `Terms (${view.termCount})`, () => {
+        confirmingPackIds.add(pack.id);
+        void showStoredState();
+      }),
+    );
+  }
+  return termsBlock;
+}
+
+/** Returns a blocked title's list item: badge, strict switch, terms, Remove and the check-in. */
+function blockedPackItem(packId: string, strictPackIds: readonly string[]): HTMLLIElement {
   const listItem = document.createElement("li");
-  listItem.textContent = bundledPacks.find((pack) => pack.id === packId)?.title ?? packId;
+  const pack = availablePacks.find((candidate) => candidate.id === packId);
+  const titleLine = document.createElement("span");
+  titleLine.className = "pack-title";
+  titleLine.textContent = `${pack?.title ?? packId} `;
+  listItem.append(titleLine);
+  if (pack !== undefined) {
+    const badge = document.createElement("span");
+    badge.className = `badge badge-${pack.quality}`;
+    badge.id = `badge-${packId}`;
+    badge.textContent = packDetailsView(pack, false).badgeLabel;
+    listItem.append(badge);
+  }
+  listItem.append(
+    actionButton(`remove-${packId}`, "Remove", () => {
+      void removePack(packId);
+    }),
+  );
+  const strictLabel = document.createElement("label");
+  strictLabel.className = "strict";
+  const strictCheckbox = document.createElement("input");
+  strictCheckbox.type = "checkbox";
+  strictCheckbox.id = `strict-${packId}`;
+  strictCheckbox.checked = strictPackIds.includes(packId);
+  strictCheckbox.addEventListener("change", () => {
+    void setStrictMode(packId, strictCheckbox.checked);
+  });
+  strictLabel.append(strictCheckbox, " Strict: blur whole pages about it");
+  listItem.append(strictLabel);
+  if (pack !== undefined) {
+    listItem.append(packTermsBlock(pack));
+    if (pack.credit !== undefined) {
+      const credit = document.createElement("p");
+      credit.className = "note";
+      credit.textContent = `Built from ${pack.credit}.`;
+      listItem.append(credit);
+    }
+  }
   const checkInLine = document.createElement("span");
   checkInLine.className = "check-in";
   checkInLine.textContent = "I watched it. Was I spoiled? ";
@@ -100,14 +231,11 @@ function blockedPackItem(packId: string): HTMLLIElement {
     ["No", false],
     ["Yes", true],
   ] as const) {
-    const answerButton = document.createElement("button");
-    answerButton.type = "button";
-    answerButton.id = `check-in-${spoiled ? "yes" : "no"}-${packId}`;
-    answerButton.textContent = answerLabel;
-    answerButton.addEventListener("click", () => {
-      void recordCheckIn(packId, spoiled);
-    });
-    checkInLine.append(answerButton);
+    checkInLine.append(
+      actionButton(`check-in-${spoiled ? "yes" : "no"}-${packId}`, answerLabel, () => {
+        void recordCheckIn(packId, spoiled);
+      }),
+    );
   }
   listItem.append(checkInLine);
   return listItem;
@@ -130,12 +258,14 @@ function showTrending(storedTrending: unknown): void {
   }
   const offeredSuggestions = storedTrending.trending.filter(
     (suggestion) =>
-      suggestion.pack !== null && bundledPacks.some((pack) => pack.id === suggestion.pack),
+      suggestion.pack !== null && availablePacks.some((pack) => pack.id === suggestion.pack),
   );
   trendingList.replaceChildren(
     ...offeredSuggestions.map((suggestion) => {
       const listItem = document.createElement("li");
-      listItem.textContent = `${suggestion.title} (${suggestion.genre === "tv" ? "TV" : "film"}) `;
+      const offeredPack = availablePacks.find((pack) => pack.id === suggestion.pack);
+      const badgeLabel = offeredPack?.quality === "auto" ? ", auto pack" : "";
+      listItem.textContent = `${suggestion.title} (${suggestion.genre === "tv" ? "TV" : "film"}${badgeLabel}) `;
       const blockButton = document.createElement("button");
       blockButton.type = "button";
       blockButton.id = `trending-add-${suggestion.pack}`;
@@ -159,9 +289,19 @@ async function showStoredState(): Promise<void> {
     weeklyCountsStorageKey,
     allowRulesStorageKey,
     trendingStorageKey,
+    keptPacksStorageKey,
+    strictPacksStorageKey,
   ]);
+  availablePacks = availablePacksFrom(
+    storedItems[trendingStorageKey],
+    storedItems[keptPacksStorageKey],
+  );
+  showResolution();
   showTrending(storedItems[trendingStorageKey]);
-  blockedPacksList.replaceChildren(...blockListFrom(storedItems).map(blockedPackItem));
+  const strictPackIds = stringListFrom(storedItems, strictPacksStorageKey);
+  blockedPacksList.replaceChildren(
+    ...blockListFrom(storedItems).map((packId) => blockedPackItem(packId, strictPackIds)),
+  );
   personalTermsList.replaceChildren(
     ...stringListFrom(storedItems, personalTermsStorageKey).map((personalTerm) => {
       const listItem = document.createElement("li");

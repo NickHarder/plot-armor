@@ -4,6 +4,7 @@
   "id": "the-sopranos",
   "title": "The Sopranos",
   "wikidata_id": "Q23628",
+  "quality": "curated",
   "aliases": ["The Sopranos", "Sopranos"],
   "triggers": ["The Sopranos", "Sopranos"],
   "strong": [
@@ -28,7 +29,10 @@
     "Ralph Cifaretto",
     "Richie Aprile",
     "Bada Bing",
-    "Satriale's"
+    "Satriale's",
+    "Salvatore Bonpensiero",
+    "Big Pussy",
+    "Artie Bucco"
   ],
   "weak": ["Melfi", "Carmela", "Paulie", "Silvio", "Adriana"],
   "require_context_for": [],

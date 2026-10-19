@@ -15,8 +15,9 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { build } from "esbuild";
+import { loadPackWordLists } from "../pipeline/word_lists.ts";
 import { hiddenUntilScannedStylesheet, siteAdapters } from "../src/adapters/site-adapter.ts";
-import { lintPack, parseCommonWordList } from "../src/packs/linters.ts";
+import { lintPack } from "../src/packs/linters.ts";
 import { validatePack } from "../src/packs/validate.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..");
@@ -42,13 +43,11 @@ const packsDirectory = join(repositoryRoot, "packs");
 const packFileNames = readdirSync(packsDirectory).filter(
   (fileName) => fileName.endsWith(".json") && fileName !== "schema.json",
 );
-const commonWords = parseCommonWordList(
-  readFileSync(join(packsDirectory, "common-english-words.txt"), "utf8"),
-);
+const packWordLists = loadPackWordLists();
 const lintProblems = packFileNames.flatMap((packFileName) =>
   lintPack(
     validatePack(JSON.parse(readFileSync(join(packsDirectory, packFileName), "utf8"))),
-    commonWords,
+    packWordLists,
   ),
 );
 if (lintProblems.length > 0) {

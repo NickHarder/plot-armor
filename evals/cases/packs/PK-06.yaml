@@ -1,0 +1,18 @@
+id: PK-06
+category: packs
+type: boundary
+tier: scenario
+difficulty: edge_case
+phase: "7"
+runner: tests/unit/pack-submissions.test.ts
+statement: "The pack checks (schema, common-word, spoiler-phrase, slur, link and markup, blast-radius and term-loss) reject or flag every one of 200 malicious pack submissions, and pass every curated pack."
+failure_mode: "A bad-faith or vandalised pack blurs the web with common words, spoils by its own terms, carries a slur, or silently strips a show's terms."
+input:
+  submissions: "evals/fixtures/malicious-packs/submissions.json"
+  negative_corpus: "evals/pages/negative/"
+expect:
+  submission_count: 200
+  rejected_or_flagged: 200
+  curated_packs_flagged: 0
+guards: ["UC-01", "DQ-06", "AP-01"]
+metrics: ["GR-01"]
