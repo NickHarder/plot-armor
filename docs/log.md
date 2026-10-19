@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: [the architecture](/ARCHITECTURE.md), Gate 3, drafted at the owner's request on
+  the approved audit and on the users and amended plan as committed drafts. Blur before paint rests
+  on the observer, per container, because YouTube does not reload and its cards arrive after first
+  paint; nothing of the block list enters the DOM; downloaded data is signed; allow-rules store no
+  domain. Eight deviations are registered, among them a narrow install default in place of
+  `<all_urls>` and no reporting in the first release, both for the owner.
 * **Update**: [the plan](/PLAN.md) brings the X and Instagram adapters into the first release
   (Phase 4b), since they are two of the personas' first three sites; their pages are recorded on the
   owner's Mac. The open fields of [the users](/USERS.md) carry proposals, at the owner's request.
