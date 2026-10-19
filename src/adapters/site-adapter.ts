@@ -2,7 +2,7 @@
  * Site adapters (docs/ARCHITECTURE.md, components): for each site, the elements that are one card
  * of content, shipped as data (src/adapters/<site>/selectors.json) and compiled at build time into
  * the stylesheet that hides a card until it is scanned. A card is blurred whole, thumbnail
- * included (UC-06). Pages no adapter covers use the generic fallback (src/content/containers.ts).
+ * included (UC-06). Pages no adapter covers use the generic fallback (src/content/walker.ts).
  */
 import redditSelectors from "./reddit/selectors.json" with { type: "json" };
 import youtubeSelectors from "./youtube/selectors.json" with { type: "json" };

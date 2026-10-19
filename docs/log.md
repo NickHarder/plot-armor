@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 10's first slice, the scanner redesign, the owner having approved going on
+  with PF-01's redesign. Each changed part of the page is walked once and each text read by its
+  nearest block or card (DV-15, `src/content/walker.ts`); the page waits hidden whole until the
+  term set arrives instead of block by block, and nothing observes it before the first walk. A
+  name in one paragraph now blurs that paragraph, not its whole article (GP-10, red on the old
+  scanner). p95 went from 186 to 105 ms (PERF-05); the 30 ms bar still waits for the owner.
 * **Creation**: Phase 9 of [the plan](/PLAN.md), what the store listing needs from the project: the
   release check (RL-01, the manifest asks for exactly the plan's permissions; RL-02, a reproducible
   package that the check accepts only as the build of its tag; RL-03, the listing justifies every

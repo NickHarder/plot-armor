@@ -1,0 +1,19 @@
+id: GP-10
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/nested-blocks.spec.ts
+statement: "A term blurs the nearest block of the text that names it; an outer block blurs only when its own text names a term, and then covers the blocks inside it."
+failure_mode: "A name in one paragraph blurs its whole article, headline and innocent paragraphs included, or a name in an outer list item is missed because a nested item hides it."
+input:
+  page: "evals/pages/nested-blocks.html"
+  active_packs: ["game-of-thrones"]
+expect:
+  blurred_labels: ["named-paragraph", "outer-item", "inner-item"]
+  clear_labels: ["article", "headline", "innocent-paragraph", "plain-item"]
+history:
+  - {date: 2026-10-19, reason: "written with the scanner redesign of Phase 10 (PERF-05), which reads each text once, in its nearest block; before it, an article could blur whole for a name in one of its paragraphs", ref: PERF-05}
+guards: ["UC-03"]
+metrics: ["GR-01"]
