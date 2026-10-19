@@ -4,7 +4,7 @@ title: "Audit: what Spoiler Guard builds on, before any product code"
 description: The hard-gate audit of the platform, sites, data sources and competitors Spoiler Guard depends on (Manifest V3 in Chromium 141, the pages of YouTube, Reddit, X and Google, TVmaze, Wikipedia pageviews, Wikidata, Fandom, and 46 store competitors), with every finding reproduced and the decision it forces on the plan.
 tags: [audit, gate]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:40:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:05:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -97,6 +97,7 @@ repository's root. The probes are audit tooling, not product code, and live besi
 | [mv3_document_start_probe.ts](audit/probes/mv3_document_start_probe.ts) | A test extension at `document_start` on a page that streams a spoiler | ARCH-01, ARCH-08, SEC-01 |
 | [site_dom_probe.ts](audit/probes/site_dom_probe.ts) | The four sites' containers, sizes, timing, scroll churn and navigation | ARCH, PERF-01 to PERF-03 |
 | [matcher_cost_probe.ts](audit/probes/matcher_cost_probe.ts) | Matching 6,000 seeded terms over a page of measured size | PERF-04 |
+| PERF-05 | high | With 20 packs, the scanner adds 71 to 206 ms per heavy page; p95 186 ms against 30 ms (Phase 8) | PF-01 to the owner (Phase 10): a design change or a restated bar |
 | [permission_warning_probe.ts](audit/probes/permission_warning_probe.ts) | Chromium's own install warnings for each permission choice | CMP-02 |
 | [competitor_probe.py](audit/probes/competitor_probe.py) | Every listing found by nine store searches, and its published package | CPT, CMP-06 |
 

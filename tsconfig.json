@@ -15,5 +15,13 @@
     "noEmit": true,
     "types": ["chrome", "node"]
   },
-  "include": ["src", "pipeline", "tests", "scripts/*.ts", "scripts/recording/*.ts", "*.config.ts"]
+  "include": [
+    "src",
+    "pipeline",
+    "tests",
+    "scripts/*.ts",
+    "scripts/recording/*.ts",
+    "scripts/probes/*.ts",
+    "*.config.ts"
+  ]
 }

@@ -5,6 +5,14 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 8 of [the plan](/PLAN.md), privacy, permissions and performance. A probe
+  (`scripts/probes/optional_permission_probe.ts`) showed the evals cannot grant an optional host
+  permission, so DV-03's narrow default is reversed by its own terms: `<all_urls>` stays,
+  explained in the popup and on a new privacy page (PV-03), with a sites-only mode (UI-06). The
+  service worker now registers the content script itself: every site, or the adapter sites only,
+  never the allow-listed banks, email and editors (GP-09). The performance eval was built (20
+  heavy pages, 20 packs): the scanner added p95 332 ms at first and 186 ms after this phase's
+  optimizations, against the brief's 30 ms (PERF-05), so PF-01 goes to the owner with TR-02.
 * **Creation**: Phase 7 of [the plan](/PLAN.md), generated packs, hidden lists and the linters. The
   pipeline builds a pack for each trending title without one from structured names only: Fandom's
   most-linked character and place pages, Wikidata's characters and TVmaze's casts, with first

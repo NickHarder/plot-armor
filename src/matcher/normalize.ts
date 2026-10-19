@@ -46,24 +46,59 @@ function foldCharacter(originalCharacter: string): string {
   return originalCharacter.normalize("NFKD").replace(combiningMarkPattern, "").toLowerCase();
 }
 
-/** Normalizes text and records where each normalized character came from. */
-export function normalizeWithOffsets(originalText: string): NormalizedText {
-  const normalizedCharacters: string[] = [];
+/**
+ * Returns an ASCII character folded the way foldCharacter would, without its lookups: the common
+ * case, measured as the scanner's largest cost on heavy pages (PF-01).
+ */
+function foldAsciiCode(characterCode: number): string {
+  if (characterCode === 32 || (characterCode >= 9 && characterCode <= 13)) return " ";
+  if (characterCode >= 65 && characterCode <= 90) return String.fromCharCode(characterCode + 32);
+  if (characterCode === 96) return "'";
+  return String.fromCharCode(characterCode);
+}
+
+/**
+ * Normalizes text, recording where each normalized character came from only when asked: the
+ * offsets are needed for the rare trigger that must be read in its original casing.
+ */
+function normalize(originalText: string, recordsOffsets: boolean): NormalizedText {
+  let normalizedText = "";
   const originalIndexes: number[] = [];
+  let previousCharacter = ""; // the last normalized character, to fold runs of spaces
   let originalIndex = 0; // advances by each character's length in UTF-16 code units
-  for (const originalCharacter of originalText) {
-    const foldedCharacters = foldCharacter(originalCharacter);
-    const previousCharacter = normalizedCharacters[normalizedCharacters.length - 1];
+  while (originalIndex < originalText.length) {
+    const characterCode = originalText.charCodeAt(originalIndex);
+    let foldedCharacters: string; // what this original character becomes
+    let originalLength = 1; // two for a character outside the Basic Multilingual Plane
+    if (characterCode < 128) {
+      foldedCharacters = foldAsciiCode(characterCode);
+    } else {
+      const codePoint = originalText.codePointAt(originalIndex) ?? characterCode;
+      const originalCharacter = String.fromCodePoint(codePoint);
+      originalLength = originalCharacter.length;
+      foldedCharacters = foldCharacter(originalCharacter);
+    }
     const isRepeatedSpace = foldedCharacters === " " && previousCharacter === " ";
     if (!isRepeatedSpace) {
       for (const foldedCharacter of foldedCharacters) {
-        normalizedCharacters.push(foldedCharacter);
-        originalIndexes.push(originalIndex);
+        normalizedText += foldedCharacter;
+        if (recordsOffsets) originalIndexes.push(originalIndex);
+        previousCharacter = foldedCharacter;
       }
     }
-    originalIndex += originalCharacter.length;
+    originalIndex += originalLength;
   }
-  return { normalizedText: normalizedCharacters.join(""), originalIndexes };
+  return { normalizedText, originalIndexes };
+}
+
+/** Normalizes text and records where each normalized character came from. */
+export function normalizeWithOffsets(originalText: string): NormalizedText {
+  return normalize(originalText, true);
+}
+
+/** Normalizes text without recording offsets: what a scan needs until it finds a hit. */
+export function normalizeText(originalText: string): string {
+  return normalize(originalText, false).normalizedText;
 }
 
 /** Normalizes a term from a pack, trimmed, for building the automaton. */

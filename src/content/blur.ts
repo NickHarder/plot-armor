@@ -32,8 +32,11 @@ export function blurReasonOf(container: Element): TermMatch | undefined {
 /** Clears a container's blur when its text does not match; an adapter card is also marked clear. */
 export function clearContainer(container: Element, marksClear: boolean): void {
   blurReasonByContainer.delete(container);
-  container.classList.remove(blurClassName);
-  if (marksClear) container.classList.add(clearClassName);
+  // Removing an absent class still rewrites the attribute, and every rewrite costs a restyle.
+  if (container.classList.contains(blurClassName)) container.classList.remove(blurClassName);
+  if (marksClear && !container.classList.contains(clearClassName)) {
+    container.classList.add(clearClassName);
+  }
 }
 
 /** Reveals one blurred container, for this view of the page. */

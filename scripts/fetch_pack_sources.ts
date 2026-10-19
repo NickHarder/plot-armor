@@ -4,18 +4,23 @@
  * has no curated pack (TR-02).
  *
  *     node scripts/fetch_pack_sources.ts [Q-ids...]
+ *     node scripts/fetch_pack_sources.ts --out evals/fixtures/performance/pack-sources Q-ids...
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { parseArgs } from "node:util";
 import { fetchPackSources } from "../pipeline/pack_sources.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..");
-const outputDirectory = join(repositoryRoot, "evals/fixtures/packs");
+const { values: options, positionals: requestedIds } = parseArgs({
+  options: { out: { type: "string", default: "evals/fixtures/packs" } },
+  allowPositionals: true,
+});
+const outputDirectory = join(repositoryRoot, options.out);
 const qualityTitles = ["Q23572", "Q1079"];
 const frozenTrending = JSON.parse(
   readFileSync(join(repositoryRoot, "evals/fixtures/trending/expected-trending.json"), "utf8"),
 ) as { titles: { pack: string | null; wikidata_id: string }[] };
-const requestedIds = process.argv.slice(2);
 const wikidataIds =
   requestedIds.length > 0
     ? requestedIds

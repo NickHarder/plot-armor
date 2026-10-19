@@ -1,0 +1,6487 @@
+{
+  "wikidata_id": "Q19798734",
+  "label": "Stranger Things",
+  "aliases": [
+    "ST"
+  ],
+  "characters": [
+    "Billy Hargrove",
+    "Creel House",
+    "Demodog",
+    "Demogorgon",
+    "Dustin Henderson",
+    "Eddie Munson",
+    "Eleven",
+    "Erica Sinclair",
+    "Hawkins",
+    "Hawkins National Labratory",
+    "Heisler Beer",
+    "Jim Hopper",
+    "Jonathan Byers",
+    "Joyce Byers",
+    "Lucas Sinclair",
+    "Max Mayfield",
+    "Mike Wheeler",
+    "Mind Flayer",
+    "Nancy Wheeler",
+    "Robin Buckley",
+    "Steve Harrington",
+    "Upside Down",
+    "Vecna",
+    "Will Byers"
+  ],
+  "tvmaze": {
+    "show_id": "2993",
+    "cast_characters": [
+      "Billy Hargrove",
+      "Bob Newby",
+      "Chief Jim Hopper",
+      "Dr. Kay",
+      "Dr. Martin Brenner",
+      "Dr. Sam Owens",
+      "Dustin Henderson",
+      "Erica Sinclair",
+      "Henry Creel / Vecna",
+      "Holly Wheeler",
+      "Jane \"Eleven\" Hopper",
+      "Jonathan Byers",
+      "Joyce Byers",
+      "Karen Wheeler",
+      "Lucas Sinclair",
+      "Maxine \"Max\" Mayfield",
+      "Mike Wheeler",
+      "Murray Bauman",
+      "Nancy Wheeler",
+      "Robin Buckley",
+      "Steve Harrington",
+      "Will Byers"
+    ],
+    "episodes": [
+      {
+        "season": 1,
+        "number": 1,
+        "name": "Chapter One: The Vanishing of Will Byers",
+        "guest_characters": [
+          "Agent",
+          "Agent Connie Frazier",
+          "Barbara \"Barb\" Holland",
+          "Benny Hammond",
+          "Cynthia",
+          "Earl",
+          "Elevator Scientist",
+          "Florence",
+          "High School Principal",
+          "Holly Wheeler",
+          "James",
+          "Lead Agent",
+          "Local Newswoman",
+          "Lonnie Byers",
+          "Mr. Scott Clarke",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Principal Coleman",
+          "Scientist",
+          "Steve Harrington",
+          "Ted Wheeler",
+          "The Monster",
+          "Troy",
+          "Will Byers"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 2,
+        "name": "Chapter Two: The Weirdo on Maple Street",
+        "guest_characters": [
+          "Agent Connie Frazier",
+          "Agent Repairman",
+          "Barbara \"Barb\" Holland",
+          "Benny Hammond",
+          "Carol",
+          "Cynthia",
+          "Earl",
+          "Florence",
+          "Holly Wheeler",
+          "Lead Agent",
+          "Lonnie Byers",
+          "Mr. Donald Melvald",
+          "Mr. Scott Clarke",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Sandra",
+          "Steve Harrington",
+          "Ted Wheeler",
+          "The Monster",
+          "Tommy H.",
+          "Will Byers"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 3,
+        "name": "Chapter Three: Holly, Jolly",
+        "guest_characters": [
+          "Ally",
+          "Barbara \"Barb\" Holland",
+          "Carol",
+          "Hawkins Head of Security",
+          "Holly Wheeler",
+          "James",
+          "M.P. Officer Patrick",
+          "Marissa",
+          "Mr. Donald Melvald",
+          "Mrs. Marsha Holland",
+          "Nicole",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Scientist",
+          "State Trooper David O'Bannon",
+          "Steve Harrington",
+          "Terry Ives",
+          "The Monster",
+          "Tommy H.",
+          "Troy"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 4,
+        "name": "Chapter Four: The Body",
+        "guest_characters": [
+          "English Teacher",
+          "Field Reporter",
+          "Funeral Director",
+          "Gary",
+          "Greg McCorkle",
+          "Ground Controller",
+          "High School Principal",
+          "James",
+          "Lonnie Byers",
+          "Morgue Worker",
+          "Mr. Scott Clarke",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Patty",
+          "Principal Coleman",
+          "State Trooper",
+          "State Trooper David O'Bannon",
+          "Steve Harrington",
+          "Ted Wheeler",
+          "Test Pilot Shepard",
+          "Test Subject",
+          "Troy",
+          "Will Byers"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 5,
+        "name": "Chapter Five: The Flea and the Acrobat",
+        "guest_characters": [
+          "Agent Repairman",
+          "Diane Hopper",
+          "Elevator Scientist",
+          "Florence",
+          "Hawkins Head of Security",
+          "Jennifer Hayes",
+          "Lead Agent",
+          "Lonnie Byers",
+          "Mr. Donald Melvald",
+          "Mr. Scott Clarke",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Pastor Charles",
+          "Principal Coleman",
+          "Russian Man",
+          "Scientist",
+          "Steve Harrington",
+          "Ted Wheeler",
+          "The Monster",
+          "Will Byers"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 6,
+        "name": "Chapter Six: The Monster",
+        "guest_characters": [
+          "Agent Connie Frazier",
+          "Agent Repairman",
+          "Becky Ives",
+          "Carol",
+          "Elevator Scientist",
+          "Female Clerk",
+          "Florence",
+          "Grocery Store Manager",
+          "Holly Wheeler",
+          "Hunting Store Owner",
+          "James",
+          "Lead Agent",
+          "Mr. Scott Clarke",
+          "Nicole",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Reed",
+          "Scientist",
+          "Steve Harrington",
+          "Ted Wheeler",
+          "Terry Ives",
+          "The Monster",
+          "Tommy H.",
+          "Troy"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 7,
+        "name": "Chapter Seven: The Bathtub",
+        "guest_characters": [
+          "Agent Connie Frazier",
+          "Agent Repairman",
+          "Carol",
+          "Florence",
+          "Holly Wheeler",
+          "Jen",
+          "Lead Agent",
+          "Mary Mack Girl #1",
+          "Mary Mack Girl #2",
+          "Movie Theatre Manager",
+          "Mr. Scott Clarke",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Steve Harrington",
+          "Ted Wheeler",
+          "Tommy H.",
+          "Troy",
+          "Troy's Mom",
+          "Will Byers"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 8,
+        "name": "Chapter Eight: The Upside Down",
+        "guest_characters": [
+          "Agent Connie Frazier",
+          "Diane Hopper",
+          "Florence",
+          "Hawkins Head of Security",
+          "Lead Agent",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Sara Hopper",
+          "Steve Harrington",
+          "Technician",
+          "Ted Wheeler",
+          "The Monster",
+          "Will Byers"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 1,
+        "name": "Chapter One: MADMAX",
+        "guest_characters": [
+          "Adams",
+          "Axel",
+          "Carol",
+          "Claudia Henderson",
+          "Cop #1",
+          "Cop #2",
+          "Cop #4",
+          "Dottie",
+          "Dr. Owens' Assistant",
+          "Flamethrower Soldier",
+          "Florence",
+          "Funshine",
+          "Holly Wheeler",
+          "Kali Prasad",
+          "Keith",
+          "Merrill",
+          "Mick",
+          "Mr. Donald Melvald",
+          "Mr. Holland",
+          "Mr. Scott Clarke",
+          "Mrs. Marsha Holland",
+          "Murray Bauman",
+          "Nerdy Tech",
+          "Nicole",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Principal Coleman",
+          "TV Reporter",
+          "Ted Wheeler",
+          "Tina",
+          "Vicki"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 2,
+        "name": "Chapter Two: Trick or Treat, Freak",
+        "guest_characters": [
+          "Barbara \"Barb\" Holland",
+          "Carol",
+          "Claudia Henderson",
+          "Covernment Agent #3",
+          "Drunk Teen #1",
+          "Erica Sinclair",
+          "Eugene",
+          "Eugene's Grandkid",
+          "Goth Girl Samantha",
+          "Government Agent #1",
+          "Government Agent #4",
+          "Government Agent #5",
+          "Government Agent #6",
+          "Happy Homeowner",
+          "Holly Wheeler",
+          "Hunter",
+          "Jason Voorhees",
+          "Nerdy Tech",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Scary Clown",
+          "Sue Sinclair",
+          "Sweaty Teen Boy",
+          "Ted Wheeler",
+          "Tina",
+          "Tommy H.",
+          "Werewolf"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 3,
+        "name": "Chapter Three: The Pollywog",
+        "guest_characters": [
+          "Claudia Henderson",
+          "Doris (MS Receptionist)",
+          "Elderly Math Teacher",
+          "Florence",
+          "Happy Homeowner",
+          "Jason Voorhees",
+          "Marissa",
+          "Mother (Swingset)",
+          "Mr. Scott Clarke",
+          "Mrs. Marsha Holland",
+          "Officer Calvin Powell",
+          "Officer Phil Callahan",
+          "Scary Clown",
+          "Sweaty Teen Boy",
+          "Tommy H.",
+          "Vicki",
+          "Werewolf",
+          "Young Girl (Swingset)"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 4,
+        "name": "Chapter Four: Will the Wise",
+        "guest_characters": [
+          "Claudia Henderson",
+          "Flamethrower Soldier",
+          "Florence",
+          "Holly Wheeler",
+          "Middle-Aged Man",
+          "Mr. Scott Clarke",
+          "Sweaty Teen Boy",
+          "Ted Wheeler",
+          "Terry Ives",
+          "Tommy H."
+        ]
+      },
+      {
+        "season": 2,
+        "number": 5,
+        "name": "Chapter Five: Dig Dug",
+        "guest_characters": [
+          "Becky Ives",
+          "Charles Sinclair",
+          "Claudia Henderson",
+          "Erica Sinclair",
+          "Friendly Trucker",
+          "Keith",
+          "Lab Technician",
+          "Motel Owner",
+          "Murray Bauman",
+          "Ray Carroll",
+          "Security Guard",
+          "Staff Nurse Caitlin",
+          "Sue Sinclair",
+          "Ted Wheeler",
+          "Terry Ives",
+          "Young Kali"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 6,
+        "name": "Chapter Six: The Spy",
+        "guest_characters": [
+          "Doctor #1",
+          "Doctor #2",
+          "ER Doctor",
+          "Erica Sinclair",
+          "Exam Room Nurse",
+          "Lead Rift Soldier",
+          "M.P. Guard #1",
+          "M.P. Guard #2",
+          "Murray Bauman",
+          "Nerdy Tech",
+          "Neurologist",
+          "Radar Tech",
+          "Rift Soldier #2"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 7,
+        "name": "Chapter Seven: The Lost Sister",
+        "guest_characters": [
+          "Adams",
+          "Axel",
+          "Becky Ives",
+          "Dottie",
+          "Elderly Woman",
+          "Funshine",
+          "Gas Station Clerk",
+          "Kali Prasad",
+          "Man on Street",
+          "Mentally Ill Man",
+          "Mick",
+          "Ray Carroll",
+          "SWAT Member #1",
+          "SWAT Member #2",
+          "Security Guard",
+          "Terry Ives",
+          "Young Kali"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 8,
+        "name": "Chapter Eight: The Mind Flayer",
+        "guest_characters": [
+          "M.P. Guard #1",
+          "M.P. Guard #2",
+          "Neil Hargrove",
+          "Nerdy Tech",
+          "Radar Tech",
+          "Susan Hargrove"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 9,
+        "name": "Chapter Nine: The Gate",
+        "guest_characters": [
+          "Claudia Henderson",
+          "Cute Girl",
+          "Elderly Math Teacher",
+          "Erica Sinclair",
+          "Kali Prasad",
+          "Middle School Boy",
+          "Mr. Holland",
+          "Mr. Scott Clarke",
+          "Mrs. Marsha Holland",
+          "Murray Bauman",
+          "Stacey",
+          "Susan Hargrove",
+          "TV Reporter",
+          "Ted Wheeler",
+          "Terry Ives"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 1,
+        "name": "Chapter One: Suzie, Do You Copy?",
+        "guest_characters": [
+          "Anna Jacobi",
+          "Annoyed Girl",
+          "Bruce Lowe",
+          "Claudia Henderson",
+          "Customer",
+          "Dr. Alexei",
+          "Erica's Friend",
+          "Grigori",
+          "Heather Holloway",
+          "Holly Wheeler",
+          "Johnny",
+          "Major General Stepanov",
+          "Mom #2",
+          "Mom #3",
+          "New Cute Girl",
+          "Newsman",
+          "Russian Comm Officer",
+          "Russian Scientist",
+          "Secretary #1",
+          "Secretary #2",
+          "Ted Wheeler",
+          "Tom Holloway",
+          "Winnie Kline"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 2,
+        "name": "Chapter Two: The Mall Rats",
+        "guest_characters": [
+          "Angry Protester",
+          "Bruce Lowe",
+          "Candice – Mayor's Secretary",
+          "Enzo's Waiter",
+          "Florence",
+          "Grigori",
+          "Heather Holloway",
+          "Mayor Larry Kline",
+          "Mom #2",
+          "Mom #3",
+          "Mr. Scott Clarke",
+          "Mrs. Doris Driscoll",
+          "Newsman",
+          "Officer Calvin Powell",
+          "Photographer Toby",
+          "Secretary #1",
+          "Secretary #2",
+          "Snooty Salesman",
+          "Stacey",
+          "String Quartet #1",
+          "String Quartet #2",
+          "String Quartet #3",
+          "String Quartet #4",
+          "Tom Holloway",
+          "Winnie Kline"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 3,
+        "name": "Chapter Three: The Case of the Missing Lifeguard",
+        "guest_characters": [
+          "Anna Jacobi",
+          "Bruce Lowe",
+          "Delivery Man",
+          "Erica's Friend",
+          "Evil Russian",
+          "Grigori",
+          "Guard #2",
+          "Heather Holloway",
+          "Hip Teenager",
+          "Janet Holloway",
+          "Jazzercise Lady",
+          "Lynx Security Guard #1",
+          "Mrs. Doris Driscoll",
+          "Newsman",
+          "Pool Manager",
+          "Ted Wheeler",
+          "Tom Holloway",
+          "Whistling Man",
+          "Winnie Kline"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 4,
+        "name": "Chapter Four: The Sauna Test",
+        "guest_characters": [
+          "Bruce Lowe",
+          "Candice – Mayor's Secretary",
+          "Doris",
+          "Gross Hairy Man",
+          "Hawkins Doctor",
+          "Heather Holloway",
+          "Janet Holloway",
+          "Mayor Larry Kline",
+          "Mrs. Doris Driscoll",
+          "Newsman",
+          "Officer Phil Callahan",
+          "Paramedic",
+          "Tom Holloway",
+          "Winnie Kline"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 5,
+        "name": "Chapter Five: The Flayed",
+        "guest_characters": [
+          "Bruce Lowe",
+          "Doris",
+          "Dr. Alexei",
+          "Gas Station Cashier",
+          "Grigori",
+          "Heather Holloway",
+          "Janet Holloway",
+          "Murray Bauman",
+          "Rich Douchebag Todd",
+          "Russian Comm Officer",
+          "Russian Mechanic",
+          "Russian Worker #1",
+          "Russian Worker #2",
+          "Tom Holloway"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 6,
+        "name": "Chapter Six: E Pluribus Unum",
+        "guest_characters": [
+          "Billy's Mother",
+          "Doctor Zharkov",
+          "Doris",
+          "Dr. Alexei",
+          "Fair Worker",
+          "Fireworks Kid",
+          "Government Man",
+          "Grigori",
+          "Guard #1",
+          "Heather Holloway",
+          "Janet Holloway",
+          "Mayor Larry Kline",
+          "Mrs. Doris Driscoll",
+          "Murray Bauman",
+          "Neil Hargrove",
+          "Ozerov (Russian Interrogator)",
+          "Russian Soldier",
+          "Smaller Kid",
+          "Suburban Wife",
+          "Young Billy",
+          "Young Max"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 7,
+        "name": "Chapter Seven: The Bite",
+        "guest_characters": [
+          "Angry Moviegoer #1",
+          "Angry Moviegoer #2",
+          "Balloon Carnie",
+          "Dr. Alexei",
+          "Eugene's Grandkid",
+          "Gravitron Operator",
+          "Grigori",
+          "Holly Wheeler",
+          "Lynx Security Guard #1",
+          "Mayor Larry Kline",
+          "Murray Bauman",
+          "Russian Goon #1",
+          "Russian Goon #2",
+          "Ted Wheeler",
+          "Teenager"
+        ]
+      },
+      {
+        "season": 3,
+        "number": 8,
+        "name": "Chapter Eight: The Battle of Starcourt",
+        "guest_characters": [
+          "Blast Door Armed Guard",
+          "Dr. Sam Owens",
+          "Grigori",
+          "Keith",
+          "Lynx Security Guard #1",
+          "Mayor Larry Kline",
+          "Murray Bauman",
+          "Nervous Guard",
+          "Russian Goon #2",
+          "Russian Guard",
+          "Russian Prison Guard #1",
+          "Russian Prison Guard #2",
+          "Russian Prisoner",
+          "Russian Soldier #1",
+          "Suzie Bingham",
+          "Upstairs Russian in Hub",
+          "Video Store Patron #1",
+          "Video Store Patron #2"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 1,
+        "name": "Chapter One: The Hellfire Club",
+        "guest_characters": [
+          "Andy",
+          "Angela",
+          "Announcer",
+          "Argyle",
+          "Art Kid",
+          "Brenda",
+          "Candace",
+          "Chance",
+          "Chess Kid",
+          "Chess Kid #2",
+          "Chrissy Cunningham",
+          "Chrissy's Dad",
+          "Chrissy's Mom",
+          "Claudia Henderson",
+          "Coach",
+          "Counselor Kelley",
+          "Cute Girl",
+          "Dr. Ellis",
+          "Drama Kid",
+          "Eddie Munson",
+          "Eighteen",
+          "Fifteen",
+          "Five",
+          "Four",
+          "Fourteen",
+          "Freak #1",
+          "Fred Benson",
+          "Freshman Teammate",
+          "Friendly Girl",
+          "Friendly Girl #2",
+          "Friendly Mailman",
+          "Gareth",
+          "Henry Creel / Vecna",
+          "Holly Wheeler",
+          "Jake",
+          "Jason Carver",
+          "Jeff",
+          "Karen Wheeler",
+          "Kid in Goggles",
+          "Lenora Neighbor",
+          "Math Kid",
+          "Math Teacher",
+          "Mean Boy",
+          "Mean Girl",
+          "Mrs. Gracey",
+          "Nine",
+          "Patrick McKinney",
+          "Seven",
+          "Seventeen",
+          "Six",
+          "Sixteen",
+          "Stern Orderly",
+          "Susan Hargrove",
+          "Suzie Bingham",
+          "Tammy Thompson",
+          "Ted Wheeler",
+          "Ten",
+          "Thirteen",
+          "Three",
+          "Twelve",
+          "Two",
+          "Vickie Dunne",
+          "Wrestler Teen",
+          "Young Eleven"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 2,
+        "name": "Chapter Two: Vecna's Curse",
+        "guest_characters": [
+          "Andy",
+          "Angela",
+          "Annoyed Girl",
+          "Annoyed Neighbor",
+          "Annoyed Woman",
+          "Argyle",
+          "Army Medical Examiner",
+          "Beverly Moss",
+          "Candace",
+          "Chance",
+          "Claudia Henderson",
+          "Cute College Girl",
+          "Dmitri Antonov",
+          "Dying Teen",
+          "Eddie Munson",
+          "Fred Benson",
+          "Freshman Teammate",
+          "Happy Mom",
+          "Henry Creel / Vecna",
+          "Jake",
+          "Jason Carver",
+          "Lead Interrogator",
+          "Lt. Col. Jack Sullivan",
+          "Mean Boy",
+          "Mean Girl",
+          "Monstrous Mourner #1",
+          "Monstrous Mourner #2",
+          "Monstrous Mourner #3",
+          "Officer Calvin Powell",
+          "Officer Glenn Daniels",
+          "Officer Phil Callahan",
+          "Paranoid Neighbor",
+          "Patrick McKinney",
+          "Rink-o-Mania DJ",
+          "Rink-o-Mania Employee",
+          "Russian Doctor",
+          "Russian Guard",
+          "Shrugging Neighbor",
+          "Smirking Russian Guard",
+          "Soldier",
+          "Susan Hargrove",
+          "Taxi Driver",
+          "Teen Skater #1",
+          "Teen Skater #2",
+          "Teen Skater #3",
+          "Teen Skater #4",
+          "Warden Melnikov",
+          "Wayne Munson",
+          "Young Girl"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 3,
+        "name": "Chapter Three: The Monster and the Superhero",
+        "guest_characters": [
+          "Agent Harmon",
+          "Agent Stinson",
+          "Agent Wallace",
+          "Andy",
+          "Angela",
+          "Argyle",
+          "Cathy Owens",
+          "Counselor Kelley",
+          "Diner Waitress",
+          "Dmitri Antonov",
+          "Eddie Munson",
+          "Freak #1",
+          "Fred Benson",
+          "Gareth",
+          "Helicopter Pilot",
+          "Henry Creel / Vecna",
+          "Jake",
+          "Jason Carver",
+          "Jeff",
+          "Lenora Cop #1",
+          "Lenora Cop #2",
+          "Lenora Neighbor",
+          "Lenora Police Receptionist",
+          "Lt. Col. Jack Sullivan",
+          "Marissa",
+          "Mean Boy",
+          "Mean Girl",
+          "Mean Guard",
+          "Officer Calvin Powell",
+          "Officer Glenn Daniels",
+          "Officer Phil Callahan",
+          "Paramedic",
+          "Patrick McKinney",
+          "Stewardess",
+          "Strong Prisoner",
+          "Teen Skater #1",
+          "Teen Skater #2",
+          "Teen Skater #3",
+          "Teen Skater #4"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 4,
+        "name": "Chapter Four: Dear Billy",
+        "guest_characters": [
+          "Agent Harmon",
+          "Agent Stinson",
+          "Agent Wallace",
+          "Alice Creel",
+          "Andy",
+          "Argyle",
+          "Asylum Patient",
+          "Billy Hargrove",
+          "Director Hatch",
+          "Dmitri Antonov",
+          "Eagle-Eyed Guard",
+          "GI Soldier",
+          "Guard",
+          "Henry Creel / Vecna",
+          "Jason Carver",
+          "Mean Guard",
+          "Mental Patient",
+          "Muttering Prisoner",
+          "Patrick McKinney",
+          "Pennhurst Guard #1",
+          "Pennhurst Guard #2",
+          "Prison Guard",
+          "Russian Guard",
+          "Scared Guard",
+          "Strong Prisoner",
+          "Susan Hargrove",
+          "Tool Shed Guard",
+          "Victor Creel",
+          "Virginia Creel",
+          "Young Guard",
+          "Young Henry Creel",
+          "Young Victor",
+          "Yuri"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 5,
+        "name": "Chapter Five: The Nina Project",
+        "guest_characters": [
+          "Agent Harmon",
+          "Agent Stinson",
+          "Agent Wallace",
+          "Andy",
+          "Argyle",
+          "Chance",
+          "Chrissy's Dad",
+          "Chrissy's Mom",
+          "Dmitri Antonov",
+          "Eddie Munson",
+          "Eighteen",
+          "Fifteen",
+          "Fisherman #1",
+          "Fisherman #2",
+          "Five",
+          "Four",
+          "Fourteen",
+          "Freshman Teammate",
+          "Henry Creel / Vecna",
+          "Holly Wheeler",
+          "Ivan",
+          "Jason Carver",
+          "Karen Wheeler",
+          "Lead Lab Guard",
+          "Lt. Col. Jack Sullivan",
+          "Nine",
+          "Oleg",
+          "Patrick McKinney",
+          "Prisoner #1",
+          "Prisoner #2",
+          "Prisoner #3",
+          "Scientist #1",
+          "Scientist #2",
+          "Scientist #3",
+          "Seven",
+          "Seventeen",
+          "Six",
+          "Sixteen",
+          "Ted Wheeler",
+          "Ten",
+          "Thirteen",
+          "Three",
+          "Twelve",
+          "Two",
+          "Warden Melnikov",
+          "Wayne Munson",
+          "Young Eleven",
+          "Yuri"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 6,
+        "name": "Chapter Six: The Dive",
+        "guest_characters": [
+          "Agent Wallace",
+          "Andy",
+          "Angry Townsperson #1",
+          "Angry Townsperson #2",
+          "Argyle",
+          "Chance",
+          "Charles Sinclair",
+          "Chef Kid",
+          "Claudia Henderson",
+          "Concerned Woman",
+          "Construction Foreman",
+          "Construction Workman",
+          "Cornelius Bingham",
+          "Dmitri Antonov",
+          "Eddie Munson",
+          "Eden",
+          "Eighteen",
+          "Fifteen",
+          "Five",
+          "Four",
+          "Fourteen",
+          "Freshman Teammate",
+          "Henry Creel / Vecna",
+          "Holly Wheeler",
+          "Ivan",
+          "Jason Carver",
+          "Karen Wheeler",
+          "Lt. Col. Jack Sullivan",
+          "Nine",
+          "Officer Calvin Powell",
+          "Officer Glenn Daniels",
+          "Officer Phil Callahan",
+          "Oleg",
+          "Patrick McKinney",
+          "Peter",
+          "Police Officer",
+          "Prisoner #1",
+          "Prisoner #2",
+          "Prisoner #3",
+          "Reporter #1",
+          "Reporter #2",
+          "Reporter #3",
+          "Reporter #4",
+          "Russian Guard #1",
+          "Scientist #1",
+          "Scientist #2",
+          "Scientist #3",
+          "Seven",
+          "Seventeen",
+          "Six",
+          "Sixteen",
+          "Sterling Bingham",
+          "Stern Orderly",
+          "Sue Sinclair",
+          "Suzie Bingham",
+          "Suzie's Dad",
+          "Tabitha",
+          "Tanner",
+          "Tatum",
+          "Ted Wheeler",
+          "Ten",
+          "Thirteen",
+          "Three",
+          "Twelve",
+          "Two",
+          "Young Eleven",
+          "Yuri"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 7,
+        "name": "Chapter Seven: The Massacre at Hawkins Lab",
+        "guest_characters": [
+          "Agent Wallace",
+          "Alice Creel",
+          "Charles Sinclair",
+          "Claudia Henderson",
+          "Control Room Guard",
+          "Control Room Scientist",
+          "Control Room Technician",
+          "Dmitri Antonov",
+          "Eddie Munson",
+          "Eighteen",
+          "Fifteen",
+          "Five",
+          "Four",
+          "Fourteen",
+          "Hawkins Infirmary Nurse",
+          "Hawkins Lead Guard",
+          "Henry Creel / Vecna",
+          "Holly Wheeler",
+          "Ivan",
+          "Karen Wheeler",
+          "Lt. Col. Jack Sullivan",
+          "Nine",
+          "Officer Calvin Powell",
+          "Officer Glenn Daniels",
+          "Officer Phil Callahan",
+          "Oleg",
+          "Prison Booth Guard #1",
+          "Prisoner #1",
+          "Prisoner #2",
+          "Prisoner #3",
+          "Seven",
+          "Seventeen",
+          "Six",
+          "Sixteen",
+          "Stern Orderly",
+          "Sue Sinclair",
+          "Tall Guard",
+          "Ted Wheeler",
+          "Ten",
+          "Terry Ives",
+          "Thirteen",
+          "Three",
+          "Twelve",
+          "Two",
+          "Virginia Creel",
+          "Warden Melnikov",
+          "Young Eleven",
+          "Young Henry Creel",
+          "Young Victor",
+          "Yuri"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 8,
+        "name": "Chapter Eight: Papa",
+        "guest_characters": [
+          "Agent Stinson",
+          "Andy",
+          "Annoyed Neighbor",
+          "Annoyed Neighbor #2",
+          "Argyle",
+          "Control Room Guard",
+          "Control Room Scientist",
+          "Control Room Technician",
+          "Dan Shelter",
+          "Dmitri Antonov",
+          "Eddie Munson",
+          "Eighteen",
+          "Explosives Specialist",
+          "Fifteen",
+          "Five",
+          "Four",
+          "Fourteen",
+          "Gun Counter Clerk",
+          "Helicopter Pilot",
+          "Helicopter Sniper",
+          "Helicopter Sniper Pilot",
+          "Henry Creel / Vecna",
+          "Ivan",
+          "Jason Carver",
+          "Lead Lab Guard",
+          "Lt. Col. Jack Sullivan",
+          "Nine",
+          "Prison Booth Guard #1",
+          "Scientist #3",
+          "Seven",
+          "Seventeen",
+          "Sixteen",
+          "Soldier",
+          "Tall Guard",
+          "Thirteen",
+          "Three",
+          "Twelve",
+          "Two",
+          "Vickie Dunne",
+          "Warden Melnikov",
+          "Young Eleven",
+          "Young Henry Creel",
+          "Yuri"
+        ]
+      },
+      {
+        "season": 4,
+        "number": 9,
+        "name": "Chapter Nine: The Piggyback",
+        "guest_characters": [
+          "Agent Stinson",
+          "Andy",
+          "Angry Townsperson #2",
+          "Argyle",
+          "Argyle 2.0",
+          "Dmitri Antonov",
+          "Eddie Munson",
+          "Friendly Volunteer",
+          "Henry Creel / Vecna",
+          "Holly Wheeler",
+          "Jason Carver",
+          "Karen Wheeler",
+          "Older Skater",
+          "Susan Hargrove",
+          "TV Reporter",
+          "Ted Wheeler",
+          "Vickie Dunne",
+          "Volunteer #2",
+          "Warden Melnikov",
+          "Wayne Munson",
+          "Young Henry Creel",
+          "Young Max",
+          "Yuri"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 1,
+        "name": "Chapter One: The Crawl",
+        "guest_characters": [
+          "Andy",
+          "Benji",
+          "Chance",
+          "Debbie Miller",
+          "Derek Turnbow",
+          "Glenn",
+          "Guard - Quarantine Fence",
+          "Holly Wheeler",
+          "Hunter",
+          "Lead Soldier",
+          "Lieutenant Robert Akers",
+          "Lt. Col. Jack Sullivan",
+          "Mary",
+          "Military Base Scientist",
+          "Miss Harris",
+          "Paul",
+          "Roger",
+          "Sergeant Luis Ramirez",
+          "Sledder #5",
+          "Ted Wheeler",
+          "Teen Boy",
+          "Teen Girl",
+          "Valerie",
+          "Vickie Dunne",
+          "Wendy",
+          "Young Will Byers"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 2,
+        "name": "Chapter Two: The Vanishing of Holly Wheeler",
+        "guest_characters": [
+          "Arrogant Doctor",
+          "Candy Striper #2",
+          "Candy Striper #3",
+          "Debbie Miller",
+          "Derek Turnbow",
+          "Doris",
+          "ER Doctor",
+          "ER Nurse",
+          "Glenn",
+          "Holly Wheeler",
+          "Jessica",
+          "Lieutenant Robert Akers",
+          "Lt. Col. Jack Sullivan",
+          "Mary",
+          "Nurse",
+          "Sergeant Luis Ramirez",
+          "Ted Wheeler",
+          "Thomas"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 3,
+        "name": "Chapter Three: The Turnbow Trap",
+        "guest_characters": [
+          "Candy Striper #1",
+          "Derek Turnbow",
+          "Doris",
+          "Holly Wheeler",
+          "Lieutenant Robert Akers",
+          "Lt. Col. Jack Sullivan",
+          "Mary",
+          "Military Medic",
+          "Miss Harris",
+          "Mr. Scott Clarke",
+          "Mr. Turnbow",
+          "Mrs. Turnbow",
+          "Neighbor",
+          "Thomas",
+          "Tina Turnbow",
+          "USD Soldier",
+          "Vickie Dunne",
+          "Wolfpack Soldier Burns"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 4,
+        "name": "Chapter Four: Sorcerer",
+        "guest_characters": [
+          "Ashley Klein",
+          "Benji",
+          "Danny Harrington",
+          "Debbie Miller",
+          "Derek Turnbow",
+          "Glenn",
+          "Holly Wheeler",
+          "Jazzercise Lady",
+          "Joshua",
+          "Kali Prasad",
+          "Lieutenant Robert Akers",
+          "Lt. Col. Jack Sullivan",
+          "MP Officer #1",
+          "MP Officer #2",
+          "Mary",
+          "Military Base Scientist",
+          "Miss Harris",
+          "Mr. Miller",
+          "Private Chapman",
+          "Rebecca",
+          "Roger",
+          "Sergeant Luis Ramirez",
+          "Teenage Joyce",
+          "Thomas",
+          "Tina Turnbow",
+          "Valerie",
+          "Wendy",
+          "Young Jonathan",
+          "Young Mike",
+          "Young Will",
+          "Young Will Byers"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 5,
+        "name": "Chapter Five: Shock Jock",
+        "guest_characters": [
+          "Benji",
+          "Debbie Miller",
+          "Derek Turnbow",
+          "Glenn",
+          "Holly Wheeler",
+          "Joshua",
+          "Kali Prasad",
+          "Lieutenant Robert Akers",
+          "Mary",
+          "Military Base Soldier #1",
+          "Miss Harris",
+          "Mr. Turnbow",
+          "Mrs. Turnbow",
+          "Pregnant Woman",
+          "Rebecca",
+          "Roger",
+          "Soldier - Holding Cell",
+          "Thomas",
+          "Tina Turnbow",
+          "Valerie",
+          "Wendy",
+          "Young Henry Creel"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 6,
+        "name": "Chapter Six: Escape from Camazotz",
+        "guest_characters": [
+          "Doris",
+          "Holly Wheeler",
+          "Kali Prasad",
+          "MP Officer #3",
+          "MP Officer #4",
+          "Marissa",
+          "Mr. Scott Clarke",
+          "Nurse",
+          "Scientist",
+          "Vickie Dunne",
+          "Young Henry Creel"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 7,
+        "name": "Chapter Seven: The Bridge",
+        "guest_characters": [
+          "Benji",
+          "Debbie Miller",
+          "Derek Turnbow",
+          "Glenn",
+          "Holly Wheeler",
+          "Joshua",
+          "Joyce Byers #2",
+          "Kali Prasad",
+          "Lieutenant Robert Akers",
+          "Lt. Col. Jack Sullivan",
+          "Mary",
+          "Mr. Scott Clarke",
+          "Rebecca",
+          "Roger",
+          "Sergeant",
+          "Tech #1",
+          "Tech #2",
+          "Thomas",
+          "Valerie",
+          "Vickie Dunne",
+          "Wendy",
+          "Young Guard"
+        ]
+      },
+      {
+        "season": 5,
+        "number": 8,
+        "name": "Chapter Eight: The Rightside Up",
+        "guest_characters": [
+          "Andy",
+          "Benji",
+          "Chance",
+          "Charles Sinclair",
+          "Claudia Henderson",
+          "Cute College Boy",
+          "Danny Harrington",
+          "Debbie Miller",
+          "Derek Turnbow",
+          "Enzo's Waiter",
+          "Glenn",
+          "High School Dancer #1",
+          "High School Dancer #10",
+          "High School Dancer #2",
+          "High School Dancer #3",
+          "High School Dancer #4",
+          "High School Dancer #5",
+          "High School Dancer #6",
+          "High School Dancer #7",
+          "High School Dancer #8",
+          "High School Dancer #9",
+          "Hunter",
+          "Jazz Singer",
+          "Joshua",
+          "Kali Prasad",
+          "Lead Soldier",
+          "Lieutenant Robert Akers",
+          "Mary",
+          "Mr. Scott Clarke",
+          "Paul",
+          "Principal Higgins",
+          "Rebecca",
+          "Roger",
+          "Sara Hopper",
+          "Scientist",
+          "Soldier",
+          "Soldier #1",
+          "Stacey",
+          "Sue Sinclair",
+          "Ted Wheeler",
+          "Teenage Joyce",
+          "Thomas",
+          "Valerie",
+          "Vickie Dunne",
+          "Wendy",
+          "Wolfpack Soldier #1",
+          "Wolfpack Soldier #2",
+          "Wolfpack Soldier #3",
+          "Young Guard",
+          "Young Henry Creel"
+        ]
+      }
+    ]
+  },
+  "fandom": {
+    "wiki_id": "strangerthings",
+    "ranked": [
+      {
+        "title": "Stranger Things",
+        "links": 908,
+        "categories": [
+          "Media",
+          "Real-world articles",
+          "Stranger Things",
+          "Television-format series"
+        ]
+      },
+      {
+        "title": "Eleven",
+        "links": 782,
+        "categories": [
+          "Byers Family",
+          "Canon conflicts",
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Characters/The First Shadow",
+          "Child test subjects",
+          "Contains spoilers",
+          "Department of Energy",
+          "Hopper Family",
+          "Main Characters",
+          "Stubs",
+          "The Party",
+          "Unknown Status",
+          "Upside Down",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Will Byers",
+        "links": 632,
+        "categories": [
+          "Byers Family",
+          "Canon conflicts",
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "LGBT characters",
+          "Living characters",
+          "Main Characters",
+          "The Party",
+          "Upside Down",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Mike Wheeler",
+        "links": 580,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Hellfire Club",
+          "Living characters",
+          "Main Characters",
+          "The Party",
+          "Wheeler Family"
+        ]
+      },
+      {
+        "title": "Dustin Henderson",
+        "links": 551,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Hellfire Club",
+          "Henderson Family",
+          "Living characters",
+          "Main Characters",
+          "More info needed",
+          "The Party"
+        ]
+      },
+      {
+        "title": "Jim Hopper",
+        "links": 550,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Characters/The First Shadow",
+          "Contains spoilers",
+          "Department of Energy",
+          "Hawkins Police",
+          "Hopper Family",
+          "Living characters",
+          "Main Characters",
+          "More info needed",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Hawkins",
+        "links": 543,
+        "categories": [
+          "Locations",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Locations/Season 5"
+        ]
+      },
+      {
+        "title": "Lucas Sinclair",
+        "links": 505,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "HHS Tigers Basketball Team",
+          "Hellfire Club",
+          "Living characters",
+          "Main Characters",
+          "Sinclair Family",
+          "The Party"
+        ]
+      },
+      {
+        "title": "Steve Harrington",
+        "links": 499,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Living characters",
+          "Main Characters"
+        ]
+      },
+      {
+        "title": "Nancy Wheeler",
+        "links": 498,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Living characters",
+          "Main Characters",
+          "More info needed",
+          "Vecna's Victims",
+          "Wheeler Family"
+        ]
+      },
+      {
+        "title": "Max Mayfield",
+        "links": 498,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Main Characters",
+          "Major characters introduced in Season 2",
+          "Pages using duplicate arguments in template calls",
+          "The Party",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Joyce Byers",
+        "links": 458,
+        "categories": [
+          "Byers Family",
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Characters/The First Shadow",
+          "Contains spoilers",
+          "Living characters",
+          "Main Characters",
+          "More info needed",
+          "Stubs",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Jonathan Byers",
+        "links": 431,
+        "categories": [
+          "Byers Family",
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Living characters",
+          "Main Characters",
+          "More info needed"
+        ]
+      },
+      {
+        "title": "Billy Hargrove",
+        "links": 420,
+        "categories": [
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Deceased characters",
+          "Flayed",
+          "Main Characters",
+          "Major characters introduced in Season 2",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Martin Brenner",
+        "links": 396,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 4",
+          "Characters/The First Shadow",
+          "Contains spoilers",
+          "Deceased characters",
+          "Department of Energy",
+          "Main Characters",
+          "More info needed",
+          "Scientists",
+          "US Government"
+        ]
+      },
+      {
+        "title": "Stranger Things/Timeline",
+        "links": 395,
+        "categories": [
+          "More info needed",
+          "Pages with broken file links",
+          "Stranger Things"
+        ]
+      },
+      {
+        "title": "Robin Buckley",
+        "links": 395,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "LGBT characters",
+          "Living characters",
+          "Main Characters",
+          "Major characters introduced in Season 3",
+          "More info needed"
+        ]
+      },
+      {
+        "title": "Vecna",
+        "links": 375,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Characters/The First Shadow",
+          "Child test subjects",
+          "Contains spoilers",
+          "Creatures",
+          "Creel Family",
+          "Deceased characters",
+          "Main Characters",
+          "Major characters introduced in Season 4",
+          "Stubs",
+          "Upside Down",
+          "Vecna-related"
+        ]
+      },
+      {
+        "title": "Indiana",
+        "links": 372,
+        "categories": [
+          "Locations",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Locations/Season 5",
+          "Stubs",
+          "US State"
+        ]
+      },
+      {
+        "title": "The Upside Down",
+        "links": 371,
+        "categories": [
+          "Dimensions",
+          "Locations",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 4",
+          "Locations/Season 5",
+          "Special locations",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Bob Newby",
+        "links": 358,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 2",
+          "Characters/The First Shadow",
+          "Deceased characters",
+          "Main Characters",
+          "More info needed"
+        ]
+      },
+      {
+        "title": "Barbara Holland",
+        "links": 352,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Deceased characters",
+          "Holland Family",
+          "Recurring Characters",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Hawkins National Laboratory",
+        "links": 338,
+        "categories": [
+          "Canon conflicts",
+          "Contains spoilers",
+          "Department of Energy",
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Locations/Season 5",
+          "More info needed",
+          "US Government"
+        ]
+      },
+      {
+        "title": "Stranger Things/Season 4",
+        "links": 337,
+        "categories": [
+          "Real-world articles",
+          "Seasons",
+          "Seasons/Season 4",
+          "Stranger Things"
+        ]
+      },
+      {
+        "title": "Erica Sinclair",
+        "links": 337,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Hellfire Club",
+          "Living characters",
+          "Main Characters",
+          "Major characters introduced in Season 2",
+          "Sinclair Family",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Murray Bauman",
+        "links": 331,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Main Characters",
+          "Major characters introduced in Season 2"
+        ]
+      },
+      {
+        "title": "Eddie Munson",
+        "links": 329,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 4",
+          "Contains spoilers",
+          "Deceased characters",
+          "Hellfire Club",
+          "Main Characters",
+          "More info needed",
+          "Munson Family"
+        ]
+      },
+      {
+        "title": "Kali Prasad",
+        "links": 318,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 2",
+          "Characters/Season 5",
+          "Child test subjects",
+          "Contains spoilers",
+          "Deceased characters",
+          "Department of Energy",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Karen Wheeler",
+        "links": 309,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Characters/The First Shadow",
+          "Living characters",
+          "Main Characters",
+          "Wheeler Family"
+        ]
+      },
+      {
+        "title": "The Mind Flayer",
+        "links": 307,
+        "categories": [
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Creatures",
+          "Deceased characters",
+          "Major characters introduced in Season 2",
+          "More info needed",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Duffer Brothers",
+        "links": 299,
+        "categories": [
+          "Crew",
+          "Crew/The First Shadow",
+          "Directors",
+          "Producers",
+          "Real-world articles",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Scott Clarke",
+        "links": 291,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 5",
+          "Living characters",
+          "Recurring Characters",
+          "Scientists"
+        ]
+      },
+      {
+        "title": "Alexei",
+        "links": 290,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Deceased characters",
+          "Recurring Characters",
+          "Scientists",
+          "Soviet Union"
+        ]
+      },
+      {
+        "title": "Holly Wheeler",
+        "links": 282,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Living characters",
+          "Main Characters",
+          "Vecna's Victims",
+          "Wheeler Family"
+        ]
+      },
+      {
+        "title": "Sam Owens",
+        "links": 279,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Department of Energy",
+          "Main Characters",
+          "Major characters introduced in Season 2",
+          "Scientists",
+          "Stubs",
+          "US Government",
+          "United States Military",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Stranger Things/Season 2",
+        "links": 271,
+        "categories": [
+          "Real-world articles",
+          "Seasons",
+          "Stranger Things"
+        ]
+      },
+      {
+        "title": "The Vanishing of Will Byers",
+        "links": 269,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Millie Bobby Brown",
+        "links": 269,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Stranger Things/Season 5",
+        "links": 268,
+        "categories": [
+          "Real-world articles",
+          "Seasons",
+          "Seasons/Season 5",
+          "Stranger Things"
+        ]
+      },
+      {
+        "title": "Finn Wolfhard",
+        "links": 264,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Terry Ives",
+        "links": 263,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Heather Holloway",
+        "links": 262,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Deceased characters",
+          "Flayed",
+          "Holloway Family",
+          "Recurring Characters",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Ted Wheeler",
+        "links": 261,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Characters/The First Shadow",
+          "Living characters",
+          "Recurring Characters",
+          "Wheeler Family"
+        ]
+      },
+      {
+        "title": "Stranger Things/Season 3",
+        "links": 260,
+        "categories": [
+          "Real-world articles",
+          "Seasons",
+          "Seasons/Season 3",
+          "Stranger Things"
+        ]
+      },
+      {
+        "title": "Natalia Dyer",
+        "links": 259,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Gaten Matarazzo",
+        "links": 253,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Caleb McLaughlin",
+        "links": 253,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Joe Keery",
+        "links": 252,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Tom Holloway",
+        "links": 251,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Deceased characters",
+          "Flayed",
+          "Holloway Family",
+          "Recurring Characters",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "David Harbour",
+        "links": 249,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Chrissy Cunningham",
+        "links": 249,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 4",
+          "Deceased characters",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Minor Characters/Season 4",
+        "links": 248,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Doris Driscoll",
+        "links": 248,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Deceased characters",
+          "Flayed",
+          "Recurring Characters",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Jason Carver",
+        "links": 247,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Deceased characters",
+          "HHS Tigers Basketball Team",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Hawkins Middle School",
+        "links": 246,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 5",
+          "Schools"
+        ]
+      },
+      {
+        "title": "Bruce Lowe",
+        "links": 246,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Deceased characters",
+          "Flayed",
+          "Recurring Characters",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Noah Schnapp",
+        "links": 245,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Hawkins High School",
+        "links": 244,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 4",
+          "Locations/Season 5",
+          "More info needed",
+          "Schools"
+        ]
+      },
+      {
+        "title": "Winona Ryder",
+        "links": 243,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Sadie Sink",
+        "links": 242,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Dr. Kay",
+        "links": 241,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Main Characters",
+          "Major characters introduced in Season 5",
+          "Scientists",
+          "Stubs",
+          "US Government",
+          "United States Military"
+        ]
+      },
+      {
+        "title": "Stranger Things/Season 1",
+        "links": 240,
+        "categories": [
+          "Real-world articles",
+          "Season 1",
+          "Seasons",
+          "Stranger Things"
+        ]
+      },
+      {
+        "title": "The Massacre at Hawkins Lab",
+        "links": 239,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Vickie Dunne",
+        "links": 238,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "LGBT characters",
+          "Living characters",
+          "Major characters introduced in Season 4",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Janet Holloway",
+        "links": 238,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Deceased characters",
+          "Flayed",
+          "Holloway Family",
+          "Recurring Characters",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "The Rightside Up",
+        "links": 237,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Shepard",
+        "links": 237,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Deceased characters",
+          "Department of Energy",
+          "Minor Characters",
+          "Scientists",
+          "US Government"
+        ]
+      },
+      {
+        "title": "Grigori",
+        "links": 235,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Deceased characters",
+          "Recurring Characters",
+          "Soviet Union"
+        ]
+      },
+      {
+        "title": "Sara Hopper",
+        "links": 233,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 5",
+          "Deceased characters",
+          "Hopper Family",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Robert Akers",
+        "links": 233,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Deceased characters",
+          "Major characters introduced in Season 5",
+          "Recurring Characters",
+          "US Government",
+          "United States Military"
+        ]
+      },
+      {
+        "title": "Charlie Heaton",
+        "links": 233,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Lonnie Byers",
+        "links": 232,
+        "categories": [
+          "Byers Family",
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 5",
+          "Characters/The First Shadow",
+          "Living characters",
+          "Main Characters",
+          "More info needed",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Argyle",
+        "links": 232,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Living characters",
+          "Main Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "The Piggyback",
+        "links": 230,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Connie Frazier",
+        "links": 229,
+        "categories": [
+          "Agents",
+          "Characters",
+          "Characters/Season 1",
+          "Deceased characters",
+          "Department of Energy",
+          "Recurring Characters",
+          "US Government"
+        ]
+      },
+      {
+        "title": "The Hellfire Club (episode)",
+        "links": 228,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Calvin Powell",
+        "links": 226,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Hawkins Police",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Cara Buono",
+        "links": 225,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Victor Creel",
+        "links": 224,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Characters/The First Shadow",
+          "Creel Family",
+          "More info needed",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Phil Callahan",
+        "links": 224,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Hawkins Police",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Neil Hargrove",
+        "links": 224,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Major characters introduced in Season 2",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Three",
+        "links": 223,
+        "categories": [
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 4",
+          "Child test subjects",
+          "Deceased characters",
+          "Department of Energy",
+          "Minor Characters",
+          "Stubs",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "The Upside Down (episode)",
+        "links": 223,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Starcourt Mall",
+        "links": 223,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 3",
+          "Soviet Union"
+        ]
+      },
+      {
+        "title": "Larry Kline",
+        "links": 223,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "MADMAX",
+        "links": 222,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Yuri Ismaylov",
+        "links": 221,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Recurring Characters",
+          "Soviet Union",
+          "Stubs",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "The Demogorgon",
+        "links": 221,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Creatures",
+          "Deceased characters",
+          "Demogorgons",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Dmitri Antonov",
+        "links": 221,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Living characters",
+          "Recurring Characters",
+          "Soviet Union",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Papa (episode)",
+        "links": 219,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Netflix",
+        "links": 218,
+        "categories": [
+          "Production",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Benny Hammond",
+        "links": 218,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Deceased characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Priah Ferguson",
+        "links": 217,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Claudia Henderson",
+        "links": 217,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Characters/The First Shadow",
+          "Henderson Family",
+          "Living characters",
+          "Major characters introduced in Season 2",
+          "More info needed",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "The Nina Project (episode)",
+        "links": 216,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Demogorgon (species)",
+        "links": 216,
+        "categories": [
+          "Contains spoilers",
+          "Creatures",
+          "Demogorgons",
+          "Species",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Test Subjects",
+        "links": 215,
+        "categories": [
+          "Canon conflicts",
+          "Characters with enhanced abilities",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 4",
+          "Child test subjects",
+          "Contains spoilers",
+          "Department of Energy",
+          "US Government",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Two",
+        "links": 214,
+        "categories": [
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 4",
+          "Child test subjects",
+          "Deceased characters",
+          "Department of Energy",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "The Dive",
+        "links": 214,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Ten",
+        "links": 214,
+        "categories": [
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 4",
+          "Child test subjects",
+          "Deceased characters",
+          "Department of Energy",
+          "Minor Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Patrick McKinney",
+        "links": 214,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Deceased characters",
+          "HHS Tigers Basketball Team",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Maya Hawke",
+        "links": 214,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Jack Sullivan",
+        "links": 214,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Major characters introduced in Season 4",
+          "Recurring Characters",
+          "US Government",
+          "United States Military"
+        ]
+      },
+      {
+        "title": "Susan Hargrove",
+        "links": 213,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Characters/Season 4",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Five",
+        "links": 213,
+        "categories": [
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 4",
+          "Child test subjects",
+          "Deceased characters",
+          "Department of Energy",
+          "Minor Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Mothergate",
+        "links": 212,
+        "categories": [
+          "Gates",
+          "Locations",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Special locations",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Four",
+        "links": 212,
+        "categories": [
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 4",
+          "Child test subjects",
+          "Deceased characters",
+          "Department of Energy",
+          "Minor Characters",
+          "Stubs",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Six",
+        "links": 211,
+        "categories": [
+          "Characters",
+          "Characters with enhanced abilities",
+          "Characters/Season 4",
+          "Child test subjects",
+          "Deceased characters",
+          "Department of Energy",
+          "Minor Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Shawn Levy",
+        "links": 211,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Crew",
+          "Directors",
+          "Producers",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Virginia Creel",
+        "links": 210,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Characters/The First Shadow",
+          "Creel Family",
+          "Deceased characters",
+          "More info needed",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Troy Walsh",
+        "links": 210,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Living characters",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Sue Sinclair",
+        "links": 210,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Characters/The First Shadow",
+          "Living characters",
+          "Recurring Characters",
+          "Sinclair Family"
+        ]
+      },
+      {
+        "title": "Keith",
+        "links": 210,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Major characters introduced in Season 2",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Fred Benson",
+        "links": 210,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Deceased characters",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Florence",
+        "links": 210,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Hawkins Police",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Derek Turnbow",
+        "links": 210,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Major characters introduced in Season 5",
+          "Recurring Characters",
+          "Stubs",
+          "Turnbow Family",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Brett Gelman",
+        "links": 210,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Becky Ives",
+        "links": 210,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Living characters",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Angela",
+        "links": 210,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Alice Creel",
+        "links": 210,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 4",
+          "Characters/The First Shadow",
+          "Creel Family",
+          "Deceased characters",
+          "More info needed",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Mews",
+        "links": 208,
+        "categories": [
+          "Characters",
+          "Deceased characters",
+          "Henderson Family",
+          "Regular creatures"
+        ]
+      },
+      {
+        "title": "Lead Agent",
+        "links": 208,
+        "categories": [
+          "Agents",
+          "Characters",
+          "Characters/Season 1",
+          "Department of Energy",
+          "Recurring Characters",
+          "US Government",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Matthew Modine",
+        "links": 206,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Elevator Scientist",
+        "links": 206,
+        "categories": []
+      },
+      {
+        "title": "Charles Sinclair",
+        "links": 206,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Characters/The First Shadow",
+          "Living characters",
+          "Recurring Characters",
+          "Sinclair Family",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Carol Perkins",
+        "links": 206,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Dacre Montgomery",
+        "links": 205,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Agent Repairman",
+        "links": 204,
+        "categories": [
+          "Agents",
+          "Characters",
+          "Characters/Season 1",
+          "Department of Energy",
+          "Minor Characters",
+          "Stubs",
+          "US Government",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Wayne Munson",
+        "links": 203,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Living characters",
+          "Munson Family",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Warden Melnikov",
+        "links": 203,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Deceased characters",
+          "Minor Characters",
+          "Soviet Union"
+        ]
+      },
+      {
+        "title": "The Monster and the Superhero",
+        "links": 203,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Paul Reiser",
+        "links": 203,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Jamie Campbell Bower",
+        "links": 203,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "The Battle of Starcourt",
+        "links": 202,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Ozerov",
+        "links": 202,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Minor Characters",
+          "Soviet Union",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Nerdy Tech",
+        "links": 202,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Deceased characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Diane",
+        "links": 202,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Hopper Family",
+          "Living characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Lead Scientist",
+        "links": 201,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Department of Energy",
+          "Minor Characters",
+          "Scientists",
+          "US Government",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Laura Cunningham",
+        "links": 201,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Living characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "James Dante",
+        "links": 201,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Living characters",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Russian Agent",
+        "links": 200,
+        "categories": [
+          "Agents",
+          "Characters",
+          "Characters/Season 1",
+          "Minor Characters",
+          "Soviet Union",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Stepanov",
+        "links": 199,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Minor Characters",
+          "Soviet Union",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Marsha Holland",
+        "links": 199,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Holland Family",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Joe Chrest",
+        "links": 199,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Hawkins Head of Security",
+        "links": 199,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Department of Energy",
+          "US Government",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Chance",
+        "links": 199,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "HHS Tigers Basketball Team",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Andy Harper",
+        "links": 199,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "HHS Tigers Basketball Team",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Will the Wise",
+        "links": 198,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Dr. Ellis",
+        "links": 198,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Deceased characters",
+          "Minor Characters",
+          "Scientists",
+          "Stubs",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Axel",
+        "links": 198,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Characters/Season 5",
+          "Deceased characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Tommy H",
+        "links": 197,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Living characters",
+          "More info needed",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Minor Characters",
+        "links": 197,
+        "categories": [
+          "Characters",
+          "Lists",
+          "Minor Characters",
+          "More info needed"
+        ]
+      },
+      {
+        "title": "Jake",
+        "links": 197,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Anniston and Tinsley Price",
+        "links": 197,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Phillip Cunningham",
+        "links": 196,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Living characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Oleg",
+        "links": 196,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Deceased characters",
+          "Minor Characters",
+          "Recurring Characters",
+          "Soviet Union"
+        ]
+      },
+      {
+        "title": "Ivan",
+        "links": 196,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Deceased characters",
+          "Recurring Characters",
+          "Soviet Union",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Funshine",
+        "links": 196,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Deceased characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Dottie",
+        "links": 196,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Deceased characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Mary",
+        "links": 195,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Eugene McCorkle",
+        "links": 195,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Living characters",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Debbie Miller",
+        "links": 195,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Tina Turnbow",
+        "links": 194,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Recurring Characters",
+          "Stubs",
+          "Turnbow Family",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Sean Astin",
+        "links": 194,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Randy Havens",
+        "links": 194,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 5",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Michael Stein",
+        "links": 194,
+        "categories": [
+          "Cast",
+          "Cast/Season 3",
+          "Composers",
+          "Crew",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Kyle Dixon",
+        "links": 194,
+        "categories": [
+          "Cast",
+          "Cast/Season 3",
+          "Composers",
+          "Crew",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Dr. Zharkov",
+        "links": 194,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Deceased characters",
+          "Minor Characters",
+          "Scientists",
+          "Soviet Union"
+        ]
+      },
+      {
+        "title": "Billy's mother",
+        "links": 194,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Tammy Thompson",
+        "links": 193,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Living characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Stacey Albright",
+        "links": 193,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Characters/Season 3",
+          "Characters/Season 5",
+          "Living characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Mr. Holland",
+        "links": 193,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Holland Family",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Mick",
+        "links": 193,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Deceased characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Merrill Wright",
+        "links": 193,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Living characters",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Gareth",
+        "links": 193,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Hellfire Club",
+          "Living characters",
+          "More info needed",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Dear Billy",
+        "links": 193,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Russian Scientist",
+        "links": 192,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Deceased characters",
+          "Minor Characters",
+          "Scientists",
+          "Soviet Union",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Russell Coleman",
+        "links": 192,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Rob Morgan",
+        "links": 192,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Eden Bingham",
+        "links": 192,
+        "categories": [
+          "Bingham Family",
+          "Characters",
+          "Characters/Season 4",
+          "Living characters",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Joshua Gunn",
+        "links": 191,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Recurring Characters",
+          "Stubs",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Donald Melvald",
+        "links": 191,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Ken Turnbow",
+        "links": 190,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Minor Characters",
+          "Stubs",
+          "Turnbow Family",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Glenn Daniels",
+        "links": 190,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Hawkins Police",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Suzie, Do You Copy?",
+        "links": 189,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Mrs. Turnbow",
+        "links": 189,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Minor Characters",
+          "Stubs",
+          "Turnbow Family",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Luis Ramirez",
+        "links": 189,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Deceased characters",
+          "Major characters introduced in Season 5",
+          "Recurring Characters",
+          "Stubs",
+          "US Government",
+          "United States Military",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Kate Trefry",
+        "links": 189,
+        "categories": [
+          "Crew",
+          "Crew/The First Shadow",
+          "Real-world articles",
+          "Writers"
+        ]
+      },
+      {
+        "title": "John Reynolds",
+        "links": 189,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Jeff",
+        "links": 189,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Hellfire Club",
+          "Living characters",
+          "More info needed",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Wendy",
+        "links": 188,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Living characters",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Valerie",
+        "links": 188,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Living characters",
+          "Recurring Characters",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Thomas Hall",
+        "links": 188,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Recurring Characters",
+          "Stubs",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Rebecca",
+        "links": 188,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Living characters",
+          "Recurring Characters",
+          "Stubs",
+          "Vecna's Victims"
+        ]
+      },
+      {
+        "title": "Nicole",
+        "links": 188,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Minor Characters",
+          "Stubs",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Mr. Bingham",
+        "links": 188,
+        "categories": [
+          "Bingham Family",
+          "Characters",
+          "Characters/Season 4",
+          "Living characters",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Michael Maher, Jr.",
+        "links": 188,
+        "categories": [
+          "Crew",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Marissa",
+        "links": 188,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Characters/Season 2",
+          "Characters/Season 4",
+          "Characters/Season 5",
+          "Living characters",
+          "Recurring Characters"
+        ]
+      },
+      {
+        "title": "Linnea Berthelsen",
+        "links": 188,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Joseph Quinn",
+        "links": 188,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Freak 1",
+        "links": 188,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Season 4",
+          "Hellfire Club",
+          "Living characters",
+          "Minor Characters",
+          "More info needed",
+          "Recurring Characters",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "E Pluribus Unum",
+        "links": 188,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "David O'Bannon",
+        "links": 188,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Minor Characters",
+          "US Government",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Eduardo Franco",
+        "links": 187,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Cynthia",
+        "links": 187,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Living characters",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "The Gate (episode)",
+        "links": 186,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Henry",
+        "links": 186,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Deceased characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Catherine Curtin",
+        "links": 186,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Anthony Hatch",
+        "links": 186,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Sherman Augustus",
+        "links": 185,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Mrs. Walsh",
+        "links": 185,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Jennifer Hayes",
+        "links": 185,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Gary",
+        "links": 185,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Living characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Earl",
+        "links": 185,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Caitlin Schneiderhan",
+        "links": 185,
+        "categories": [
+          "Crew",
+          "Real-world articles",
+          "Writers"
+        ]
+      },
+      {
+        "title": "@strangerwriters",
+        "links": 185,
+        "categories": [
+          "Crew",
+          "Real-world articles",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Vecna's Curse (episode)",
+        "links": 184,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Nell Fisher",
+        "links": 184,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 5",
+          "Female Actors",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Dig Dug",
+        "links": 184,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Dale",
+        "links": 184,
+        "categories": [
+          "Characters",
+          "Deceased characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Cathy Owens",
+        "links": 184,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Minor Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Susan Shalhoub Larkin",
+        "links": 183,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Ashley Klein",
+        "links": 183,
+        "categories": [
+          "Characters",
+          "Characters/Season 5",
+          "Contains spoilers",
+          "Minor Characters",
+          "Stubs",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Mason Dye",
+        "links": 182,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Jeremy Higgins",
+        "links": 182,
+        "categories": [
+          "Characters",
+          "Characters/Books",
+          "Characters/Season 5",
+          "Living characters",
+          "Minor Characters",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Creel House",
+        "links": 182,
+        "categories": [
+          "Contains spoilers",
+          "Houses",
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 4",
+          "Locations/Season 5",
+          "More info needed",
+          "Vecna-related"
+        ]
+      },
+      {
+        "title": "Clayton Royal Johnson",
+        "links": 182,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Amybeth McNulty",
+        "links": 182,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Aimee Mullins",
+        "links": 182,
+        "categories": [
+          "Actors",
+          "American actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Tom Wlaschiha",
+        "links": 181,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "The Crawl",
+        "links": 181,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Shannon Purser",
+        "links": 181,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Paul Dichter",
+        "links": 181,
+        "categories": [
+          "Crew",
+          "Real-world articles",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Martie Blair",
+        "links": 181,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Jake Connelly",
+        "links": 181,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 5",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Gates",
+        "links": 181,
+        "categories": [
+          "Gates",
+          "Locations",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Locations/Season 5",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Francesca Reale",
+        "links": 181,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Doug Teague",
+        "links": 181,
+        "categories": [
+          "Canon conflicts",
+          "Characters",
+          "Characters/Books",
+          "Hellfire Club",
+          "Living characters",
+          "More info needed",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Brenda Wood",
+        "links": 181,
+        "categories": [
+          "Characters",
+          "Characters/Season 1",
+          "Living characters",
+          "Minor Characters"
+        ]
+      },
+      {
+        "title": "Alex Breaux",
+        "links": 181,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 5",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "The Weirdo on Maple Street",
+        "links": 180,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Sorcerer",
+        "links": 180,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Jake Busey",
+        "links": 180,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Chester Rushing",
+        "links": 180,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Chelsea Talmadge",
+        "links": 180,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Cary Elwes",
+        "links": 180,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Mark Steger",
+        "links": 179,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Andrey Ivchenko",
+        "links": 179,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Sparrow Nicole",
+        "links": 178,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Myles Truitt",
+        "links": 178,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Marsha Kelley",
+        "links": 178,
+        "categories": [
+          "Characters",
+          "Characters/Season 4",
+          "Recurring Characters",
+          "Unknown Status"
+        ]
+      },
+      {
+        "title": "Jennifer Marshall",
+        "links": 178,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Hunter Romanillos",
+        "links": 178,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Cast/Season 5",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Glenn",
+        "links": 178,
+        "categories": []
+      },
+      {
+        "title": "Gabriella Pizzolo",
+        "links": 178,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Curtis Gwinn",
+        "links": 178,
+        "categories": [
+          "Crew",
+          "Producers",
+          "Real-world articles",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Ross Partridge",
+        "links": 177,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Roger",
+        "links": 177,
+        "categories": []
+      },
+      {
+        "title": "Michael Park",
+        "links": 177,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Matty Cardarople",
+        "links": 177,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Justin Doble",
+        "links": 177,
+        "categories": [
+          "Crew",
+          "Producers",
+          "Real-world articles",
+          "Stubs",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Grace Van Dien",
+        "links": 177,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Chris Trujillo",
+        "links": 177,
+        "categories": [
+          "Crew",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Catherine Dyer",
+        "links": 177,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Benji",
+        "links": 177,
+        "categories": []
+      },
+      {
+        "title": "Alec Utgoff",
+        "links": 177,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Vaidotas Martinaitis",
+        "links": 176,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Tristan Spohn",
+        "links": 176,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "The Party",
+        "links": 176,
+        "categories": [
+          "Characters",
+          "Groups"
+        ]
+      },
+      {
+        "title": "The Monster (episode)",
+        "links": 176,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Peyton Wich",
+        "links": 176,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Paris Benjamin",
+        "links": 176,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Morgan Gao",
+        "links": 176,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Kendrick Cross",
+        "links": 176,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Jessie Nickson-Lopez",
+        "links": 176,
+        "categories": [
+          "Crew",
+          "Real-world articles",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Jessica Arden Napier",
+        "links": 176,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Dan Cohen",
+        "links": 176,
+        "categories": [
+          "Crew",
+          "Producers",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Amy Seimetz",
+        "links": 176,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Real-world articles",
+          "Seasons/Season 2",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Will Chase",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Cast/Season 3",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Tobias Jelinek",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Peggy Miley",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Nikolai Nikolaeff",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Nikola Đjuričko",
+        "links": 175,
+        "categories": []
+      },
+      {
+        "title": "Kai Greene",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Joel Stoffer",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Holly Morris",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "De'Jon Watts",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Cynthia Barrett",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Christian Ganiere",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Charles Lawlor",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Cast/Season 2",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Cade Jones",
+        "links": 175,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Amy Parris",
+        "links": 175,
+        "categories": [
+          "Costume Designers",
+          "Crew",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Amy L. Forsythe",
+        "links": 175,
+        "categories": [
+          "Crew",
+          "Makeup Artist",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Tim Ives",
+        "links": 174,
+        "categories": [
+          "Cinematographers",
+          "Crew",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Regina Ting Chen",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Rebecca Thomas",
+        "links": 174,
+        "categories": [
+          "Crew",
+          "Directors",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Pasha Lychnikoff",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Logan Riley Bruner",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Logan Allen",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "James Landry Hébert",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Ira Amyx",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Gabrielle Maiden",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Elodie Grace Orkin",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Chris Sullivan",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Caroline Arapoglou",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Anna Jacoby-Heron",
+        "links": 174,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 2",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Andrew Stanton",
+        "links": 174,
+        "categories": [
+          "Crew",
+          "Directors",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Uta Briesewitz",
+        "links": 173,
+        "categories": [
+          "Cinematographers",
+          "Crew",
+          "Directors",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Tyner Rushing",
+        "links": 173,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Trick or Treat, Freak",
+        "links": 173,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Trey Best",
+        "links": 173,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Nimród Antal",
+        "links": 173,
+        "categories": [
+          "Crew",
+          "Directors",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Livi Birch",
+        "links": 173,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Kimberly Adams",
+        "links": 173,
+        "categories": [
+          "Costume Designers",
+          "Crew",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Kevin L. Johnson",
+        "links": 173,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Hawkins Tunnel System",
+        "links": 173,
+        "categories": [
+          "Contains spoilers",
+          "Creatures",
+          "Locations",
+          "Locations/Season 2",
+          "Locations/Season 5",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Gwydion Lashlee-Walton",
+        "links": 173,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Grant Goodman",
+        "links": 173,
+        "categories": [
+          "Actors",
+          "Cast",
+          "Cast/Season 4",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Frank Darabont",
+        "links": 173,
+        "categories": [
+          "Crew",
+          "Directors",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "William Bridges",
+        "links": 172,
+        "categories": [
+          "Crew",
+          "Real-world articles",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Jessica Mecklenburg",
+        "links": 172,
+        "categories": [
+          "Crew",
+          "Producers",
+          "Real-world articles",
+          "Stubs",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Alison Tatlock",
+        "links": 172,
+        "categories": [
+          "Crew",
+          "Producers",
+          "Real-world articles",
+          "Writers"
+        ]
+      },
+      {
+        "title": "Barrie Gower",
+        "links": 170,
+        "categories": [
+          "Crew",
+          "Makeup Artist",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "The Flea and the Acrobat",
+        "links": 169,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "The Bridge",
+        "links": 169,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Dan Trachtenberg",
+        "links": 169,
+        "categories": [
+          "Crew",
+          "Directors",
+          "Real-world articles",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "The Mall Rats",
+        "links": 168,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Holly, Jolly",
+        "links": 165,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Shock Jock",
+        "links": 164,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Dungeons & Dragons",
+        "links": 164,
+        "categories": [
+          "Cultural references",
+          "Items",
+          "Items/Season 1",
+          "Items/Season 2",
+          "Items/Season 3",
+          "Items/Season 4",
+          "Items/Season 5"
+        ]
+      },
+      {
+        "title": "The Nina Project",
+        "links": 160,
+        "categories": [
+          "Locations",
+          "Locations in Nevada",
+          "Locations/Season 4",
+          "US Government",
+          "US Government programs"
+        ]
+      },
+      {
+        "title": "The Bathtub",
+        "links": 159,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Forest Hills Trailer Park",
+        "links": 159,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 4"
+        ]
+      },
+      {
+        "title": "The Turnbow Trap",
+        "links": 158,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Soviet Union",
+        "links": 158,
+        "categories": [
+          "Countries",
+          "Locations",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Soviet Union",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Wheeler House",
+        "links": 157,
+        "categories": [
+          "Houses",
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Locations/Season 5",
+          "Locations/Tales From '85 Season 1"
+        ]
+      },
+      {
+        "title": "Hawkins Public Library",
+        "links": 156,
+        "categories": [
+          "Contains spoilers",
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 4",
+          "Locations/Season 5"
+        ]
+      },
+      {
+        "title": "The Pollywog",
+        "links": 154,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "The Body",
+        "links": 153,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 1",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "MAC-Z",
+        "links": 153,
+        "categories": [
+          "Contains spoilers",
+          "Locations",
+          "Locations/Season 5",
+          "Stubs",
+          "United States Military"
+        ]
+      },
+      {
+        "title": "The Spy",
+        "links": 152,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Escape From Camazotz",
+        "links": 152,
+        "categories": []
+      },
+      {
+        "title": "The Sauna Test",
+        "links": 151,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "The Case of the Missing Lifeguard",
+        "links": 151,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "The Bite",
+        "links": 150,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "The Flayed (episode)",
+        "links": 148,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 3",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Lover's Lake",
+        "links": 148,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 4"
+        ]
+      },
+      {
+        "title": "California",
+        "links": 148,
+        "categories": [
+          "Locations",
+          "Locations/Season 4",
+          "Stubs",
+          "US State"
+        ]
+      },
+      {
+        "title": "The Vanishing of Holly Wheeler",
+        "links": 147,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 5",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "The Lost Sister",
+        "links": 147,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Kamchatka",
+        "links": 144,
+        "categories": [
+          "Locations",
+          "Locations in the Soviet Union",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Soviet Union"
+        ]
+      },
+      {
+        "title": "The Mind Flayer (episode)",
+        "links": 141,
+        "categories": [
+          "Episodes",
+          "Episodes/Season 2",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Stranger Things: The First Shadow",
+        "links": 141,
+        "categories": [
+          "Contains spoilers",
+          "More info needed",
+          "Real-world articles",
+          "Stage plays",
+          "Stranger Things spin-offs",
+          "The First Shadow"
+        ]
+      },
+      {
+        "title": "Rainbow Room",
+        "links": 139,
+        "categories": [
+          "Canon conflicts",
+          "Locations",
+          "Locations/Season 2",
+          "Locations/Season 4",
+          "Locations/Season 5"
+        ]
+      },
+      {
+        "title": "Starcourt Base",
+        "links": 134,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 3",
+          "Military bases",
+          "Soviet Union"
+        ]
+      },
+      {
+        "title": "Hopper cabin",
+        "links": 134,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 2",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Locations/Season 5"
+        ]
+      },
+      {
+        "title": "Hellscape",
+        "links": 134,
+        "categories": [
+          "Locations",
+          "Locations/Season 4",
+          "Special locations"
+        ]
+      },
+      {
+        "title": "Scoops Ahoy",
+        "links": 129,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 3"
+        ]
+      },
+      {
+        "title": "Castle Byers",
+        "links": 128,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 3"
+        ]
+      },
+      {
+        "title": "Byers House (Hawkins)",
+        "links": 127,
+        "categories": [
+          "Byers Family",
+          "Houses",
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 3"
+        ]
+      },
+      {
+        "title": "United States of America",
+        "links": 126,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things (comic series)",
+        "links": 125,
+        "categories": [
+          "Comics",
+          "Merchandise",
+          "Real-world articles",
+          "Stranger Things spin-offs"
+        ]
+      },
+      {
+        "title": "Kamchatka Facility",
+        "links": 124,
+        "categories": [
+          "Locations",
+          "Locations in the Soviet Union",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Military bases",
+          "Soviet Union"
+        ]
+      },
+      {
+        "title": "D'Artagnan",
+        "links": 123,
+        "categories": [
+          "Characters",
+          "Characters/Season 2",
+          "Creatures",
+          "Deceased characters",
+          "Demogorgons",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Brimborn Steel Works",
+        "links": 121,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 3",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Mirkwood",
+        "links": 120,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1"
+        ]
+      },
+      {
+        "title": "Bradley's Big Buy",
+        "links": 119,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 3"
+        ]
+      },
+      {
+        "title": "The Hawkins Post",
+        "links": 118,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 3",
+          "News outlets",
+          "Newspapers",
+          "Organizations"
+        ]
+      },
+      {
+        "title": "Russian Demogorgon",
+        "links": 118,
+        "categories": []
+      },
+      {
+        "title": "Palace Arcade",
+        "links": 118,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 2",
+          "Locations/Season 3"
+        ]
+      },
+      {
+        "title": "Hawkins Memorial Hospital",
+        "links": 118,
+        "categories": [
+          "Contains spoilers",
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Locations/Season 5",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Lenora Hills",
+        "links": 117,
+        "categories": [
+          "Locations",
+          "Locations in California",
+          "Locations/Season 4",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Benny's Burgers",
+        "links": 117,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 4"
+        ]
+      },
+      {
+        "title": "The Void",
+        "links": 115,
+        "categories": [
+          "Abstract concepts",
+          "Locations",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Locations/Season 5",
+          "Mental realms",
+          "Special locations",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Fun Fair",
+        "links": 115,
+        "categories": [
+          "Events",
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 3",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "WSQK",
+        "links": 114,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 5"
+        ]
+      },
+      {
+        "title": "The Spider Monster",
+        "links": 113,
+        "categories": [
+          "Characters",
+          "Characters/Season 3",
+          "Creatures",
+          "Deceased characters",
+          "Flayed",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Sattler Quarry",
+        "links": 113,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1"
+        ]
+      },
+      {
+        "title": "Hawkins Elementary School",
+        "links": 113,
+        "categories": [
+          "Contains spoilers",
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 5",
+          "Schools",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Season 5",
+        "links": 112,
+        "categories": []
+      },
+      {
+        "title": "Hawkins Police Station",
+        "links": 112,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 2"
+        ]
+      },
+      {
+        "title": "New York City",
+        "links": 111,
+        "categories": [
+          "Locations",
+          "Locations/Season 1",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Munson trailer",
+        "links": 111,
+        "categories": [
+          "Houses",
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 4",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "The Keys",
+        "links": 110,
+        "categories": [
+          "Items",
+          "Items/Season 3",
+          "Soviet Union",
+          "Technology",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Minor Locations",
+        "links": 110,
+        "categories": [
+          "Lists",
+          "Locations",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Locations/Season 5"
+        ]
+      },
+      {
+        "title": "Hawkins Community Pool",
+        "links": 110,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 3",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Nevada",
+        "links": 109,
+        "categories": [
+          "Contains spoilers",
+          "Locations",
+          "Locations/Season 4",
+          "Stubs",
+          "US State"
+        ]
+      },
+      {
+        "title": "Family Video",
+        "links": 109,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Season 4",
+        "links": 108,
+        "categories": []
+      },
+      {
+        "title": "Kyrzran",
+        "links": 108,
+        "categories": [
+          "Locations",
+          "Locations in the Soviet Union",
+          "Locations/Season 4",
+          "Soviet Union"
+        ]
+      },
+      {
+        "title": "Vecna's Mind Lair",
+        "links": 107,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Tales From ’85",
+        "links": 107,
+        "categories": [
+          "Real-world articles",
+          "Stranger Things",
+          "Stranger Things spin-offs",
+          "Tales From ’85",
+          "Television-format series"
+        ]
+      },
+      {
+        "title": "Stranger Things: SIX",
+        "links": 107,
+        "categories": [
+          "Comics",
+          "Merchandise",
+          "Real-world articles"
+        ]
+      },
+      {
+        "title": "Lenora Hills High School",
+        "links": 107,
+        "categories": [
+          "Locations",
+          "Locations in Lenora Hills",
+          "Locations/Season 4",
+          "Schools",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Curse gates",
+        "links": 107,
+        "categories": [
+          "Gates",
+          "Locations",
+          "Locations/Season 4",
+          "Under construction",
+          "Upside Down",
+          "Vecna-related"
+        ]
+      },
+      {
+        "title": "The Flayed",
+        "links": 106,
+        "categories": [
+          "Deceased characters",
+          "Flayed",
+          "Groups",
+          "Species",
+          "Upside Down"
+        ]
+      },
+      {
+        "title": "Melvald's General Store",
+        "links": 106,
+        "categories": [
+          "Locations",
+          "Locations in Hawkins",
+          "Locations/Season 1",
+          "Locations/Season 2",
+          "Locations/Season 3",
+          "Locations/Season 4",
+          "Locations/Season 5"
+        ]
+      },
+      {
+        "title": "Byers House (California)",
+        "links": 105,
+        "categories": [
+          "Byers Family",
+          "Houses",
+          "Locations",
+          "Locations in Lenora Hills",
+          "Locations/Season 4",
+          "Stubs"
+        ]
+      },
+      {
+        "title": "Pennhurst Mental Hospital",
+        "links": 104,
+        "categories": [
+          "Locations",
+          "Locations/Season 1",
+          "Locations/Season 4"
+        ]
+      },
+      {
+        "title": "Season 2",
+        "links": 103,
+        "categories": []
+      },
+      {
+        "title": "Surfer Boy Pizza",
+        "links": 102,
+        "categories": []
+      },
+      {
+        "title": "Rink-O-Mania",
+        "links": 102,
+        "categories": []
+      },
+      {
+        "title": "Rachel Caves",
+        "links": 102,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: The Other Side",
+        "links": 101,
+        "categories": []
+      },
+      {
+        "title": "Season 1",
+        "links": 101,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Kamchatka",
+        "links": 99,
+        "categories": []
+      },
+      {
+        "title": "Roane Hill Cemetery",
+        "links": 99,
+        "categories": []
+      },
+      {
+        "title": "Dimension X",
+        "links": 99,
+        "categories": []
+      },
+      {
+        "title": "The Abyss",
+        "links": 98,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Zombie Boys",
+        "links": 98,
+        "categories": []
+      },
+      {
+        "title": "McCorkle farm",
+        "links": 97,
+        "categories": []
+      },
+      {
+        "title": "Henderson House",
+        "links": 97,
+        "categories": []
+      },
+      {
+        "title": "Hargrove House",
+        "links": 97,
+        "categories": []
+      },
+      {
+        "title": "Vecna's curse",
+        "links": 96,
+        "categories": []
+      },
+      {
+        "title": "Hawkins Town Hall",
+        "links": 96,
+        "categories": []
+      },
+      {
+        "title": "Hawkins Junkyard",
+        "links": 96,
+        "categories": []
+      },
+      {
+        "title": "Enzo's",
+        "links": 96,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things Winter Special One-Shot",
+        "links": 95,
+        "categories": []
+      },
+      {
+        "title": "Salt Lake City",
+        "links": 95,
+        "categories": []
+      },
+      {
+        "title": "Harrington House",
+        "links": 95,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things x Dungeons & Dragons: The Rise of Hellfire",
+        "links": 94,
+        "categories": []
+      },
+      {
+        "title": "Sinclair House",
+        "links": 94,
+        "categories": []
+      },
+      {
+        "title": "Hawkins General Hospital",
+        "links": 94,
+        "categories": []
+      },
+      {
+        "title": "Vines",
+        "links": 93,
+        "categories": []
+      },
+      {
+        "title": "Pittsburgh",
+        "links": 93,
+        "categories": []
+      },
+      {
+        "title": "Turnbow House",
+        "links": 92,
+        "categories": []
+      },
+      {
+        "title": "Murray's warehouse",
+        "links": 92,
+        "categories": []
+      },
+      {
+        "title": "Minor Characters/Season 1",
+        "links": 92,
+        "categories": []
+      },
+      {
+        "title": "Holloway House",
+        "links": 92,
+        "categories": []
+      },
+      {
+        "title": "Chicago",
+        "links": 92,
+        "categories": []
+      },
+      {
+        "title": "The Other Side Issue 4",
+        "links": 91,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: The Voyage",
+        "links": 91,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Tales from Hawkins",
+        "links": 91,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Erica the Great",
+        "links": 91,
+        "categories": []
+      },
+      {
+        "title": "Hopper's trailer",
+        "links": 91,
+        "categories": []
+      },
+      {
+        "title": "Hess Farm",
+        "links": 91,
+        "categories": []
+      },
+      {
+        "title": "Bloomington",
+        "links": 91,
+        "categories": []
+      },
+      {
+        "title": "Alaska",
+        "links": 91,
+        "categories": []
+      },
+      {
+        "title": "Weathertop",
+        "links": 90,
+        "categories": []
+      },
+      {
+        "title": "The Other Side Issue 3",
+        "links": 90,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things and Dungeons & Dragons",
+        "links": 90,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: The Bully",
+        "links": 90,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Into the Fire",
+        "links": 90,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: FCBD 2019",
+        "links": 90,
+        "categories": []
+      },
+      {
+        "title": "Mayfield trailer",
+        "links": 90,
+        "categories": []
+      },
+      {
+        "title": "Influences & references",
+        "links": 90,
+        "categories": []
+      },
+      {
+        "title": "Hawk Theater",
+        "links": 90,
+        "categories": []
+      },
+      {
+        "title": "The Other Side Issue 1",
+        "links": 89,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Science Camp",
+        "links": 89,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Flight of Icarus",
+        "links": 89,
+        "categories": []
+      },
+      {
+        "title": "SIX Issue 2",
+        "links": 89,
+        "categories": []
+      },
+      {
+        "title": "SIX Issue 1",
+        "links": 89,
+        "categories": []
+      },
+      {
+        "title": "Merrill Wright's farm",
+        "links": 89,
+        "categories": []
+      },
+      {
+        "title": "The Other Side Issue 2",
+        "links": 88,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: The Tomb of Ybwen",
+        "links": 88,
+        "categories": []
+      },
+      {
+        "title": "Ruth",
+        "links": 88,
+        "categories": []
+      },
+      {
+        "title": "Ives House",
+        "links": 88,
+        "categories": []
+      },
+      {
+        "title": "The War Zone",
+        "links": 87,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things Halloween Special One-Shot",
+        "links": 87,
+        "categories": []
+      },
+      {
+        "title": "SIX Issue 4",
+        "links": 87,
+        "categories": []
+      },
+      {
+        "title": "SIX Issue 3",
+        "links": 87,
+        "categories": []
+      },
+      {
+        "title": "Lenora Hills Airport",
+        "links": 87,
+        "categories": []
+      },
+      {
+        "title": "Illinois",
+        "links": 87,
+        "categories": []
+      },
+      {
+        "title": "Driscoll House",
+        "links": 86,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things Summer Special One-Shot",
+        "links": 85,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: FCBD 2024",
+        "links": 85,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: FCBD 2020",
+        "links": 85,
+        "categories": []
+      },
+      {
+        "title": "Into the Fire Issue 2",
+        "links": 84,
+        "categories": []
+      },
+      {
+        "title": "Hawkins Presbyterian Church",
+        "links": 84,
+        "categories": []
+      },
+      {
+        "title": "Teenage Mutant Ninja Turtles x Stranger Things",
+        "links": 83,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: FCBD 2022",
+        "links": 83,
+        "categories": []
+      },
+      {
+        "title": "Rise of Hellfire Issue 4",
+        "links": 83,
+        "categories": []
+      },
+      {
+        "title": "Rise of Hellfire Issue 3",
+        "links": 83,
+        "categories": []
+      },
+      {
+        "title": "Rise of Hellfire Issue 2",
+        "links": 83,
+        "categories": []
+      },
+      {
+        "title": "Rise of Hellfire Issue 1",
+        "links": 83,
+        "categories": []
+      },
+      {
+        "title": "Lenora Junkyard",
+        "links": 83,
+        "categories": []
+      },
+      {
+        "title": "Tales from Hawkins 2 Issue 4",
+        "links": 82,
+        "categories": []
+      },
+      {
+        "title": "Tales from Hawkins 2 Issue 3",
+        "links": 82,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things Volume 1: The Other Side",
+        "links": 82,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Tales from Hawkins 2",
+        "links": 82,
+        "categories": []
+      },
+      {
+        "title": "Dark Horse Comics",
+        "links": 82,
+        "categories": []
+      },
+      {
+        "title": "Tales from Hawkins Issue 1",
+        "links": 81,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Suspicious Minds",
+        "links": 81,
+        "categories": []
+      },
+      {
+        "title": "Stranger Things: Afterschool Adventures Omnibus",
+        "links": 81,
+        "categories": []
+      },
+      {
+        "title": "Season 3",
+        "links": 81,
+        "categories": []
+      },
+      {
+        "title": "Tales from Hawkins Issue 4",
+        "links": 80,
+        "categories": []
+      },
+      {
+        "title": "Tales from Hawkins Issue 3",
+        "links": 80,
+        "categories": []
+      },
+      {
+        "title": "Tales from Hawkins Issue 2",
+        "links": 80,
+        "categories": []
+      },
+      {
+        "title": "Tales from Hawkins 2 Issue 2",
+        "links": 80,
+        "categories": []
+      },
+      {
+        "title": "Tales from Hawkins 2 Issue 1",
+        "links": 80,
+        "categories": []
+      }
+    ]
+  }
+}

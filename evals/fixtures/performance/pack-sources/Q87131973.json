@@ -1,0 +1,334 @@
+{
+  "wikidata_id": "Q87131973",
+  "label": "The Last of Us",
+  "aliases": [
+    "Last of Us",
+    "LoU",
+    "TLoU"
+  ],
+  "characters": [
+    "Anna",
+    "Bill",
+    "David",
+    "Ellie",
+    "Frank",
+    "Henry",
+    "James",
+    "Joel",
+    "Maria",
+    "Marlene",
+    "No Pun Intended",
+    "Perry",
+    "Riley",
+    "Sam",
+    "Sarah",
+    "Tess",
+    "The Last of Us",
+    "Tommy"
+  ],
+  "tvmaze": {
+    "show_id": "46562",
+    "cast_characters": [
+      "Dina",
+      "Ellie Williams",
+      "Jesse",
+      "Joel Miller",
+      "Tommy Miller"
+    ],
+    "episodes": [
+      {
+        "season": 1,
+        "number": 1,
+        "name": "When You're Lost in the Darkness",
+        "guest_characters": [
+          "Abe",
+          "Buzzcut",
+          "Connie Adler",
+          "Danny Adler",
+          "Denise",
+          "Dr. Neuman",
+          "Dr. Schoenheiss",
+          "FEDRA Foreman",
+          "FEDRA Officer",
+          "Host",
+          "Kim",
+          "Kind FEDRA Soldier",
+          "Lee",
+          "Marlene",
+          "Medic",
+          "Mrs. Lauterstein",
+          "Nana",
+          "Nasir",
+          "Newscaster",
+          "Robert",
+          "Sarah Miller",
+          "Soldier",
+          "Sooty Faced Woman",
+          "Tahira",
+          "Tess",
+          "The Boy",
+          "Tommy Miller"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 2,
+        "name": "Infected",
+        "guest_characters": [
+          "Agus Hidayat",
+          "Ibu Ratna",
+          "Infected Kissing Man",
+          "Lab Worker",
+          "Museum Clicker",
+          "Tess"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 3,
+        "name": "Long, Long Time",
+        "guest_characters": [
+          "Bill",
+          "Frank",
+          "Infected at Fence",
+          "Infected in Cellar",
+          "Mother",
+          "Tess"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 4,
+        "name": "Please Hold to My Hand",
+        "guest_characters": [
+          "Bryan",
+          "Bryan's Father",
+          "Edelstein",
+          "Henry Burrell",
+          "Kathleen",
+          "Perry",
+          "Sam"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 5,
+        "name": "Endure and Survive",
+        "guest_characters": [
+          "Child Clicker",
+          "Clicker",
+          "Edelstein",
+          "Henry Burrell",
+          "Informer",
+          "Kathleen",
+          "Perry",
+          "Sam",
+          "Sniper",
+          "The Bloater"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 6,
+        "name": "Kin",
+        "guest_characters": [
+          "Florence",
+          "Henry Burrell",
+          "Little Girl",
+          "Man on Horse",
+          "Maria Miller",
+          "Marlon",
+          "Sarah 9 Years Old",
+          "Sarah Miller",
+          "Staring Girl",
+          "Tommy Miller"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 7,
+        "name": "Left Behind",
+        "guest_characters": [
+          "Bethany",
+          "Captain Kwong",
+          "Infected Man",
+          "Riley Abel"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 8,
+        "name": "When We Are in Need",
+        "guest_characters": [
+          "David",
+          "Hannah",
+          "James",
+          "Josiah",
+          "Joyce",
+          "Marco",
+          "Timothy",
+          "Villager"
+        ]
+      },
+      {
+        "season": 1,
+        "number": 9,
+        "name": "Look for the Light",
+        "guest_characters": [
+          "Anna",
+          "Firefly Soldier",
+          "Marlene",
+          "Nurse",
+          "Surgeon"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 1,
+        "name": "Future Days",
+        "guest_characters": [
+          "Abby Anderson",
+          "Benjamin Miller",
+          "Caleb",
+          "Clicker",
+          "Councilman",
+          "Councilwoman",
+          "Dina's Dance Partner",
+          "Gail Lynden",
+          "Kat",
+          "Manny Alvarez",
+          "Maria Miller",
+          "Mel",
+          "Nora Harris",
+          "Owen Moore",
+          "Seth",
+          "Stalker"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 2,
+        "name": "Through the Valley",
+        "guest_characters": [
+          "Abby Anderson",
+          "Amy",
+          "Bell Guard",
+          "Benjamin Miller",
+          "Bloater",
+          "Detonation Guard",
+          "Flamethrower Guard",
+          "Foreman",
+          "June",
+          "Lookout",
+          "Manny Alvarez",
+          "Maria Miller",
+          "Mel",
+          "Nora Harris",
+          "Owen Moore",
+          "Running Guard",
+          "Seth",
+          "Trench Worker",
+          "Vanessa",
+          "Vanessa's Mother"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 3,
+        "name": "The Path",
+        "guest_characters": [
+          "Amy-Beth",
+          "Boring Scott",
+          "Carlisle",
+          "Constance",
+          "Councilwoman",
+          "Doctor",
+          "Gail Lynden",
+          "Jacob",
+          "Manny Alvarez",
+          "Maria Miller",
+          "Nurse",
+          "Rachel",
+          "Seraphite Scout",
+          "Seth",
+          "The Mortician"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 4,
+        "name": "Day One",
+        "guest_characters": [
+          "Clicker",
+          "FEDRA Soldier",
+          "Hanrahan",
+          "Isaac Dixon",
+          "Malcolm",
+          "Martinez",
+          "Morello",
+          "Patel",
+          "The FEDRA Driver",
+          "WLF Soldier",
+          "Young FEDRA Soldier",
+          "Young WLF Guard"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 5,
+        "name": "Feel Her Love",
+        "guest_characters": [
+          "Captured Wolf",
+          "Female Seraphite",
+          "Female Stalker",
+          "Hanrahan",
+          "Joel Miller",
+          "Leon Park",
+          "Male Stalker",
+          "Nora Harris",
+          "Seraphite Priest",
+          "Sergeant Elise Park",
+          "WLF Guard with Dog (Bonnie)"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 6,
+        "name": "The Price",
+        "guest_characters": [
+          "Benjamin Miller",
+          "Dina's Dance Partner",
+          "Eugene Lynden",
+          "Gail Lynden",
+          "Javier Miller",
+          "Kat",
+          "Maria Miller",
+          "Seth",
+          "Young Joel",
+          "Young Tommy"
+        ]
+      },
+      {
+        "season": 2,
+        "number": 7,
+        "name": "Convergence",
+        "guest_characters": [
+          "Abby Anderson",
+          "Isaac Dixon",
+          "Manny Alvarez",
+          "Mel",
+          "Owen Moore",
+          "Seraphite Boy",
+          "Seraphite Man",
+          "Seraphite Man with Rope",
+          "Seraphite Woman",
+          "Sergeant Elise Park",
+          "The Priestess",
+          "Young FEDRA Soldier",
+          "Young Seraphite Boy"
+        ]
+      }
+    ]
+  },
+  "fandom": null
+}

@@ -6,14 +6,23 @@
 
 const describingAttributes = ["alt", "title", "aria-label"] as const;
 
-/** Returns the words of a link's last path segment, or an empty string. */
+/**
+ * Returns the words of a link's last path segment, or an empty string. Read from the address as
+ * written, without building a URL for every link (PF-01): the query and fragment are dropped, and
+ * so is the host of an absolute address.
+ */
 function linkSlugWords(linkAddress: string): string {
+  const withoutQuery = linkAddress.split(/[?#]/, 1)[0] ?? "";
+  const path = withoutQuery.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]*/i, "");
+  const lastSegment =
+    path
+      .split("/")
+      .filter((segment) => segment.length > 0)
+      .at(-1) ?? "";
   try {
-    const pathSegments = new URL(linkAddress, document.baseURI).pathname.split("/");
-    const lastSegment = pathSegments.filter((segment) => segment.length > 0).at(-1) ?? "";
     return decodeURIComponent(lastSegment).replace(/[-_+]+/g, " ");
   } catch {
-    return "";
+    return lastSegment.replace(/[-_+]+/g, " ");
   }
 }
 
@@ -22,14 +31,19 @@ export function containerText(
   container: Element,
   adapterTextAttributes: readonly string[],
 ): string {
-  const elementsInContainer = [container, ...container.querySelectorAll("*")];
   const attributesToRead = [...describingAttributes, ...adapterTextAttributes];
-  const attributeTexts = elementsInContainer.flatMap((element) =>
+  // The browser picks the few elements that carry one of the attributes or are links.
+  const carrierSelector = [...attributesToRead.map((name) => `[${name}]`), "a[href]"].join(",");
+  const carriers = [
+    ...(container.matches(carrierSelector) ? [container] : []),
+    ...container.querySelectorAll(carrierSelector),
+  ];
+  const attributeTexts = carriers.flatMap((element) =>
     attributesToRead
       .map((attributeName) => element.getAttribute(attributeName))
       .filter((attributeValue): attributeValue is string => attributeValue !== null),
   );
-  const slugTexts = elementsInContainer
+  const slugTexts = carriers
     .filter((element): element is HTMLAnchorElement => element instanceof HTMLAnchorElement)
     .map((linkElement) => linkSlugWords(linkElement.getAttribute("href") ?? ""));
   return [container.textContent ?? "", ...attributeTexts, ...slugTexts].join("\n");

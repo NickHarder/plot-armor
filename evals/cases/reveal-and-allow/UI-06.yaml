@@ -1,0 +1,18 @@
+id: UI-06
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "8"
+runner: tests/golden/sites-only.spec.ts
+statement: "With sites-only mode on, the content script leaves every page outside the adapter sites exactly as the site sent it, while a matching card on an adapter site still blurs."
+failure_mode: "A person who chose sites-only for privacy still has every other page read and marked."
+input:
+  generic_page: "evals/pages/got-forum-thread.html"
+  adapter_page: "evals/pages/youtube-search.html"
+  active_packs: ["game-of-thrones", "you-can-see-everything"]
+expect:
+  generic_marked_elements: 0
+  adapter_blurred_labels: ["review-card"]
+guards: ["UC-07", "CMP-02"]
+metrics: ["GR-02"]

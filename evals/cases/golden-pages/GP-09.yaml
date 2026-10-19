@@ -1,0 +1,19 @@
+id: GP-09
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: edge_case
+phase: "8"
+runner: tests/golden/allow-list.spec.ts
+statement: "A page on an allow-listed host (a bank, an email inbox or compose view, a document editor) is never marked, even when it names a blocked term; the same page elsewhere blurs."
+failure_mode: "The extension blurs a bank balance, an email being written or a document being edited, and the person cannot read or trust their own work."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  active_packs: ["game-of-thrones"]
+  allow_listed_addresses: ["https://www.chase.com/account/messages", "https://mail.google.com/mail/u/0/#inbox?compose=new", "https://docs.google.com/document/d/eval/edit", "https://online.examplebank.com/home"]
+  ordinary_address: "https://forum.spoiler-guard.test/got-forum-thread.html"
+expect:
+  allow_listed_marked_elements: 0
+  ordinary_blurred_labels: ["red-wedding-post", "daenerys-comment", "hodor-link-slug", "image-alt-spoiler"]
+guards: ["UC-03"]
+metrics: ["GR-01"]

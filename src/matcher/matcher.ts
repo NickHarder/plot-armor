@@ -8,7 +8,7 @@
  */
 import type { ActiveTermSet } from "../packs/active-term-set.ts";
 import { buildAutomaton } from "./automaton.ts";
-import { normalizeTerm, normalizeWithOffsets } from "./normalize.ts";
+import { normalizeTerm, normalizeText, normalizeWithOffsets } from "./normalize.ts";
 
 /** One match: the term as the pack writes it, and the pack it belongs to. */
 export interface TermMatch {
@@ -82,10 +82,11 @@ export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
 
   return {
     findMatches(originalText: string): TermMatch[] {
-      const { normalizedText, originalIndexes } = normalizeWithOffsets(originalText);
+      const normalizedText = normalizeText(originalText);
+      const allHits = automaton.search(normalizedText);
+      if (allHits.length === 0) return []; // most blocks: nothing more to read
       const normalizedCharacters = [...normalizedText];
-      const boundedHits: BoundedHit[] = automaton
-        .search(normalizedText)
+      const boundedHits: BoundedHit[] = allHits
         .filter(
           (hit) =>
             !isWordCharacter(normalizedCharacters[hit.startIndex - 1]) &&
@@ -111,6 +112,10 @@ export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
       const packIdsWithUnambiguousHits = new Set(
         matchingHits.filter((hit) => !hit.meaning.requiresContext).map((hit) => hit.meaning.packId),
       );
+      // Offsets into the original text, read only when a trigger needs its original casing checked.
+      const originalIndexes = matchingHits.some((hit) => hit.meaning.requiresContext)
+        ? normalizeWithOffsets(originalText).originalIndexes
+        : [];
       const acceptedHits = matchingHits.filter((hit) => {
         if (!hit.meaning.requiresContext) return true;
         const isHashtag = normalizedCharacters[hit.startIndex - 1] === "#";
