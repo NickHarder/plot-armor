@@ -5,6 +5,8 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: the owner approved DV-09 in [the architecture](/ARCHITECTURE.md): failing open marks
+  the root `sg-off`.
 * **Creation**: Phase 3 of [the plan](/PLAN.md), YouTube with zero flash: the YouTube adapter
   (`src/adapters/youtube/selectors.json`), a stylesheet generated from it that hides each card from
   its first style computation until it is scanned, and the outermost card blurred whole. FL-01,
