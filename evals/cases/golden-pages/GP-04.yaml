@@ -1,0 +1,19 @@
+id: GP-04
+category: golden-pages
+type: invariant
+tier: core
+difficulty: edge_case
+phase: "1"
+runner: tests/golden/golden-pages.spec.ts
+statement: "The extension never removes a node and never blurs an input or the text being typed in it, even when that text names a strong term."
+failure_mode: "A spoiler block is deleted instead of blurred, or the person's own comment box is blurred while they type \"Red Wedding\"."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  active_packs: ["game-of-thrones"]
+  type_into_label: "comment-box"
+  typed_text: "the Red Wedding was"
+expect:
+  removed_nodes: 0
+  visible_labels: ["comment-box"]
+guards: ["UC-03"]
+metrics: ["GR-01"]

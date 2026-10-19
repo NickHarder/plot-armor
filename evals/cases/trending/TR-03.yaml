@@ -1,0 +1,15 @@
+id: TR-03
+category: trending
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "6"
+runner: tests/unit/trending-pipeline.test.ts
+statement: "A trending suggestion carries only a title and a neutral genre tag, never plot text."
+failure_mode: "A summary or tagline in the suggestion spoils the film it suggests blocking."
+input:
+  fixtures: "evals/fixtures/trending/"
+expect:
+  suggestion_fields_allowed: ["title", "genre", "pack", "wikidata_id"]
+guards: ["UC-02", "SEC-03"]
+metrics: ["DR-03"]

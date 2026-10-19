@@ -46,6 +46,33 @@ jobs:
       - run: scripts/okf_bundle.py check docs --repository .
 
 
+  # The extension: Biome, tsc and the Vitest unit tests, then the build and the golden pages in
+  # Chromium through Playwright, the same groups `make gate` runs as `ts` and `golden`. The zip CI
+  # builds is the one the owner loads unpacked (docs/PLAN.md, the deploy path).
+  extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # The Chromium that the pinned @playwright/test drives, with the system libraries it needs.
+      - run: npx playwright install --with-deps chromium
+      - run: node_modules/.bin/biome check .
+      - run: node_modules/.bin/tsc --noEmit
+      - run: node_modules/.bin/vitest run
+      - run: node scripts/build_extension.ts
+      - run: node_modules/.bin/playwright test
+      - run: cd dist && zip -r ../spoiler-guard.zip .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: spoiler-guard
+          path: spoiler-guard.zip
+          if-no-files-found: error
+
   # Secrets in the commits this pull request adds (scripts/secrets_scan.sh). Tag and manual runs have
   # no new commits to scan: every commit reached the default branch through a pull request.
   gitleaks:

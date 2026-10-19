@@ -1,0 +1,17 @@
+id: GP-06
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "4b"
+runner: tests/golden/golden-pages.spec.ts
+statement: "On recorded, logged-in X and Instagram pages, a post that names a strong term is blurred whole, and other posts are not."
+failure_mode: "The adapter finds no posts on the logged-in markup and falls back to blurring fragments, or nothing."
+input:
+  pages: ["evals/pages/x-timeline-recorded.html", "evals/pages/instagram-feed-recorded.html"]
+  active_packs: ["game-of-thrones"]
+expect:
+  blurred_labels: ["spoiler-post"]
+  visible_labels: ["innocent-post"]
+guards: ["UC-03", "ARCH-04"]
+metrics: ["DR-01"]

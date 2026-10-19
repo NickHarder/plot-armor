@@ -1,0 +1,16 @@
+id: MT-02
+category: matcher
+type: boundary
+tier: core
+difficulty: ambiguous
+phase: "1"
+runner: tests/unit/matcher.test.ts
+statement: "An ambiguous trigger matches only in context: \"I got lunch\" and \"got it\" do not match the Game of Thrones pack."
+failure_mode: "The common word \"got\" blurs ordinary text across the web."
+input:
+  active_packs: ["game-of-thrones"]
+  texts: ["I got lunch at noon", "Got it, thanks!"]
+expect:
+  matches: []
+guards: ["UC-03"]
+metrics: ["GR-01"]

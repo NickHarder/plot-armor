@@ -1,0 +1,18 @@
+id: PF-02
+category: performance
+type: boundary
+tier: scenario
+difficulty: edge_case
+phase: "4"
+runner: tests/golden/infinite-scroll.spec.ts
+statement: "Scrolling 500 items, every matching item is blurred before it enters the viewport, and no scan slice runs over 8 ms."
+failure_mode: "On a long feed the scanner falls behind and items enter the viewport unscanned, or a slice blocks scrolling."
+input:
+  page: "evals/pages/reddit-feed-recorded.html"
+  scroll_items: 500
+  active_packs: ["game-of-thrones"]
+expect:
+  matching_items_unblurred_in_viewport: 0
+  max_scan_slice_milliseconds: 8
+guards: ["UC-03", "PERF-01"]
+metrics: ["DR-02", "GR-03"]

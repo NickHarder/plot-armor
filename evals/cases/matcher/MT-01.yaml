@@ -1,0 +1,17 @@
+id: MT-01
+category: matcher
+type: invariant
+tier: core
+difficulty: straightforward
+phase: "1"
+runner: tests/unit/pack-resolution.test.ts
+statement: "\"GoT\" typed into the popup resolves to Game of Thrones and its pack, and reports the pack's term count."
+failure_mode: "The abbreviation resolves to nothing or to another title, so the person's show is silently unguarded."
+input:
+  popup_entry: "GoT"
+expect:
+  resolved_title: "Game of Thrones"
+  resolved_pack: "game-of-thrones"
+  term_count_equals_pack_term_count: true
+guards: ["UC-01"]
+metrics: ["NS-01"]

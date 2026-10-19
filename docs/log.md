@@ -3,3 +3,74 @@
 What changed in this project and why, newest first. A commit shows the difference; an entry here
 gives the reason. The `handoff` skill adds to it at every checkpoint, and the `write-okf-concept`
 skill has the format.
+
+## 2026-10-19
+* **Update**: [the plan](/PLAN.md) says which of its kickoff facts Phase 1 changed (the gate's
+  groups, CI's extension job, `EVALS=1`), after the look-ahead before the first pull request.
+* **Creation**: the tracer bullet (Phase 1 of [the plan](/PLAN.md)): the Game of Thrones pack, the
+  popup, the service worker's merge, the content script's blur and reveal, with the eight core
+  cases written first and seen red, then green. The gate gains the `ts` and `golden` groups and CI
+  the `extension` job, which uploads the zip. The automaton for the one pack built in 0.744 ms on
+  the cloud machine (`tests/unit/matcher.test.ts`), well inside one 8 ms slice, so the
+  build-on-each-page decision of [the architecture](/ARCHITECTURE.md) stands.
+* **Creation**: the eval suite, 27 cases under `evals/cases/` planned from NS-01 down, with every
+  floor of the trace on, and [the guide](/guides/evals.md) to its schema. The eight core cases are
+  the tracer bullet's and stay red until Phase 1 builds what they test.
+* **Update**: the owner approved [the key metrics](/KEY_METRICS.md) with its recommendations: a local
+  "was I spoiled?" check-in and a weekly panel in Phase 5 ([the plan](/PLAN.md)), starting targets
+  kept until the corpus is labelled; [the architecture](/ARCHITECTURE.md) gains the metric ids and
+  the daily fetch's no-query, no-body check.
+* **Creation**: [the key metrics](/KEY_METRICS.md), Gate 4, with one concept per metric under
+  `metrics/`. The north star is NS-01, its drivers DR-01 to DR-03 and its guardrails GR-01 to GR-03.
+  The owner chose no metric reporting in the first release (DV-06), so every metric is measured in
+  the deterministic eval suite, never collected from users. The north star is read as a share of
+  corpus pages protected in the first frame. Seven of the brief's targets cannot be measured across
+  users, among them activation, trending acceptance, retention, uninstalls and breakage reports;
+  each is listed with what stands in, or with nothing. No value is written: no eval exists yet.
+* **Update**: [the users](/USERS.md) name each use case's metric by its id, as the key-metrics gate
+  asks; this reopens their approval.
+* **Update**: the owner approved [the plan](/PLAN.md), [the users](/USERS.md) and
+  [the architecture](/ARCHITECTURE.md), taking its recommendations: the five adapter sites at
+  install (DV-03), no metric reporting (DV-06), an Instagram probe first (DV-08), three never-cut
+  additions, and GitHub Pages for the daily JSON.
+* **Creation**: [the architecture](/ARCHITECTURE.md), Gate 3, drafted at the owner's request on
+  the approved audit and on the users and amended plan as committed drafts. Blur before paint rests
+  on the observer, per container, because YouTube does not reload and its cards arrive after first
+  paint; nothing of the block list enters the DOM; downloaded data is signed; allow-rules store no
+  domain. Eight deviations are registered, among them a narrow install default in place of
+  `<all_urls>` and no reporting in the first release, both for the owner.
+* **Update**: [the plan](/PLAN.md) brings the X and Instagram adapters into the first release
+  (Phase 4b), since they are two of the personas' first three sites; their pages are recorded on the
+  owner's Mac. The open fields of [the users](/USERS.md) carry proposals, at the owner's request.
+* **Update**: [the users](/USERS.md) take the owner's answers: instant popup, hover and "Not a
+  spoiler"; auto packs by default with a personal opt-out; strict mode for Priya with best-effort
+  episode blurring; computer first, phone second; X, Reddit, Instagram, news; 2 to 3 shows and a
+  backlog of 1 to 2. [The plan](/PLAN.md) adds faster trending to the roadmap.
+* **Creation**: [the users](/USERS.md), the persona gate, drafted after the owner approved the
+  audit. It defines the project's own use cases, UC-01 to UC-07, from the brief's first-release use
+  cases. Maya and Dev are served; Lena, Priya and Sam mark boundaries. Two anti-personas, from
+  SEC-01 and SEC-02, mark the actors the product refuses. The differentiation follows CPT-01, so
+  there is no "only one" claim. Fields the brief and audit do not answer are left as questions for
+  the owner, not invented.
+* **Update**: [the plan](/PLAN.md) takes the owner's answers to the audit: X leaves the first
+  release, canaries run on recorded pages, the differentiation drops "only one to expand a title",
+  and the common-word linter moves to Phase 2. The owner approved [the audit](/AUDIT.md).
+* **Creation**: [the audit](/AUDIT.md), the hard gate before any product code, with its six areas
+  under `audit/`, the committed profile script and five probes: the owner approved the plan, and
+  the audit had to show what the extension builds on before the personas. Its findings move the
+  common-word linter to Phase 2, put the zero-flash guarantee on the observer rather than on
+  start-of-page hiding, take the canaries off CI, keep the matched term out of the DOM, and correct
+  the brief's claim that no competitor expands a title into terms.
+* **Creation**: [the plan](/PLAN.md) and [the deliverables](/DELIVERABLES.md), from the kickoff
+  with [the brief](/references/brief.md), after the owner chose: TypeScript checked in this
+  project's gate now, esbuild and `tsc`, no deadline, a CI-built zip before any store listing, and
+  Instagram after the first release.
+* **Update**: [the method](/METHOD.md) says how this project differs from the kit: no model call,
+  evals as deterministic TypeScript tests with YAML cases, and TypeScript groups in the gate.
+* **Update**: [the brief](/references/brief.md) names the owner's Claude Doc by title only; its
+  private link is gone, since the repository is public. A real `copier copy` of ai-kit v0.15.2
+  matched the scaffold, and the gate ran green with the secret scan for the first time.
+* **Creation**: [the brief](/references/brief.md), copied from the owner's Claude Doc with the
+  decisions of 2026-10-18, so that kickoff and every later session work from the repository rather
+  than a chat.
+* **Creation**: the project, rendered from ai-kit v0.15.2 with GitHub Actions and no Python layer.

@@ -51,6 +51,21 @@ if [ "${PYTHON_SERVICE:-0}" = "1" ]; then
   fi
 fi
 
+# The extension's TypeScript layer: the packages package-lock.json pins, and the Chromium that
+# Playwright drives for the golden pages. Where a Chromium is provided already (Claude Code's
+# cloud sets PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD), none is downloaded.
+if [ -f "$ROOT/package.json" ]; then
+  if ! command -v npm >/dev/null 2>&1; then
+    echo "bootstrap: 'npm' is not installed; install Node.js 22 or later, then run this again" >&2
+    exit 3
+  fi
+  (cd "$ROOT" && npm ci --no-audit --no-fund)
+  echo "bootstrap: Node packages installed ($(node --version))"
+  if [ "${PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD:-0}" != "1" ]; then
+    (cd "$ROOT" && npx playwright install chromium)
+  fi
+fi
+
 if [ -d "$ROOT/.githooks" ]; then
   if git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
     git -C "$ROOT" config core.hooksPath .githooks

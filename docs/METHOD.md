@@ -3,7 +3,7 @@ type: Method
 title: "Method: gated, skill-driven delivery"
 description: The gates this project moves through, the skill behind each one, and the build order.
 status: stable
-generated: { by: ai-kit/v0.15.2 }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:06:09Z }
 ---
 
 # Method: gated, skill-driven delivery
@@ -16,11 +16,11 @@ both places.
 | Gate | Skill | Artifact |
 |---|---|---|
 | 0 | `kickoff` | `docs/PLAN.md`, this ladder adjusted to the project, `docs/DELIVERABLES.md` |
-| 1 | `audit-codebase` | `docs/AUDIT.md` (**hard gate**: no product code before it) |
+| 1 | `audit-codebase` | `docs/AUDIT.md` (**hard gate**: no product code before it). There is no codebase yet: the audit covers what the extension builds on (Manifest V3, the competitors, the keyless data sources, the sites' pages) |
 | 2 | `define-personas` | `docs/USERS.md` |
 | 3 | `plan-architecture` | `docs/ARCHITECTURE.md` |
 | 4 | `define-key-metrics` | `docs/KEY_METRICS.md` |
-| 5 | `write-evals`, then the build | The tracer bullet: one feature, end to end, with its test and its eval case, gate green |
+| 5 | `write-evals`, then the build | The tracer bullet: one feature, end to end, with its test and its eval case, gate green. Here: the Game of Thrones pack, with no model call |
 | 6 and on | `write-evals`, then the build | Vertical slices, one at a time |
 
 A gate skill runs on its own when this ladder names it as the next gate and the previous artifact is
@@ -52,6 +52,19 @@ gate checks.
 - A layer is widened only when a slice needs it.
 - Anything the tracer bullet shows to be wrong in the architecture goes into the `docs/ARCHITECTURE.md`
   deviation register before the next slice starts.
+
+## How this project differs from the kit
+
+- **No model call anywhere in the product** (the owner's decision in the brief). The tracer bullet
+  crosses no model layer, and no phase has a paid run.
+- **The evals are deterministic TypeScript tests**, run by Vitest and, for whole pages, by
+  Playwright in Chromium with the extension loaded. Each one still has its case under
+  `evals/cases/` in YAML, naming what it guards, so that `make trace` ties it to the use cases and
+  metrics. The kit's Python eval harness is not used: no `evals` gate group runs it. `EVALS=1` in
+  `scripts/kit.conf` only makes the bundle check read the cases, and `make trace` reads them too
+  ([the guide](/guides/evals.md)).
+- **TypeScript is checked by the gate** through groups this project adds to `scripts/gate.sh` and
+  `scripts/kit.conf` in the tracer bullet, until the kit carries a TypeScript layer of its own.
 
 ## Rules the skills enforce
 
