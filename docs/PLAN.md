@@ -323,7 +323,12 @@ the brief wrote it, and PF-01 is measured again on real pages once the owner's r
 the week's widely covered film releases take up to five places from Wikidata's release dates
 ([DQ-01](/audit/data-quality.md), DV-05, TR-06).
 
-Each a vertical slice, planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), faster trending (Wikipedia's pageviews arrive three to four days late, which the owner accepts for the first release, [DQ-01](/audit/data-quality.md)), expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
+**Expiring blocks, the third slice (UC7, R-13):** each blocked title can last until the person
+removes it, until a chosen day ends, or until they answer "I watched it". The service worker drops
+a block whose day has ended on a timer (`chrome.alarms`, already granted), and the answer ends a
+block set to last until watched (UI-07, UI-08).
+
+Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
 reviewed community packs (v2).
 
 # Cut order

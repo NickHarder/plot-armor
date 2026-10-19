@@ -4,7 +4,8 @@
  * and a Remove button; offers the trending titles that have a pack, one tap each (UC-02); adds the
  * person's own terms; asks "I watched it — was I spoiled?" for each blocked title and shows the
  * protected-watch count (the person's own view of NS-01); shows the week's counts and the
- * "Not a spoiler" rules, which it can delete. Everything stays in chrome.storage.local, and every
+ * "Not a spoiler" rules, which it can delete. A blocked title can end on a chosen day or when it is
+ * marked watched (UC7, src/storage/block-expiry.ts). Everything stays in chrome.storage.local, and every
  * text is written with textContent (trust boundary TB-06).
  */
 
@@ -16,7 +17,14 @@ import type { Pack } from "../packs/pack.ts";
 import { type PackResolution, resolvePackEntry } from "../packs/resolve.ts";
 import { isAllowRuleList } from "../storage/allow-rules.ts";
 import {
+  type BlockExpiry,
+  type BlockExpiryMap,
+  isBlockExpiryMap,
+  untilEndOfLocalDay,
+} from "../storage/block-expiry.ts";
+import {
   allowRulesStorageKey,
+  blockExpiryStorageKey,
   blockListFrom,
   blockListStorageKey,
   checkInsStorageKey,
@@ -68,6 +76,7 @@ let currentResolution: PackResolution | undefined; // what the entry resolves to
 let availablePacks: readonly Pack[] = bundledPacks; // bundled, downloaded and kept packs
 const confirmingPackIds = new Set<string>(); // packs whose reveal warning is showing
 const revealedPackIds = new Set<string>(); // packs whose terms the person chose to see
+const choosingDayPackIds = new Set<string>(); // packs whose "until a date" waits for its day
 
 /** Returns whether a stored value is a list of check-ins. */
 function isCheckInList(value: unknown): value is CheckIn[] {
@@ -96,13 +105,30 @@ function showResolution(): void {
   addPackButton.disabled = currentResolution === undefined;
 }
 
-/** Records one check-in answer for a pack. */
+/** Returns the stored ends of blocks, or none when nothing readable is stored. */
+function blockExpiriesFrom(storedItems: Record<string, unknown>): BlockExpiryMap {
+  const storedExpiries: unknown = storedItems[blockExpiryStorageKey];
+  return isBlockExpiryMap(storedExpiries) ? storedExpiries : {};
+}
+
+/** Sets or clears (undefined) when a pack's block ends. */
+async function setBlockExpiry(packId: string, expiry: BlockExpiry | undefined): Promise<void> {
+  const storedItems = await chrome.storage.local.get(blockExpiryStorageKey);
+  const { [packId]: _replacedExpiry, ...otherExpiries } = blockExpiriesFrom(storedItems);
+  await chrome.storage.local.set({
+    [blockExpiryStorageKey]:
+      expiry === undefined ? otherExpiries : { ...otherExpiries, [packId]: expiry },
+  });
+}
+
+/** Records one check-in answer for a pack; a block until watched ends with it. */
 async function recordCheckIn(packId: string, spoiled: boolean): Promise<void> {
-  const storedItems = await chrome.storage.local.get(checkInsStorageKey);
+  const storedItems = await chrome.storage.local.get([checkInsStorageKey, blockExpiryStorageKey]);
   const storedCheckIns: unknown = storedItems[checkInsStorageKey];
   const currentCheckIns = isCheckInList(storedCheckIns) ? storedCheckIns : [];
   const newCheckIn: CheckIn = { packId, spoiled, answeredAt: new Date().toISOString() };
   await chrome.storage.local.set({ [checkInsStorageKey]: [...currentCheckIns, newCheckIn] });
+  if (blockExpiriesFrom(storedItems)[packId]?.kind === "until-watched") await removePack(packId);
 }
 
 /** Returns a button with an id, a label and a click action. */
@@ -115,15 +141,103 @@ function actionButton(buttonId: string, label: string, onClick: () => void): HTM
   return button;
 }
 
-/** Removes a pack from the block list and from strict mode. */
+/** Removes a pack from the block list, from strict mode and from the ends of blocks. */
 async function removePack(packId: string): Promise<void> {
-  const storedItems = await chrome.storage.local.get([blockListStorageKey, strictPacksStorageKey]);
+  const storedItems = await chrome.storage.local.get([
+    blockListStorageKey,
+    strictPacksStorageKey,
+    blockExpiryStorageKey,
+  ]);
+  const { [packId]: _removedExpiry, ...otherExpiries } = blockExpiriesFrom(storedItems);
+  choosingDayPackIds.delete(packId);
   await chrome.storage.local.set({
     [blockListStorageKey]: blockListFrom(storedItems).filter((blockedId) => blockedId !== packId),
     [strictPacksStorageKey]: stringListFrom(storedItems, strictPacksStorageKey).filter(
       (strictId) => strictId !== packId,
     ),
+    [blockExpiryStorageKey]: otherExpiries,
   });
+}
+
+/** Returns today's date in the person's time zone, as YYYY-MM-DD. */
+function todayAsLocalDay(): string {
+  const today = new Date();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  return `${today.getFullYear()}-${month}-${day}`;
+}
+
+/** Returns how a block ends, as words: "until you remove it", "until Sun, Oct 25"... */
+function expiryDescription(expiry: BlockExpiry | undefined): string {
+  if (expiry === undefined) return "Blocked until you remove it.";
+  if (expiry.kind === "until-watched") return "Blocked until you mark it watched.";
+  const endDay = new Date(expiry.until).toLocaleDateString(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+  return `Blocked until the end of ${endDay}.`;
+}
+
+/** Returns the block's end: a choice of how it ends, the day when it is a date, and its words. */
+function blockExpiryBlock(packId: string, expiry: BlockExpiry | undefined): HTMLDivElement {
+  const expiryBlock = document.createElement("div");
+  expiryBlock.className = "block-expiry";
+  const expiryDescriptionLine = document.createElement("p");
+  expiryDescriptionLine.className = "note";
+  expiryDescriptionLine.id = `expiry-text-${packId}`;
+  expiryDescriptionLine.textContent = expiryDescription(expiry);
+  const expiryChoice = document.createElement("select");
+  expiryChoice.id = `expiry-${packId}`;
+  expiryChoice.setAttribute("aria-label", "When the block ends");
+  for (const [optionValue, optionLabel] of [
+    ["keep", "Until I remove it"],
+    ["until-watched", "Until I mark it watched"],
+    ["until-date", "Until a date"],
+  ] as const) {
+    const option = document.createElement("option");
+    option.value = optionValue;
+    option.textContent = optionLabel;
+    expiryChoice.append(option);
+  }
+  const isChoosingDay = choosingDayPackIds.has(packId) || expiry?.kind === "until-date";
+  expiryChoice.value = isChoosingDay ? "until-date" : (expiry?.kind ?? "keep");
+  expiryChoice.addEventListener("change", () => {
+    if (expiryChoice.value === "until-date") {
+      choosingDayPackIds.add(packId);
+      void showStoredState();
+      return;
+    }
+    choosingDayPackIds.delete(packId);
+    void setBlockExpiry(
+      packId,
+      expiryChoice.value === "until-watched" ? { kind: "until-watched" } : undefined,
+    );
+  });
+  expiryBlock.append(expiryDescriptionLine, expiryChoice);
+  if (isChoosingDay) {
+    const dayInput = document.createElement("input");
+    dayInput.type = "date";
+    dayInput.id = `expiry-date-${packId}`;
+    dayInput.min = todayAsLocalDay();
+    dayInput.setAttribute("aria-label", "Last day of the block");
+    if (expiry?.kind === "until-date") {
+      const endMoment = new Date(expiry.until);
+      const month = String(endMoment.getMonth() + 1).padStart(2, "0");
+      const day = String(endMoment.getDate()).padStart(2, "0");
+      dayInput.value = `${endMoment.getFullYear()}-${month}-${day}`;
+    }
+    dayInput.addEventListener("change", () => {
+      if (dayInput.value.length === 0) return;
+      choosingDayPackIds.delete(packId);
+      void setBlockExpiry(packId, {
+        kind: "until-date",
+        until: untilEndOfLocalDay(dayInput.value),
+      });
+    });
+    expiryBlock.append(dayInput);
+  }
+  return expiryBlock;
 }
 
 /** Turns strict mode on or off for a pack. */
@@ -191,8 +305,12 @@ function packTermsBlock(pack: Pack): HTMLDivElement {
   return termsBlock;
 }
 
-/** Returns a blocked title's list item: badge, strict switch, terms, Remove and the check-in. */
-function blockedPackItem(packId: string, strictPackIds: readonly string[]): HTMLLIElement {
+/** Returns a blocked title's list item: badge, strict switch, its end, terms, Remove, check-in. */
+function blockedPackItem(
+  packId: string,
+  strictPackIds: readonly string[],
+  expiries: BlockExpiryMap,
+): HTMLLIElement {
   const listItem = document.createElement("li");
   const pack = availablePacks.find((candidate) => candidate.id === packId);
   const titleLine = document.createElement("span");
@@ -221,7 +339,7 @@ function blockedPackItem(packId: string, strictPackIds: readonly string[]): HTML
     void setStrictMode(packId, strictCheckbox.checked);
   });
   strictLabel.append(strictCheckbox, " Strict: blur whole pages about it");
-  listItem.append(strictLabel);
+  listItem.append(strictLabel, blockExpiryBlock(packId, expiries[packId]));
   if (pack !== undefined) {
     listItem.append(packTermsBlock(pack));
     if (pack.credit !== undefined) {
@@ -299,6 +417,7 @@ async function showStoredState(): Promise<void> {
     keptPacksStorageKey,
     strictPacksStorageKey,
     sitesOnlyStorageKey,
+    blockExpiryStorageKey,
   ]);
   sitesOnlyCheckbox.checked = storedItems[sitesOnlyStorageKey] === true;
   availablePacks = availablePacksFrom(
@@ -308,8 +427,11 @@ async function showStoredState(): Promise<void> {
   showResolution();
   showTrending(storedItems[trendingStorageKey]);
   const strictPackIds = stringListFrom(storedItems, strictPacksStorageKey);
+  const blockExpiries = blockExpiriesFrom(storedItems);
   blockedPacksList.replaceChildren(
-    ...blockListFrom(storedItems).map((packId) => blockedPackItem(packId, strictPackIds)),
+    ...blockListFrom(storedItems).map((packId) =>
+      blockedPackItem(packId, strictPackIds, blockExpiries),
+    ),
   );
   personalTermsList.replaceChildren(
     ...stringListFrom(storedItems, personalTermsStorageKey).map((personalTerm) => {

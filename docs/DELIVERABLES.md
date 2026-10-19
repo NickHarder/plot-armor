@@ -40,7 +40,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-10 | UC4: hover names the term and pack behind a blur; click reveals that element | Use cases | First | Met | Phase 1 (click), Phase 5 (hover) | GP-02 (click) and UI-04 (hover card in a closed shadow root) in `make gate` |
 | R-11 | UC5: "Not a spoiler" adds a local allow-rule, never sent anywhere | Use cases | First | Met | Phase 5 | UI-01 in `make gate`: the rule survives a reload, holds a term and a fingerprint, no address, and is deleted from the popup |
 | R-12 | UC6: a YouTube card and its thumbnail blur when its title or channel matches | Use cases | First | Met | Phase 3 | GP-05 and FL-01 in `make gate` (`tests/golden/youtube.spec.ts`), on hand-written YouTube-shaped pages |
-| R-13 | UC7: blocks expire | Use cases | v1.1 | Not yet | Phase 10 | Planned at that phase |
+| R-13 | UC7: blocks expire | Use cases | v1.1 | Met | Phase 10 | UI-07 (until a date; the service worker drops it on a timer) and UI-08 (until marked watched) in `make gate` |
 | R-14 | UC8: a plain privacy page; zero network calls while browsing | Use cases | First | Owner to do: approve the wording | Phase 8 | PV-03 in `make gate`: the popup links to `privacy.html` in the extension, which says what is read, kept and sent and loads nothing; PV-01 and PV-02 for the network |
 | R-15 | UC9: custom terms; packs exported and imported as files | Use cases | v1.1 | Not yet | Phase 10 | Planned at that phase |
 | R-16 | UC10: scores hidden until the game is marked watched | Use cases | v2 | Not yet | Phase 10 | Planned at that phase |
@@ -78,7 +78,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-48 | Hidden list: no term shown without the reveal confirmation | Evals | First | Met | Phase 7 | PK-03 in `make gate`, and the popup flow in TR-05 |
 | R-49 | The worked example of *You Can See Everything* behaves as written | Evals | First | Met | Phase 2 | MT-05 (`tests/unit/worked-example.test.ts`) in `make gate` |
 | R-50 | Roadmap step 3: store listing | Roadmap | First | Owner to do: the name, the account, the approvals, the upload | Phase 9 | RL-01 to RL-03 in `make gate`; [the listing draft](/listing/store-listing.md); the Release workflow drafts the zip to upload |
-| R-51 | Roadmap step 4: expiring blocks, pack sharing, Firefox | Roadmap | v1.1 | Not yet | Phase 10 | Planned at that phase |
+| R-51 | Roadmap step 4: expiring blocks, pack sharing, Firefox | Roadmap | v1.1 | Partly: expiring blocks met (R-13); pack sharing and Firefox not yet | Phase 10 | UI-07 and UI-08 in `make gate`; the rest planned at that phase |
 | R-52 | Roadmap step 5: sports, episode-aware scoping, community packs | Roadmap | v2 | Not yet | Phase 10 | Planned at that phase |
 
 [^brief]: "Spoiler Guard: the product brief"
