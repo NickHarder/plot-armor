@@ -5,6 +5,11 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: the paid plan (`docs/guides/paid-plan.md`), on the owner's request for a switch to
+  monetize any version, even old ones. Aligned with the owner: extras only, signed licence keys,
+  disclosed now. The switch is a signed field of the daily file, the only thing that reaches old
+  versions; version 1 must therefore accept daily-file fields it does not know, or every later
+  format would cut old versions off. To be built before the release tag.
 * **Update**: three cuts to the scanner's cost (PERF-05). A pending part is transparent instead of
   invisible, so showing it restyles one element, not the page; the frame probe of the latency
   eval now counts a transparent ancestor as unreadable too. The automaton is built in typed arrays
