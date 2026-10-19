@@ -176,5 +176,34 @@
       }
     ]
   },
-  "fandom": null
+  "fandom": null,
+  "wikipedia": {
+    "article": "East of Eden (2026 miniseries)",
+    "cast_characters": [
+      "Cathy Ames",
+      "Adam Trask",
+      "Charles Trask",
+      "Lee",
+      "Samuel Hamilton",
+      "Caleb Trask",
+      "Aron Trask",
+      "Faye",
+      "Cyrus Trask",
+      "Sherrif Quinn",
+      "Edwards",
+      "Bill Ames",
+      "Elizabeth Ames",
+      "Bacon",
+      "Abra Bacon",
+      "James Grew",
+      "Liza Hamilton",
+      "Cotton Eye Joe",
+      "Wilde",
+      "Ethel",
+      "Georgia",
+      "Alice",
+      "Will Hamilton",
+      "Joe Valery"
+    ]
+  }
 }

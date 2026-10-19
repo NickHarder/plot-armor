@@ -21,5 +21,23 @@
     "Yelena Belova"
   ],
   "tvmaze": null,
-  "fandom": null
+  "fandom": null,
+  "wikipedia": {
+    "article": "Spider-Man: Brand New Day",
+    "cast_characters": [
+      "Peter Parker",
+      "Spider-Man",
+      "Michelle Jones-Watson",
+      "Jean Grey",
+      "Ned Leeds",
+      "Frank Castle",
+      "Punisher",
+      "Yelena Belova",
+      "Black Widow",
+      "Bill Metzger",
+      "May Parker",
+      "Bruce Banner",
+      "Hulk"
+    ]
+  }
 }

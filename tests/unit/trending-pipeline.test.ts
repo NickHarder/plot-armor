@@ -210,9 +210,67 @@ describe("the ranking formula", () => {
   });
 });
 
+const coverageCase = loadEvalCase("TR-02");
+
+describe(`${coverageCase.id}: ${coverageCase.statement}`, () => {
+  test("the frozen suggestions with a pack, curated or generated, reach the share", () => {
+    const withPacks = attachGeneratedPacks(
+      buildTrending(frozenSources(), bundledPacks),
+      loadPackSourcesDirectory(
+        join(repositoryRoot, stringField(coverageCase.input, "pack_sources")),
+      ),
+      {
+        wordLists: loadPackWordLists(),
+        corpusBlocks: loadNegativeCorpusBlocks(join(repositoryRoot, "evals/pages/negative")),
+        takenPackIds: bundledPacks.map((pack) => pack.id),
+      },
+    );
+    const titlesWithoutPack = withPacks.trending.titles
+      .filter((title) => title.pack === null)
+      .map((title) => title.title);
+    const share =
+      (withPacks.trending.titles.length - titlesWithoutPack.length) /
+      withPacks.trending.titles.length;
+    expect(share, `no pack: ${titlesWithoutPack.join(", ")}`).toBeGreaterThanOrEqual(
+      numberField(coverageCase.expect, "min_suggested_titles_with_pack_share"),
+    );
+  });
+
+  test("a film named only by Wikipedia's cast list gets a pack, credited to Wikipedia", () => {
+    const result = generatePack(
+      {
+        wikidata_id: "Q999999990",
+        label: "Lantern Road",
+        aliases: [],
+        characters: [],
+        tvmaze: null,
+        fandom: null,
+        wikipedia: {
+          article: "Lantern Road (film)",
+          cast_characters: [
+            "Nora Vance",
+            "Tomas Reyes",
+            "Callum Ashby",
+            "Ines Okafor",
+            "Harlan Pike",
+            "Marisol Quint",
+          ],
+        },
+      },
+      {
+        wordLists: loadPackWordLists(),
+        corpusBlocks: loadNegativeCorpusBlocks(join(repositoryRoot, "evals/pages/negative")),
+        takenPackIds: [],
+      },
+    );
+    if (!("pack" in result)) throw new Error(`refused: ${result.refusals.join("; ")}`);
+    expect(result.pack.strong).toEqual(expect.arrayContaining(["Nora Vance", "Marisol Quint"]));
+    expect(result.pack.credit).toContain("Wikipedia (CC BY-SA)");
+  });
+});
+
 describe("generated packs for trending titles", () => {
-  // TR-02 (at least 80% of suggestions with a pack) waits for Phase 10 and the owner (DQ-09); this
-  // checks how the packs are attached, on the same frozen sources.
+  // TR-02 above measures the share; this checks how the packs are attached, on the same sources.
   test("each packless title with enough names gets its own generated pack, and no id is used twice", () => {
     const wordLists = loadPackWordLists();
     const corpusBlocks = loadNegativeCorpusBlocks(join(repositoryRoot, "evals/pages/negative"));

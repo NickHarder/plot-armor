@@ -171,7 +171,7 @@ Full findings: [the data quality area](audit/data-quality.md); the profile scrip
 | DQ-06 | high | 15 of 71 words in TVmaze's names and 12 of 122 in Wikidata's are common English words | Full names only as strong terms; common-word linter from Phase 2 |
 | DQ-07 | info | Wikidata: alias "GOT", 133 cast members, 83 characters, none missing an English label | The pack quality eval and badge measure thinner shows |
 | DQ-08 | low | Fandom's category has 594 members; 8.2% of a page are split by episode | Page through, strip parentheses, lint generic roles |
-| DQ-09 | high | 8 of 20 frozen trending titles get a pack: every show, 3 of 15 films (Phase 7) | Offer only titles with a pack; TR-02 to the owner (Phase 10) |
+| DQ-09 | high | 8 of 20 frozen trending titles get a pack: every show, 3 of 15 films (Phase 7) | Offer only titles with a pack; Wikipedia's cast lists as a film cast source, 16 of 20 (Phase 10) |
 
 # Compliance
 

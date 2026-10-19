@@ -3,9 +3,9 @@
  * pack for a title with no curated one, built only from structured names (SEC-03, the brief's
  * content guardrail), never plot text. The names come ranked: Fandom's most-linked articles that
  * sit in a character, place or group category first (layer B, ranked by inbound links), then
- * Wikidata's characters, then TVmaze's cast and guest characters (layer A). A character's name
- * of two words or more is strong, unless it is a guest's name of common words only; a one-word
- * name, a place, a group or an event is weak, because unreviewed data cannot tell it from ordinary
+ * Wikidata's characters, then TVmaze's cast and Wikipedia's cast list (DQ-09), then TVmaze's guest
+ * characters (layer A). A character's name of two words or more is strong, unless it is a guest's
+ * name of common words only; a one-word name, a place, a group or an event is weak, because unreviewed data cannot tell it from ordinary
  * text or a real place; a role ("Bus Driver", "Basil's Mom") is dropped. A name that would blur a block
  * of the negative corpus, or fails a linter, is dropped. The pack is published only with at least
  * five strong terms and only if it passes every check of pipeline/check_pack.ts; it carries the
@@ -45,6 +45,12 @@ export interface FandomArticle {
   readonly categories: readonly string[];
 }
 
+/** The cast list of a title's English Wikipedia article: the article and its characters' names. */
+export interface WikipediaCast {
+  readonly article: string;
+  readonly cast_characters: readonly string[];
+}
+
 /** What a pack is built from, as fetched (pipeline/pack_sources.ts) or frozen (evals/fixtures/packs/). */
 export interface RawPackSources {
   readonly wikidata_id: string;
@@ -57,6 +63,8 @@ export interface RawPackSources {
     readonly episodes: readonly TvmazeEpisode[];
   } | null;
   readonly fandom: { readonly wiki_id: string; readonly ranked: readonly FandomArticle[] } | null;
+  /** The character names of the English Wikipedia article's cast list (DQ-09); absent in older files. */
+  readonly wikipedia?: WikipediaCast | null;
   /** The episode title each term's Fandom article names as first seen, asked after a first build. */
   readonly fandom_first_titles?: Readonly<Record<string, string | null>>;
 }
@@ -218,7 +226,7 @@ function slugOf(text: string): string {
 interface CandidateName {
   readonly name: string;
   readonly kind: "character" | "place";
-  /** From Fandom's ranking, Wikidata's characters or TVmaze's main cast, not a guest cast. */
+  /** From Fandom's ranking, Wikidata's characters, TVmaze's main cast or Wikipedia's cast list, not a guest cast. */
   readonly isMain: boolean;
 }
 
@@ -261,8 +269,10 @@ function rankedNames(sources: RawPackSources): {
     (episode) => episode.guest_characters,
   );
   if (mainCastNames.length + guestNames.length > 0) usedSources.add("TVmaze (CC BY-SA)");
+  const wikipediaCastNames = sources.wikipedia?.cast_characters ?? [];
+  if (wikipediaCastNames.length > 0) usedSources.add("Wikipedia (CC BY-SA)");
   const characterNames = [
-    ...[...sources.characters, ...mainCastNames].map(
+    ...[...sources.characters, ...mainCastNames, ...wikipediaCastNames].map(
       (name): CandidateName => ({ name, kind: "character", isMain: true }),
     ),
     ...guestNames.map((name): CandidateName => ({ name, kind: "character", isMain: false })),

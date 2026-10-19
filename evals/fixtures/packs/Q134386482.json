@@ -8,5 +8,17 @@
     "Tenzing Norgay"
   ],
   "tvmaze": null,
-  "fandom": null
+  "fandom": null,
+  "wikipedia": {
+    "article": "Tenzing (film)",
+    "cast_characters": [
+      "Tenzing Norgay",
+      "Sir Edmund Hillary",
+      "John Hunt",
+      "Jill Henderson",
+      "Dawa",
+      "Tenzing",
+      "Pasang"
+    ]
+  }
 }
