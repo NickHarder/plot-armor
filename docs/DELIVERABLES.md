@@ -4,7 +4,7 @@ title: "Deliverables: every requirement of the brief and where it is met"
 description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 tags: [plan, requirements]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:45:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T20:30:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -69,7 +69,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-39 | Negative corpus, 200 innocent pages: at most 5% of containers blurred | Evals | First | Not yet | Phases 2, 4 | Negative-corpus eval |
 | R-40 | Flash test: 0 flashes on adapter sites | Evals | First | Not yet | Phase 3 | Frame-capture eval |
 | R-41 | Infinite scroll, 500 items, all blurred before the viewport | Evals | First | Met | Phase 4 | PF-02 in `make gate`: 500 posts on a Reddit-shaped feed, no spoiler readable in any frame, no long task over 50 ms; the slice bound by `tests/unit/scheduler.test.ts` |
-| R-42 | Performance on 20 heavy pages with 20 packs: p95 at most 30 ms, at most 30 MB | Evals | First | Not yet: measured p95 186 ms; the owner decides (PERF-05) | Phase 8 (built), Phase 10 (the owner's call) | PF-01, `npm run measure:performance`; the heap is not measured yet |
+| R-42 | Performance on 20 heavy pages with 20 packs: p95 at most 30 ms, at most 30 MB | Evals | First | Not yet: measured p95 105 ms after the redesign (186 ms before); the owner decides (PERF-05) | Phase 8 (built), Phase 10 (redesign; the owner's call) | PF-01, `npm run measure:performance`; the heap is not measured yet |
 | R-43 | Pack quality: curated at least 95% of a checklist, auto at least 70% | Evals | First | Met | Phase 7 | PK-04 and PK-05 in `make gate`, against hand-written checklists for the five curated titles |
 | R-44 | Trending pipeline on frozen fixtures: byte-identical; at least 5 fresh titles live | Evals | First | Not yet | Phases 6, 7 | TR-01 and TR-03 in `make gate`; on the frozen 2026-10-19 sources, 8 titles have a pack (DQ-09), so 5 fresh titles live waits only on the owner's key and Pages |
 | R-45 | Adapter canaries, nightly, alert on any failure | Evals | First | Not yet | Phase 4b | A scheduled workflow over recorded pages, and a live run on the owner's Mac |

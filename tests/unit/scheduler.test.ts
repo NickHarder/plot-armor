@@ -1,6 +1,6 @@
 /**
- * PF-02's slice bound: the scheduler starts no scan once a slice has used its 8 ms, and continues
- * the queue in a later task. A fake clock makes the bound exact; the Reddit page run checks that
+ * PF-02's slice bound: the scheduler walks no further once a slice has used its 8 ms, and continues
+ * in a later task. A fake clock and fake walks make the bound exact; the Reddit page run checks that
  * no long task appears in a real browser.
  */
 import { describe, expect, test } from "vitest";
@@ -9,31 +9,49 @@ import { loadEvalCase, numberField } from "../support/eval-cases.ts";
 
 const scrollCase = loadEvalCase("PF-02");
 
-/** A container in the test is just its number. */
-interface TestContainer {
-  readonly containerNumber: number;
+/** A part of the page in the test: a name and the owners its walk finishes, one per step. */
+interface TestRoot {
+  readonly name: string;
+  readonly ownerCount: number;
 }
 
-/** Builds a scheduler whose every scan advances a fake clock by the given milliseconds. */
-function schedulerWithFakeClock(millisecondsPerScan: number) {
+/** Builds a scheduler whose walks finish one owner per step, each step advancing a fake clock. */
+function schedulerWithFakeClock(millisecondsPerOwner: number) {
   const fakeClock = { nowMilliseconds: 0 };
   const scanStartTimes: number[] = [];
-  const pendingContainers = new Set<number>();
+  const pendingRoots = new Set<string>();
+  const markedPending: string[] = [];
   const deferredSlices: (() => void)[] = [];
   const errors: unknown[] = [];
-  const scheduler = createScheduler<TestContainer>({
+  const scheduler = createScheduler<TestRoot, string>({
     onError: (error) => errors.push(error),
-    scanContainer: (container) => {
-      scanStartTimes.push(fakeClock.nowMilliseconds);
-      pendingContainers.delete(container.containerNumber);
-      fakeClock.nowMilliseconds += millisecondsPerScan;
-      if (container.containerNumber < 0) throw new Error("a broken container");
+    createWalk: (root) => {
+      let ownersLeft = root.ownerCount; // owners this walk has still to finish
+      return {
+        advance(isPastDeadline) {
+          const finished: string[] = [];
+          while (ownersLeft > 0) {
+            if (root.name === "broken") throw new Error("a broken walk");
+            finished.push(`${root.name}-${ownersLeft}`);
+            ownersLeft -= 1;
+            fakeClock.nowMilliseconds += millisecondsPerOwner;
+            if (isPastDeadline()) break;
+          }
+          return finished;
+        },
+        isDone: () => ownersLeft === 0,
+      };
     },
-    markPending: (container) => pendingContainers.add(container.containerNumber),
+    scanOwned: () => scanStartTimes.push(fakeClock.nowMilliseconds),
+    markPending: (root) => {
+      pendingRoots.add(root.name);
+      markedPending.push(root.name);
+    },
+    clearPending: (root) => pendingRoots.delete(root.name),
     now: () => fakeClock.nowMilliseconds,
     deferSlice: (continueQueue) => deferredSlices.push(continueQueue),
   });
-  return { scheduler, scanStartTimes, pendingContainers, deferredSlices, errors };
+  return { scheduler, scanStartTimes, pendingRoots, markedPending, deferredSlices, errors };
 }
 
 describe(`${scrollCase.id}: the scan slice bound`, () => {
@@ -43,51 +61,47 @@ describe(`${scrollCase.id}: the scan slice bound`, () => {
     );
   });
 
-  test("no scan starts once the slice has used its budget, and the rest wait for a later task", () => {
-    const { scheduler, scanStartTimes, pendingContainers, deferredSlices } =
-      schedulerWithFakeClock(3);
-    scheduler.startScanning();
-    for (let containerNumber = 0; containerNumber < 10; containerNumber += 1) {
-      scheduler.enqueue({ containerNumber });
-    }
+  test("no walk goes on once the slice has used its budget, and the rest wait hidden for a later task", () => {
+    const { scheduler, scanStartTimes, pendingRoots, deferredSlices } = schedulerWithFakeClock(3);
+    scheduler.startScanning({ name: "page", ownerCount: 0 });
     scheduler.runSlice();
-    expect(scanStartTimes).toEqual([0, 3, 6]);
-    expect(scanStartTimes.every((startTime) => startTime < sliceBudgetMilliseconds)).toBe(true);
-    expect(pendingContainers.size).toBe(7);
+    scheduler.enqueue({ name: "feed", ownerCount: 10 });
+    scheduler.runSlice();
+    // Three owners fit before the 8 ms bound (3, 6, 9 ms); the walk stops at the first past it.
+    expect(scanStartTimes.length).toBe(3);
+    expect(pendingRoots.has("feed")).toBe(true);
     expect(deferredSlices.length).toBe(1);
     deferredSlices[0]?.();
     expect(scanStartTimes.length).toBe(6);
   });
 
-  test("a container scanned in the slice that queued it is never marked pending (PF-01)", () => {
-    const markedPending: number[] = [];
-    const scheduler = createScheduler<TestContainer>({
-      onError: () => undefined,
-      scanContainer: () => undefined,
-      markPending: (container) => markedPending.push(container.containerNumber),
-      now: () => 0,
-      deferSlice: () => undefined,
-    });
-    scheduler.startScanning();
-    scheduler.enqueue({ containerNumber: 1 });
-    scheduler.enqueue({ containerNumber: 2 });
+  test("a part walked whole in the slice that queued it is never marked pending (PF-01)", () => {
+    const { scheduler, markedPending } = schedulerWithFakeClock(0);
+    scheduler.startScanning({ name: "page", ownerCount: 1 });
+    scheduler.runSlice();
+    markedPending.length = 0;
+    scheduler.enqueue({ name: "post", ownerCount: 2 });
     scheduler.runSlice();
     expect(markedPending).toEqual([]);
   });
 
-  test("nothing is scanned before the matcher is ready; queued containers stay pending", () => {
-    const { scheduler, scanStartTimes, pendingContainers } = schedulerWithFakeClock(1);
-    scheduler.enqueue({ containerNumber: 1 });
+  test("nothing is walked before the matcher is ready; queued parts stay pending, then one walk of the page replaces them", () => {
+    const { scheduler, scanStartTimes, pendingRoots } = schedulerWithFakeClock(1);
+    scheduler.enqueue({ name: "early", ownerCount: 1 });
     scheduler.runSlice();
     expect(scanStartTimes).toEqual([]);
-    expect(pendingContainers.has(1)).toBe(true);
+    expect(pendingRoots.has("early")).toBe(true);
+    scheduler.startScanning({ name: "page", ownerCount: 2 });
+    expect(pendingRoots.has("page")).toBe(true);
+    scheduler.runSlice();
+    expect(scanStartTimes.length).toBe(2);
+    expect(pendingRoots.size).toBe(0);
   });
 
-  test("a scan that throws stops the queue and reports once", () => {
+  test("a walk that throws stops the queue and reports once", () => {
     const { scheduler, errors, deferredSlices } = schedulerWithFakeClock(1);
-    scheduler.startScanning();
-    scheduler.enqueue({ containerNumber: -1 });
-    scheduler.enqueue({ containerNumber: 2 });
+    scheduler.startScanning({ name: "broken", ownerCount: 2 });
+    scheduler.enqueue({ name: "next", ownerCount: 2 });
     scheduler.runSlice();
     expect(errors.length).toBe(1);
     expect(deferredSlices.length).toBe(0);

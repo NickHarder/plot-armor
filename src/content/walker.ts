@@ -1,0 +1,254 @@
+/**
+ * The scanner's walk (docs/ARCHITECTURE.md, data flow steps 7 and 8; PERF-05). A changed part of
+ * the page is walked once, in document order, and every piece of text it holds is handed to its
+ * owner: the outermost adapter card around it, or else its nearest block (a paragraph, a list
+ * item, a heading...). An owner reads its own text and the alt, title and aria-label of its own
+ * elements and the words of its own links, never what a nested block owns, so no text is read
+ * twice. An owner is finished, and handed back to be matched, once the walk has left it. The walk
+ * can stop at any node and go on in a later slice.
+ */
+
+/** The page's rules for owners, from its site adapter. */
+export interface OwnerRules {
+  /** Whether an element is one of the adapter's cards. */
+  isCard(element: Element): boolean;
+  /** Attributes the adapter names as text, read beside alt, title and aria-label. */
+  readonly textAttributes: readonly string[];
+}
+
+/** One finished owner: the element to blur or clear, and the text the matcher reads. */
+export interface OwnedText {
+  readonly owner: Element;
+  readonly text: string;
+  /** Whether a text field sits inside it; such an owner is never blurred (GP-04). */
+  readonly holdsField: boolean;
+  readonly isCard: boolean;
+}
+
+/** A walk over one part of the page, resumable between slices. */
+export interface PageWalk {
+  /** The element the walk covers. */
+  readonly root: Element;
+  /** Walks until the walk ends or the deadline says stop; returns the owners finished meanwhile. */
+  advance(isPastDeadline: () => boolean): OwnedText[];
+  /** Whether the walk has covered its whole root. */
+  isDone(): boolean;
+}
+
+/** The tags a block of content has: the generic fallback's containers. */
+export const blockTags: ReadonlySet<string> = new Set([
+  "ARTICLE",
+  "LI",
+  "P",
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "H6",
+  "BLOCKQUOTE",
+  "TD",
+  "FIGCAPTION",
+]);
+
+/** Tags whose text a person types or picks, or that hold no page text at all. */
+const fieldTags: ReadonlySet<string> = new Set(["INPUT", "TEXTAREA", "SELECT", "OPTION"]);
+const skippedTags: ReadonlySet<string> = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
+const describingAttributes = ["alt", "title", "aria-label"] as const;
+/** How many nodes the walk visits between looks at the clock. */
+const nodesBetweenClockReads = 32;
+
+/** Returns whether an element is a text field or an editable region. */
+export function isField(element: Element): boolean {
+  if (fieldTags.has(element.tagName)) return true;
+  if (!element.hasAttribute("contenteditable")) return false;
+  return element.getAttribute("contenteditable") !== "false";
+}
+
+/**
+ * Returns the words of a link's last path segment, read from the address as written: the query
+ * and fragment are dropped, and so is the host of an absolute address.
+ */
+export function linkSlugWords(linkAddress: string): string {
+  const withoutQuery = linkAddress.split(/[?#]/, 1)[0] ?? "";
+  const path = withoutQuery.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]*/i, "");
+  const lastSegment =
+    path
+      .split("/")
+      .filter((segment) => segment.length > 0)
+      .at(-1) ?? "";
+  try {
+    return decodeURIComponent(lastSegment).replace(/[-_+]+/g, " ");
+  } catch {
+    return lastSegment.replace(/[-_+]+/g, " ");
+  }
+}
+
+/** An owner the walk is inside. */
+interface OpenOwner {
+  readonly element: Element;
+  readonly isCard: boolean;
+  textParts: string[];
+  readonly attributeParts: string[];
+  holdsField: boolean;
+}
+
+/** Starts a walk over one element and everything inside it. */
+export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
+  const attributesToRead = [...describingAttributes, ...rules.textAttributes];
+  const openOwners: OpenOwner[] = [];
+  let walkIsDone = false;
+  // A plain depth-first walk over firstChild and nextSibling: leaving an element is a step up the
+  // tree, so the walk knows when an owner ends without asking the page whether a node is inside it.
+  let nextNodeToRead: Node | null = root.firstChild; // where the walk goes on; null at the end
+
+  /** Reads an element's describing attributes and link words into the innermost owner. */
+  function readAttributes(element: Element): void {
+    const owner = openOwners.at(-1);
+    if (owner === undefined || !element.hasAttributes()) return;
+    for (const attributeName of attributesToRead) {
+      const attributeValue = element.getAttribute(attributeName);
+      if (attributeValue !== null) owner.attributeParts.push(attributeValue);
+    }
+    if (element.tagName === "A") {
+      const linkAddress = element.getAttribute("href");
+      if (linkAddress !== null) owner.attributeParts.push(linkSlugWords(linkAddress));
+    }
+  }
+
+  /** Opens an owner for an element if it is one: a card, or a block outside any card. */
+  function openOwnerFor(element: Element): void {
+    if (openOwners.some((owner) => owner.isCard)) return; // the outermost card owns all inside it
+    const elementIsCard = rules.isCard(element);
+    if (!elementIsCard && !blockTags.has(element.tagName)) return;
+    openOwners.push({
+      element,
+      isCard: elementIsCard,
+      textParts: [],
+      attributeParts: [],
+      holdsField: false,
+    });
+  }
+
+  /** Closes an owner and returns what it read; its parent owner sees a break where it was. */
+  function closeOwner(): OwnedText | undefined {
+    const closing = openOwners.pop();
+    if (closing === undefined) return undefined;
+    const parent = openOwners.at(-1);
+    if (parent !== undefined) parent.textParts.push("\n");
+    return {
+      owner: closing.element,
+      text: [closing.textParts.join(""), ...closing.attributeParts].join("\n"),
+      holdsField: closing.holdsField,
+      isCard: closing.isCard,
+    };
+  }
+
+  /** Steps past a node: to its next sibling, or up, closing every owner the walk leaves. */
+  function stepPast(node: Node, finished: OwnedText[]): Node | null {
+    let currentNode: Node = node; // climbs until a next sibling exists, or the root is reached
+    for (;;) {
+      if (openOwners.at(-1)?.element === currentNode) {
+        const closed = closeOwner();
+        if (closed !== undefined) finished.push(closed);
+      }
+      if (currentNode === root) return null;
+      const nextSibling = currentNode.nextSibling;
+      if (nextSibling !== null) return nextSibling;
+      const parentNode = currentNode.parentNode;
+      if (parentNode === null) return null;
+      currentNode = parentNode;
+    }
+  }
+
+  // The root may itself be an owner, inside an owner that is not walked (its text is the root's).
+  if (isField(root) || root.closest("[contenteditable]:not([contenteditable='false'])") !== null) {
+    walkIsDone = true;
+  } else {
+    openOwnerFor(root);
+    readAttributes(root);
+  }
+
+  return {
+    root,
+    advance(isPastDeadline: () => boolean): OwnedText[] {
+      const finished: OwnedText[] = [];
+      if (walkIsDone) return finished;
+      if (nextNodeToRead === null) {
+        // An empty root: only its own owner is left to close.
+        while (openOwners.length > 0) {
+          const closed = closeOwner();
+          if (closed !== undefined) finished.push(closed);
+        }
+        walkIsDone = true;
+        return finished;
+      }
+      let visitedSinceClockRead = 0; // nodes visited since the deadline was last asked
+      let node: Node | null = nextNodeToRead; // the node being read
+      while (node !== null) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          openOwners.at(-1)?.textParts.push(node.nodeValue ?? "");
+          node = stepPast(node, finished);
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          const element = node as Element;
+          if (skippedTags.has(element.tagName)) {
+            node = stepPast(element, finished);
+          } else if (isField(element)) {
+            // The person's own typing is never read, and its owner is never blurred.
+            const owner = openOwners.at(-1);
+            if (owner !== undefined) owner.holdsField = true;
+            node = stepPast(element, finished);
+          } else {
+            openOwnerFor(element);
+            readAttributes(element);
+            node = element.firstChild ?? stepPast(element, finished);
+          }
+        } else {
+          node = stepPast(node, finished); // comments and other nodes hold nothing to read
+        }
+        visitedSinceClockRead += 1;
+        if (visitedSinceClockRead >= nodesBetweenClockReads) {
+          visitedSinceClockRead = 0;
+          if (node !== null && isPastDeadline()) {
+            nextNodeToRead = node;
+            return finished;
+          }
+        }
+      }
+      while (openOwners.length > 0) {
+        const closed = closeOwner();
+        if (closed !== undefined) finished.push(closed);
+      }
+      nextNodeToRead = null;
+      walkIsDone = true;
+      return finished;
+    },
+    isDone(): boolean {
+      return walkIsDone;
+    },
+  };
+}
+
+/** Returns the text one owner reads, by itself: for a "Not a spoiler" fingerprint. */
+export function ownedTextOf(owner: Element, rules: OwnerRules): string {
+  const walk = createPageWalk(owner, rules);
+  const finished = walk.advance(() => false);
+  return finished.find((owned) => owned.owner === owner)?.text ?? "";
+}
+
+/** Returns the element whose walk covers a changed node: its card or block, or itself. */
+export function walkRootOf(changedNode: Node, rules: OwnerRules): Element | undefined {
+  const startingElement = changedNode instanceof Element ? changedNode : changedNode.parentElement;
+  if (startingElement === null) return undefined;
+  let outermostCard: Element | undefined; // the last card met while climbing
+  let nearestBlock: Element | undefined; // the first block met while climbing
+  for (
+    let ancestor: Element | null = startingElement;
+    ancestor !== null;
+    ancestor = ancestor.parentElement
+  ) {
+    if (rules.isCard(ancestor)) outermostCard = ancestor;
+    if (nearestBlock === undefined && blockTags.has(ancestor.tagName)) nearestBlock = ancestor;
+  }
+  return outermostCard ?? nearestBlock ?? startingElement;
+}
