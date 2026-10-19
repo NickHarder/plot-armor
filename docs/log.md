@@ -5,6 +5,9 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: [the brief](/references/brief.md) names the owner's Claude Doc by title only; its
+  private link is gone, since the repository is public. A real `copier copy` of ai-kit v0.15.2
+  matched the scaffold, and the gate ran green with the secret scan for the first time.
 * **Creation**: [the brief](/references/brief.md), copied from the owner's Claude Doc with the
   decisions of 2026-10-18, so that kickoff and every later session work from the repository rather
   than a chat.

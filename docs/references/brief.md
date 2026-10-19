@@ -7,7 +7,7 @@ status: draft
 generated: { by: claude-app/claude-opus-5-5, at: 2026-10-19T02:32:08Z }
 sources:
   - id: plan-doc
-    resource: https://claude.ai/code/artifact/8f4292a2-0f4c-4886-b6b3-f9a609fc146a
+    resource: The owner's private Claude Doc; not reachable from the repository
     title: "Spoiler Shield — Chrome Extension Plan (the owner's Claude Doc, private)"
   - id: spoiler-slayer
     resource: https://github.com/brettp/spoiler-slayer
