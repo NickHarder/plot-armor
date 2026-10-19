@@ -5,13 +5,13 @@ tier: scenario
 difficulty: ambiguous
 phase: "10"
 runner: tests/unit/trending-pipeline.test.ts
-statement: "Films released in the past week that Wikipedias in at least ten languages cover take up to five of the twenty places, ranked by that count, after the first fifteen titles by pageviews; a release already ranked is not repeated, and one below the count is not added."
+statement: "Films released in the past week that Wikipedias in at least ten languages cover take up to five of the twenty places, ranked by that count, after the first fifteen titles by pageviews; a release among those fifteen is not repeated, one ranked lower keeps its entry and moves to the releases, and one below the count is not added."
 failure_mode: "A film everyone is talking about this weekend is suggested days later, after the pageviews catch up (DQ-01), when the spoilers are already out."
 input:
   fixture: "evals/fixtures/trending/raw-sources-with-releases.json"
 expect:
   title_count: 20
-  release_titles_last: ["Fjord", "La bola negra", "Fatherland", "Teenage Sex and Death at Camp Miasma", "Her Private Hell"]
+  release_titles_last: ["Fjord", "La bola negra", "Fatherland", "Teenage Sex and Death at Camp Miasma", "Whalefall (film)"]
   not_added: ["The Only Living Pickpocket In New York", "Musk"]
   each_once: ["Street Fighter (2026 film)", "Whalefall (film)", "You Can See Everything"]
 guards: ["UC-02", "DQ-01"]
