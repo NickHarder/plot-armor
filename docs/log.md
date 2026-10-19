@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: trending is live. The owner ran the setup script (now `scripts/owner_setup_mac.sh`):
+  the signing key (#27, whose committed file needed formatting, and `make_signing_key.ts` now
+  writes it as the formatter does), the site's deploy key and Pages, the packs check's read token
+  and branch protection. The first Trending run published `daily.json` to `plot-armor-site`, which
+  the extension's check accepts with the production key (2026-10-18's ranking, 20 titles, 6 with a
+  pack); the packs check passed on its first run.
 * **Update**: the owner chose to rename the code repository to `plot-armor` and make it private,
   to keep the option to monetize. The daily file and the privacy page move to a small public
   repository, `plot-armor-site`, whose Pages serve them; the daily workflow pushes there with a
