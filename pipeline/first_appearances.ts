@@ -90,13 +90,17 @@ export function proposeFirstAppearances(
   };
 }
 
-/** Returns the episode title an infobox names as first seen, or null when it names none. */
+/**
+ * Returns the episode title an infobox names as first seen, or null when it names none: a link
+ * ("[[Winter Is Coming]]"), an episode template ("{{ep|Pilot}}") or quoted text.
+ */
 export function firstSeenTitleOf(wikitext: string): string | null {
   const firstLine = /^\|\s*(?:first|first seen|first appearance)\s*=\s*(.+)$/im.exec(wikitext)?.[1];
   if (firstLine === undefined) return null;
   const linkedTitle = /\[\[([^\]|#]+)/.exec(firstLine)?.[1];
+  const templateTitle = /\{\{\s*ep\s*\|([^}|]+)/i.exec(firstLine)?.[1];
   const quotedTitle = /"([^"]+)"/.exec(firstLine)?.[1];
-  const title = (linkedTitle ?? quotedTitle ?? "").trim();
+  const title = (linkedTitle ?? templateTitle ?? quotedTitle ?? "").trim();
   return title.length === 0 ? null : title;
 }
 
