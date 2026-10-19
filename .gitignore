@@ -17,7 +17,7 @@ node_modules/
 dist/
 dist-test/
 dist-firefox/
-spoiler-guard-firefox.zip
-spoiler-guard.zip
+plot-armor-firefox.zip
+plot-armor.zip
 test-results/
 playwright-report/

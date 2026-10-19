@@ -3,7 +3,7 @@
  * packs/ folder against pipeline/community_packs.ts, the same check the daily run applies before
  * signing. Prints each file's verdict and exits 1 when any file is refused.
  *
- *     node scripts/check_community_packs.ts --dir ../shield-guard-packs/packs
+ *     node scripts/check_community_packs.ts --dir ../plot-armor-packs/packs
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";

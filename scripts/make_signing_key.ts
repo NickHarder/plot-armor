@@ -5,7 +5,7 @@
  *                                               writes the public key into the extension
  *                                               (src/worker/keys/daily-signing-public-key.json) and
  *                                               prints the private key, which goes into the
- *                                               repository's Actions secret SPOILER_GUARD_SIGNING_KEY
+ *                                               repository's Actions secret PLOT_ARMOR_SIGNING_KEY
  *                                               and nowhere else
  *     node scripts/make_signing_key.ts --test   the test pair for the golden pages (tests/fixtures/),
  *                                               which signs nothing but test fixtures
@@ -43,7 +43,7 @@ if (options.test) {
     "make_signing_key: public key written to src/worker/keys/daily-signing-public-key.json (commit it).",
   );
   console.log(
-    "Add this private key as the repository secret SPOILER_GUARD_SIGNING_KEY, then clear your terminal:\n",
+    "Add this private key as the repository secret PLOT_ARMOR_SIGNING_KEY, then clear your terminal:\n",
   );
   console.log(JSON.stringify(privateKey));
 }

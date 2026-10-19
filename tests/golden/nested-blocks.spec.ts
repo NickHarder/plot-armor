@@ -18,14 +18,14 @@ test(`${nestedCase.id}: ${nestedCase.statement}`, async () => {
     join(repositoryRoot, stringField(nestedCase.input, "page")),
     "utf8",
   );
-  await session.context.route("https://forum.spoiler-guard.test/**", (route) =>
+  await session.context.route("https://forum.plot-armor.test/**", (route) =>
     route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: pageHtml }),
   );
   await addPacksThroughPopup(session, [
     { popupEntry: "GoT", expectedTitle: "Game of Thrones", expectedPackId: "game-of-thrones" },
   ]);
   const page = await session.context.newPage();
-  await page.goto("https://forum.spoiler-guard.test/nested");
+  await page.goto("https://forum.plot-armor.test/nested");
   await waitForSettledPage(page);
   const blurred = await blurredLabels(page);
   await session.context.close();

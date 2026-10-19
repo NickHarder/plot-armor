@@ -36,16 +36,16 @@ jobs:
           fi
       - run: node_modules/.bin/vitest run
       - run: node scripts/build_extension.ts
-      - run: node scripts/package_extension.ts --dist dist --out spoiler-guard.zip --tag "$GITHUB_REF_NAME"
+      - run: node scripts/package_extension.ts --dist dist --out plot-armor.zip --tag "$GITHUB_REF_NAME"
       - run: node scripts/build_extension.ts --browser firefox --out dist-firefox
-      - run: node scripts/package_extension.ts --dist dist-firefox --out spoiler-guard-firefox.zip --tag "$GITHUB_REF_NAME"
+      - run: node scripts/package_extension.ts --dist dist-firefox --out plot-armor-firefox.zip --tag "$GITHUB_REF_NAME"
       - name: Draft the release with the zip and its SHA-256
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum spoiler-guard.zip > spoiler-guard.zip.sha256
-          sha256sum spoiler-guard-firefox.zip > spoiler-guard-firefox.zip.sha256
-          gh release create "$GITHUB_REF_NAME" spoiler-guard.zip spoiler-guard.zip.sha256 \
-            spoiler-guard-firefox.zip spoiler-guard-firefox.zip.sha256 \
+          sha256sum plot-armor.zip > plot-armor.zip.sha256
+          sha256sum plot-armor-firefox.zip > plot-armor-firefox.zip.sha256
+          gh release create "$GITHUB_REF_NAME" plot-armor.zip plot-armor.zip.sha256 \
+            plot-armor-firefox.zip plot-armor-firefox.zip.sha256 \
             --draft --title "$GITHUB_REF_NAME" \
-            --notes "Upload spoiler-guard.zip to the Chrome Web Store (SHA-256 $(cut -d' ' -f1 spoiler-guard.zip.sha256)) and spoiler-guard-firefox.zip to addons.mozilla.org (SHA-256 $(cut -d' ' -f1 spoiler-guard-firefox.zip.sha256))."
+            --notes "Upload plot-armor.zip to the Chrome Web Store (SHA-256 $(cut -d' ' -f1 plot-armor.zip.sha256)) and plot-armor-firefox.zip to addons.mozilla.org (SHA-256 $(cut -d' ' -f1 plot-armor-firefox.zip.sha256))."

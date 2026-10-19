@@ -10,7 +10,7 @@ import { addPacksThroughPopup, launchExtensionSession } from "../support/extensi
 import { hoverCardTag, hoverLabel, pressHoverCardButton } from "../support/hover-card.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
-const fixtureOrigin = "https://forum.spoiler-guard.test";
+const fixtureOrigin = "https://forum.plot-armor.test";
 const latencyCase = loadEvalCase("UI-02");
 
 /** Installed in each page: records when the person acts and when the page shows the answer. */

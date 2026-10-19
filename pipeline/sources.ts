@@ -14,7 +14,7 @@ import {
   type RawTrendingSources,
 } from "./build_trending.ts";
 
-const userAgent = "spoiler-guard-pipeline/0.1 (https://github.com/NickHarder/shield-guard)";
+const userAgent = "plot-armor-pipeline/0.1 (https://github.com/NickHarder/shield-guard)";
 const pauseBetweenRequestsMilliseconds = 1100;
 const retryLimit = 3;
 const keptArticlesPerDay = 300;

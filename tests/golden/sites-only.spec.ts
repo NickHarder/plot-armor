@@ -23,7 +23,7 @@ test(`${sitesOnlyCase.id}: ${sitesOnlyCase.statement}`, async () => {
     join(repositoryRoot, stringField(sitesOnlyCase.input, "adapter_page")),
     "utf8",
   );
-  await session.context.route("https://forum.spoiler-guard.test/**", (route) =>
+  await session.context.route("https://forum.plot-armor.test/**", (route) =>
     route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: genericHtml }),
   );
   await session.context.route("https://www.youtube.com/**", (route) =>
@@ -47,7 +47,7 @@ test(`${sitesOnlyCase.id}: ${sitesOnlyCase.statement}`, async () => {
   await popupPage.close();
 
   const genericPage = await session.context.newPage();
-  await genericPage.goto("https://forum.spoiler-guard.test/got-forum-thread.html");
+  await genericPage.goto("https://forum.plot-armor.test/got-forum-thread.html");
   await waitForSettledPage(genericPage);
   expect(await countMarkedElements(genericPage)).toBe(
     numberField(sitesOnlyCase.expect, "generic_marked_elements"),

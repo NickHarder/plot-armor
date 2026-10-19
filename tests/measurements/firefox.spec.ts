@@ -17,7 +17,7 @@ import { type FirefoxSession, launchFirefox } from "../support/firefox-bidi.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const firefoxCase = loadEvalCase("RL-06");
-const geckoId = "spoiler-guard@shield-guard";
+const geckoId = "plot-armor@plot-armor";
 const addonUuid = "6f1c2a52-3c1e-4e0f-9a43-5d6b7e8f9a10";
 
 /** Evaluates an expression in a browsing context and returns its value, awaiting a promise. */
@@ -59,7 +59,7 @@ test(`${firefoxCase.id}: ${firefoxCase.statement}`, async () => {
   if (firefoxBinary === undefined || firefoxBinary.length === 0) {
     throw new Error("set FIREFOX_BINARY to a Firefox 140 or later");
   }
-  const firefoxBuild = join(mkdtempSync(join(tmpdir(), "spoiler-guard-firefox-build-")), "dist");
+  const firefoxBuild = join(mkdtempSync(join(tmpdir(), "plot-armor-firefox-build-")), "dist");
   const buildResult = spawnSync(
     process.execPath,
     [

@@ -1,6 +1,6 @@
 # The daily trending file (docs/PLAN.md, Phases 6 and 7): fetches the keyless sources, ranks the
 # titles and generates packs for those without a curated one (pipeline/), signs the payload with
-# the SPOILER_GUARD_SIGNING_KEY secret, and publishes the one signed file to GitHub Pages, where the
+# the PLOT_ARMOR_SIGNING_KEY secret, and publishes the one signed file to GitHub Pages, where the
 # extension downloads it once a day.
 #
 # Needs, once, from the owner: the secret (node scripts/make_signing_key.ts) and GitHub Pages set to
@@ -43,7 +43,7 @@ jobs:
       # or if it cannot be read, the day goes out without community packs.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          repository: NickHarder/shield-guard-packs
+          repository: NickHarder/plot-armor-packs
           path: community
           persist-credentials: false
         continue-on-error: true
@@ -53,7 +53,7 @@ jobs:
           --fetch-packs-to "$RUNNER_TEMP/pack-sources" --previous "$RUNNER_TEMP/previous.json"
           --community-from community/packs --out site/daily.json
         env:
-          SPOILER_GUARD_SIGNING_KEY: ${{ secrets.SPOILER_GUARD_SIGNING_KEY }}
+          PLOT_ARMOR_SIGNING_KEY: ${{ secrets.PLOT_ARMOR_SIGNING_KEY }}
       # The privacy policy the store listing links to, the same page the extension carries.
       - run: cp src/popup/privacy.html site/privacy.html
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
