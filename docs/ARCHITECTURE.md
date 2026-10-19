@@ -190,7 +190,7 @@ download state (last good sequence number and date).
 **Why rejected:** A bug would blank every page for every user, which breaks the invariant "an error leaves the page as it was" and drives the uninstall guardrail.
 **How to reverse:** Change the error branch in `src/content/scheduler.ts` to leave `sg-pending` in place.
 
-**Claim:** The daily pipeline is TypeScript on Node in a GitHub Action, in the same repository and toolchain as the extension, and publishes to GitHub Pages of the repository, as the owner chose on 2026-10-19.
+**Claim:** The daily pipeline is TypeScript on Node in a GitHub Action, in the same repository and toolchain as the extension, and publishes to GitHub Pages, as the owner chose on 2026-10-19: of a small public site repository, `plot-armor-site`, which the workflow pushes the signed file to with a deploy key, since the owner made the code repository private the same day.
 **Evidence:** The plan locks esbuild, `tsc` and TypeScript in the gate, and the Phase 6 host choice to the owner; [SEC-02](/audit/security.md) shows a GitHub host serves files readable without a host permission.[^plan][^security]
 **Alternative considered:** A Python pipeline, which suits the data profile the audit already wrote in Python.
 **Why rejected:** A second language means a second lint, type and test layer in the gate for one job, and the pack schema and linters would be written twice, once for the build and once for the device.

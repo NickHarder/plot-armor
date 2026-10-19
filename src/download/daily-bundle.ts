@@ -8,8 +8,11 @@
  */
 import { validatePack } from "../packs/validate.ts";
 
-/** Where the daily file is published: GitHub Pages of the repository (the owner's choice). */
-export const dailyBundleAddress = "https://nickharder.github.io/shield-guard/daily.json";
+/**
+ * Where the daily file is published: GitHub Pages of the public site repository
+ * NickHarder/plot-armor-site, which the private code repository's daily workflow pushes to.
+ */
+export const dailyBundleAddress = "https://nickharder.github.io/plot-armor-site/daily.json";
 
 /** One trending suggestion, as the extension receives it. */
 export interface DailySuggestion {
