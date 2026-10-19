@@ -5,6 +5,8 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: the owner re-approved [the plan](/PLAN.md), confirmed wordfreq as the common-word
+  list, and accepted the four pack titles of Phase 2.
 * **Creation**: Phase 2 of [the plan](/PLAN.md), the matcher stops over-blocking: weak terms match
   only beside a strong term or trigger of their pack, normalization spells out æ, ø and ß, four
   more curated packs (House of the Dragon, Breaking Bad, The Sopranos, You Can See Everything), and
