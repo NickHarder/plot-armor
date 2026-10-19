@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Change**: PK-06's fixture of malicious pack submissions is again what its generator writes, and
+  a unit test now fails when the two differ. The fixture had been written before Phase 7 added
+  terms to four curated packs, so 13 of the 25 term-loss submissions kept fewer terms than
+  `scripts/make_malicious_submissions.ts` now keeps; every one is still flagged, and PK-06's counts
+  (200 submissions, 200 rejected or flagged, no curated pack flagged) do not change. The script
+  exports its builder, and writes the file only when run.
 * **Creation**: Phase 10's sixth slice, episode-aware scoping (roadmap step 5). A title can be
   marked watched up to an episode in the popup (`sg.watchedThrough`); the merge leaves out the
   terms first seen by then and keeps unplaced terms and the triggers (`src/storage/episode-scope.ts`,

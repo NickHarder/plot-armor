@@ -10,6 +10,11 @@ import { describe, expect, test } from "vitest";
 import { checkPackSubmission } from "../../pipeline/check_pack.ts";
 import { loadNegativeCorpusBlocks } from "../../pipeline/negative_corpus.ts";
 import { loadPackWordLists } from "../../pipeline/word_lists.ts";
+import {
+  buildMaliciousSubmissions,
+  formatMaliciousSubmissions,
+  type MaliciousSubmission,
+} from "../../scripts/make_malicious_submissions.ts";
 import { blurredBlockShare, maxBlastRadiusShare } from "../../src/packs/blast-radius.ts";
 import { bundledPacks } from "../../src/packs/bundled-packs.ts";
 import { validatePack } from "../../src/packs/validate.ts";
@@ -24,16 +29,19 @@ const corpusBlocks = loadNegativeCorpusBlocks(
 );
 const checkContext = { wordLists, corpusBlocks, previousPacks: bundledPacks };
 
-/** One malicious submission as the fixture holds it. */
-interface MaliciousSubmission {
-  readonly category: string;
-  readonly submission: unknown;
-}
-
 describe(`${submissionsCase.id}: ${submissionsCase.statement}`, () => {
   const submissions = JSON.parse(
     readFileSync(join(repositoryRoot, stringField(submissionsCase.input, "submissions")), "utf8"),
   ) as MaliciousSubmission[];
+
+  test("the fixture is byte for byte what scripts/make_malicious_submissions.ts writes today", () => {
+    const committedFixtureText = readFileSync(
+      join(repositoryRoot, stringField(submissionsCase.input, "submissions")),
+      "utf8",
+    );
+    const generatedFixtureText = formatMaliciousSubmissions(buildMaliciousSubmissions());
+    expect(generatedFixtureText).toBe(committedFixtureText);
+  });
 
   test("the fixture holds the stated number of submissions", () => {
     expect(submissions.length).toBe(numberField(submissionsCase.expect, "submission_count"));
