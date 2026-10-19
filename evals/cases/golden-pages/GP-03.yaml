@@ -1,0 +1,20 @@
+id: GP-03
+category: golden-pages
+type: invariant
+tier: core
+difficulty: straightforward
+phase: "1"
+runner: tests/golden/golden-pages.spec.ts
+statement: "Nothing the extension writes into the page names a term, a pack or a score: a script in the page world, reading every class, attribute and text node the extension added, finds none of them."
+failure_mode: "The matched term or pack is written into an attribute, a class or a text node, where the site's own scripts can read the person's block list without any request."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  active_packs: ["game-of-thrones"]
+  read_from: "page-world"
+expect:
+  extension_writes_must_not_contain: ["Red Wedding", "Daenerys", "Hodor", "game-of-thrones", "Game of Thrones"]
+  allowed_class_names: ["sg-blur", "sg-pending", "sg-revealed"]
+history:
+  - {date: 2026-10-19, reason: "sg-revealed added: the architecture reveals a block by swapping sg-blur for sg-revealed (ARCHITECTURE.md, data flow step 15)", ref: GP-02}
+guards: ["UC-04", "SEC-01"]
+metrics: ["GR-02"]

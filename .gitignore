@@ -12,3 +12,9 @@ htmlcov/
 evals/out/
 # Personal, per-machine agent settings
 .claude/settings.local.json
+# The extension's build, its zip, Node's packages and Playwright's reports
+node_modules/
+dist/
+spoiler-guard.zip
+test-results/
+playwright-report/

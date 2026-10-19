@@ -1,0 +1,84 @@
+---
+type: Deliverables
+title: "Deliverables: every requirement of the brief and where it is met"
+description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
+tags: [plan, requirements]
+status: draft
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:18:35Z }
+sources:
+  - id: brief
+    resource: /references/brief.md
+    title: "Spoiler Guard: the product brief"
+---
+
+# What this is
+
+Every requirement in [the brief](/references/brief.md), shortened to its own words, with the
+phase of [the plan](/PLAN.md) that meets it. "Where in the brief" names the brief's section. The
+brief sets no deadline (the owner, 2026-10-19), so the Due column says which release a requirement
+belongs to.[^brief]
+
+Status is one of `Not yet`, `Met`, `Met differently: <why>` or `Owner to do`. The ids `R-01`… are
+this document's; the brief's own use case ids (UC1…) are kept in the second column, and the
+project's use cases are defined later, in `docs/USERS.md`.
+
+**Hard gates** are marked **(hard)**: nothing after them starts until they exist.
+
+## Requirements
+
+| Id | Requirement (the brief's words, shortened) | Where in the brief | Due | Status | Where | Proof |
+|---|---|---|---|---|---|---|
+| R-01 | No AI or LLM API call in the product (hard) | Decisions | Always | Not yet | Every phase | Privacy eval: no request but the daily pack fetch; no AI SDK in `package.json` |
+| R-02 | Only free, keyless APIs; no network call while browsing; one daily download of static JSON | Decisions; Principles | First | Not yet | Phase 6 | Privacy eval over the corpus run |
+| R-03 | The full gate ladder: kickoff, audit, personas, architecture, key metrics, evals (hard) | Decisions | Before code | Not yet | Gates 1–5 | The artifacts committed, in order |
+| R-04 | No product code before the audit (hard) | `docs/METHOD.md` | Before code | Not yet | Gate 1 | `docs/AUDIT.md` committed before `src/` exists |
+| R-05 | Tracer bullet: the GoT pack; "GoT" in the popup; matching text blurs on any page; click to reveal; a unit test and one golden-page eval | Decisions | First | Met | Phase 1 | `make gate` green: the `ts` group (Biome, `tsc`, Vitest: MT-01 to MT-03) and the `golden` group (GP-01 to GP-04, PV-01) |
+| R-06 | A placeholder name, renamed before publishing | Decisions | Store listing | Owner to do | Phase 9 | The owner's choice recorded in the plan |
+| R-07 | UC1: type "GoT", it resolves to Game of Thrones and its pack; the popup shows the term count | Use cases | First | Not yet | Phase 1 (one alias), Phase 2 (the alias table) | Popup test; golden-page eval |
+| R-08 | UC2: "Trending now — block?" suggestions; one tap adds the pack | Use cases | First | Not yet | Phase 6 | Trending pipeline eval on frozen fixtures; popup test |
+| R-09 | UC3: spoilers blurred before the page paints | Use cases; Principles | First | Not yet | Phase 3 | Flash test by frame capture |
+| R-10 | UC4: hover names the term and pack behind a blur; click reveals that element | Use cases | First | Not yet | Phase 1 (click), Phase 5 (hover) | Golden-page eval; reveal test |
+| R-11 | UC5: "Not a spoiler" adds a local allow-rule, never sent anywhere | Use cases | First | Not yet | Phase 5 | Allow-rule test; privacy eval |
+| R-12 | UC6: a YouTube card and its thumbnail blur when its title or channel matches | Use cases | First | Not yet | Phase 3 | YouTube golden pages; flash test |
+| R-13 | UC7: blocks expire | Use cases | v1.1 | Not yet | Phase 10 | Planned at that phase |
+| R-14 | UC8: a plain privacy page; zero network calls while browsing | Use cases | First | Not yet | Phase 8 | Privacy eval; the page in the listing |
+| R-15 | UC9: custom terms; packs exported and imported as files | Use cases | v1.1 | Not yet | Phase 10 | Planned at that phase |
+| R-16 | UC10: scores hidden until the game is marked watched | Use cases | v2 | Not yet | Phase 10 | Planned at that phase |
+| R-17 | The first release serves Maya and Dev | Personas | First | Not yet | Gate 2 | `docs/USERS.md` names them primary and secondary |
+| R-18 | Packs as versioned JSON: triggers, strong, weak, `require_context_for`, `exclude_phrases` | Architecture 1 | First | Not yet | Phase 1 (schema), Phase 2 (every field) | Schema test; matcher unit tests |
+| R-19 | Matcher: normalization, one Aho-Corasick automaton, word boundaries, excludes, per-container score, attributes and link slugs | Architecture 2 | First | Not yet | Phase 2 | Matcher unit tests at 100% |
+| R-20 | Zero flash: `document_start`, containers hidden until scanned (about 150 ms cap), a `MutationObserver`, site adapters, blur by CSS class, never removing nodes | Architecture 3 | First | Not yet | Phases 1, 3, 4 | Flash test; infinite-scroll eval |
+| R-21 | Site adapters: YouTube card, Reddit post, X post, Google result, and a generic nearest-block fallback | Architecture 3 | First | Not yet | Phase 1 (generic), Phases 3–4 (YouTube, Reddit, Google), Phase 4b (X) | Golden pages per site; nightly canaries |
+| R-22 | Instagram on the web: captions, hashtags, comments and alt text blurred by an adapter that finds posts by structure | The owner, 2026-10-19 | First | Not yet | Phase 4b | Instagram golden pages, recorded logged in; nightly canary |
+| R-23 | Trending without AI: a daily GitHub Action ranks keyless sources by a fixed formula and publishes `trending.json` and packs with a content hash | Architecture 4 | First | Not yet | Phase 6 | Byte-identical output on frozen fixtures |
+| R-24 | Learning without AI: "not a spoiler" makes a local allow-rule | Architecture 5 | First | Not yet | Phase 5 | Allow-rule test |
+| R-25 | Packs hold the top 150–300 entities, built in layers A–E | How packs are built | First (A, B, E), later (C, D) | Not yet | Phase 7 | Pack quality eval |
+| R-26 | Unknown shows: term list hidden by default, first-appearance tags, strict mode, quality badge | How packs are built | First | Not yet | Phase 7 | Hidden-list eval |
+| R-27 | Users add a term by selecting text; local edits always win | How packs are built | First | Not yet | Phase 5 | Local-edit test |
+| R-28 | Curators: suggestions, impact counts, credit, trust levels, public packs repository under CC BY-SA | How packs are built | v2 | Not yet | Phase 10 | Planned at that phase |
+| R-29 | Bad faith: common-word, spoiler-phrase and slur linters, blast-radius test, beta channel, signed releases, version pinning | How packs are built | First (linters), v2 (community) | Not yet | Phase 7 | Pack linters against 200 malicious submissions |
+| R-30 | North star, Protected Watches per week, and the five supporting metrics with their targets | Metrics | First | Not yet | Gate 4 | `docs/KEY_METRICS.md` and its metrics |
+| R-31 | The eight guardrails with their thresholds, measured on the device, reporting opt-in | Metrics | First | Not yet | Gate 4; Phases 3, 8 | Guardrail evals |
+| R-32 | Privacy: nothing of the page leaves the device; no remote code; telemetry off by default | Product guardrails | First | Not yet | Every phase; Phase 8 | Privacy eval; pack schema check |
+| R-33 | Safety: never delete or rewrite content; never blur inputs; fail open; banking, email compose and editors allow-listed | Product guardrails | First | Not yet | Phase 1 (no removal, no inputs), Phase 8 (allow-list) | Golden-page eval; negative corpus |
+| R-34 | Performance: scan slices under 8 ms; viewport-only past 50,000 text nodes | Product guardrails | First | Not yet | Phase 8 | Performance eval |
+| R-35 | Content: generated packs use structured cast data only; trending shows titles and a neutral genre | Product guardrails | First | Not yet | Phases 6, 7 | Pack linters; trending fixtures |
+| R-36 | Permissions: `<all_urls>` explained in plain words, with a sites-only mode | Product guardrails | First | Not yet | Phase 8 | The popup's permission screen; listing text |
+| R-37 | Matcher unit tests, 100% | Evals | First | Not yet | Phases 1–2 | Vitest in `make gate` |
+| R-38 | Golden corpus, 300 labelled snapshots: recall at least 98%, precision at least 90% | Evals | First | Not yet | Phase 1 (one page), Phases 3–4 (300) | Golden-page eval in `make gate` |
+| R-39 | Negative corpus, 200 innocent pages: at most 5% of containers blurred | Evals | First | Not yet | Phases 2, 4 | Negative-corpus eval |
+| R-40 | Flash test: 0 flashes on adapter sites | Evals | First | Not yet | Phase 3 | Frame-capture eval |
+| R-41 | Infinite scroll, 500 items, all blurred before the viewport | Evals | First | Not yet | Phase 4 | Scroll eval |
+| R-42 | Performance on 20 heavy pages with 20 packs: p95 at most 30 ms, at most 30 MB | Evals | First | Not yet | Phase 8 | Performance eval |
+| R-43 | Pack quality: curated at least 95% of a checklist, auto at least 70% | Evals | First | Not yet | Phase 7 | Pack quality eval |
+| R-44 | Trending pipeline on frozen fixtures: byte-identical; at least 5 fresh titles live | Evals | First | Not yet | Phase 6 | Fixture eval; live check |
+| R-45 | Adapter canaries, nightly, alert on any failure | Evals | First | Not yet | Phase 4 | A scheduled workflow over recorded pages, and a live run on the owner's Mac |
+| R-46 | Privacy: no request during the corpus run but the daily pack fetch | Evals | First | Not yet | Phase 1 (none at all), Phase 6 (the fetch) | Request log of the corpus run |
+| R-47 | Pack linters reject or flag all 200 malicious submissions | Evals | First | Not yet | Phase 7 | Linter eval |
+| R-48 | Hidden list: no term shown without the reveal confirmation | Evals | First | Not yet | Phase 7 | Hidden-list eval |
+| R-49 | The worked example of *You Can See Everything* behaves as written | Evals | First | Not yet | Phase 2 | Four matcher cases |
+| R-50 | Roadmap step 3: store listing | Roadmap | First | Owner to do | Phase 9 | The published listing |
+| R-51 | Roadmap step 4: expiring blocks, pack sharing, Firefox | Roadmap | v1.1 | Not yet | Phase 10 | Planned at that phase |
+| R-52 | Roadmap step 5: sports, episode-aware scoping, community packs | Roadmap | v2 | Not yet | Phase 10 | Planned at that phase |
+
+[^brief]: "Spoiler Guard: the product brief"

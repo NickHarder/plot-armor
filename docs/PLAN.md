@@ -1,0 +1,333 @@
+---
+type: Plan
+title: "Plan: Spoiler Guard, from the gate ladder to the first release"
+description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
+tags: [plan]
+status: stable
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T15:18:41Z }
+sources:
+  - id: brief
+    resource: /references/brief.md
+    title: "Spoiler Guard: the product brief"
+  - id: gate-script
+    resource: ../scripts/gate.sh
+    title: The gate, the one definition of what a push must pass
+  - id: kit-conf
+    resource: ../scripts/kit.conf
+    title: The project's answers the scripts read
+  - id: ci-workflow
+    resource: ../.github/workflows/ci.yml
+    title: The CI workflow
+verified:
+  - { by: human:nickharder, at: 2026-10-19T03:05:06Z }
+  - { by: human:nickharder, at: 2026-10-19T13:54:50Z }
+  - { by: human:nickharder, at: 2026-10-19T14:02:56Z }
+approved_sha256: 4f1a1e1da32973d7ce7bc95201b597a0aebe7e0314f62bb76b731478da713860
+---
+
+# Context
+
+Spoiler Guard is a Chrome extension (Manifest V3) that blurs spoilers for the titles a person
+chooses, expands one entry ("GoT") into a curated set of terms, and suggests what is trending, all
+without an AI call.[^brief] At least eight keyword blur extensions exist; none expands an entry into
+aliases or suggests from what is trending, and the known failures to design against are a visible
+flash before the blur and over-blocking. Every requirement is listed in
+[the deliverables](/DELIVERABLES.md); this plan says in which order they are met.
+
+There is **no deadline** (the owner, 2026-10-19): each phase carries an estimate in hours, not a
+date. The estimates are guesses made at kickoff and are replaced by what the phases actually take.
+
+## What was verified at kickoff (2026-10-19)
+
+| Fact | Evidence |
+|---|---|
+| The scaffold is ai-kit v0.15.2, file for file | `copier copy --vcs-ref v0.15.2` with `.copier-answers.yml`, then `diff -rq`: only the generated index files and `_src_path` differ |
+| The gate is green: skills, the bundle check, the secret scan | `make gate` → `gate: green` |
+| The gate has no TypeScript step: its groups are `lint` and `secrets`, and it knows only `lint tests evals secrets`, where `tests` is pytest | `scripts/kit.conf`: `GATE_GROUPS=lint,secrets`; `scripts/gate.sh`: `KNOWN="lint tests evals secrets"`[^gate-script][^kit-conf] |
+| CI runs the skills check, the bundle check and gitleaks; nothing for TypeScript | `.github/workflows/ci.yml`[^ci-workflow] |
+| The cloud machine has Node v22.22.0, npm 10.9.4 and Chromium 141.0.7390.37 | `node --version`; `npm --version`; `/opt/pw-browsers/chromium-1194/chrome-linux/chrome --version` |
+| The Python eval harness is off (`EVALS=0`); `make trace` reads eval cases from `evals/cases/*.yaml` by their `id` | `scripts/kit.conf`; `scripts/okf/trace.py` |
+| No product code exists | The repository holds the scaffold and `docs/` only |
+
+These facts are the kickoff's. Phase 1 has since changed three of them: the gate's groups are now
+`lint`, `ts`, `golden` and `secrets`; CI's `extension` job runs Biome, `tsc`, Vitest and the golden
+pages and uploads the zip; and `EVALS=1` lets the bundle check and `make trace` read the cases,
+while no gate group runs the Python harness.[^gate-script][^kit-conf][^ci-workflow]
+
+# Decisions locked with the owner
+
+From the brief (2026-10-18), not to be reopened without the owner:[^brief]
+
+| Decision | Choice |
+|---|---|
+| AI | No AI or LLM API call in the product. "Smart mode" with the user's own key is parked until the false-negative evals show a gap. An LLM may draft pack terms offline, reviewed before merge. |
+| Other APIs | Free and keyless only (TVmaze, Wikipedia, Wikidata, Fandom's MediaWiki API); no network call while browsing; one daily download of static JSON. |
+| Repository | `shield-guard` on GitHub; the agent pushes only when told to. |
+| Process | The kit's full gate ladder before the tracer bullet. |
+| Tracer bullet | The Game of Thrones pack: "GoT" in the popup, blur on any page, click to reveal, a unit test and one golden-page eval. |
+| Name | "Spoiler Guard" is a placeholder, renamed before publishing. |
+
+Added at kickoff (2026-10-19):
+
+| Decision | Choice |
+|---|---|
+| Where the work runs | Claude Code in the cloud. |
+| Name | The placeholder stays; the owner will brainstorm the name before the store listing. |
+| Instagram | First decided at kickoff to wait for the release after the first; brought back into the first release after the personas (see below). The phone app is out of reach of any extension. |
+| TypeScript in the gate | Biome, `tsc` and Vitest go into this project's gate and CI now, in the tracer bullet; ai-kit gets a TypeScript layer of its own later, and until then a `copier update` shows a conflict in `scripts/gate.sh` and `scripts/kit.conf`. |
+| Build | esbuild bundles, `tsc --noEmit` checks the types strictly, and `manifest.json` is written by hand. No extension framework. |
+| Deadline | None; phases carry hours. |
+| Deploy path | CI builds the extension's zip as an artifact, loaded unpacked. The Chrome Web Store account and listing wait for Phase 9, after the name. |
+
+Added after the audit (2026-10-19), the owner taking the recommendations:
+
+| Decision | Choice |
+|---|---|
+| X | The X adapter leaves the first release: logged out, X serves no post markup to record ([ARCH-04](/audit/architecture.md)). The generic fallback covers x.com meanwhile. |
+| Canaries | The adapter checks run in CI against recorded pages, with an occasional live run on the owner's Mac; the live sites block a cloud machine ([ARCH-05](/audit/architecture.md)). |
+| Differentiation | Curated packs that work offline with no account and no server, trending suggestions, and zero flash. The product never claims to be the only one that expands a title ([CPT-01](/audit/competitors.md)). |
+| Common-word linter | Moves from Phase 7 to Phase 2: character names hold common words ([DQ-06](/audit/data-quality.md)). |
+
+Added after the personas (2026-10-19):
+
+| Decision | Choice |
+|---|---|
+| X and Instagram | Both adapters are in the first release, in Phase 4b: X, Reddit and Instagram are the first three sites the personas open ([the users](/USERS.md)). This reverses the X row above and the kickoff's Instagram row. Their test pages are recorded from the owner's logged-in browsers on the Mac, since a cloud machine cannot log in ([ARCH-04](/audit/architecture.md), [ARCH-05](/audit/architecture.md)). |
+
+Added after the architecture (2026-10-19), the owner taking the recommendations of
+[the architecture](/ARCHITECTURE.md):
+
+| Decision | Choice |
+|---|---|
+| Install permission (DV-03) | At install the extension asks for the five adapter sites only and offers every other site from the popup, switched in Phase 8 if the tests can grant the optional permission; otherwise `<all_urls>` with the plain-words explanation stays. |
+| Metric reporting (DV-06) | None in the first release: the counters stay on the device, where the person can see them. |
+| Instagram (DV-08) | Phase 4b opens with a probe of Instagram's recorded pages, which adds its finding to the audit. |
+| Never cut | Three additions: no term in the page, the signature check, and the canaries' blocked-or-broken classification. |
+| Daily JSON | Published on GitHub Pages of the repository. |
+
+Added after the key metrics (2026-10-19), the owner taking the recommendations of
+[the key metrics](/KEY_METRICS.md):
+
+| Decision | Choice |
+|---|---|
+| The north star's check-in | A local "I watched it — was I spoiled?" prompt in Phase 5, with each person's own count in the popup; nothing sent. |
+| Starting targets | NS-01's 0.98 (from an assumed 5 spoiler pages per watch) and DR-03's 0.80 stand as starting values; the labelled corpus of Phases 3–4 settles the tension between NS-01 and DR-01. |
+| Weekly panel | The popup shows the person's own week of blurs and reveals in Phase 5; nothing sent. |
+
+# Invariants
+
+Whatever happens to the schedule, these are never cut:
+
+1. No AI call and no network call while browsing; the privacy eval proves it on every push.
+2. Never delete or rewrite page content: blur by CSS class only. Never blur an input or text being
+   typed. Fail open: an error leaves the page as it was.
+3. Over-block, then let the person reveal; never under-block silently. Every blur names its term.
+4. Packs are data checked against a schema; the extension runs no remote code.
+5. A test or eval case is written and seen to fail before the code that makes it pass, and the gate
+   is green at the end of every phase.
+
+# Before Phase 1: the gate ladder
+
+Each artifact is committed before the next gate starts ([the method](/METHOD.md)). All are $0:
+no model call is made by the product or its tests.
+
+| Gate | Skill | Artifact | What it settles here |
+|---|---|---|---|
+| 1 | `audit-codebase` | `docs/AUDIT.md` | There is no codebase yet, so the audit covers what the project builds on: Manifest V3 (content scripts at `document_start`, permissions, the store's review rules), the competitors, the keyless data sources (TVmaze, Wikipedia pageviews, Wikidata, Fandom), and the DOM of YouTube, Reddit, X and Google. |
+| 2 | `define-personas` | `docs/USERS.md` | Maya and Dev for the first release, the others as boundaries; the project's own use case ids. |
+| 3 | `plan-architecture` | `docs/ARCHITECTURE.md` | The pack format, the matcher, the zero-flash design, the trending pipeline, the trust boundaries (page ↔ content script ↔ service worker ↔ the daily download), and the tracer bullet traced end to end. |
+| 4 | `define-key-metrics` | `docs/KEY_METRICS.md` | The north star, Protected Watches per week, its drivers and guardrails, each with how it is measured on the device. |
+| 5 | `write-evals` | `evals/cases/*.yaml` | One YAML case per eval, naming the use case and metric it guards; the case runs as a deterministic TypeScript test, not through the Python harness. |
+
+**You act:** approve this plan, or say what to change (approval)
+
+# Phases
+
+## Phase 1: the tracer bullet, Game of Thrones end to end
+
+Type "GoT" in the popup; it resolves to the Game of Thrones pack and shows its term count; a page
+naming a strong term ("Red Wedding") is blurred; a click reveals that element.
+
+**Layers it crosses:** input (the popup), storage (`chrome.storage.local`), pack data (one bundled
+JSON pack, checked against its schema), logic (a plain matcher over the pack's terms), output (the
+content script blurs the nearest block by CSS class), one unit test, one golden-page eval in real
+Chromium, the gate, CI, and the deploy path (the zip CI builds). There is no model call, by
+decision.
+
+**Tests and eval cases, written first:**
+
+- Vitest: "GoT" resolves to the Game of Thrones pack; "Red Wedding" matches; "I got lunch" does not.
+- The golden-page eval: one hand-written snapshot page (no copied site content) with labelled
+  spoiler and innocent blocks, opened in Chromium with the unpacked extension loaded through
+  Playwright; every labelled spoiler is blurred, no innocent block is, no node is removed, a click
+  reveals, and no network request is made.
+
+**Files:** `package.json` and `package-lock.json` (Biome, TypeScript, Vitest, esbuild, Playwright,
+pinned) · `biome.json` and `tsconfig.json`, with the strict settings of the kit's demo layer ·
+`manifest.json` · `src/` (popup, content script, matcher, pack loading) · `packs/game-of-thrones.json`
+and the pack schema · `tests/` · the golden page and its eval case under `evals/` ·
+`scripts/gate.sh` and `scripts/kit.conf` (TypeScript lint and test groups) · a CI job that runs them
+and uploads the zip · the README section on loading the extension.
+
+**Verify:** `make gate` (green, with Biome, `tsc`, Vitest and the golden-page eval), then
+`npm run build` and load `dist/` unpacked in Chrome. The single proving command is `make gate`.
+
+**Effort:** about 10 hours. **Cost:** $0.
+
+**You act:** on the Mac, install the new gate groups' Node packages and Playwright's Chromium (install, on your machine)
+
+**You act:** say to push the branch and open its pull request (push)
+
+## Phase 2: the matcher stops over-blocking
+
+"I got lunch" stays visible while "#GoT finale" blurs. Every pack field (`triggers`, `strong`,
+`weak`, `require_context_for`, `exclude_phrases`), normalization, one Aho-Corasick automaton, word
+boundaries, the per-container score, attributes and link slugs; the alias table behind UC1; five
+curated packs, checked by the common-word linter; the *You Can See Everything* worked example.
+
+**Tests and eval cases, written first:** the matcher unit suite (100%), the four worked-example
+cases, the first negative pages. **Files:** `src/matcher/`, `packs/`, `tests/`, `evals/`.
+**Verify:** `make gate`. **Effort:** about 12 hours. **Cost:** $0.
+
+## Phase 3: YouTube with zero flash
+
+On YouTube, a matching card and its thumbnail are blurred before they are painted: the
+`document_start` hiding, the `MutationObserver`, and the YouTube adapter (UC3, UC6).
+
+**Tests and eval cases, written first:** the frame-capture flash test; YouTube golden pages.
+**Files:** `src/adapters/youtube`, `src/content/`, `tests/`, `evals/`. **Verify:** `make gate`.
+**Effort:** about 12 hours. **Cost:** $0.
+
+## Phase 4: Reddit and Google feeds, scrolled
+
+The Reddit post and Google result adapters, the infinite-scroll eval (500 items), the golden corpus
+grown to 300 pages and the negative corpus to 200, and the nightly adapter canaries, run in CI
+against recorded pages. X and Instagram follow in Phase 4b.
+
+**Tests and eval cases, written first:** golden and negative pages per site; the scroll eval; the
+canary workflow. **Files:** `src/adapters/`, `evals/`, `.github/workflows/`. **Verify:**
+`make gate`; the canary run. **Effort:** about 16 hours. **Cost:** $0.
+
+## Phase 4b: X and Instagram feeds
+
+An X post adapter and an Instagram post adapter (captions, hashtags, comments, alt text; posts found
+by page structure, since Instagram's class names change), each with its golden and negative pages
+and its canary over recorded pages. The first release's protection then covers the personas' first
+three sites.
+
+It opens with a probe of Instagram's recorded pages, written up as an audit finding (DV-08).
+
+**Tests and eval cases, written first:** golden and negative pages for each site, recorded logged
+in; the canaries. **Files:** `src/adapters/`, `evals/`. **Verify:** `make gate`; the canary run.
+**Effort:** about 14 hours. **Cost:** $0.
+
+**You act:** record logged-in X and Instagram pages on the Mac with the recording script Phase 4b provides (task, on your machine)
+
+## Phase 5: why it blurred, and "not a spoiler"
+
+Hover names the term and pack (UC4); "Not a spoiler" makes a local allow-rule (UC5); selecting text
+adds a term, and local edits win. Two readings for the person, kept on the device and never sent: a
+"I watched it — was I spoiled?" check-in, whose count of protected watches is the person's own view
+of the north star ([NS-01](/metrics/NS-01.md)), and a weekly panel of the blocks blurred, revealed
+and marked "Not a spoiler".
+
+**Tests and eval cases, written first:** the hover and allow-rule tests; the privacy eval still
+sees no request. **Files:** `src/content/`, `src/storage/`, `tests/`. **Verify:** `make gate`.
+**Effort:** about 8 hours. **Cost:** $0.
+
+## Phase 6: trending suggestions
+
+"Trending now — block?" in the popup (UC2), fed by a daily GitHub Action that ranks TVmaze and
+Wikipedia pageviews by the fixed formula and publishes `trending.json` and packs with a content
+hash; the extension's one daily download.
+
+**Tests and eval cases, written first:** the pipeline on frozen fixtures, byte for byte; the privacy
+eval allows exactly the daily fetch. **Files:** `pipeline/`, `.github/workflows/`, `src/popup/`.
+**Verify:** `make gate`; one live run with at least 5 fresh titles. **Effort:** about 14 hours.
+**Cost:** $0 (keyless APIs; Actions minutes on a public repository).
+
+## Phase 7: generated packs, hidden lists and the linters
+
+Packs for unknown titles built from structured cast and character data (layers A and B), the hidden
+term list with its reveal confirmation, first-appearance tags, strict mode and the quality badge;
+the spoiler-phrase and slur linters and the blast-radius test (the common-word linter came in Phase 2).
+
+**Tests and eval cases, written first:** pack quality, the hidden-list eval, the linters against
+200 malicious submissions. **Files:** `pipeline/`, `packs/`, `src/popup/`. **Verify:** `make gate`.
+**Effort:** about 14 hours. **Cost:** $0.
+
+## Phase 8: privacy page, permissions and performance
+
+The plain privacy page (UC8), `<all_urls>` explained with a sites-only mode, the allow-list of
+banking, email compose and editors, scan slices under 8 ms and viewport-only mode, and the
+performance eval (20 heavy pages, 20 packs).
+
+**Tests and eval cases, written first:** the performance eval; the allow-list tests. **Files:**
+`src/`, `docs/`. **Verify:** `make gate`. **Effort:** about 10 hours. **Cost:** $0.
+
+**You act:** approve the privacy page's wording (creative call)
+
+## Phase 9: the store listing
+
+The name, the listing text and images, the developer account, and the first published version.
+
+**Tests and eval cases, written first:** the release check: the zip CI builds is the one uploaded,
+and its manifest asks for no permission the plan does not name. **Verify:** the listing is live.
+**Effort:** about 6 hours. **Cost:** US$5, the store's one-time developer fee; no model calls.
+
+**You act:** choose the name (creative call)
+
+**You act:** register the Chrome Web Store developer account and pay its fee (paid account)
+
+**You act:** approve the listing text and images (creative call)
+
+## Phase 10 and on: after the first release
+
+Each a vertical slice, planned when it starts: faster trending (Wikipedia's pageviews arrive three to four days late, which the owner accepts for the first release, [DQ-01](/audit/data-quality.md)), expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
+reviewed community packs (v2).
+
+# Cut order
+
+If time runs short, cut from the top:
+
+1. The Google result adapter (the generic fallback covers it).
+2. Strict mode and first-appearance tags.
+3. Viewport-only mode (keep the 8 ms slices).
+4. Generated packs: ship the five curated packs and trending titles that have one.
+5. Trending suggestions: ship with the curated packs only.
+
+Never cut: the invariants, zero flash on YouTube, the matcher's exclusions, the privacy eval, the check that no term reaches the page ([SEC-01](/audit/security.md)), the signature check on every downloaded file ([SEC-02](/audit/security.md)), and the canaries telling a blocked page from a broken adapter ([ARCH-05](/audit/architecture.md)).
+
+# Budget
+
+| Phase | Dollars |
+|---|---|
+| Gates 1–5 and Phases 1–8 | $0, no model calls |
+| Phase 9 | US$5, the store's developer fee |
+| Phase 10 and on | $0 expected; each phase states its own |
+
+The gate skills' token cost is watched with `make skill-costs`; the cap is
+`SKILL_RUN_CAP_TOKENS` in `scripts/kit.conf`.
+
+# Verification
+
+- `make gate`: the skills, the bundle check, the secret scan, and from Phase 1 Biome, `tsc`,
+  Vitest and the evals in Chromium.
+- `make trace`: the chain from the north star to every eval case, with no gaps.
+- `npm run build`, then the zip loaded unpacked in Chrome, on a page that names a strong term.
+- From Phase 6, the trending workflow's live run.
+
+# Not doing, and why
+
+- **AI or LLM calls in the product:** the owner's decision; Smart mode waits for evidence of a gap.
+- **The Instagram, TikTok or other phone apps:** no extension can reach them.
+- **An extension framework (WXT, Plasmo):** more dependencies and abstraction than one esbuild
+  call; reconsidered when Firefox arrives.
+- **The Python eval harness:** the evals are deterministic TypeScript tests; the YAML cases keep
+  `make trace` working.
+- **Telemetry by default:** off; reporting is opt-in aggregate counts only.
+
+[^brief]: "Spoiler Guard: the product brief"
+[^gate-script]: The gate, the one definition of what a push must pass
+[^kit-conf]: The project's answers the scripts read
+[^ci-workflow]: The CI workflow

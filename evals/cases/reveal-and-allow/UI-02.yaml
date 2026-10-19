@@ -1,0 +1,15 @@
+id: UI-02
+category: reveal-and-allow
+type: boundary
+tier: scenario
+difficulty: straightforward
+phase: "5"
+runner: tests/golden/latency.spec.ts
+statement: "The popup lookup, the hover reason and \"Not a spoiler\" each answer in under 100 ms."
+failure_mode: "The interface lags, and the person stops trusting or using the reveal and the allow-rule."
+input:
+  actions: ["popup-lookup:GoT", "hover:red-wedding-post", "not-a-spoiler:daenerys-comment"]
+expect:
+  max_milliseconds_per_action: 100
+guards: ["UC-01", "UC-04", "UC-05"]
+metrics: ["GR-03"]

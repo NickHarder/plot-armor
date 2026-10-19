@@ -12,6 +12,9 @@
 #            Markdown file sits outside it unlisted (scripts/okf_bundle.py); ruff check, ruff format
 #            --check, mypy --strict, and the rules those cannot check
 #            (scripts/check_python_rules.py), on the code and on docs/'s attesters
+#   ts       the extension's TypeScript: Biome, tsc --noEmit, and the Vitest unit tests (this project's
+#            addition until the kit has a TypeScript layer of its own; docs/PLAN.md)
+#   golden   the extension built into dist/, then the golden pages in Chromium through Playwright
 #   tests    pytest
 #   evals    the eval suite's core tier, replayed from recordings and compared with evals/baseline.json
 #   secrets  gitleaks over the commits a push would send (scripts/secrets_scan.sh)
@@ -34,7 +37,7 @@ CONF="$ROOT/scripts/kit.conf"
 SERVICE="$ROOT/${SERVICE_DIR:-.}"
 BIN="$SERVICE/.venv/bin"
 # Every group this script knows, in the order they are reported.
-KNOWN="lint tests evals secrets"
+KNOWN="lint ts golden tests evals secrets"
 
 only="${GATE_GROUPS:-}"
 keep_logs=0
@@ -98,6 +101,11 @@ if want evals; then
   [ -x "$BIN/${EVALS_COMMAND:-}" ] || not_set_up "${SERVICE_DIR:-.}/.venv has no '${EVALS_COMMAND:-eval runner}'"
   [ -d "$ROOT/evals/cases" ] || not_set_up "evals/cases is missing"
 fi
+if want ts || want golden; then
+  for tool in biome tsc vitest playwright; do
+    [ -x "$ROOT/node_modules/.bin/$tool" ] || not_set_up "node_modules has no '$tool' (npm ci installs it)"
+  done
+fi
 if want secrets && ! command -v gitleaks >/dev/null 2>&1; then
   echo "gate: gitleaks is not installed, so the secret scan cannot run." >&2
   if [ "$(uname -s)" = "Darwin" ]; then how="brew install gitleaks"; else how="make tools"; fi
@@ -141,6 +149,15 @@ lint_attesters() {
     "$BIN/ruff" format --check --config pyproject.toml "$attester" || exit 1
     "$BIN/mypy" --strict "$attester" || exit 1
   done
+}
+
+run_ts() {
+  cd "$ROOT" && node_modules/.bin/biome check . && node_modules/.bin/tsc --noEmit &&
+    node_modules/.bin/vitest run
+}
+
+run_golden() {
+  cd "$ROOT" && node scripts/build_extension.ts && node_modules/.bin/playwright test
 }
 
 run_tests() {
@@ -214,7 +231,7 @@ for group in $groups; do
   code=$(cat "$LOGS/$group/exit" 2>/dev/null || echo 99)
   seconds=$(cat "$LOGS/$group/seconds" 2>/dev/null || echo "?")
   if [ "$code" = "0" ]; then
-    summary=$(grep -hE '^([0-9]+ passed|[0-9]+ cases:|skills:|Success:|secrets:)' "$LOGS/$group/out.log" | tail -1)
+    summary=$(grep -hE '^ *([0-9]+ passed|Tests +[0-9]+ passed|[0-9]+ cases:|skills:|Success:|secrets:)' "$LOGS/$group/out.log" | tail -1 | sed 's/^ *//')
     printf 'gate: %-7s ok      %4ss  %s\n' "$group" "$seconds" "$summary"
   else
     printf 'gate: %-7s FAILED  %4ss  (exit %s)\n' "$group" "$seconds" "$code"

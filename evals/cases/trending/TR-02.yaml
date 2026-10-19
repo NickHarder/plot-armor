@@ -1,0 +1,15 @@
+id: TR-02
+category: trending
+type: boundary
+tier: scenario
+difficulty: straightforward
+phase: "6"
+runner: tests/unit/trending-pipeline.test.ts
+statement: "Of the titles the pipeline suggests from the frozen fixtures, at least 80% have a pack."
+failure_mode: "Trending suggests titles it cannot protect, so a tap blocks a name and nothing else."
+input:
+  fixtures: "evals/fixtures/trending/"
+expect:
+  min_suggested_titles_with_pack_share: 0.8
+guards: ["UC-02"]
+metrics: ["DR-03"]

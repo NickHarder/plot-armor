@@ -1,0 +1,16 @@
+id: PF-01
+category: performance
+type: boundary
+tier: scenario
+difficulty: straightforward
+phase: "8"
+runner: tests/golden/performance.spec.ts
+statement: "On 20 heavy pages with 20 packs active, the added main-thread time per load is at most 30 ms at p95."
+failure_mode: "The scanner makes pages feel slow, which a person blames on the site and then on the extension."
+input:
+  corpus: "evals/pages/heavy/"
+  active_packs: "twenty-pack-set"
+expect:
+  max_added_main_thread_milliseconds_p95: 30
+guards: ["UC-03"]
+metrics: ["GR-03"]

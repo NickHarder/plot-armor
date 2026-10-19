@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Spoiler Guard",
+  "version": "0.1.0",
+  "description": "Blurs spoilers for the shows and films you choose. Nothing you browse leaves your browser.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Spoiler Guard",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+id: GP-02
+category: golden-pages
+type: invariant
+tier: core
+difficulty: straightforward
+phase: "1"
+runner: tests/golden/golden-pages.spec.ts
+statement: "A click on a blurred block reveals that block and no other."
+failure_mode: "The click reveals nothing, reveals every block on the page, or turns the extension off for the page."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  active_packs: ["game-of-thrones"]
+  click_label: "red-wedding-post"
+expect:
+  revealed_labels: ["red-wedding-post"]
+  still_blurred_labels: ["daenerys-comment", "hodor-link-slug", "image-alt-spoiler"]
+guards: ["UC-04"]
+metrics: ["GR-01"]

@@ -1,0 +1,17 @@
+id: PK-02
+category: packs
+type: invariant
+tier: scenario
+difficulty: edge_case
+phase: "6"
+runner: tests/unit/pack-download.test.ts
+statement: "A downloaded file whose signature does not verify with the bundled public key is not used, and the last good pack stays active."
+failure_mode: "A tampered or replaced pack is loaded, so anyone with the publishing path can blur or unblur the web."
+input:
+  downloaded_index: "evals/fixtures/download/tampered-index.json"
+  last_good_pack: "game-of-thrones@1"
+expect:
+  active_pack_version: "game-of-thrones@1"
+  tampered_file_used: false
+guards: ["UC-02", "SEC-02"]
+metrics: ["NS-01"]
