@@ -4,7 +4,8 @@
  * as a background script; and addons.mozilla.org needs a Gecko id, which keeps the add-on's storage
  * across updates, a declaration that no data is collected, and a minimum version: 140, the first
  * that reads that declaration (addons-linter warns below it) and the current extended-support
- * release; Ed25519 in Web Crypto, which verifies the daily file, arrived earlier, in 129.
+ * release. The daily file's ECDSA P-256 signature is verified with Web Crypto, which Firefox has
+ * long supported.
  */
 
 /** The add-on's id on addons.mozilla.org; changing it after the first upload makes a new add-on. */
