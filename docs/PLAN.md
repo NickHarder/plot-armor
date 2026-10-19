@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:31:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:52:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -76,8 +76,8 @@ Added after the audit (2026-10-19), the owner taking the recommendations:
 
 | Decision | Choice |
 |---|---|
-| X | The X adapter leaves the first release: logged out, X serves no post markup to record ([ARCH-05](/audit/architecture.md)). The generic fallback covers x.com meanwhile. |
-| Canaries | The adapter checks run in CI against recorded pages, with an occasional live run on the owner's Mac; the live sites block a cloud machine ([ARCH-04](/audit/architecture.md)). |
+| X | The X adapter leaves the first release: logged out, X serves no post markup to record ([ARCH-04](/audit/architecture.md)). The generic fallback covers x.com meanwhile. |
+| Canaries | The adapter checks run in CI against recorded pages, with an occasional live run on the owner's Mac; the live sites block a cloud machine ([ARCH-05](/audit/architecture.md)). |
 | Differentiation | Curated packs that work offline with no account and no server, trending suggestions, and zero flash. The product never claims to be the only one that expands a title ([CPT-01](/audit/competitors.md)). |
 | Common-word linter | Moves from Phase 7 to Phase 2: character names hold common words ([DQ-06](/audit/data-quality.md)). |
 
