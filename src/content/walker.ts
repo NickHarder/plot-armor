@@ -33,6 +33,8 @@ export interface PageWalk {
   advance(isPastDeadline: () => boolean): OwnedText[];
   /** Whether the walk has covered its whole root. */
   isDone(): boolean;
+  /** Whether the walk has yet to read an element, all of it: it lies ahead of where the walk is. */
+  willReach(element: Element): boolean;
 }
 
 /** The tags a block of content has: the generic fallback's containers. */
@@ -225,6 +227,15 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
     },
     isDone(): boolean {
       return walkIsDone;
+    },
+    willReach(element: Element): boolean {
+      if (walkIsDone || nextNodeToRead === null || !root.contains(element)) return false;
+      if (nextNodeToRead === element || nextNodeToRead.contains(element)) return true;
+      // An element around the walk's place has been partly read already.
+      if (element.contains(nextNodeToRead)) return false;
+      return (
+        (nextNodeToRead.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+      );
     },
   };
 }
