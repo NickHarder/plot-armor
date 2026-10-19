@@ -23,6 +23,22 @@ In Chrome, open `chrome://extensions`, turn on Developer mode, choose **Load unp
 "Red Wedding": the block is blurred, and a click reveals it. CI builds the same extension as the
 `spoiler-guard` zip on every pull request.
 
+## Record real pages (on your Mac)
+
+The adapters for X, Instagram and Google are written against real pages, which only a logged-in
+browser on your machine can load. Recording keeps each page's structure and replaces every word,
+name, link and image address, so nothing personal is committed.
+
+```bash
+npm run record -- --site x          # also instagram, google, reddit, youtube; or no --site for all
+npm run canary                      # check the adapters against what was recorded
+npm run canary -- --live            # the same against the live sites, from the recording profile
+```
+
+A Chromium window opens with its own profile (in `~/.spoiler-guard/recording-profile`, outside the
+repository): log in there once, scroll a little on each page, and press Enter in the terminal to
+save it into `evals/pages/recorded/`. Review the files with `git diff` before committing them.
+
 ## What's here
 
 Skills, which Claude Code and Cursor both run from `.claude/skills/`:

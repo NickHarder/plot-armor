@@ -9,7 +9,14 @@ import { join } from "node:path";
 import { chromium, expect, test } from "@playwright/test";
 import { reducePageInBrowser } from "../../scripts/recording/reduce_page.ts";
 
-const fixturePath = join(import.meta.dirname, "..", "..", "evals", "pages", "reduction-fixture.html");
+const fixturePath = join(
+  import.meta.dirname,
+  "..",
+  "..",
+  "evals",
+  "pages",
+  "reduction-fixture.html",
+);
 const privateStrings = [
   "Alice",
   "alice",
@@ -36,7 +43,9 @@ test("the reducer removes every private string and keeps the structure adapters 
     [...document.body.querySelectorAll("*")].map((element) => element.tagName),
   );
   const keptAttributes = await page.evaluate(() => ({
-    testIds: [...document.querySelectorAll("[data-testid]")].map((element) => element.getAttribute("data-testid")),
+    testIds: [...document.querySelectorAll("[data-testid]")].map((element) =>
+      element.getAttribute("data-testid"),
+    ),
     mainClass: document.querySelector("main")?.getAttribute("class"),
     mainRole: document.querySelector("main")?.getAttribute("role"),
     postHasTitle: document.querySelector("shreddit-post")?.hasAttribute("post-title"),

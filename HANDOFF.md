@@ -7,29 +7,32 @@ Last updated: 2026-10-19, from a Claude Code cloud session. The work runs in the
 
 ## Where things stand
 
-Gates 0 to 5 are approved, and Phases 1 to 3 are merged (pull requests #1 to #3). **Phase 4, Reddit
-scrolled, is merged with this change**: the Reddit adapter, the 500-post scroll with no flash, the
-scheduler's 8 ms slice, and the negative corpus begun. The Google adapter and the canaries moved to
-Phase 4b, which records real pages on the owner's Mac. The next phase is **Phase 4b**.
+Gates 0 to 5 are approved, and Phases 1 to 4 are merged (pull requests #1 to #4). **Phase 4b, part
+one, the recording tools, is merged with this change**: `npm run record` on the owner's Mac saves
+logged-in pages reduced to their structure, and `npm run canary` tells a refused page from a broken
+adapter. Part two (the Instagram probe, then the X, Instagram and Google adapters) **waits for the
+owner's recordings**.
 
 | Area | State | Proof |
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
 | Gate | Green: lint, ts (Biome, `tsc`, 23 Vitest tests), golden (11 Playwright tests in Chromium), secrets | `make gate` |
-| Gate ladder | Gates 0–5 approved; Phases 1–4 merged; Phase 4b next | `make docs-status`; `make trace` |
+| Gate ladder | Gates 0–5 approved; Phases 1–4 merged; Phase 4b part one merged, part two waits on recordings | `make docs-status`; `make trace` |
 | Product code | The tracer bullet: `src/` (matcher, packs, storage, worker, popup, content script), `packs/game-of-thrones.json`, `manifest.json` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
 ## Next steps, in order
 
-1. Phase 4b of the plan: the recording script for the owner's Mac (X, Instagram, Google, Reddit,
-   YouTube, reduced to structure), then the Instagram probe (DV-08), the Google, X and Instagram
-   adapters against the recordings, and the canaries.
+1. The owner records pages on the Mac (`npm run record`, README) and commits them.
+2. Phase 4b, part two: the Instagram probe written up as an audit finding (DV-08), then the Google,
+   X and Instagram adapters against the recordings, each case first and red, and the canaries in a
+   nightly workflow over the recorded pages.
 
 ## Open, for the owner
 
 - **You act:** the name. "Spoiler Guard" stays the placeholder (the repository is `shield-guard`);
   the owner wants to brainstorm the real name before the store listing (creative call).
+- **You act:** on the Mac, `npm run record` (log in to X and Instagram in its window), review with `git diff`, commit `evals/pages/recorded/` (task, on your machine).
 - **You act:** on the Mac, `make bootstrap` now runs `npm ci` and installs Playwright's Chromium
   for the gate's `ts` and `golden` groups (install, on your machine).
 - **You act:** "SpoilerGuard" and "Fandom Spoiler Guard" are taken in the store; the name brainstorm

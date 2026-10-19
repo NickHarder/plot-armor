@@ -6,6 +6,7 @@
       "tests/**",
       "packs/**",
       "scripts/*.ts",
+      "scripts/recording/*.ts",
       "*.config.ts",
       "manifest.json",
       "package.json",

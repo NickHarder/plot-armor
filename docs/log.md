@@ -5,6 +5,14 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 4b of [the plan](/PLAN.md), part one, the recording tools: `npm run record`
+  opens the pages of `scripts/recording/pages.json` in a visible Chromium with its own profile on the
+  owner's Mac and saves each reduced to its structure (every text and non-structural attribute value
+  replaced, links and image addresses removed, scripts and styles dropped); `npm run canary`
+  classifies each page first (CAPTCHA, block, login wall, expected; ARCH-05) and then counts the
+  adapter's cards, exiting 1 only for a broken adapter. The reducer and the classifier were tested
+  first; the canary check was written with its tests and shown to catch a wrong verdict. Part two,
+  the Instagram probe and the X, Instagram and Google adapters, waits for the owner's recordings.
 * **Update**: the owner re-approved [the plan](/PLAN.md) (Google and the canaries in Phase 4b) and
   [the evals guide](/guides/evals.md) (GP-07).
 * **Creation**: Phase 4 of [the plan](/PLAN.md), Reddit scrolled: the Reddit adapter (`shreddit-post`,

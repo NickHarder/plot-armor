@@ -1,0 +1,13 @@
+{
+  "$comment": "The pages the owner records on the Mac (scripts/record_pages.ts) and the canaries check (scripts/canary.ts). Generic addresses only: no account's page.",
+  "pages": [
+    { "site": "x", "name": "home", "address": "https://x.com/home" },
+    { "site": "x", "name": "search-got", "address": "https://x.com/search?q=%23GoT&f=live" },
+    { "site": "instagram", "name": "home", "address": "https://www.instagram.com/" },
+    { "site": "instagram", "name": "tag-gameofthrones", "address": "https://www.instagram.com/explore/tags/gameofthrones/" },
+    { "site": "google", "name": "search-red-wedding", "address": "https://www.google.com/search?q=game+of+thrones+red+wedding&hl=en" },
+    { "site": "reddit", "name": "television", "address": "https://www.reddit.com/r/television/" },
+    { "site": "youtube", "name": "search-got", "address": "https://www.youtube.com/results?search_query=game+of+thrones" },
+    { "site": "youtube", "name": "home", "address": "https://www.youtube.com/" }
+  ]
+}
