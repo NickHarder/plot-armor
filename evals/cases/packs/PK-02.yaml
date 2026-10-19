@@ -4,14 +4,16 @@ type: invariant
 tier: scenario
 difficulty: edge_case
 phase: "6"
-runner: tests/unit/pack-download.test.ts
+runner: tests/unit/daily-bundle.test.ts
 statement: "A downloaded file whose signature does not verify with the bundled public key is not used, and the last good pack stays active."
 failure_mode: "A tampered or replaced pack is loaded, so anyone with the publishing path can blur or unblur the web."
 input:
-  downloaded_index: "evals/fixtures/download/tampered-index.json"
-  last_good_pack: "game-of-thrones@1"
+  downloaded_bundle: "tampered payload, lowered sequence, foreign key"
+  last_good_sequence: 20261018
 expect:
-  active_pack_version: "game-of-thrones@1"
+  accepted_sequence: 20261018
   tampered_file_used: false
+history:
+  - {date: 2026-10-19, reason: "the download is one signed file carrying its payload, so a tampered payload, a lowered sequence and a foreign key are the cases; the last good file stays", ref: SEC-02}
 guards: ["UC-02", "SEC-02"]
 metrics: ["NS-01"]

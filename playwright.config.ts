@@ -9,6 +9,8 @@ process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = "1";
 
 export default defineConfig({
   testDir: "tests/golden",
+  // Builds dist-test/ with the test signing key, so the golden pages can serve a signed download.
+  globalSetup: "./tests/support/build-test-extension.ts",
   workers: 1,
   timeout: 30_000,
   reporter: [["list"]],

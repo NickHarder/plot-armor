@@ -4,15 +4,17 @@ type: boundary
 tier: scenario
 difficulty: straightforward
 phase: "6"
-runner: tests/golden/golden-pages.spec.ts
+runner: tests/golden/trending.spec.ts
 statement: "The daily download is the only request: one fetch to its one published address, with no query and no body."
 failure_mode: "Data leaves inside the one allowed request, as a query string or a body."
 input:
   pages: ["evals/pages/got-forum-thread.html"]
-  daily_fetch_served_from: "evals/fixtures/download/"
+  daily_fetch_served_from: "evals/fixtures/download/daily.json"
 expect:
   extension_requests: 1
   daily_fetch_query: ""
   daily_fetch_body_bytes: 0
+history:
+  - {date: 2026-10-19, reason: "the daily download is one signed file, so the one request is that file; the runner groups the trending cases", ref: SEC-02}
 guards: ["UC-07", "UC-02"]
 metrics: ["GR-02"]
