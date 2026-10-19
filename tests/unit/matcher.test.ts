@@ -102,3 +102,13 @@ describe("weak terms", () => {
     expect(terms).toEqual(["Winterfell"]);
   });
 });
+
+describe("personal terms", () => {
+  test("a personal term blurs alone, even a common word, as a pack of the person's own", () => {
+    const activeTermSet = mergeActivePacks(bundledPacks, [], ["noodle"]);
+    const matcher = buildMatcher(activeTermSet);
+    expect(matcher.findMatches("I got lunch at the new noodle place")).toEqual([
+      { term: "noodle", packId: "personal" },
+    ]);
+  });
+});

@@ -1,0 +1,18 @@
+id: UI-04
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "5"
+runner: tests/golden/allow-rules.spec.ts
+statement: "Hovering a blurred block shows its term and pack in a card whose closed shadow root the page cannot read, and the card goes when the pointer leaves."
+failure_mode: "The reason is drawn where the page's scripts can read it, handing the block list to the site, or the card stays and covers the page."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  active_packs: ["game-of-thrones"]
+  hover_label: "red-wedding-post"
+expect:
+  reason_contains: ["Red Wedding", "Game of Thrones"]
+  page_world_reads_of_card: ""
+guards: ["UC-04", "SEC-01"]
+metrics: ["GR-01"]
