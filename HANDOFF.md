@@ -45,8 +45,9 @@ suggestions (DQ-09).
 2. The owner records pages on the Mac; then Phase 4b, part two.
 3. The owner decides PF-01 (a restated bar, or more scanner work; PERF-05 has the measurements:
    p95 88 to 98 ms after the latest cuts, against 30 ms).
-4. Feature freeze: no new feature until the first release ships (the owner, 2026-10-19). Plot
-   Armor stays free; no paid plan.
+4. Build the owner's picks from `docs/guides/feature-ideas.md`, merging each on green: the
+   report and request buttons, the first-run page, the store images, Firefox for Android, sync.
+   Plot Armor stays free; no paid plan.
 5. The owner's release steps (`docs/listing/store-listing.md`, "How a release reaches the store").
 6. Community pull requests in `plot-armor-packs` are reviewed and merged by the owner.
 
