@@ -61,3 +61,22 @@ export async function readFrameRecord(page: {
     () => (window as unknown as { evalFrameRecord: FrameRecord }).evalFrameRecord,
   );
 }
+
+/** Waits until the probe has inspected the labelled element in at least one painted frame. */
+export async function waitForFrameWith(
+  page: {
+    waitForFunction<Argument>(
+      pageFunction: (argument: Argument) => boolean,
+      argument: Argument,
+    ): Promise<unknown>;
+  },
+  label: string,
+): Promise<void> {
+  await page.waitForFunction(
+    (elementLabel) =>
+      ((window as unknown as { evalFrameRecord: FrameRecord }).evalFrameRecord.framesSeenByLabel[
+        elementLabel
+      ] ?? 0) > 0,
+    label,
+  );
+}

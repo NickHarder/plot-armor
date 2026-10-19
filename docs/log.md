@@ -5,6 +5,14 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 4 of [the plan](/PLAN.md), Reddit scrolled: the Reddit adapter (`shreddit-post`,
+  with its `post-title` attribute read as text, ARCH-03), 500 posts scrolled with no spoiler readable
+  in any frame and no long task over 50 ms (PF-02), the scheduler made testable with a fake clock to
+  hold the 8 ms slice, and the negative corpus begun with twelve hand-written innocent pages (NG-01,
+  0 of 132 containers blurred). GP-07 was added for the Reddit post. Each new page test was shown to
+  fail under a mutation. The Google adapter and the canaries move to Phase 4b with the recordings:
+  Google's results were never audited (ARCH-05). A race in the frame-probe tests (reading the record
+  before a frame had painted) was fixed by waiting for a painted frame; six gates ran green after.
 * **Update**: the owner approved DV-09 in [the architecture](/ARCHITECTURE.md): failing open marks
   the root `sg-off`.
 * **Creation**: Phase 3 of [the plan](/PLAN.md), YouTube with zero flash: the YouTube adapter

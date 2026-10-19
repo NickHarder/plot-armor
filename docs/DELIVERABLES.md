@@ -4,7 +4,7 @@ title: "Deliverables: every requirement of the brief and where it is met"
 description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 tags: [plan, requirements]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T15:42:12Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T16:00:13Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -48,7 +48,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-18 | Packs as versioned JSON: triggers, strong, weak, `require_context_for`, `exclude_phrases` | Architecture 1 | First | Met | Phase 1 (schema), Phase 2 (every field) | `packs/schema.json`, `src/packs/validate.ts`; the pack-schema and weak-term tests in `make gate` |
 | R-19 | Matcher: normalization, one Aho-Corasick automaton, word boundaries, excludes, per-container score, attributes and link slugs | Architecture 2 | First | Met | Phase 2 | MT-01 to MT-05 in `make gate`; the generic fallback reads alt, title, aria-label and link slugs |
 | R-20 | Zero flash: `document_start`, containers hidden until scanned (about 150 ms cap), a `MutationObserver`, site adapters, blur by CSS class, never removing nodes | Architecture 3 | First | Not yet | Phases 1, 3, 4 | Flash test; infinite-scroll eval |
-| R-21 | Site adapters: YouTube card, Reddit post, X post, Google result, and a generic nearest-block fallback | Architecture 3 | First | Not yet | Phase 1 (generic), Phases 3–4 (YouTube, Reddit, Google), Phase 4b (X) | Golden pages per site; nightly canaries |
+| R-21 | Site adapters: YouTube card, Reddit post, X post, Google result, and a generic nearest-block fallback | Architecture 3 | First | Not yet | Phase 1 (generic), Phase 3 (YouTube), Phase 4 (Reddit), Phase 4b (X, Google) | Golden pages per site; nightly canaries |
 | R-22 | Instagram on the web: captions, hashtags, comments and alt text blurred by an adapter that finds posts by structure | The owner, 2026-10-19 | First | Not yet | Phase 4b | Instagram golden pages, recorded logged in; nightly canary |
 | R-23 | Trending without AI: a daily GitHub Action ranks keyless sources by a fixed formula and publishes `trending.json` and packs with a content hash | Architecture 4 | First | Not yet | Phase 6 | Byte-identical output on frozen fixtures |
 | R-24 | Learning without AI: "not a spoiler" makes a local allow-rule | Architecture 5 | First | Not yet | Phase 5 | Allow-rule test |
@@ -68,11 +68,11 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-38 | Golden corpus, 300 labelled snapshots: recall at least 98%, precision at least 90% | Evals | First | Not yet | Phase 1 (one page), Phases 3–4 (300) | Golden-page eval in `make gate` |
 | R-39 | Negative corpus, 200 innocent pages: at most 5% of containers blurred | Evals | First | Not yet | Phases 2, 4 | Negative-corpus eval |
 | R-40 | Flash test: 0 flashes on adapter sites | Evals | First | Not yet | Phase 3 | Frame-capture eval |
-| R-41 | Infinite scroll, 500 items, all blurred before the viewport | Evals | First | Not yet | Phase 4 | Scroll eval |
+| R-41 | Infinite scroll, 500 items, all blurred before the viewport | Evals | First | Met | Phase 4 | PF-02 in `make gate`: 500 posts on a Reddit-shaped feed, no spoiler readable in any frame, no long task over 50 ms; the slice bound by `tests/unit/scheduler.test.ts` |
 | R-42 | Performance on 20 heavy pages with 20 packs: p95 at most 30 ms, at most 30 MB | Evals | First | Not yet | Phase 8 | Performance eval |
 | R-43 | Pack quality: curated at least 95% of a checklist, auto at least 70% | Evals | First | Not yet | Phase 7 | Pack quality eval |
 | R-44 | Trending pipeline on frozen fixtures: byte-identical; at least 5 fresh titles live | Evals | First | Not yet | Phase 6 | Fixture eval; live check |
-| R-45 | Adapter canaries, nightly, alert on any failure | Evals | First | Not yet | Phase 4 | A scheduled workflow over recorded pages, and a live run on the owner's Mac |
+| R-45 | Adapter canaries, nightly, alert on any failure | Evals | First | Not yet | Phase 4b | A scheduled workflow over recorded pages, and a live run on the owner's Mac |
 | R-46 | Privacy: no request during the corpus run but the daily pack fetch | Evals | First | Not yet | Phase 1 (none at all), Phase 6 (the fetch) | Request log of the corpus run |
 | R-47 | Pack linters reject or flag all 200 malicious submissions | Evals | First | Not yet | Phase 7 | Linter eval |
 | R-48 | Hidden list: no term shown without the reveal confirmation | Evals | First | Not yet | Phase 7 | Hidden-list eval |

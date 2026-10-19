@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T15:18:41Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T16:00:13Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -105,6 +105,7 @@ Added after the architecture (2026-10-19), the owner taking the recommendations 
 | Instagram (DV-08) | Phase 4b opens with a probe of Instagram's recorded pages, which adds its finding to the audit. |
 | Never cut | Three additions: no term in the page, the signature check, and the canaries' blocked-or-broken classification. |
 | Daily JSON | Published on GitHub Pages of the repository. |
+| Google and canaries (2026-10-19, Phase 4) | Move to Phase 4b with the recordings: Google's results were never audited (ARCH-05), and a canary needs recorded pages. The generic fallback covers Google until then. |
 
 Added after the key metrics (2026-10-19), the owner taking the recommendations of
 [the key metrics](/KEY_METRICS.md):
@@ -199,19 +200,24 @@ On YouTube, a matching card and its thumbnail are blurred before they are painte
 **Files:** `src/adapters/youtube`, `src/content/`, `tests/`, `evals/`. **Verify:** `make gate`.
 **Effort:** about 12 hours. **Cost:** $0.
 
-## Phase 4: Reddit and Google feeds, scrolled
+## Phase 4: Reddit, scrolled
 
-The Reddit post and Google result adapters, the infinite-scroll eval (500 items), the golden corpus
-grown to 300 pages and the negative corpus to 200, and the nightly adapter canaries, run in CI
-against recorded pages. X and Instagram follow in Phase 4b.
+The Reddit post adapter, the infinite-scroll eval (500 items), the scheduler's 8 ms slice, and the
+negative corpus begun with hand-written innocent pages. The Google result adapter and the nightly
+canaries move to Phase 4b, which records real pages on the owner's Mac: the audit could not reach
+Google's results from a cloud machine ([ARCH-05](/audit/architecture.md)), and a canary needs a
+recorded page to check. The golden and negative corpora grow toward 300 and 200 pages from those
+recordings.
 
 **Tests and eval cases, written first:** golden and negative pages per site; the scroll eval; the
 canary workflow. **Files:** `src/adapters/`, `evals/`, `.github/workflows/`. **Verify:**
 `make gate`; the canary run. **Effort:** about 16 hours. **Cost:** $0.
 
-## Phase 4b: X and Instagram feeds
+## Phase 4b: X, Instagram and Google, recorded
 
-An X post adapter and an Instagram post adapter (captions, hashtags, comments, alt text; posts found
+A recording script for the owner's Mac that saves and reduces pages from X, Instagram, Google,
+Reddit and YouTube; the Google result adapter written against those recordings; the nightly canaries
+over the recorded pages; an X post adapter and an Instagram post adapter (captions, hashtags, comments, alt text; posts found
 by page structure, since Instagram's class names change), each with its golden and negative pages
 and its canary over recorded pages. The first release's protection then covers the personas' first
 three sites.
