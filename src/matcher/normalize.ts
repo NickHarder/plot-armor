@@ -1,6 +1,7 @@
 /**
  * Normalization before matching (docs/ARCHITECTURE.md, data flow step 8): lowercase, NFKD with
- * combining marks removed, curly quotes and dashes folded, runs of whitespace folded to one space.
+ * combining marks removed, letters NFKD leaves whole (æ, ø, ß) spelled out, curly quotes and dashes
+ * folded, runs of whitespace folded to one space.
  * Each normalized character keeps the index of the original character it came from, so a rule
  * that needs the original text (the casing of a trigger) can read it back.
  */
@@ -16,6 +17,23 @@ const whitespacePattern = /\s/u;
 const singleQuoteVariants = new Set(["‘", "’", "‚", "‛", "′", "`"]);
 const doubleQuoteVariants = new Set(["“", "”", "„", "‟", "″", "«", "»"]);
 const dashVariants = new Set(["‐", "‑", "‒", "–", "—", "―", "−"]);
+/** Letters NFKD does not decompose, spelled the way an English keyboard would type them. */
+const unspelledLetterFolds: ReadonlyMap<string, string> = new Map([
+  ["æ", "ae"],
+  ["Æ", "ae"],
+  ["œ", "oe"],
+  ["Œ", "oe"],
+  ["ß", "ss"],
+  ["ø", "o"],
+  ["Ø", "o"],
+  ["đ", "d"],
+  ["Đ", "d"],
+  ["ł", "l"],
+  ["Ł", "l"],
+  ["þ", "th"],
+  ["Þ", "th"],
+  ["ı", "i"],
+]);
 
 /** Returns one original character folded the way the matcher compares it. */
 function foldCharacter(originalCharacter: string): string {
@@ -23,6 +41,8 @@ function foldCharacter(originalCharacter: string): string {
   if (doubleQuoteVariants.has(originalCharacter)) return '"';
   if (dashVariants.has(originalCharacter)) return "-";
   if (whitespacePattern.test(originalCharacter)) return " ";
+  const unspelledFold = unspelledLetterFolds.get(originalCharacter);
+  if (unspelledFold !== undefined) return unspelledFold;
   return originalCharacter.normalize("NFKD").replace(combiningMarkPattern, "").toLowerCase();
 }
 

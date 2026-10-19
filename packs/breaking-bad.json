@@ -1,0 +1,29 @@
+{
+  "$schema": "./schema.json",
+  "schema_version": 1,
+  "id": "breaking-bad",
+  "title": "Breaking Bad",
+  "aliases": ["Breaking Bad"],
+  "triggers": ["Breaking Bad", "#BreakingBad"],
+  "strong": [
+    "Walter White",
+    "Jesse Pinkman",
+    "Pinkman",
+    "Skyler White",
+    "Hank Schrader",
+    "Marie Schrader",
+    "Saul Goodman",
+    "Gus Fring",
+    "Gustavo Fring",
+    "Mike Ehrmantraut",
+    "Ehrmantraut",
+    "Todd Alquist",
+    "Jane Margolis",
+    "Tuco Salamanca",
+    "Hector Salamanca",
+    "Los Pollos Hermanos"
+  ],
+  "weak": ["Heisenberg", "Skyler", "Saul", "Fring", "Schrader"],
+  "require_context_for": ["Breaking Bad"],
+  "exclude_phrases": []
+}

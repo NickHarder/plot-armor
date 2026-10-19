@@ -1,0 +1,33 @@
+{
+  "$schema": "./schema.json",
+  "schema_version": 1,
+  "id": "house-of-the-dragon",
+  "title": "House of the Dragon",
+  "aliases": ["House of the Dragon", "HotD"],
+  "triggers": ["House of the Dragon", "HotD"],
+  "strong": [
+    "Rhaenyra",
+    "Rhaenyra Targaryen",
+    "Daemon Targaryen",
+    "Viserys",
+    "Viserys Targaryen",
+    "Alicent",
+    "Alicent Hightower",
+    "Otto Hightower",
+    "Aemond Targaryen",
+    "Aegon Targaryen",
+    "Corlys Velaryon",
+    "Rhaenys Targaryen",
+    "Criston Cole",
+    "Laenor Velaryon",
+    "Dragonstone",
+    "Driftmark",
+    "Caraxes",
+    "Syrax",
+    "Vhagar",
+    "Meleys"
+  ],
+  "weak": ["Targaryen", "Hightower", "Velaryon"],
+  "require_context_for": ["HotD"],
+  "exclude_phrases": []
+}
