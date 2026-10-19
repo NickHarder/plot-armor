@@ -2,7 +2,8 @@
  * Packs shared as files (UC9 of the brief): PK-09, a person's own terms are exported from the popup
  * as a pack file, and that file imported in a second profile's popup blocks the title there.
  */
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
@@ -36,7 +37,9 @@ test(`${sharedPackCase.id}: ${sharedPackCase.statement}`, async () => {
   const downloadPromise = sharingPopup.waitForEvent("download");
   await sharingPopup.click("#export-personal-terms");
   const download = await downloadPromise;
-  const exportedPath = await download.path();
+  // Saved outside the profile, which deletes its downloads when it closes.
+  const exportedPath = join(mkdtempSync(join(tmpdir(), "spoiler-guard-pack-file-")), "pack.json");
+  await download.saveAs(exportedPath);
   const exportedPack = JSON.parse(readFileSync(exportedPath, "utf8")) as {
     id: string;
     strong: string[];

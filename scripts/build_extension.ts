@@ -82,6 +82,14 @@ const staticFiles: readonly (readonly [string, string])[] = [
 for (const [sourcePath, distName] of staticFiles) {
   copyFileSync(join(repositoryRoot, sourcePath), join(distDirectory, distName));
 }
+// The linters' word lists, which the popup reads to check a pack file before importing it.
+mkdirSync(join(distDirectory, "word-lists"), { recursive: true });
+for (const wordListFile of ["common-english-words.txt", "slur-words.txt"]) {
+  copyFileSync(
+    join(repositoryRoot, "packs", wordListFile),
+    join(distDirectory, "word-lists", wordListFile),
+  );
+}
 mkdirSync(join(distDirectory, "icons"), { recursive: true });
 for (const iconFile of readdirSync(join(repositoryRoot, "src/icons"))) {
   copyFileSync(join(repositoryRoot, "src/icons", iconFile), join(distDirectory, "icons", iconFile));

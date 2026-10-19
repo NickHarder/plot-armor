@@ -328,7 +328,12 @@ removes it, until a chosen day ends, or until they answer "I watched it". The se
 a block whose day has ended on a timer (`chrome.alarms`, already granted), and the answer ends a
 block set to last until watched (UI-07, UI-08).
 
-Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
+**Pack files, the fourth slice (UC9, R-15):** a blocked pack, or the person's own terms under a
+title, is exported from the popup as a file in the pack schema; a friend's file is imported after
+the schema and the linters pass it, and a file naming a pack the person already has blocks their
+own copy (PK-09, PK-10, TB-07).
+
+Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), Firefox (v1.1), sports scores, episode-aware scoping and
 reviewed community packs (v2).
 
 # Cut order

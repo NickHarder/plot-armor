@@ -16,6 +16,7 @@ import {
   blockExpiryStorageKey,
   blockListFrom,
   blockListStorageKey,
+  importedPacksStorageKey,
   keptPacksStorageKey,
   personalTermsStorageKey,
   sitesOnlyStorageKey,
@@ -36,7 +37,8 @@ import {
 } from "./messages.ts";
 
 /**
- * Reads the block list, the personal terms, the strict list and the available packs, keeps a copy
+ * Reads the block list, the personal terms, the strict list and the available packs (imported
+ * ones included), keeps a copy
  * of each blocked generated pack, and writes the merged active term set.
  */
 async function refreshActiveTermSet(): Promise<void> {
@@ -46,6 +48,7 @@ async function refreshActiveTermSet(): Promise<void> {
     strictPacksStorageKey,
     trendingStorageKey,
     keptPacksStorageKey,
+    importedPacksStorageKey,
     blockExpiryStorageKey,
   ]);
   const storedExpiries: unknown = storedItems[blockExpiryStorageKey];
@@ -75,7 +78,7 @@ async function refreshActiveTermSet(): Promise<void> {
   const storedTrending: unknown = storedItems[trendingStorageKey];
   const storedKeptPacks: unknown = storedItems[keptPacksStorageKey];
   const activeTermSet = mergeActivePacks(
-    availablePacksFrom(storedTrending, storedKeptPacks),
+    availablePacksFrom(storedTrending, storedKeptPacks, storedItems[importedPacksStorageKey]),
     blockedPackIds,
     stringListFrom(storedItems, personalTermsStorageKey),
     stringListFrom(storedItems, strictPacksStorageKey),
@@ -177,6 +180,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
       strictPacksStorageKey,
       trendingStorageKey,
       blockExpiryStorageKey,
+      importedPacksStorageKey,
     ].some((changedKey) => changedKey in changes)
   ) {
     void refreshActiveTermSet();

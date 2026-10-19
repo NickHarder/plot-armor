@@ -14,7 +14,7 @@ export interface TermGroup {
 
 /** The popup's view of one pack. */
 export interface PackDetailsView {
-  readonly badgeLabel: "Curated" | "Auto";
+  readonly badgeLabel: "Curated" | "Auto" | "Imported";
   readonly termCount: number;
   /** Empty until the reveal is confirmed. */
   readonly groups: readonly TermGroup[];
@@ -31,7 +31,8 @@ function seasonAndEpisode(episode: string | undefined): [number, number] | undef
 
 /** Returns the popup's view of a pack: terms only when the reveal is confirmed. */
 export function packDetailsView(pack: Pack, confirmedReveal: boolean): PackDetailsView {
-  const badgeLabel = pack.quality === "auto" ? "Auto" : "Curated";
+  const badgeLabel =
+    pack.imported === true ? "Imported" : pack.quality === "auto" ? "Auto" : "Curated";
   const termCount = countPackTerms(pack);
   if (!confirmedReveal) return { badgeLabel, termCount, groups: [] };
   const terms = [...new Set([...pack.strong, ...pack.weak])];
