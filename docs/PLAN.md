@@ -393,8 +393,13 @@ after deleting the secret (approval)
 **You act:** review and merge community pull requests there, or name the curators who will
 (approval)
 
-Still to come, each a vertical slice planned when it starts: PF-01 as the owner decides it ([PERF-05](/audit/performance.md)), and
-curators' impact counts and trust levels (v2).
+Still to come, each a vertical slice planned when it starts: the dormant paid plan, which must be
+in the first release so the owner can turn it on for every version ([the paid plan](/guides/paid-plan.md));
+PF-01 as the owner decides it ([PERF-05](/audit/performance.md)); and curators' impact counts and
+trust levels (v2).
+
+**You act:** approve the paid plan's disclosure lines for the listing and the privacy page, in
+`docs/guides/paid-plan.md` (creative call)
 
 # Cut order
 
