@@ -268,9 +268,9 @@ the spoiler-phrase and slur linters and the blast-radius test (the common-word l
 200 malicious submissions. **Files:** `pipeline/`, `packs/`, `src/popup/`. **Verify:** `make gate`.
 **Effort:** about 14 hours. **Cost:** $0.
 
-**You act:** decide TR-02, at least 80% of trending suggestions with a pack: on the frozen sources
-8 of 20 have one, because new films hold too few names in keyless structured data
-([DQ-09](/audit/data-quality.md)); a film cast source or a restated bar (approval)
+Done on 2026-10-19: TR-02, at least 80% of trending suggestions with a pack, is met with a film
+cast source, not a restated bar: Wikipedia's cast lists give new films their names, and 16 of 20
+frozen suggestions have a pack ([DQ-09](/audit/data-quality.md)).
 
 ## Phase 8: privacy page, permissions and performance
 
@@ -393,7 +393,7 @@ after deleting the secret (approval)
 **You act:** review and merge community pull requests there, or name the curators who will
 (approval)
 
-Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), and
+Still to come, each a vertical slice planned when it starts: PF-01 as the owner decides it ([PERF-05](/audit/performance.md)), and
 curators' impact counts and trust levels (v2).
 
 # Cut order

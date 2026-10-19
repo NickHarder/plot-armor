@@ -20,5 +20,30 @@
     "Zangief"
   ],
   "tvmaze": null,
-  "fandom": null
+  "fandom": null,
+  "wikipedia": {
+    "article": "Street Fighter (2026 film)",
+    "cast_characters": [
+      "Ken Masters",
+      "Ryu",
+      "Dark Ryu",
+      "Chun-Li",
+      "Akuma",
+      "M. Bison",
+      "Guile",
+      "Dan Hibiki",
+      "Don Sauvage",
+      "Dhalsim",
+      "Vega",
+      "Gouken",
+      "Balrog",
+      "Blanka",
+      "Zangief",
+      "E. Honda",
+      "Cammy",
+      "Juli",
+      "Marvin",
+      "Joe"
+    ]
+  }
 }

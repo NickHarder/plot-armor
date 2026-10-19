@@ -15,5 +15,6 @@ expect:
 history:
   - {date: 2026-10-19, reason: "moved to Phase 7: with five curated packs, coverage of real trending titles is meaningless until generated packs exist; Phase 6 offers only titles that have a pack", ref: DQ-05}
   - {date: 2026-10-19, reason: "moved to Phase 10, the owner to decide: measured on the frozen fixtures, 8 of 20 suggested titles have a pack (40%); 12 new films hold fewer than five character names in any keyless structured source, so the bar waits for a film cast source or the owner's restatement", ref: DQ-09}
+  - {date: 2026-10-19, reason: "brought to life in Phase 10 with a film cast source, not a restated bar: Wikipedia's cast lists (keyless, CC BY-SA), read as names only; the expectation is unchanged", ref: DQ-09}
 guards: ["UC-02"]
 metrics: ["DR-03"]

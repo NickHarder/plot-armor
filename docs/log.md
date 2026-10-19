@@ -5,6 +5,14 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: TR-02 is met with a film cast source, not a restated bar. Generated packs now also
+  read the English Wikipedia article's cast list (`pipeline/wikipedia_cast.ts`): only the role of
+  each bulleted "Actor as Character" line, never a description or the prose around it (SEC-03),
+  through the same rules, linters and negative corpus as the other sources, credited to Wikipedia
+  (CC BY-SA) in the pack and on the privacy page. The frozen sources gained the casts
+  (`fetch_pack_sources.ts --add-wikipedia`), and 16 of 20 frozen suggestions now have a pack (8
+  before); TR-02 runs in `make gate` with its 80% bar unchanged. A Wikipedia fetch that keeps
+  refusing costs only that source (DQ-09).
 * **Update**: trending is live. The owner ran the setup script (now `scripts/owner_setup_mac.sh`):
   the signing key (#27, whose committed file needed formatting, and `make_signing_key.ts` now
   writes it as the formatter does), the site's deploy key and Pages, the packs check's read token

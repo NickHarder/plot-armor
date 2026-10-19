@@ -12,5 +12,41 @@
   ],
   "characters": [],
   "tvmaze": null,
-  "fandom": null
+  "fandom": null,
+  "wikipedia": {
+    "article": "Ramayana: Part 1",
+    "cast_characters": [
+      "Rama",
+      "Ravana",
+      "Sita",
+      "Lakshmana",
+      "Hanuman",
+      "Dasharatha",
+      "Kaikeyi",
+      "Kaushalya",
+      "Sumitra",
+      "Bharata",
+      "Shatrughna",
+      "Mandodari",
+      "Shurpanakha",
+      "Jatayu",
+      "Vidyutjihva",
+      "Vibhishana",
+      "Indra",
+      "Sugriva",
+      "Manthara",
+      "Vasishtha",
+      "Vishvamitra",
+      "Agastya",
+      "Urmila",
+      "Mandavi",
+      "Shrutakirti",
+      "Kaikashi",
+      "Kumbhakarna",
+      "Subahu",
+      "Maricha",
+      "Tataka",
+      "Sumali"
+    ]
+  }
 }
