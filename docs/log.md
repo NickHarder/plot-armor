@@ -5,6 +5,10 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: the daily run places generated TV packs' terms by Fandom's first-seen episode too
+  (PK-13): a second pass asks each pack's wiki about up to 30 strong terms, the answers are frozen
+  with the sources (`fandom_first_titles`), and the later of the guest credit and Fandom's episode
+  wins. Before, only TVmaze's guest credits placed terms, which never hold the main characters.
 * **Creation**: first appearances drafted for the four curated TV packs, so episode scoping reaches
   them (PK-12): the later of TVmaze's first guest credit and the episode Fandom names as first
   seen, mapped by title or code to the show's episodes; Heisenberg (an alias that redirects to
