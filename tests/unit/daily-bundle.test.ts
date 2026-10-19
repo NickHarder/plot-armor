@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { signDailyPayload } from "../../pipeline/sign.ts";
 import { acceptDailyBundle, type DailyPayload } from "../../src/download/daily-bundle.ts";
-import { loadEvalCase, numberField } from "../support/eval-cases.ts";
+import { loadEvalCase, numberField, stringListField } from "../support/eval-cases.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const downloadCase = loadEvalCase("PK-02");
@@ -124,5 +124,23 @@ describe(`${downloadCase.id}: ${downloadCase.statement}`, () => {
       "utf8",
     );
     expect((await acceptDailyBundle(bundleText, testPublicKey, 0)).accepted).toBe(true);
+  });
+});
+
+const laterReleaseCase = loadEvalCase("RL-07");
+
+describe(`${laterReleaseCase.id}: ${laterReleaseCase.statement}`, () => {
+  test("a signed file with top-level keys this version does not know is accepted whole", async () => {
+    const { privateKey, publicKey } = await makeKeyPair();
+    const laterPayload: Record<string, unknown> = { ...payloadFor(lastGoodSequence + 1) };
+    for (const extraKey of stringListField(laterReleaseCase.input, "extra_top_level_keys")) {
+      laterPayload[extraKey] = { state: "on", anything: [1, 2, 3] };
+    }
+    const bundleText = await signDailyPayload(laterPayload as unknown as DailyPayload, privateKey);
+    const verdict = await acceptDailyBundle(bundleText, publicKey, lastGoodSequence);
+    expect(verdict.accepted).toBe(laterReleaseCase.expect.accepted);
+    expect(verdict.accepted && verdict.payload.trending.length).toBe(
+      numberField(laterReleaseCase.expect, "trending_titles_kept"),
+    );
   });
 });
