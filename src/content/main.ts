@@ -6,12 +6,21 @@
  */
 
 import { adapterForHostname } from "../adapters/site-adapter.ts";
-import { buildMatcher } from "../matcher/matcher.ts";
+import { buildMatcher, type Matcher } from "../matcher/matcher.ts";
 import { emptyActiveTermSet, isActiveTermSet } from "../packs/active-term-set.ts";
 import { activeTermSetStorageKey } from "../storage/keys.ts";
 import type { ProtectionFailedMessage } from "../worker/messages.ts";
-import { blurClassName, revealContainer, stopMarking } from "./blur.ts";
+import {
+  blurClassName,
+  blurContainer,
+  clearContainer,
+  pendingClassName,
+  revealContainer,
+  revealedClassName,
+  stopMarking,
+} from "./blur.ts";
 import { createContainerFinder } from "./containers.ts";
+import { containerText } from "./extract.ts";
 import { createScheduler } from "./scheduler.ts";
 
 let hasFailedOpen = false; // once protection fails on this page, it stays off
@@ -27,10 +36,30 @@ function failOpen(error: unknown): void {
   void chrome.runtime.sendMessage(failureMessage).catch(() => undefined);
 }
 
-const containerFinder = createContainerFinder(adapterForHostname(location.hostname));
-const scheduler = createScheduler(failOpen, (container) =>
-  containerFinder.isAdapterContainer(container),
-);
+const siteAdapter = adapterForHostname(location.hostname);
+const containerFinder = createContainerFinder(siteAdapter);
+const adapterTextAttributes = siteAdapter?.textAttributes ?? [];
+let currentMatcher: Matcher | undefined; // built once the active term set is read
+
+/** Scans one container with the current matcher, and blurs or clears it. */
+function scanContainer(container: Element): void {
+  container.classList.remove(pendingClassName);
+  if (currentMatcher === undefined || container.classList.contains(revealedClassName)) return;
+  const firstMatch = currentMatcher.findMatches(containerText(container, adapterTextAttributes))[0];
+  if (firstMatch === undefined) {
+    clearContainer(container, containerFinder.isAdapterContainer(container));
+  } else {
+    blurContainer(container, firstMatch);
+  }
+}
+
+const scheduler = createScheduler<Element>({
+  onError: failOpen,
+  scanContainer,
+  markPending: (container) => container.classList.add(pendingClassName),
+  now: () => performance.now(),
+  deferSlice: (continueQueue) => setTimeout(continueQueue, 0),
+});
 
 /** Queues the container of a node and the containers inside it. */
 function enqueueContainersOf(node: Node): void {
@@ -67,7 +96,8 @@ async function loadMatcher(): Promise<void> {
   if (storedTermSet !== undefined && !isActiveTermSet(storedTermSet)) {
     throw new Error("the stored active term set is malformed");
   }
-  scheduler.useMatcher(buildMatcher(storedTermSet ?? emptyActiveTermSet));
+  currentMatcher = buildMatcher(storedTermSet ?? emptyActiveTermSet);
+  scheduler.startScanning();
   enqueueContainersOf(document.documentElement);
   scheduler.runSlice();
 }

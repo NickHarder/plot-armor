@@ -45,7 +45,8 @@ sources:
 verified:
   - { by: human:nickharder, at: 2026-10-19T13:54:51Z }
   - { by: human:nickharder, at: 2026-10-19T14:02:57Z }
-approved_sha256: 207124ebf9945dd95260f9a1da7583638e742c23698d652316dd5772f397bfec
+  - { by: human:nickharder, at: 2026-10-19T15:49:47Z }
+approved_sha256: 90fe16ec28b2e57394aa5b9b6328fe3706529b5296c3aafdc2d52cccb7856210
 ---
 
 # What this draft stands on

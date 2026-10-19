@@ -4,6 +4,7 @@
  * the stylesheet that hides a card until it is scanned. A card is blurred whole, thumbnail
  * included (UC-06). Pages no adapter covers use the generic fallback (src/content/containers.ts).
  */
+import redditSelectors from "./reddit/selectors.json" with { type: "json" };
 import youtubeSelectors from "./youtube/selectors.json" with { type: "json" };
 
 /** One site's cards. */
@@ -11,6 +12,8 @@ export interface SiteAdapter {
   readonly siteName: string;
   readonly hostnames: readonly string[];
   readonly containerSelectors: readonly string[];
+  /** Attributes of a card that hold its text, such as Reddit's post-title (ARCH-03). */
+  readonly textAttributes: readonly string[];
 }
 
 /** Thrown when an adapter's data is malformed: the build stops before shipping it. */
@@ -28,6 +31,7 @@ export function validateSiteAdapter(data: unknown): SiteAdapter {
   const siteName = fields.siteName;
   const hostnames = fields.hostnames;
   const containerSelectors = fields.containerSelectors;
+  const textAttributes = fields.textAttributes ?? [];
   if (typeof siteName !== "string" || !elementNamePattern.test(siteName)) {
     throw new SiteAdapterError("siteName must be lowercase words joined by hyphens");
   }
@@ -43,11 +47,22 @@ export function validateSiteAdapter(data: unknown): SiteAdapter {
   ) {
     throw new SiteAdapterError(`${siteName}: containerSelectors must be element names`);
   }
-  return { siteName, hostnames, containerSelectors };
+  if (
+    !Array.isArray(textAttributes) ||
+    !textAttributes.every(
+      (attributeName) =>
+        typeof attributeName === "string" && elementNamePattern.test(attributeName),
+    )
+  ) {
+    throw new SiteAdapterError(`${siteName}: textAttributes must be attribute names`);
+  }
+  return { siteName, hostnames, containerSelectors, textAttributes };
 }
 
 /** Every site adapter, validated. */
-export const siteAdapters: readonly SiteAdapter[] = [validateSiteAdapter(youtubeSelectors)];
+export const siteAdapters: readonly SiteAdapter[] = [youtubeSelectors, redditSelectors].map(
+  (adapterData) => validateSiteAdapter(adapterData),
+);
 
 /** Returns the adapter for a page's host name, or undefined when the generic fallback applies. */
 export function adapterForHostname(hostname: string): SiteAdapter | undefined {

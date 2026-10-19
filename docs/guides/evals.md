@@ -4,7 +4,7 @@ title: "The eval suite: deterministic TypeScript tests, one YAML case each"
 description: How Spoiler Guard's evals are written and run, the schema of a case in evals/cases/, the tiers and floors, and the cases each phase of the plan brings to life.
 tags: [evals, testing]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T14:05:19Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T16:00:13Z }
 sources:
   - id: thresholds
     resource: ../../evals/thresholds.yaml
@@ -71,7 +71,7 @@ check off.
 | 1, the tracer bullet | GP-01, GP-02, GP-03, GP-04, PV-01, MT-01, MT-02, MT-03 (the core tier) |
 | 2 | MT-04, MT-05, PK-01 |
 | 3 | FL-01, FL-02, GP-05 |
-| 4 | NG-01, PF-02 |
+| 4 | NG-01, PF-02, GP-07 |
 | 4b | GP-06 |
 | 5 | UI-01, UI-02, UI-03 |
 | 6 | PK-02, TR-01, TR-02, TR-03, PV-02 |
@@ -82,7 +82,7 @@ check off.
 
 | Category | straightforward | ambiguous | edge_case |
 |---|---|---|---|
-| golden-pages | GP-01, GP-02, GP-03, GP-05, GP-06 | — | GP-04 |
+| golden-pages | GP-01, GP-02, GP-03, GP-05, GP-06, GP-07 | — | GP-04 |
 | matcher | MT-01, MT-03 | MT-02, MT-05 | MT-04 |
 | privacy | PV-01, PV-02 | — | — |
 | packs | PK-03 | — | PK-01, PK-02 |
