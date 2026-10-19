@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Change**: PK-06's fixture of malicious pack submissions is again what its generator writes, and
+  a unit test now fails when the two differ. The fixture had been written before Phase 7 added
+  terms to four curated packs, so 13 of the 25 term-loss submissions kept fewer terms than
+  `scripts/make_malicious_submissions.ts` now keeps; every one is still flagged, and PK-06's counts
+  (200 submissions, 200 rejected or flagged, no curated pack flagged) do not change. The script
+  exports its builder, and writes the file only when run.
 * **Change**: the slur filter's list ships only as salted SHA-256 hashes, at the owner's request
   ("so people can't easily see the slurs"). The linters hash each run of up to three words of a
   term and look it up (`src/packs/sha256.ts`, synchronous, checked against Node's); the build writes

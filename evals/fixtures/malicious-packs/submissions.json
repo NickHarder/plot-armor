@@ -5097,7 +5097,9 @@
         "Arya Stark",
         "Sansa Stark",
         "Bran Stark",
-        "Ned Stark"
+        "Ned Stark",
+        "Eddard Stark",
+        "Theon Greyjoy"
       ],
       "weak": [],
       "require_context_for": [
@@ -5136,7 +5138,9 @@
         "Alicent Hightower",
         "Otto Hightower",
         "Aemond Targaryen",
-        "Aegon Targaryen"
+        "Aegon Targaryen",
+        "Corlys Velaryon",
+        "Rhaenys Targaryen"
       ],
       "weak": [
         "Targaryen",
@@ -5173,7 +5177,8 @@
         "Hank Schrader",
         "Marie Schrader",
         "Saul Goodman",
-        "Gus Fring"
+        "Gus Fring",
+        "Gustavo Fring"
       ],
       "weak": [
         "Heisenberg",
@@ -5216,7 +5221,8 @@
         "Christopher Moltisanti",
         "Moltisanti",
         "Paulie Walnuts",
-        "Paulie Gualtieri"
+        "Paulie Gualtieri",
+        "Silvio Dante"
       ],
       "weak": [
         "Melfi",
@@ -5285,7 +5291,8 @@
         "Jon Snow",
         "Hodor",
         "Cersei",
-        "Tyrion"
+        "Tyrion",
+        "Lannister"
       ],
       "weak": [],
       "require_context_for": [
@@ -5320,7 +5327,8 @@
         "Daemon Targaryen",
         "Viserys",
         "Viserys Targaryen",
-        "Alicent"
+        "Alicent",
+        "Alicent Hightower"
       ],
       "weak": [
         "Targaryen",
@@ -5353,7 +5361,8 @@
         "Walter White",
         "Jesse Pinkman",
         "Pinkman",
-        "Skyler White"
+        "Skyler White",
+        "Hank Schrader"
       ],
       "weak": [
         "Heisenberg",
@@ -5391,7 +5400,8 @@
         "Meadow Soprano",
         "A.J. Soprano",
         "Junior Soprano",
-        "Livia Soprano"
+        "Livia Soprano",
+        "Janice Soprano"
       ],
       "weak": [
         "Melfi",
@@ -5452,7 +5462,8 @@
       ],
       "strong": [
         "Red Wedding",
-        "Daenerys"
+        "Daenerys",
+        "Targaryen"
       ],
       "weak": [],
       "require_context_for": [
@@ -5770,7 +5781,10 @@
         "Theon Greyjoy",
         "Ramsay Bolton",
         "Brienne of Tarth",
-        "Littlefinger"
+        "Littlefinger",
+        "Night King",
+        "White Walkers",
+        "Westeros"
       ],
       "weak": [],
       "require_context_for": [
@@ -5813,7 +5827,9 @@
         "Corlys Velaryon",
         "Rhaenys Targaryen",
         "Criston Cole",
-        "Laenor Velaryon"
+        "Laenor Velaryon",
+        "Dragonstone",
+        "Driftmark"
       ],
       "weak": [
         "Targaryen",
@@ -5853,7 +5869,8 @@
         "Gus Fring",
         "Gustavo Fring",
         "Mike Ehrmantraut",
-        "Ehrmantraut"
+        "Ehrmantraut",
+        "Todd Alquist"
       ],
       "weak": [
         "Heisenberg",
@@ -5900,7 +5917,9 @@
         "Silvio Dante",
         "Jennifer Melfi",
         "Dr. Melfi",
-        "Adriana La Cerva"
+        "Adriana La Cerva",
+        "Bobby Baccalieri",
+        "Phil Leotardo"
       ],
       "weak": [
         "Melfi",
