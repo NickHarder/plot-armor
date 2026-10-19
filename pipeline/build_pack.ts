@@ -295,14 +295,14 @@ export function generatePack(
   sources: RawPackSources,
   context: PackGenerationContext,
 ): PackGenerationResult {
-  const { commonWords, slurWords } = context.wordLists;
+  const { commonWords, slurHashes } = context.wordLists;
   const title = withoutParenthesis(sources.label);
   if (title.length === 0 || title.length > 80) {
     return { refusals: [`${sources.wikidata_id}: no usable English label`] };
   }
   const isUnsafe = (term: string): boolean =>
     findLinkOrMarkupTerms([term]).length > 0 ||
-    findSlurTerms([term], slurWords).length > 0 ||
+    findSlurTerms([term], slurHashes).length > 0 ||
     /[<>]/.test(term);
   const titleKey = normalizeTerm(title);
 

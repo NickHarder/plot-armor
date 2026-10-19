@@ -15,7 +15,12 @@ import { siteAdapters } from "../adapters/site-adapter.ts";
 import { isDailyPayload } from "../download/daily-bundle.ts";
 import { availablePacksFrom } from "../packs/available-packs.ts";
 import { bundledPacks } from "../packs/bundled-packs.ts";
-import { lintPack, type PackWordLists, parseCommonWordList } from "../packs/linters.ts";
+import {
+  lintPack,
+  type PackWordLists,
+  parseCommonWordList,
+  parseSlurHashList,
+} from "../packs/linters.ts";
 import type { Pack } from "../packs/pack.ts";
 import {
   checkPackFile,
@@ -98,13 +103,13 @@ let wordListsLoading: Promise<PackWordLists> | undefined; // read once, when a f
 /** Returns the linters' word lists, shipped beside the popup (scripts/build_extension.ts). */
 function loadWordLists(): Promise<PackWordLists> {
   wordListsLoading ??= Promise.all(
-    ["common-english-words.txt", "slur-words.txt"].map(async (wordListFile) => {
+    ["common-english-words.txt", "slur-hashes.txt"].map(async (wordListFile) => {
       const response = await fetch(chrome.runtime.getURL(`word-lists/${wordListFile}`));
-      return parseCommonWordList(await response.text());
+      return response.text();
     }),
-  ).then(([commonWords = new Set<string>(), slurWords = new Set<string>()]) => ({
-    commonWords,
-    slurWords,
+  ).then(([commonWordsText = "", slurHashesText = ""]) => ({
+    commonWords: parseCommonWordList(commonWordsText),
+    slurHashes: parseSlurHashList(slurHashesText),
   }));
   return wordListsLoading;
 }

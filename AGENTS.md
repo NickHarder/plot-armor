@@ -35,6 +35,10 @@ cloud, the hook that starts each session (`.claude/settings.json`) has run `make
 
 1. **Ask the owner before:** a paid model run (say the dollar estimate; a free replay comes first) ·
    anything on production · any `git push`, tag or deploy · any new install on the owner's machine.
+   Standing permissions the owner gave for this repository (2026-10-19): push feature branches and
+   open pull requests, and merge an agent's own pull request once its CI is green on the current
+   head, with no conflict and no review thread waiting, without asking. Tags, releases and deploys
+   still need the owner's go.
 2. **Commit locally at every checkpoint**, on a `feat/…` branch, with Conventional Commits. Never
    force-push; a red pipeline gets an ordinary commit on top.
 3. **Test first.** Write the test or the eval case, watch it fail, then write the code.
