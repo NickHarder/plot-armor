@@ -8,7 +8,7 @@ okf_version: "0.2"
 
 # Subdirectories
 
-* [references](references/index.md) - 1 concept: Reference.
+* [references](references/index.md) - 2 concepts: Brief, Reference.
 
 # History
 
