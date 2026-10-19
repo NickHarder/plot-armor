@@ -3,8 +3,8 @@ type: Architecture
 title: "Architecture: how Spoiler Guard blurs before paint, keeps the block list from the page, and trusts only signed data"
 description: The architecture of Spoiler Guard (content script, popup, service worker, daily signed download and the pipeline behind it), with its trust boundaries, one page traced end to end, the verification design, failure per dependency, the latency budget, the deviation register, the traceability matrix and the Game of Thrones tracer bullet.
 tags: [architecture, gate]
-status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:49:09Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:54:49Z }
 sources:
   - id: audit
     resource: /AUDIT.md
@@ -42,6 +42,9 @@ sources:
   - id: competitors
     resource: /audit/competitors.md
     title: "Audit, competitors"
+verified:
+  - { by: human:nickharder, at: 2026-10-19T13:54:51Z }
+approved_sha256: 3113fcf773d82bf084eddf4be845bdc1d0e764c7f741ffeb699ff212fc0695da
 ---
 
 # What this draft stands on
@@ -184,7 +187,7 @@ download state (last good sequence number and date).
 **Why rejected:** A bug would blank every page for every user, which breaks the invariant "an error leaves the page as it was" and drives the uninstall guardrail.
 **How to reverse:** Change the error branch in `src/content/scheduler.ts` to leave `sg-pending` in place.
 
-**Claim:** The daily pipeline is TypeScript on Node in a GitHub Action, in the same repository and toolchain as the extension, and publishes to a host the owner chooses in Phase 6; this design recommends GitHub Pages of the repository.
+**Claim:** The daily pipeline is TypeScript on Node in a GitHub Action, in the same repository and toolchain as the extension, and publishes to GitHub Pages of the repository, as the owner chose on 2026-10-19.
 **Evidence:** The plan locks esbuild, `tsc` and TypeScript in the gate, and the Phase 6 host choice to the owner; [SEC-02](/audit/security.md) shows a GitHub host serves files readable without a host permission.[^plan][^security]
 **Alternative considered:** A Python pipeline, which suits the data profile the audit already wrote in Python.
 **Why rejected:** A second language means a second lint, type and test layer in the gate for one job, and the pack schema and linters would be written twice, once for the build and once for the device.
@@ -470,8 +473,8 @@ The plan's cut order stands, cut from the top:[^plan]
 privacy eval. This design asks to add three, each the mitigation of a finding the owner approved:
 the page-world check that no term reaches the DOM ([SEC-01](/audit/security.md)), the signature
 check on every downloaded file ([SEC-02](/audit/security.md)), and the canaries' page
-classification before any selector verdict ([ARCH-05](/audit/architecture.md)). The plan's
-invariants are the owner's, so these additions wait on the owner.
+classification before any selector verdict ([ARCH-05](/audit/architecture.md)). The owner added all
+three to the plan's never-cut list on 2026-10-19.
 
 # 11. Not built
 
@@ -499,7 +502,8 @@ invariants are the owner's, so these additions wait on the owner.
 | X and Instagram tested on logged-in recordings | Maya and Dev logged in on X, Reddit, Instagram and YouTube | **Proposed:**, consistent with [ARCH-04](/audit/architecture.md) |
 
 The latencies, the first sites, the volumes and the auto-pack opt-out this document uses are the
-owner's answers, not proposals.
+owner's answers, not proposals. The owner accepted the proposals above, and the substitutes of DV-03,
+DV-06 and DV-08, on 2026-10-19.
 
 [^audit]: "Audit: what Spoiler Guard builds on, before any product code"
 [^users]: "Users: who Spoiler Guard serves, the moments it serves them in, and its use cases"

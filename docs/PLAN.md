@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:44:17Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:54:49Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -20,7 +20,8 @@ sources:
     title: The CI workflow
 verified:
   - { by: human:nickharder, at: 2026-10-19T03:05:06Z }
-approved_sha256: c5f0eb9fd9073f0536ab02cc87587420155284c96d9306aa449b1a5e12b359ec
+  - { by: human:nickharder, at: 2026-10-19T13:54:50Z }
+approved_sha256: 1ed784fe1764bcac995305834cde7dddf27c21a9cac56fbb71501132338d4b10
 ---
 
 # Context
@@ -86,6 +87,17 @@ Added after the personas (2026-10-19):
 | Decision | Choice |
 |---|---|
 | X and Instagram | Both adapters are in the first release, in Phase 4b: X, Reddit and Instagram are the first three sites the personas open ([the users](/USERS.md)). This reverses the X row above and the kickoff's Instagram row. Their test pages are recorded from the owner's logged-in browsers on the Mac, since a cloud machine cannot log in ([ARCH-04](/audit/architecture.md), [ARCH-05](/audit/architecture.md)). |
+
+Added after the architecture (2026-10-19), the owner taking the recommendations of
+[the architecture](/ARCHITECTURE.md):
+
+| Decision | Choice |
+|---|---|
+| Install permission (DV-03) | At install the extension asks for the five adapter sites only and offers every other site from the popup, switched in Phase 8 if the tests can grant the optional permission; otherwise `<all_urls>` with the plain-words explanation stays. |
+| Metric reporting (DV-06) | None in the first release: the counters stay on the device, where the person can see them. |
+| Instagram (DV-08) | Phase 4b opens with a probe of Instagram's recorded pages, which adds its finding to the audit. |
+| Never cut | Three additions: no term in the page, the signature check, and the canaries' blocked-or-broken classification. |
+| Daily JSON | Published on GitHub Pages of the repository. |
 
 # Invariants
 
@@ -188,6 +200,8 @@ by page structure, since Instagram's class names change), each with its golden a
 and its canary over recorded pages. The first release's protection then covers the personas' first
 three sites.
 
+It opens with a probe of Instagram's recorded pages, written up as an audit finding (DV-08).
+
 **Tests and eval cases, written first:** golden and negative pages for each site, recorded logged
 in; the canaries. **Files:** `src/adapters/`, `evals/`. **Verify:** `make gate`; the canary run.
 **Effort:** about 14 hours. **Cost:** $0.
@@ -213,8 +227,6 @@ hash; the extension's one daily download.
 eval allows exactly the daily fetch. **Files:** `pipeline/`, `.github/workflows/`, `src/popup/`.
 **Verify:** `make gate`; one live run with at least 5 fresh titles. **Effort:** about 14 hours.
 **Cost:** $0 (keyless APIs; Actions minutes on a public repository).
-
-**You act:** say where the daily JSON is published, from the choices the architecture names (approval)
 
 ## Phase 7: generated packs, hidden lists and the linters
 
@@ -266,7 +278,7 @@ If time runs short, cut from the top:
 4. Generated packs: ship the five curated packs and trending titles that have one.
 5. Trending suggestions: ship with the curated packs only.
 
-Never cut: the invariants, zero flash on YouTube, the matcher's exclusions, the privacy eval.
+Never cut: the invariants, zero flash on YouTube, the matcher's exclusions, the privacy eval, the check that no term reaches the page ([SEC-01](/audit/security.md)), the signature check on every downloaded file ([SEC-02](/audit/security.md)), and the canaries telling a blocked page from a broken adapter ([ARCH-05](/audit/architecture.md)).
 
 # Budget
 
