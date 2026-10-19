@@ -4,7 +4,7 @@ title: "Deliverables: every requirement of the brief and where it is met"
 description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 tags: [plan, requirements]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T16:00:13Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T16:42:26Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -37,8 +37,8 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-07 | UC1: type "GoT", it resolves to Game of Thrones and its pack; the popup shows the term count | Use cases | First | Not yet | Phase 1 (one alias), Phase 2 (the alias table) | Popup test; golden-page eval |
 | R-08 | UC2: "Trending now — block?" suggestions; one tap adds the pack | Use cases | First | Not yet | Phase 6 | Trending pipeline eval on frozen fixtures; popup test |
 | R-09 | UC3: spoilers blurred before the page paints | Use cases; Principles | First | Not yet | Phase 3 | Flash test by frame capture |
-| R-10 | UC4: hover names the term and pack behind a blur; click reveals that element | Use cases | First | Not yet | Phase 1 (click), Phase 5 (hover) | Golden-page eval; reveal test |
-| R-11 | UC5: "Not a spoiler" adds a local allow-rule, never sent anywhere | Use cases | First | Not yet | Phase 5 | Allow-rule test; privacy eval |
+| R-10 | UC4: hover names the term and pack behind a blur; click reveals that element | Use cases | First | Met | Phase 1 (click), Phase 5 (hover) | GP-02 (click) and UI-04 (hover card in a closed shadow root) in `make gate` |
+| R-11 | UC5: "Not a spoiler" adds a local allow-rule, never sent anywhere | Use cases | First | Met | Phase 5 | UI-01 in `make gate`: the rule survives a reload, holds a term and a fingerprint, no address, and is deleted from the popup |
 | R-12 | UC6: a YouTube card and its thumbnail blur when its title or channel matches | Use cases | First | Met | Phase 3 | GP-05 and FL-01 in `make gate` (`tests/golden/youtube.spec.ts`), on hand-written YouTube-shaped pages |
 | R-13 | UC7: blocks expire | Use cases | v1.1 | Not yet | Phase 10 | Planned at that phase |
 | R-14 | UC8: a plain privacy page; zero network calls while browsing | Use cases | First | Not yet | Phase 8 | Privacy eval; the page in the listing |
@@ -51,10 +51,10 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-21 | Site adapters: YouTube card, Reddit post, X post, Google result, and a generic nearest-block fallback | Architecture 3 | First | Not yet | Phase 1 (generic), Phase 3 (YouTube), Phase 4 (Reddit), Phase 4b (X, Google) | Golden pages per site; nightly canaries |
 | R-22 | Instagram on the web: captions, hashtags, comments and alt text blurred by an adapter that finds posts by structure | The owner, 2026-10-19 | First | Not yet | Phase 4b | Instagram golden pages, recorded logged in; nightly canary |
 | R-23 | Trending without AI: a daily GitHub Action ranks keyless sources by a fixed formula and publishes `trending.json` and packs with a content hash | Architecture 4 | First | Not yet | Phase 6 | Byte-identical output on frozen fixtures |
-| R-24 | Learning without AI: "not a spoiler" makes a local allow-rule | Architecture 5 | First | Not yet | Phase 5 | Allow-rule test |
+| R-24 | Learning without AI: "not a spoiler" makes a local allow-rule | Architecture 5 | First | Met | Phase 5 | UI-01 in `make gate` |
 | R-25 | Packs hold the top 150–300 entities, built in layers A–E | How packs are built | First (A, B, E), later (C, D) | Not yet | Phase 7 | Pack quality eval |
 | R-26 | Unknown shows: term list hidden by default, first-appearance tags, strict mode, quality badge | How packs are built | First | Not yet | Phase 7 | Hidden-list eval |
-| R-27 | Users add a term by selecting text; local edits always win | How packs are built | First | Not yet | Phase 5 | Local-edit test |
+| R-27 | Users add a term by selecting text; local edits always win | How packs are built | First | Met differently: the popup's own-terms field, not a text selection (DV-10) | Phase 5 | UI-05 in `make gate` |
 | R-28 | Curators: suggestions, impact counts, credit, trust levels, public packs repository under CC BY-SA | How packs are built | v2 | Not yet | Phase 10 | Planned at that phase |
 | R-29 | Bad faith: common-word, spoiler-phrase and slur linters, blast-radius test, beta channel, signed releases, version pinning | How packs are built | First (linters), v2 (community) | Not yet | Phase 7 | Pack linters against 200 malicious submissions |
 | R-30 | North star, Protected Watches per week, and the five supporting metrics with their targets | Metrics | First | Not yet | Gate 4 | `docs/KEY_METRICS.md` and its metrics |
