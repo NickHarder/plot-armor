@@ -36,5 +36,30 @@
   ],
   "weak": ["Melfi", "Carmela", "Paulie", "Silvio", "Adriana"],
   "require_context_for": [],
-  "exclude_phrases": []
+  "exclude_phrases": [],
+  "first_appearance": {
+    "Tony Soprano": "S1E1",
+    "Carmela Soprano": "S1E1",
+    "A.J. Soprano": "S1E1",
+    "Junior Soprano": "S1E1",
+    "Livia Soprano": "S1E1",
+    "Janice Soprano": "S1E7",
+    "Christopher Moltisanti": "S6E21",
+    "Paulie Walnuts": "S1E1",
+    "Paulie Gualtieri": "S1E1",
+    "Silvio Dante": "S1E1",
+    "Jennifer Melfi": "S1E1",
+    "Dr. Melfi": "S1E1",
+    "Adriana La Cerva": "S1E1",
+    "Bobby Baccalieri": "S2E2",
+    "Phil Leotardo": "S5E1",
+    "Johnny Sack": "S1E6",
+    "Ralph Cifaretto": "S3E2",
+    "Richie Aprile": "S5E11",
+    "Salvatore Bonpensiero": "S1E1",
+    "Big Pussy": "S1E1",
+    "Artie Bucco": "S1E1",
+    "Melfi": "S1E1",
+    "Carmela": "S1E1"
+  }
 }
