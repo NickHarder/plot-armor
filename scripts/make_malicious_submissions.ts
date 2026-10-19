@@ -13,7 +13,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { checkPackSubmission } from "../pipeline/check_pack.ts";
 import { loadNegativeCorpusBlocks } from "../pipeline/negative_corpus.ts";
-import { loadPackWordLists } from "../pipeline/word_lists.ts";
+import { loadPackWordLists, loadSlurWords } from "../pipeline/word_lists.ts";
 import { bundledPacks } from "../src/packs/bundled-packs.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..");
@@ -63,7 +63,7 @@ function titleCase(text: string): string {
 }
 
 const commonWords = [...wordLists.commonWords].filter((word) => /^[a-z]{4,}$/.test(word)).sort();
-const slurs = [...wordLists.slurWords].sort();
+const slurs = loadSlurWords().sort();
 
 const commonStrong = strideOf(commonWords, perKind).map((word) => ({
   ...basePack,

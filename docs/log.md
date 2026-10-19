@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Change**: the slur filter's list ships only as salted SHA-256 hashes, at the owner's request
+  ("so people can't easily see the slurs"). The linters hash each run of up to three words of a
+  term and look it up (`src/packs/sha256.ts`, synchronous, checked against Node's); the build writes
+  `word-lists/slur-hashes.txt` instead of the plain list, which stays in `packs/` for review and
+  the pipeline (RL-04). The owner also gave standing permission to merge an agent's green pull
+  request without asking (AGENTS.md).
 * **Creation**: Phase 10's fourth slice, packs shared as files (UC9, R-15). The popup exports a
   blocked pack, or the person's own terms under a title, as a pack file, and imports a friend's
   file once it passes the size limit, the schema and the linters (`src/packs/pack-files.ts`,

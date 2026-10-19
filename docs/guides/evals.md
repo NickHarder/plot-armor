@@ -80,7 +80,7 @@ check off.
 | 7 | PK-03, PK-04, PK-05, PK-06, PK-07, PK-08, GP-08, TR-05 |
 | 8 | UI-06, GP-09, PV-03 |
 | 9 | RL-01, RL-02, RL-03 |
-| 10 | GP-10, TR-06, UI-07, UI-08, PK-09, PK-10 |
+| 10 | GP-10, TR-06, UI-07, UI-08, PK-09, PK-10, RL-04 |
 | 10, the owner to decide | TR-02 ([DQ-09](/audit/data-quality.md): 8 of 20 frozen suggestions have a pack); PF-01 ([PERF-05](/audit/performance.md): p95 105 ms after the redesign; run with `npm run measure:performance`) |
 
 # Coverage, and the cells to write next
@@ -96,7 +96,7 @@ check off.
 | performance | PF-01 | — | PF-02 |
 | trending | TR-01, TR-02, TR-03, TR-04, TR-05 | TR-06 | — |
 | reveal-and-allow | UI-01, UI-02, UI-03, UI-04, UI-06, UI-07, UI-08 | — | UI-05 |
-| release | RL-01, RL-03 | — | RL-02 |
+| release | RL-01, RL-03, RL-04 | — | RL-02 |
 
 Empty cells, written with the phase that reaches them: privacy at the edge (a frame or a new worker joining the request
 log), two titles of the same name in the popup, a flash case on a slow machine, and the
