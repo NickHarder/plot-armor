@@ -5,6 +5,19 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 6 of [the plan](/PLAN.md), trending: the pipeline (`pipeline/`) ranks film and
+  TV articles from a week of Wikipedia pageviews by spike over a four-day baseline, halved per day of
+  age, doubled for a show TVmaze lists as airing, ties alphabetical, and joins each to a pack by
+  Wikidata id (the curated packs now carry theirs, checked against Wikipedia). Its sources were
+  fetched live and frozen as `evals/fixtures/trending/` (latest day 2026-10-18; You Can See
+  Everything ranks third and meets its pack). The daily file is one signed payload (DV-11), checked
+  by the worker against a key compiled into the build; the build without a production key requests
+  nothing. The popup offers trending titles that have a pack, one tap each (TR-04). TR-02 moves to
+  Phase 7 with generated packs. DQ-01 was measured again: the pageview lag was one day that evening.
+  A race in the trending test (the worker's install handler replacing the test's alarm) was found
+  and fixed; six gates ran green after.
+* **Update**: the owner approved DV-10 in [the architecture](/ARCHITECTURE.md) and re-approved
+  [the evals guide](/guides/evals.md) (UI-04, UI-05).
 * **Creation**: Phase 5 of [the plan](/PLAN.md), why it blurred and "not a spoiler": the hover card
   names the term and pack in a closed shadow root the page cannot read (UI-04); "Not a spoiler"
   stores a term and a fingerprint of the block's text through the service worker, never an address,

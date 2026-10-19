@@ -4,7 +4,7 @@ title: "Audit, data quality: TVmaze, Wikipedia pageviews, Wikidata and Fandom, p
 description: Null rates, duplicates, implausible values, date sanity, publishing lag, coverage and refusals of the four keyless sources the trending pipeline and the generated packs would read, from the committed profile script.
 tags: [audit, data-quality, trending, packs]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T03:40:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:04:48Z }
 sources:
   - id: data-profile
     resource: data_profile.py
@@ -35,6 +35,7 @@ schedule numbers are for 2026-10-18 and were the same in all three runs. The com
 - **Reproduction:** `python3 -I docs/audit/data_profile.py | jq '.wikipedia_top_pageviews | {published_day, publishing_lag_days}'` prints `"published_day": "2026-10-15"` and `"publishing_lag_days": 4` on 2026-10-19; the days 2026-10-16 to 2026-10-18 answer 404 (`curl -s -A 'shield-guard-audit/0.1 (https://github.com/NickHarder/shield-guard)' -o /dev/null -w '%{http_code}' https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2026/10/16` prints `404`).
 - **Impact on the project:** a pageview spike is visible three to four days after it starts. Dev's win condition, "nudged to block it the week it trends", is met only for a film whose interest lasts past its opening days; a film that trends over a weekend is suggested midweek, when reviews are already out. The ranking formula's "recency decay" is measured from a day that is already old.
 - **Mitigation:** the personas and key metrics state the lag; TV titles also rank from TVmaze's same-day schedule; films may use a release-date source when one is found that is keyless. Trending acceptance is measured knowing that a suggestion arrives late.
+- **Measured again, 2026-10-19 16:50 UTC:** the day 2026-10-18 answered 200, so by that evening the lag was one day, not four; the audit's run at about 03:00 UTC saw the 16th to the 18th answer 404. The pipeline uses the latest published day, so a run late in the UTC day suggests titles one day old (`pipeline/sources.ts`; `evals/fixtures/trending/raw-sources.json`, latest day 2026-10-18).
 
 ### [DQ-02] A quarter of the top-pageview titles are film or television, and three of the top ten are not articles
 - **Severity:** medium

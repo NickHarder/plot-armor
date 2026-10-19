@@ -17,10 +17,24 @@
     "exclude_phrases"
   ],
   "properties": {
-    "$schema": { "type": "string" },
-    "schema_version": { "const": 1 },
-    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-    "title": { "$ref": "#/$defs/term" },
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "$ref": "#/$defs/term"
+    },
+    "wikidata_id": {
+      "description": "The title's Wikidata item, which joins it to trending titles (DQ-05).",
+      "type": "string",
+      "pattern": "^Q[1-9][0-9]*$"
+    },
     "aliases": {
       "description": "What a person may type in the popup to find this pack.",
       "$ref": "#/$defs/terms"
@@ -47,7 +61,18 @@
     }
   },
   "$defs": {
-    "term": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[^<>]+$" },
-    "terms": { "type": "array", "items": { "$ref": "#/$defs/term" }, "uniqueItems": true }
+    "term": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[^<>]+$"
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/term"
+      },
+      "uniqueItems": true
+    }
   }
 }

@@ -3,7 +3,7 @@
   "name": "Spoiler Guard",
   "version": "0.1.0",
   "description": "Blurs spoilers for the shows and films you choose. Nothing you browse leaves your browser.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "alarms"],
   "background": {
     "service_worker": "worker.js",
     "type": "module"

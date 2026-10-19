@@ -4,7 +4,7 @@ title: "The eval suite: deterministic TypeScript tests, one YAML case each"
 description: How Spoiler Guard's evals are written and run, the schema of a case in evals/cases/, the tiers and floors, and the cases each phase of the plan brings to life.
 tags: [evals, testing]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T16:42:26Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:04:48Z }
 sources:
   - id: thresholds
     resource: ../../evals/thresholds.yaml
@@ -12,7 +12,8 @@ sources:
 verified:
   - { by: human:nickharder, at: 2026-10-19T14:08:00Z }
   - { by: human:nickharder, at: 2026-10-19T16:03:24Z }
-approved_sha256: 9a1538cb39fda7df1ac56dd69ac09399e61c4a09e3cbc1ba79bc148e920405e0
+  - { by: human:nickharder, at: 2026-10-19T16:45:11Z }
+approved_sha256: f6175cb3ff6d952c6199bc428943ffbe5a75b83f4fcdb15dcf1088f96b8374c4
 ---
 
 # What the suite is
@@ -75,8 +76,8 @@ check off.
 | 4 | NG-01, PF-02, GP-07 |
 | 4b | GP-06 |
 | 5 | UI-01, UI-02, UI-03, UI-04, UI-05 |
-| 6 | PK-02, TR-01, TR-02, TR-03, PV-02 |
-| 7 | PK-03 |
+| 6 | PK-02, TR-01, TR-03, TR-04, PV-02 |
+| 7 | PK-03, TR-02 |
 | 8 | PF-01 |
 
 # Coverage, and the cells to write next
@@ -90,7 +91,7 @@ check off.
 | flash | FL-01 | — | FL-02 |
 | negative-corpus | — | NG-01 | — |
 | performance | PF-01 | — | PF-02 |
-| trending | TR-01, TR-02, TR-03 | — | — |
+| trending | TR-01, TR-02, TR-03, TR-04 | — | — |
 | reveal-and-allow | UI-01, UI-02, UI-03, UI-04 | — | UI-05 |
 
 Empty cells, written with the phase that reaches them: an ambiguous golden page (a weak term beside

@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T16:00:13Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T17:04:48Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -248,6 +248,10 @@ sees no request. **Files:** `src/content/`, `src/storage/`, `tests/`. **Verify:*
 "Trending now — block?" in the popup (UC2), fed by a daily GitHub Action that ranks TVmaze and
 Wikipedia pageviews by the fixed formula and publishes `trending.json` and packs with a content
 hash; the extension's one daily download.
+
+**You act:** on the Mac, `node scripts/make_signing_key.ts`, commit the public key it writes, and add the private key it prints as the repository secret `SPOILER_GUARD_SIGNING_KEY` (task, on your machine)
+
+**You act:** in the repository's settings, set GitHub Pages to deploy from GitHub Actions (approval)
 
 **Tests and eval cases, written first:** the pipeline on frozen fixtures, byte for byte; the privacy
 eval allows exactly the daily fetch. **Files:** `pipeline/`, `.github/workflows/`, `src/popup/`.

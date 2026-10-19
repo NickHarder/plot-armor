@@ -1,0 +1,18 @@
+id: TR-04
+category: trending
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "6"
+runner: tests/golden/trending.spec.ts
+statement: "A trending title that has a pack is offered in the popup and one tap adds its pack; a title without a pack is not offered."
+failure_mode: "The popup offers a title it cannot protect, or the tap does not add the pack."
+input:
+  daily_bundle: "evals/fixtures/download/daily.json"
+  tap_title: "Game of Thrones"
+expect:
+  offered_titles: ["Game of Thrones"]
+  not_offered_titles: ["A Title Without A Pack"]
+  added_pack: "game-of-thrones"
+guards: ["UC-02"]
+metrics: ["DR-03"]

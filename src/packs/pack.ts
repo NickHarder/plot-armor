@@ -5,6 +5,8 @@ export interface Pack {
   readonly schemaVersion: 1;
   readonly id: string;
   readonly title: string;
+  /** The title's Wikidata item, which joins it to trending titles (DQ-05); optional. */
+  readonly wikidataId: string | undefined;
   readonly aliases: readonly string[];
   readonly triggers: readonly string[];
   readonly strong: readonly string[];
