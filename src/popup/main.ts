@@ -1,10 +1,13 @@
 /**
- * The popup: resolves what the person types to a pack and adds it to the block list; adds the
+ * The popup: resolves what the person types to a pack and adds it to the block list; offers the
+ * trending titles that have a pack, one tap each (UC-02); adds the
  * person's own terms; asks "I watched it — was I spoiled?" for each blocked title and shows the
  * protected-watch count (the person's own view of NS-01); shows the week's counts and the
  * "Not a spoiler" rules, which it can delete. Everything stays in chrome.storage.local, and every
  * text is written with textContent (trust boundary TB-06).
  */
+
+import { isDailyPayload } from "../download/daily-bundle.ts";
 import { bundledPacks } from "../packs/bundled-packs.ts";
 import { type PackResolution, resolvePackEntry } from "../packs/resolve.ts";
 import { isAllowRuleList } from "../storage/allow-rules.ts";
@@ -15,6 +18,7 @@ import {
   checkInsStorageKey,
   personalTermsStorageKey,
   stringListFrom,
+  trendingStorageKey,
   weeklyCountsStorageKey,
 } from "../storage/keys.ts";
 import { isWeeklyCounts } from "../storage/weekly-counts.ts";
@@ -42,6 +46,8 @@ const addPersonalTermButton = requiredElement<HTMLButtonElement>("add-personal-t
 const personalTermsList = requiredElement<HTMLUListElement>("personal-terms");
 const protectedWatchesOutput = requiredElement<HTMLParagraphElement>("protected-watches");
 const weeklyPanelOutput = requiredElement<HTMLParagraphElement>("weekly-panel");
+const trendingList = requiredElement<HTMLUListElement>("trending");
+const trendingAsOfOutput = requiredElement<HTMLParagraphElement>("trending-as-of");
 const allowRuleCountOutput = requiredElement<HTMLSpanElement>("allow-rule-count");
 const deleteAllowRulesButton = requiredElement<HTMLButtonElement>("delete-allow-rules");
 
@@ -107,6 +113,43 @@ function blockedPackItem(packId: string): HTMLLIElement {
   return listItem;
 }
 
+/** Adds a pack to the block list, once. */
+async function addPackToBlockList(packId: string): Promise<void> {
+  const storedItems = await chrome.storage.local.get(blockListStorageKey);
+  const blockedPackIds = blockListFrom(storedItems);
+  if (blockedPackIds.includes(packId)) return;
+  await chrome.storage.local.set({ [blockListStorageKey]: [...blockedPackIds, packId] });
+}
+
+/** Shows the trending titles that have a pack, each with a one-tap block. */
+function showTrending(storedTrending: unknown): void {
+  if (!isDailyPayload(storedTrending)) {
+    trendingList.replaceChildren();
+    trendingAsOfOutput.textContent = "Nothing trending yet.";
+    return;
+  }
+  const offeredSuggestions = storedTrending.trending.filter(
+    (suggestion) =>
+      suggestion.pack !== null && bundledPacks.some((pack) => pack.id === suggestion.pack),
+  );
+  trendingList.replaceChildren(
+    ...offeredSuggestions.map((suggestion) => {
+      const listItem = document.createElement("li");
+      listItem.textContent = `${suggestion.title} (${suggestion.genre === "tv" ? "TV" : "film"}) `;
+      const blockButton = document.createElement("button");
+      blockButton.type = "button";
+      blockButton.id = `trending-add-${suggestion.pack}`;
+      blockButton.textContent = "Block";
+      blockButton.addEventListener("click", () => {
+        if (suggestion.pack !== null) void addPackToBlockList(suggestion.pack);
+      });
+      listItem.append(blockButton);
+      return listItem;
+    }),
+  );
+  trendingAsOfOutput.textContent = `Trending as of ${storedTrending.for_date}.`;
+}
+
 /** Shows everything the popup reads from storage. */
 async function showStoredState(): Promise<void> {
   const storedItems = await chrome.storage.local.get([
@@ -115,7 +158,9 @@ async function showStoredState(): Promise<void> {
     checkInsStorageKey,
     weeklyCountsStorageKey,
     allowRulesStorageKey,
+    trendingStorageKey,
   ]);
+  showTrending(storedItems[trendingStorageKey]);
   blockedPacksList.replaceChildren(...blockListFrom(storedItems).map(blockedPackItem));
   personalTermsList.replaceChildren(
     ...stringListFrom(storedItems, personalTermsStorageKey).map((personalTerm) => {
@@ -142,12 +187,7 @@ async function showStoredState(): Promise<void> {
 async function addResolvedPack(): Promise<void> {
   const resolutionToAdd = currentResolution;
   if (resolutionToAdd === undefined) return;
-  const storedItems = await chrome.storage.local.get(blockListStorageKey);
-  const blockedPackIds = blockListFrom(storedItems);
-  if (blockedPackIds.includes(resolutionToAdd.packId)) return;
-  await chrome.storage.local.set({
-    [blockListStorageKey]: [...blockedPackIds, resolutionToAdd.packId],
-  });
+  await addPackToBlockList(resolutionToAdd.packId);
 }
 
 /** Adds the typed personal term, once; it blurs alone, whatever word it is. */

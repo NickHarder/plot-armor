@@ -5,17 +5,38 @@
  * Every pack is validated and linted first (src/packs/linters.ts), so a broken pack or a common
  * word as a strong term fails the build.
  *
- *     npm run build
+ *     npm run build                    dist/, with the production public key
+ *     node scripts/build_extension.ts --out dist-test --signing-public-key tests/fixtures/test-signing-public-key.json
+ *
+ * The public key that verifies the daily file is compiled in; a key file without "kty" (no
+ * production key yet) compiles to null, and that build downloads nothing.
  */
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { parseArgs } from "node:util";
 import { build } from "esbuild";
 import { hiddenUntilScannedStylesheet, siteAdapters } from "../src/adapters/site-adapter.ts";
 import { lintPack, parseCommonWordList } from "../src/packs/linters.ts";
 import { validatePack } from "../src/packs/validate.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..");
-const distDirectory = join(repositoryRoot, "dist");
+const { values: buildOptions } = parseArgs({
+  options: {
+    out: { type: "string", default: "dist" },
+    "signing-public-key": {
+      type: "string",
+      default: "src/worker/keys/daily-signing-public-key.json",
+    },
+  },
+});
+const distDirectory = join(repositoryRoot, buildOptions.out);
+const signingKeyFile: unknown = JSON.parse(
+  readFileSync(join(repositoryRoot, buildOptions["signing-public-key"]), "utf8"),
+);
+const signingPublicKey =
+  typeof signingKeyFile === "object" && signingKeyFile !== null && "kty" in signingKeyFile
+    ? signingKeyFile
+    : null;
 const packsDirectory = join(repositoryRoot, "packs");
 
 const packFileNames = readdirSync(packsDirectory).filter(
@@ -49,6 +70,7 @@ await build({
   outdir: distDirectory,
   legalComments: "none",
   logLevel: "warning",
+  define: { DAILY_SIGNING_PUBLIC_KEY: JSON.stringify(signingPublicKey) },
 });
 
 const staticFiles: readonly (readonly [string, string])[] = [
@@ -69,4 +91,6 @@ for (const siteAdapter of siteAdapters) {
   );
 }
 
-console.log(`build: dist/ written, ${packFileNames.length} pack(s) validated and linted`);
+console.log(
+  `build: ${buildOptions.out}/ written (signing key: ${signingPublicKey === null ? "none" : "present"}), ${packFileNames.length} pack(s) validated and linted`,
+);

@@ -15,6 +15,7 @@ const knownPackFields: ReadonlySet<string> = new Set([
   "schema_version",
   "id",
   "title",
+  "wikidata_id",
   "aliases",
   "triggers",
   "strong",
@@ -71,6 +72,13 @@ export function validatePack(value: unknown): Pack {
   if (typeof packId !== "string" || !packIdPattern.test(packId)) {
     throw new PackValidationError("id must be lowercase words joined by hyphens");
   }
+  const wikidataId = value.wikidata_id;
+  if (
+    wikidataId !== undefined &&
+    (typeof wikidataId !== "string" || !/^Q[1-9][0-9]*$/.test(wikidataId))
+  ) {
+    throw new PackValidationError("wikidata_id must be a Wikidata item such as Q23572");
+  }
   const triggers = validTermList(value, "triggers");
   const requireContextFor = validTermList(value, "require_context_for");
   const triggersNeedingContextThatAreNotTriggers = requireContextFor.filter(
@@ -83,6 +91,7 @@ export function validatePack(value: unknown): Pack {
     schemaVersion: 1,
     id: packId,
     title: validTerm(value.title, "title"),
+    wikidataId,
     aliases: validTermList(value, "aliases"),
     triggers,
     strong: validTermList(value, "strong"),
