@@ -5,6 +5,8 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: [the plan](/PLAN.md) says which of its kickoff facts Phase 1 changed (the gate's
+  groups, CI's extension job, `EVALS=1`), after the look-ahead before the first pull request.
 * **Creation**: the tracer bullet (Phase 1 of [the plan](/PLAN.md)): the Game of Thrones pack, the
   popup, the service worker's merge, the content script's blur and reveal, with the eight core
   cases written first and seen red, then green. The gate gains the `ts` and `golden` groups and CI
