@@ -74,6 +74,29 @@ jobs:
           path: spoiler-guard.zip
           if-no-files-found: error
 
+  # The Firefox add-on (RL-05, RL-06): the same code with a Firefox manifest, installed in the
+  # runner's own Firefox over WebDriver BiDi and checked on the Game of Thrones golden page. The
+  # Firefox zip is packaged as the Chrome one is, for upload to addons.mozilla.org.
+  firefox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: firefox --version
+      - run: FIREFOX_BINARY="$(command -v firefox)" npm run check:firefox
+      - run: npm run build:firefox
+      - run: node scripts/package_extension.ts --dist dist-firefox --out spoiler-guard-firefox.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: spoiler-guard-firefox
+          path: spoiler-guard-firefox.zip
+          if-no-files-found: error
+
   # Secrets in the commits this pull request adds (scripts/secrets_scan.sh). Tag and manual runs have
   # no new commits to scan: every commit reached the default branch through a pull request.
   gitleaks:
