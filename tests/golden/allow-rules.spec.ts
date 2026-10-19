@@ -13,6 +13,7 @@ import {
   launchExtensionSession,
 } from "../support/extension-session.ts";
 import {
+  hoverCardBoxesThroughDevTools,
   hoverCardTag,
   hoverLabel,
   pressHoverCardButton,
@@ -89,6 +90,13 @@ test.describe
           : `${card.shadowRoot === null ? "" : "open root"}${card.innerHTML}${card.textContent}`;
       }, hoverCardTag);
       expect(pageWorldReads).toBe(stringField(hoverCase.expect, "page_world_reads_of_card"));
+      // Both buttons sit whole inside the card, so neither is clipped (found on a store screenshot).
+      const { card, buttons } = await hoverCardBoxesThroughDevTools(goldenPage);
+      expect(buttons.length).toBe(2);
+      for (const button of buttons) {
+        expect(button.top).toBeGreaterThanOrEqual(card.top);
+        expect(button.bottom).toBeLessThanOrEqual(card.bottom);
+      }
       await goldenPage.mouse.move(1, 1);
       await expect(goldenPage.locator(hoverCardTag)).toHaveCount(0);
     });

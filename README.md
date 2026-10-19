@@ -95,3 +95,9 @@ The commands you will use most: `make bootstrap` once per clone, `make gate` bef
 The popup's "What it reads, keeps and sends" opens the privacy page (`src/popup/privacy.html`);
 "Sites-only" keeps the extension to the adapter sites. The performance eval is not in the gate yet
 (its bar waits for the owner); `npm run measure:performance` prints its numbers.
+
+## Release
+
+Raise the version in `manifest.json`, merge, and tag `v<version>` on `main`: the Release workflow
+packages the build reproducibly, checks it, and drafts a GitHub release with the zip and its SHA-256
+to upload to the Chrome Web Store. `docs/listing/store-listing.md` is the listing.

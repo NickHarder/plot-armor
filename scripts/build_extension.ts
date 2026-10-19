@@ -12,7 +12,7 @@
  * production key yet) compiles to null, and that build downloads nothing.
  */
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { build } from "esbuild";
 import { loadPackWordLists } from "../pipeline/word_lists.ts";
@@ -30,7 +30,7 @@ const { values: buildOptions } = parseArgs({
     },
   },
 });
-const distDirectory = join(repositoryRoot, buildOptions.out);
+const distDirectory = resolve(repositoryRoot, buildOptions.out);
 const signingKeyFile: unknown = JSON.parse(
   readFileSync(join(repositoryRoot, buildOptions["signing-public-key"]), "utf8"),
 );
@@ -81,6 +81,10 @@ const staticFiles: readonly (readonly [string, string])[] = [
 ];
 for (const [sourcePath, distName] of staticFiles) {
   copyFileSync(join(repositoryRoot, sourcePath), join(distDirectory, distName));
+}
+mkdirSync(join(distDirectory, "icons"), { recursive: true });
+for (const iconFile of readdirSync(join(repositoryRoot, "src/icons"))) {
+  copyFileSync(join(repositoryRoot, "src/icons", iconFile), join(distDirectory, "icons", iconFile));
 }
 
 // One stylesheet per site adapter, which the manifest injects on that site before any DOM exists.

@@ -8,7 +8,7 @@ runner: tests/unit/release-check.test.ts
 statement: "The store listing draft justifies every permission the manifest asks for, in the store's own terms, and declares that no user data is collected, matching the privacy page."
 failure_mode: "The listing's disclosures and the manifest drift apart, which the store rejects or a person reads as a broken promise."
 input:
-  listing: "docs/listing.md"
+  listing: "docs/listing/store-listing.md"
   manifest: "manifest.json"
 expect:
   justified_permissions: ["alarms", "scripting", "storage", "<all_urls>"]
