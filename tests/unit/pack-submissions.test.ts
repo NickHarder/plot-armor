@@ -78,6 +78,7 @@ describe(`${blastRadiusCase.id}: ${blastRadiusCase.statement}`, () => {
       id: "innocent-phrases",
       strong: stringListField(blastRadiusCase.input, "pack_strong_terms"),
       weak: [],
+      first_appearance: {},
     };
     expect(blurredBlockShare(validatePack(innocentPack), corpusBlocks)).toBeGreaterThan(
       maxBlastRadiusShare,

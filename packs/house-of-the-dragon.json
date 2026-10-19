@@ -35,5 +35,27 @@
   ],
   "weak": ["Targaryen", "Hightower", "Velaryon"],
   "require_context_for": ["HotD"],
-  "exclude_phrases": []
+  "exclude_phrases": [],
+  "first_appearance": {
+    "Rhaenyra": "S1E1",
+    "Rhaenyra Targaryen": "S1E1",
+    "Daemon Targaryen": "S1E1",
+    "Viserys": "S1E1",
+    "Viserys Targaryen": "S2E6",
+    "Alicent": "S1E1",
+    "Alicent Hightower": "S1E1",
+    "Otto Hightower": "S3E2",
+    "Aemond Targaryen": "S1E6",
+    "Corlys Velaryon": "S1E1",
+    "Criston Cole": "S1E1",
+    "Laenor Velaryon": "S1E1",
+    "Caraxes": "S1E1",
+    "Syrax": "S1E1",
+    "Vhagar": "S1E6",
+    "Meleys": "S1E5",
+    "Larys Strong": "S1E3",
+    "Helaena Targaryen": "S1E4",
+    "Mysaria": "S1E1",
+    "Jacaerys Velaryon": "S1E6"
+  }
 }
