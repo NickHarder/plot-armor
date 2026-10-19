@@ -11,9 +11,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:golden": "npm run build && playwright test",
-    "measure:performance": "playwright test -c playwright.measure.config.ts",
+    "measure:performance": "playwright test -c playwright.measure.config.ts tests/measurements/performance.spec.ts",
     "record": "node scripts/record_pages.ts",
-    "canary": "node scripts/canary.ts"
+    "canary": "node scripts/canary.ts",
+    "check:firefox": "playwright test -c playwright.measure.config.ts tests/measurements/firefox.spec.ts",
+    "build:firefox": "node scripts/build_extension.ts --browser firefox --out dist-firefox"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",

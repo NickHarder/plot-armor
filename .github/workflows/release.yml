@@ -1,7 +1,8 @@
 # The release (docs/PLAN.md, Phase 9): a tag v<version> builds the extension with the committed
 # production key, packages it reproducibly, checks that the package is exactly the build and that
 # its manifest's version is the tag's (scripts/package_extension.ts, RL-02), and attaches the zip
-# and its SHA-256 to a draft GitHub release. The owner uploads that zip to the Chrome Web Store.
+# and its SHA-256 to a draft GitHub release, with the Firefox build's zip beside it (RL-05). The
+# owner uploads the one to the Chrome Web Store and the other to addons.mozilla.org.
 #
 # Every action is named by its commit, with the version beside it.
 name: Release
@@ -36,11 +37,15 @@ jobs:
       - run: node_modules/.bin/vitest run
       - run: node scripts/build_extension.ts
       - run: node scripts/package_extension.ts --dist dist --out spoiler-guard.zip --tag "$GITHUB_REF_NAME"
+      - run: node scripts/build_extension.ts --browser firefox --out dist-firefox
+      - run: node scripts/package_extension.ts --dist dist-firefox --out spoiler-guard-firefox.zip --tag "$GITHUB_REF_NAME"
       - name: Draft the release with the zip and its SHA-256
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum spoiler-guard.zip > spoiler-guard.zip.sha256
+          sha256sum spoiler-guard-firefox.zip > spoiler-guard-firefox.zip.sha256
           gh release create "$GITHUB_REF_NAME" spoiler-guard.zip spoiler-guard.zip.sha256 \
+            spoiler-guard-firefox.zip spoiler-guard-firefox.zip.sha256 \
             --draft --title "$GITHUB_REF_NAME" \
-            --notes "Upload spoiler-guard.zip to the Chrome Web Store. SHA-256: $(cut -d' ' -f1 spoiler-guard.zip.sha256)"
+            --notes "Upload spoiler-guard.zip to the Chrome Web Store (SHA-256 $(cut -d' ' -f1 spoiler-guard.zip.sha256)) and spoiler-guard-firefox.zip to addons.mozilla.org (SHA-256 $(cut -d' ' -f1 spoiler-guard-firefox.zip.sha256))."

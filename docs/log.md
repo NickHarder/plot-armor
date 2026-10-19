@@ -5,6 +5,14 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 10's fifth slice, Firefox (roadmap step 4). The build writes a Firefox
+  manifest when asked (`scripts/firefox_manifest.ts`): a background script in place of the service
+  worker, a Gecko id, no data collected, Firefox 140 at least; nothing else differs (RL-05).
+  Playwright's own Firefox cannot load an add-on, so RL-06 drives a real Firefox over WebDriver
+  BiDi, which opens an add-on's page only with `--remote-allow-system-access` and in a tab the
+  session made; it passed in Firefox 158 and runs in a new CI job. The minimum was 129 until
+  addons-linter 10.14 warned that the data-collection declaration needs 140. Publishing waits for
+  the owner's addons.mozilla.org account.
 * **Change**: the slur filter's list ships only as salted SHA-256 hashes, at the owner's request
   ("so people can't easily see the slurs"). The linters hash each run of up to three words of a
   term and look it up (`src/packs/sha256.ts`, synchronous, checked against Node's); the build writes
