@@ -7,6 +7,7 @@
  *
  *     npm run build                    dist/, with the production public key
  *     node scripts/build_extension.ts --out dist-test --signing-public-key tests/fixtures/test-signing-public-key.json
+ *     npm run build:firefox            dist-firefox/, the same files with a Firefox manifest (RL-05)
  *
  * The public key that verifies the daily file is compiled in; a key file without "kty" (no
  * production key yet) compiles to null, and that build downloads nothing.
@@ -19,11 +20,13 @@ import { loadPackWordLists, slurHashListText } from "../pipeline/word_lists.ts";
 import { hiddenUntilScannedStylesheet, siteAdapters } from "../src/adapters/site-adapter.ts";
 import { lintPack } from "../src/packs/linters.ts";
 import { validatePack } from "../src/packs/validate.ts";
+import { firefoxManifestOf } from "./firefox_manifest.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..");
 const { values: buildOptions } = parseArgs({
   options: {
     out: { type: "string", default: "dist" },
+    browser: { type: "string", default: "chrome" },
     "signing-public-key": {
       type: "string",
       default: "src/worker/keys/daily-signing-public-key.json",
@@ -31,6 +34,9 @@ const { values: buildOptions } = parseArgs({
   },
 });
 const distDirectory = resolve(repositoryRoot, buildOptions.out);
+if (buildOptions.browser !== "chrome" && buildOptions.browser !== "firefox") {
+  throw new Error(`--browser must be chrome or firefox, not ${buildOptions.browser}`);
+}
 const signingKeyFile: unknown = JSON.parse(
   readFileSync(join(repositoryRoot, buildOptions["signing-public-key"]), "utf8"),
 );
@@ -72,8 +78,14 @@ await build({
   define: { DAILY_SIGNING_PUBLIC_KEY: JSON.stringify(signingPublicKey) },
 });
 
+const chromeManifest = JSON.parse(
+  readFileSync(join(repositoryRoot, "manifest.json"), "utf8"),
+) as Record<string, unknown>;
+writeFileSync(
+  join(distDirectory, "manifest.json"),
+  `${JSON.stringify(buildOptions.browser === "firefox" ? firefoxManifestOf(chromeManifest) : chromeManifest, null, 2)}\n`,
+);
 const staticFiles: readonly (readonly [string, string])[] = [
-  ["manifest.json", "manifest.json"],
   ["src/popup/popup.html", "popup.html"],
   ["src/popup/popup.css", "popup.css"],
   ["src/popup/privacy.html", "privacy.html"],
@@ -104,5 +116,5 @@ for (const siteAdapter of siteAdapters) {
 }
 
 console.log(
-  `build: ${buildOptions.out}/ written (signing key: ${signingPublicKey === null ? "none" : "present"}), ${packFileNames.length} pack(s) validated and linted`,
+  `build: ${buildOptions.out}/ written for ${buildOptions.browser} (signing key: ${signingPublicKey === null ? "none" : "present"}), ${packFileNames.length} pack(s) validated and linted`,
 );

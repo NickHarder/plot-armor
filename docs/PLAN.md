@@ -333,7 +333,33 @@ title, is exported from the popup as a file in the pack schema; a friend's file 
 the schema and the linters pass it, and a file naming a pack the person already has blocks their
 own copy (PK-09, PK-10, TB-07).
 
-Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), Firefox (v1.1), sports scores, episode-aware scoping and
+**The slur list as hashes (the owner's request):** the extension ships the slur filter's list only
+as salted SHA-256 hashes, so nobody unpacking it reads the slurs (RL-04).
+
+**Firefox, the fifth slice (roadmap step 4, R-51):** the same code built with a Firefox manifest
+(`npm run build:firefox`): a background script in place of the service worker, a Gecko id, a
+declaration that no data is collected, and Firefox 140 as the minimum, which addons-linter 10.14
+accepts without errors (RL-05). RL-06 installs the build in a real Firefox over WebDriver BiDi,
+adds a pack in its popup and reads the golden page; it runs in CI, whose runners carry Firefox, and
+locally with `FIREFOX_BINARY=... npm run check:firefox`. The Release workflow drafts the Firefox
+zip beside Chrome's.
+
+**You act:** register an addons.mozilla.org developer account, then upload
+`spoiler-guard-firefox.zip` from the draft release with the source code it asks for, since the
+add-on's scripts are bundled by esbuild: the repository at the release tag and `npm ci && npm run
+build:firefox` as the build steps (account)
+
+**Episode-aware scoping, the sixth slice (roadmap step 5, R-52):** a title whose pack places its
+names by episode can be marked watched up to an episode in the popup; the merge then leaves out
+the strong and weak terms first seen by then. Terms with no first appearance and the title's
+triggers stay, so scoping only ever shows the names the person has met (GP-11, PK-11). The
+generated TV packs place their guest characters from TVmaze; the five curated packs place none
+yet, so scoping does nothing for them until their first appearances are written and reviewed.
+
+**You act:** say whether to draft first appearances for the five curated packs from TVmaze's
+episode guest casts, for you to review before they merge (approval)
+
+Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), sports scores and
 reviewed community packs (v2).
 
 # Cut order
