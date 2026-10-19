@@ -74,3 +74,16 @@ ul {
 .term-list {
   font-size: 12px;
 }
+.block-expiry {
+  margin: 2px 0 6px;
+}
+.block-expiry .note {
+  margin: 0 0 2px;
+}
+.block-expiry select {
+  font: inherit;
+  font-size: 12px;
+}
+.block-expiry input[type="date"] {
+  margin-top: 4px;
+}

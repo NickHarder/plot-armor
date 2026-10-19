@@ -5,6 +5,11 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 10's third slice, expiring blocks (UC7, R-13). In the popup each blocked
+  title can last until removed, until a chosen day ends, or until "I watched it" is answered; the
+  ends are kept in `sg.blockExpiry` (`src/storage/block-expiry.ts`), the service worker drops an
+  ended block with its strict setting and schedules the next end on a `chrome.alarms` timer, and
+  the answer ends a block set to last until watched (UI-07, UI-08).
 * **Creation**: Phase 10's second slice, faster trending (the owner asked for "ideally sooner" at
   the persona gate). The daily run moved to 18:17 UTC, after the previous day's pageviews are
   published (DQ-01), and films released in the past week that ten or more Wikipedias cover take
