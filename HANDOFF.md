@@ -29,9 +29,6 @@ ligature folding, five curated packs, and the common-word linter in the build. T
 
 - **You act:** the name. "Spoiler Guard" stays the placeholder (the repository is `shield-guard`);
   the owner wants to brainstorm the real name before the store listing (creative call).
-- **You act:** confirm the common-word list: wordfreq 3.1.1 (CC BY-SA 4.0) replaced the audit's
-  google-10000-english, whose author advises against commercial use without an LDC licence (approval).
-- **You act:** re-approve `docs/PLAN.md`; the look-ahead added a paragraph on the kickoff facts Phase 1 changed (approval).
 - **You act:** on the Mac, `make bootstrap` now runs `npm ci` and installs Playwright's Chromium
   for the gate's `ts` and `golden` groups (install, on your machine).
 - **You act:** "SpoilerGuard" and "Fandom Spoiler Guard" are taken in the store; the name brainstorm
