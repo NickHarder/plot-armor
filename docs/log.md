@@ -5,6 +5,15 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 2 of [the plan](/PLAN.md), the matcher stops over-blocking: weak terms match
+  only beside a strong term or trigger of their pack, normalization spells out æ, ø and ß, four
+  more curated packs (House of the Dragon, Breaking Bad, The Sopranos, You Can See Everything), and
+  the common-word linter of DQ-06 in the build and the tests, with MT-04, MT-05 and PK-01 written
+  first and seen red. The linter's list is wordfreq 3.1.1's 10,000 most frequent English words
+  (CC BY-SA 4.0, attributed in `packs/common-english-words.txt`), not the audit's
+  google-10000-english, whose author advises against commercial use without an LDC licence.
+  Multi-word titles made of common words ("Breaking Bad", "You Can See Everything") need context
+  by curation; the linter judges single words only, as DQ-06 does.
 * **Update**: [the plan](/PLAN.md) says which of its kickoff facts Phase 1 changed (the gate's
   groups, CI's extension job, `EVALS=1`), after the look-ahead before the first pull request.
 * **Creation**: the tracer bullet (Phase 1 of [the plan](/PLAN.md)): the Game of Thrones pack, the
