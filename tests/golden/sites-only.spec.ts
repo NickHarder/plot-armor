@@ -55,6 +55,8 @@ test(`${sitesOnlyCase.id}: ${sitesOnlyCase.statement}`, async () => {
 
   const adapterPage = await session.context.newPage();
   await adapterPage.goto("https://www.youtube.com/results?search_query=you+can+see+everything");
+  // The page's cards arrive after load, as on youtube.com.
+  await adapterPage.waitForSelector('[data-eval-label="review-card"]', { state: "attached" });
   await waitForSettledPage(adapterPage);
   const adapterBlurred = await blurredLabels(adapterPage);
   await session.context.close();

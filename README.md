@@ -89,3 +89,9 @@ The commands you will use most: `make bootstrap` once per clone, `make gate` bef
 - [`AGENTS.md`](AGENTS.md): the working rules and conventions, for people and for coding agents.
 - [`docs/index.md`](docs/index.md): what the project knows, a level at a time.
   [`docs/METHOD.md`](docs/METHOD.md) is the gates this project moves through, and the build order.
+
+## Privacy and performance
+
+The popup's "What it reads, keeps and sends" opens the privacy page (`src/popup/privacy.html`);
+"Sites-only" keeps the extension to the adapter sites. The performance eval is not in the gate yet
+(its bar waits for the owner); `npm run measure:performance` prints its numbers.
