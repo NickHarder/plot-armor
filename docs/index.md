@@ -2,6 +2,10 @@
 okf_version: "0.2"
 ---
 
+# Architecture
+
+* [Architecture: how Spoiler Guard blurs before paint, keeps the block list from the page, and trusts only signed data](ARCHITECTURE.md) - The architecture of Spoiler Guard (content script, popup, service worker, daily signed download and the pipeline behind it), with its trust boundaries, one page traced end to end, the verification design, failure per dependency, the latency budget, the deviation register, the traceability matrix and the Game of Thrones tracer bullet.
+
 # Audit
 
 * [Audit: what Spoiler Guard builds on, before any product code](AUDIT.md) - The hard-gate audit of the platform, sites, data sources and competitors Spoiler Guard depends on (Manifest V3 in Chromium 141, the pages of YouTube, Reddit, X and Google, TVmaze, Wikipedia pageviews, Wikidata, Fandom, and 46 store competitors), with every finding reproduced and the decision it forces on the plan.
