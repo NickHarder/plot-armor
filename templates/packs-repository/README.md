@@ -1,6 +1,6 @@
 # Plot Armor community packs
 
-Spoiler packs written by people who know a show, for [Plot Armor](https://github.com/NickHarder/shield-guard)
+Spoiler packs written by people who know a show, for [Plot Armor](https://nickharder.github.io/plot-armor-site/privacy.html)
 (a placeholder name). A pack lists the names and words that spoil a title; the extension blurs
 them on the pages a person reads. Packs here are reviewed by pull request, checked automatically,
 and, once merged, carried in the extension's signed daily file with a **Community** badge.
@@ -8,7 +8,7 @@ and, once merged, carried in the extension's signed daily file with a **Communit
 ## What a pack looks like
 
 One JSON file per title in `packs/`, named after the pack's `id`, in the
-[pack schema](https://github.com/NickHarder/shield-guard/blob/main/packs/schema.json):
+pack schema (below, and in `schema.json` here):
 
 ```json
 {

@@ -33,10 +33,26 @@ git add src/worker/keys/daily-signing-public-key.json && git commit -m "feat: th
 ```
 
 Add the printed private key as the repository secret `PLOT_ARMOR_SIGNING_KEY` (Settings →
-Secrets and variables → Actions), set Settings → Pages → Source to "GitHub Actions", then run the
-Trending workflow once from the Actions tab. Until the key is committed, the extension downloads
-nothing. The same file carries the packs generated that day for trending titles without a curated
-one.
+Secrets and variables → Actions). Until the key is committed, the extension downloads nothing.
+
+This repository is private, so the signed file and the privacy page are published from a small
+public one, `NickHarder/plot-armor-site` (its files: `templates/site-repository/`):
+
+1. Create `plot-armor-site` on GitHub, public, and copy in the files of
+   `templates/site-repository/`.
+2. Make a key pair for it: `ssh-keygen -t ed25519 -N "" -C plot-armor-trending -f plot-armor-site-key`.
+3. In `plot-armor-site`: Settings → Deploy keys → Add, paste `plot-armor-site-key.pub`, tick
+   "Allow write access". Then Settings → Pages → Source: "Deploy from a branch", `main`, `/`.
+4. In this repository: add `plot-armor-site-key` (the private half) as the secret
+   `PLOT_ARMOR_SITE_DEPLOY_KEY`, then delete both key files from your machine.
+5. Run the Trending workflow once from the Actions tab. The extension downloads
+   `https://nickharder.github.io/plot-armor-site/daily.json`, and the store listing links to
+   `privacy.html` beside it.
+
+The same file carries the packs generated that day for trending titles without a curated one, and
+the community packs of `NickHarder/plot-armor-packs` (its files: `templates/packs-repository/`;
+its check reads this private repository with a read-only fine-grained token saved there as
+`PLOT_ARMOR_READ_TOKEN`).
 
 ## Record real pages (on your Mac)
 
