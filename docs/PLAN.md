@@ -349,7 +349,17 @@ zip beside Chrome's.
 add-on's scripts are bundled by esbuild: the repository at the release tag and `npm ci && npm run
 build:firefox` as the build steps (account)
 
-Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), sports scores, episode-aware scoping and
+**Episode-aware scoping, the sixth slice (roadmap step 5, R-52):** a title whose pack places its
+names by episode can be marked watched up to an episode in the popup; the merge then leaves out
+the strong and weak terms first seen by then. Terms with no first appearance and the title's
+triggers stay, so scoping only ever shows the names the person has met (GP-11, PK-11). The
+generated TV packs place their guest characters from TVmaze; the five curated packs place none
+yet, so scoping does nothing for them until their first appearances are written and reviewed.
+
+**You act:** say whether to draft first appearances for the five curated packs from TVmaze's
+episode guest casts, for you to review before they merge (approval)
+
+Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), sports scores and
 reviewed community packs (v2).
 
 # Cut order
