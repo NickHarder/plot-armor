@@ -373,9 +373,23 @@ or a result word blurs, while times, dates, rankings and the team's news stay re
 watched the game" (GP-12, MT-06). No data source and no league list: any team, in any sport, by
 the name the person types.
 
+**Reviewed community packs, the eighth slice (R-28):** the owner chose a public repository,
+`NickHarder/shield-guard-packs`, under CC BY-SA 4.0, reviewed by pull request. A pack file there
+is named after its id, marked `community`, credits its authors, takes no curated pack's id and
+passes every check a pack passes; the repository's workflow runs that check on each pull request
+(`scripts/check_community_packs.ts`), the daily build runs it again before signing
+(`--community-from`), and the extension shows the pack with a Community badge (PK-14, TB-08).
+The repository's files wait in `templates/packs-repository/`.
+
+**You act:** create the public repository `NickHarder/shield-guard-packs` on GitHub (empty), and
+give the Claude GitHub App access to it, so the files of `templates/packs-repository/` can be
+pushed; the Claude integration cannot create a repository itself (account)
+
+**You act:** review and merge community pull requests there, or name the curators who will
+(approval)
+
 Still to come, each a vertical slice planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), and
-reviewed community packs (v2), which need the owner's call on a public packs repository, its
-licence and who reviews.
+curators' impact counts and trust levels (v2).
 
 # Cut order
 

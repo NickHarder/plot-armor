@@ -8,7 +8,7 @@ export interface Pack {
   /** The title's Wikidata item, which joins it to trending titles (DQ-05); optional. */
   readonly wikidataId: string | undefined;
   /** Where the terms come from, shown as the pack's badge. */
-  readonly quality: "curated" | "auto";
+  readonly quality: "curated" | "auto" | "community";
   readonly aliases: readonly string[];
   readonly triggers: readonly string[];
   readonly strong: readonly string[];

@@ -4,13 +4,14 @@
  *     node pipeline/run.ts --fetch-to raw.json --fetch-packs-to packs/   fetch the live sources and keep their raw answers
  *     node pipeline/run.ts --from raw.json --packs-from packs/ --trending-out trending.json
  *     node pipeline/run.ts --from raw.json --packs-from packs/ --previous old.json --out site/daily.json
+ *     ... --community-from community/packs   add the packs repository's checked community packs
  *
  * Trending titles without a curated pack get a generated pack when their sources allow one
  * (pipeline/build_pack.ts); `--previous` reads yesterday's published file so a generated pack
  * cannot lose most of its terms overnight. `--out` signs with SPOILER_GUARD_SIGNING_KEY. The
  * sequence of a daily file is its day as YYYYMMDD, so a newer day always has a higher one.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { bundledPacks } from "../src/packs/bundled-packs.ts";
@@ -22,6 +23,7 @@ import {
   type RawPackSources,
 } from "./build_pack.ts";
 import { buildTrending, type RawTrendingSources, serializeTrending } from "./build_trending.ts";
+import { type CommunityPackFile, checkCommunityPackFiles } from "./community_packs.ts";
 import { fandomFirstSeenTermsOf, fetchFandomFirstTitles } from "./first_appearances.ts";
 import { loadNegativeCorpusBlocks } from "./negative_corpus.ts";
 import { fetchPackSources } from "./pack_sources.ts";
@@ -38,8 +40,21 @@ const { values: options } = parseArgs({
     previous: { type: "string" },
     "trending-out": { type: "string" },
     out: { type: "string" },
+    "community-from": { type: "string" },
   },
 });
+
+/** Reads the pack files of a checkout of the community packs repository's packs/ folder. */
+function readCommunityPackFiles(communityDirectory: string | undefined): CommunityPackFile[] {
+  if (communityDirectory === undefined || !existsSync(communityDirectory)) return [];
+  return readdirSync(communityDirectory)
+    .filter((fileName) => fileName.endsWith(".json"))
+    .sort()
+    .map((fileName) => ({
+      fileName,
+      text: readFileSync(join(communityDirectory, fileName), "utf8"),
+    }));
+}
 
 /** Writes a file, creating its directory. */
 function writeOutput(outputPath: string, contents: string): void {
@@ -142,6 +157,15 @@ if (options["trending-out"] !== undefined) {
     `pipeline: ${trendingFile.titles.length} trending titles written to ${options["trending-out"]}`,
   );
 }
+const community = checkCommunityPackFiles(readCommunityPackFiles(options["community-from"]), {
+  ...generationContext,
+  takenPackIds: [...bundledPacks.map((pack) => pack.id), ...generated.packs.map((pack) => pack.id)],
+});
+for (const refusal of community.refusals)
+  console.log(`pipeline: community pack left out: ${refusal}`);
+if (options["community-from"] !== undefined) {
+  console.log(`pipeline: ${community.accepted.length} community packs pass their checks`);
+}
 if (options.out !== undefined) {
   const signingKeyText = process.env.SPOILER_GUARD_SIGNING_KEY;
   if (signingKeyText === undefined || signingKeyText.trim() === "") {
@@ -155,7 +179,7 @@ if (options.out !== undefined) {
       sequence: Number(trendingFile.for_date.replaceAll("-", "")),
       for_date: trendingFile.for_date,
       trending: trendingFile.titles,
-      packs: generated.packs,
+      packs: [...generated.packs, ...community.accepted],
     },
     JSON.parse(signingKeyText) as JsonWebKey,
   );

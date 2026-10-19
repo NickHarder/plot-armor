@@ -37,8 +37,8 @@
       "pattern": "^Q[1-9][0-9]*$"
     },
     "quality": {
-      "description": "Where the terms come from, shown as the pack's badge: curated (written and reviewed by hand) or auto (generated from structured data, never plot text).",
-      "enum": ["curated", "auto"]
+      "description": "Where the terms come from, shown as the pack's badge: curated (written and reviewed by hand in this repository), auto (generated from structured data, never plot text) or community (submitted to the public packs repository, checked and reviewed there, and credited to its authors).",
+      "enum": ["curated", "auto", "community"]
     },
     "aliases": {
       "description": "What a person may type in the popup to find this pack.",

@@ -1,6 +1,6 @@
 /**
- * The packs a person can block: the curated packs bundled in the extension, the generated packs of
- * the last good daily file (src/download/daily-bundle.ts), and the kept copies of generated packs
+ * The packs a person can block: the curated packs bundled in the extension, the generated and
+ * community packs of the last good daily file (src/download/daily-bundle.ts), and the kept copies of generated packs
  * the person blocked, so a blocked title stays protected after it leaves the trending list, and
  * the packs the person imported from files (src/packs/pack-files.ts). A bundled pack always wins
  * over a generated pack with the same id, the daily file's version of a generated pack wins over a
@@ -20,12 +20,12 @@ function downloadedPackDataFrom(storedTrending: unknown): StoredPackData[] {
   return isDailyPayload(storedTrending) ? [...storedTrending.packs] : [];
 }
 
-/** Returns the stored data as an auto pack whose id no bundled pack uses, or undefined. */
+/** Returns the stored data as an auto or community pack whose id no bundled pack uses, or undefined. */
 function generatedPackOf(packData: StoredPackData): Pack | undefined {
   try {
     const pack = validatePack(packData);
     const isBundledId = bundledPacks.some((bundledPack) => bundledPack.id === pack.id);
-    return pack.quality === "auto" && !isBundledId ? pack : undefined;
+    return pack.quality !== "curated" && !isBundledId ? pack : undefined;
   } catch {
     return undefined;
   }

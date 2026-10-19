@@ -10,6 +10,7 @@ outside:
   - { path: "**/README.md", read_by: "The code host, when a directory is browsed. It points at a concept and holds no knowledge of its own" }
   - { path: AGENTS.md, read_by: "Claude Code and Cursor, directly, at the start of every session" }
   - { path: HANDOFF.md, read_by: "Every session, first. It is the state of the work, not knowledge" }
+  - { path: templates/packs-repository/CONTRIBUTING.md, read_by: "GitHub, as the contributing guide of the community packs repository these template files are pushed to (R-28)" }
 ---
 
 # What this is
