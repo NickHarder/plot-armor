@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T02:48:09Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:31:14Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -71,6 +71,15 @@ Added at kickoff (2026-10-19):
 | Build | esbuild bundles, `tsc --noEmit` checks the types strictly, and `manifest.json` is written by hand. No extension framework. |
 | Deadline | None; phases carry hours. |
 | Deploy path | CI builds the extension's zip as an artifact, loaded unpacked. The Chrome Web Store account and listing wait for Phase 9, after the name. |
+
+Added after the audit (2026-10-19), the owner taking the recommendations:
+
+| Decision | Choice |
+|---|---|
+| X | The X adapter leaves the first release: logged out, X serves no post markup to record ([ARCH-05](/audit/architecture.md)). The generic fallback covers x.com meanwhile. |
+| Canaries | The adapter checks run in CI against recorded pages, with an occasional live run on the owner's Mac; the live sites block a cloud machine ([ARCH-04](/audit/architecture.md)). |
+| Differentiation | Curated packs that work offline with no account and no server, trending suggestions, and zero flash. The product never claims to be the only one that expands a title ([CPT-01](/audit/competitors.md)). |
+| Common-word linter | Moves from Phase 7 to Phase 2: character names hold common words ([DQ-06](/audit/data-quality.md)). |
 
 # Invariants
 
@@ -141,7 +150,7 @@ and uploads the zip · the README section on loading the extension.
 "I got lunch" stays visible while "#GoT finale" blurs. Every pack field (`triggers`, `strong`,
 `weak`, `require_context_for`, `exclude_phrases`), normalization, one Aho-Corasick automaton, word
 boundaries, the per-container score, attributes and link slugs; the alias table behind UC1; five
-curated packs; the *You Can See Everything* worked example.
+curated packs, checked by the common-word linter; the *You Can See Everything* worked example.
 
 **Tests and eval cases, written first:** the matcher unit suite (100%), the four worked-example
 cases, the first negative pages. **Files:** `src/matcher/`, `packs/`, `tests/`, `evals/`.
@@ -156,10 +165,11 @@ On YouTube, a matching card and its thumbnail are blurred before they are painte
 **Files:** `src/adapters/youtube`, `src/content/`, `tests/`, `evals/`. **Verify:** `make gate`.
 **Effort:** about 12 hours. **Cost:** $0.
 
-## Phase 4: Reddit, X and Google feeds, scrolled
+## Phase 4: Reddit and Google feeds, scrolled
 
-The Reddit post, X post and Google result adapters, the infinite-scroll eval (500 items), the
-golden corpus grown to 300 pages and the negative corpus to 200, and the nightly adapter canaries.
+The Reddit post and Google result adapters, the infinite-scroll eval (500 items), the golden corpus
+grown to 300 pages and the negative corpus to 200, and the nightly adapter canaries, run in CI
+against recorded pages. The X adapter waits for the release after the first.
 
 **Tests and eval cases, written first:** golden and negative pages per site; the scroll eval; the
 canary workflow. **Files:** `src/adapters/`, `evals/`, `.github/workflows/`. **Verify:**
@@ -191,7 +201,7 @@ eval allows exactly the daily fetch. **Files:** `pipeline/`, `.github/workflows/
 
 Packs for unknown titles built from structured cast and character data (layers A and B), the hidden
 term list with its reveal confirmation, first-appearance tags, strict mode and the quality badge;
-the common-word, spoiler-phrase and slur linters and the blast-radius test.
+the spoiler-phrase and slur linters and the blast-radius test (the common-word linter came in Phase 2).
 
 **Tests and eval cases, written first:** pack quality, the hidden-list eval, the linters against
 200 malicious submissions. **Files:** `pipeline/`, `packs/`, `src/popup/`. **Verify:** `make gate`.
@@ -225,7 +235,7 @@ and its manifest asks for no permission the plan does not name. **Verify:** the 
 ## Phase 10 and on: after the first release
 
 Each a vertical slice, planned when it starts: the Instagram adapter (the release after the first),
-expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
+the X adapter, expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
 reviewed community packs (v2).
 
 # Cut order

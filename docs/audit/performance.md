@@ -3,7 +3,7 @@ type: Audit Area
 title: "Audit, performance: page sizes, mutation rates, card timing and matching cost"
 description: The size and churn of the pages the content script must scan, when YouTube's cards arrive relative to first paint, and what matching 6,000 terms costs, measured before any matcher exists.
 tags: [audit, performance]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T03:25:36Z }
 sources:
   - id: site-probe
@@ -15,6 +15,9 @@ sources:
   - id: brief
     resource: /references/brief.md
     title: "Spoiler Guard: the product brief"
+verified:
+  - { by: human:nickharder, at: 2026-10-19T13:31:07Z }
+approved_sha256: eda8d24c4b6efb43df495eca28b0423b7d5c7dd1c84ce421bfc1ade5872719fc
 ---
 
 # What this area covers

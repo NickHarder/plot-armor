@@ -5,6 +5,9 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: [the plan](/PLAN.md) takes the owner's answers to the audit: X leaves the first
+  release, canaries run on recorded pages, the differentiation drops "only one to expand a title",
+  and the common-word linter moves to Phase 2. The owner approved [the audit](/AUDIT.md).
 * **Creation**: [the audit](/AUDIT.md), the hard gate before any product code, with its six areas
   under `audit/`, the committed profile script and five probes: the owner approved the plan, and
   the audit had to show what the extension builds on before the personas. Its findings move the

@@ -3,7 +3,7 @@ type: Audit Area
 title: "Audit, data quality: TVmaze, Wikipedia pageviews, Wikidata and Fandom, profiled"
 description: Null rates, duplicates, implausible values, date sanity, publishing lag, coverage and refusals of the four keyless sources the trending pipeline and the generated packs would read, from the committed profile script.
 tags: [audit, data-quality, trending, packs]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T03:40:00Z }
 sources:
   - id: data-profile
@@ -12,6 +12,9 @@ sources:
   - id: brief
     resource: /references/brief.md
     title: "Spoiler Guard: the product brief"
+verified:
+  - { by: human:nickharder, at: 2026-10-19T13:31:08Z }
+approved_sha256: ee85ed5f1d038e9b3d4b671e1e95141157eaef313d9fa71277667a015c02c444
 ---
 
 # What this area covers

@@ -3,7 +3,7 @@ type: Audit Area
 title: "Audit, architecture: Manifest V3 and the pages of YouTube, Reddit, X and Google"
 description: What a Manifest V3 content script can do before paint in Chromium 141, and the integration points the four sites' pages offer, or do not offer, to a logged-out browser on a cloud machine.
 tags: [audit, architecture, manifest-v3, dom]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T03:25:36Z }
 sources:
   - id: mv3-probe
@@ -18,6 +18,9 @@ sources:
   - id: brief
     resource: /references/brief.md
     title: "Spoiler Guard: the product brief"
+verified:
+  - { by: human:nickharder, at: 2026-10-19T13:31:08Z }
+approved_sha256: ada27acf0ee3a34f246def20a73836cc434bb02b2694567602f8396faccb69b1
 ---
 
 # What this area covers

@@ -3,7 +3,7 @@ type: Audit Area
 title: "Audit, competitors: the spoiler extensions in the Chrome Web Store, read from their packages"
 description: Forty-six spoiler-related listings found by nine store searches, with their users, update dates and what their published packages actually do, against the brief's claim of what none of them does.
 tags: [audit, competitors]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T03:25:36Z }
 sources:
   - id: competitor-probe
@@ -15,6 +15,9 @@ sources:
   - id: spoilerproof-listing
     resource: https://chromewebstore.google.com/detail/spoilerproof-the-1-click/hmijoeophhplodchameaogmgdcphnode
     title: "Spoilerproof: The 1-Click Spoiler Block, its store listing"
+verified:
+  - { by: human:nickharder, at: 2026-10-19T13:31:09Z }
+approved_sha256: 1c037ba35a000d6ef78283e52bb434a1ca371c6d8e933403b304a6da54871db0
 ---
 
 # What this area covers

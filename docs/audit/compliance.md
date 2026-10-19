@@ -3,7 +3,7 @@ type: Audit Area
 title: "Audit, compliance: the store's user-data rules, install warnings, data licences and source etiquette"
 description: What the Chrome Web Store requires of an extension that reads every page even when nothing leaves the device, the install warnings Chromium shows for each permission choice, the licences of the data the packs derive from, what the product stores and for how long, and the absence of any model provider.
 tags: [audit, compliance, privacy]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T03:28:47Z }
 sources:
   - id: user-data-faq
@@ -33,6 +33,9 @@ sources:
   - id: brief
     resource: /references/brief.md
     title: "Spoiler Guard: the product brief"
+verified:
+  - { by: human:nickharder, at: 2026-10-19T13:31:08Z }
+approved_sha256: c61f19ceb499f580887223b9f0e0d5a5b3490354e5750cc8f25ee35e529226c1
 ---
 
 # What this area covers
