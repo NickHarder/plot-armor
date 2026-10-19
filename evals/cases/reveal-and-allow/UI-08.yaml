@@ -1,0 +1,17 @@
+id: UI-08
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/expiring-blocks.spec.ts
+statement: "A block set to last until the title is marked watched ends when the person answers \"I watched it\", and the answer is still recorded as a check-in."
+failure_mode: "A person who has watched the show keeps a blur they no longer want, or ending the block loses the protected-watch answer the north star counts."
+input:
+  blocked_pack: "game-of-thrones"
+  answer: "no"
+expect:
+  block_list_after: []
+  check_ins_recorded: 1
+guards: ["UC-01"]
+metrics: ["NS-01"]
