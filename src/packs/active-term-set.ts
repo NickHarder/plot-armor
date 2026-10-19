@@ -1,0 +1,73 @@
+/**
+ * The active term set: the terms of the packs on the person's block list, merged by the service
+ * worker and read by every content script (docs/ARCHITECTURE.md, components).
+ */
+import type { Pack } from "./pack.ts";
+
+/** The terms of one active pack that the matcher needs. */
+export interface ActivePackTerms {
+  readonly packId: string;
+  readonly title: string;
+  readonly triggers: readonly string[];
+  readonly strong: readonly string[];
+  readonly weak: readonly string[];
+  readonly requireContextFor: readonly string[];
+  readonly excludePhrases: readonly string[];
+}
+
+/** What the worker stores and the content script reads. */
+export interface ActiveTermSet {
+  readonly formatVersion: 1;
+  readonly packs: readonly ActivePackTerms[];
+}
+
+/** An active term set with no packs: what a new install protects against. */
+export const emptyActiveTermSet: ActiveTermSet = { formatVersion: 1, packs: [] };
+
+/** Merges the packs whose ids are on the block list, in block-list order; unknown ids are skipped. */
+export function mergeActivePacks(
+  availablePacks: readonly Pack[],
+  blockedPackIds: readonly string[],
+): ActiveTermSet {
+  const activePacks = blockedPackIds
+    .map((blockedPackId) => availablePacks.find((pack) => pack.id === blockedPackId))
+    .filter((pack): pack is Pack => pack !== undefined)
+    .map((pack) => ({
+      packId: pack.id,
+      title: pack.title,
+      triggers: pack.triggers,
+      strong: pack.strong,
+      weak: pack.weak,
+      requireContextFor: pack.requireContextFor,
+      excludePhrases: pack.excludePhrases,
+    }));
+  return { formatVersion: 1, packs: activePacks };
+}
+
+/** Returns whether a list holds only strings. */
+function isStringList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
+/** Returns whether a value read from storage is an active term set of the current format. */
+export function isActiveTermSet(value: unknown): value is ActiveTermSet {
+  if (typeof value !== "object" || value === null) return false;
+  const candidate = value as { formatVersion?: unknown; packs?: unknown };
+  return (
+    candidate.formatVersion === 1 &&
+    Array.isArray(candidate.packs) &&
+    candidate.packs.every((packTerms: unknown) => {
+      if (typeof packTerms !== "object" || packTerms === null) return false;
+      const fields = packTerms as Record<string, unknown>;
+      return (
+        typeof fields.packId === "string" &&
+        typeof fields.title === "string" &&
+        isStringList(fields.triggers) &&
+        isStringList(fields.strong) &&
+        isStringList(fields.weak) &&
+        isStringList(fields.requireContextFor) &&
+        isStringList(fields.excludePhrases)
+      );
+    })
+  );
+}

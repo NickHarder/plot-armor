@@ -21,7 +21,9 @@ describe(`${aliasResolutionCase.id}: ${aliasResolutionCase.statement}`, () => {
     expect(resolution?.packId).toBe(expectedPackId);
     expect(expectedPack).toBeDefined();
     expect(aliasResolutionCase.expect.term_count_equals_pack_term_count).toBe(true);
-    expect(resolution?.termCount).toBe(expectedPack === undefined ? -1 : countPackTerms(expectedPack));
+    expect(resolution?.termCount).toBe(
+      expectedPack === undefined ? -1 : countPackTerms(expectedPack),
+    );
     expect(resolution?.termCount).toBeGreaterThan(0);
   });
 

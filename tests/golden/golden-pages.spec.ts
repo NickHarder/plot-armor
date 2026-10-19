@@ -47,170 +47,181 @@ async function isLabelFullyClear(page: Page, label: string): Promise<boolean> {
   }, label);
 }
 
-test.describe.serial("the Game of Thrones tracer bullet", () => {
-  let extensionContext: BrowserContext;
-  let goldenPage: Page;
-  const requestedAddresses: string[] = [];
+test.describe
+  .serial("the Game of Thrones tracer bullet", () => {
+    let extensionContext: BrowserContext;
+    let goldenPage: Page;
+    const requestedAddresses: string[] = [];
 
-  test.beforeAll(async () => {
-    const goldenPagePath = stringField(blurredAndCleanCase.input, "page");
-    const goldenPageHtml = readFileSync(join(repositoryRoot, goldenPagePath), "utf8");
-    const userDataDirectory = mkdtempSync(join(tmpdir(), "spoiler-guard-golden-"));
-    extensionContext = await chromium.launchPersistentContext(userDataDirectory, {
-      channel: "chromium",
-      args: [
-        `--disable-extensions-except=${builtExtensionDirectory}`,
-        `--load-extension=${builtExtensionDirectory}`,
-      ],
-    });
-    extensionContext.on("request", (request) => {
-      requestedAddresses.push(request.url());
-    });
-    await extensionContext.route(`${fixtureOrigin}/**`, async (route) => {
-      const isGoldenPage = route.request().url() === fixtureAddressFor(goldenPagePath);
-      await route.fulfill(
-        isGoldenPage
-          ? { status: 200, contentType: "text/html; charset=utf-8", body: goldenPageHtml }
-          : { status: 404, body: "" },
+    test.beforeAll(async () => {
+      const goldenPagePath = stringField(blurredAndCleanCase.input, "page");
+      const goldenPageHtml = readFileSync(join(repositoryRoot, goldenPagePath), "utf8");
+      const userDataDirectory = mkdtempSync(join(tmpdir(), "spoiler-guard-golden-"));
+      extensionContext = await chromium.launchPersistentContext(userDataDirectory, {
+        channel: "chromium",
+        args: [
+          `--disable-extensions-except=${builtExtensionDirectory}`,
+          `--load-extension=${builtExtensionDirectory}`,
+        ],
+      });
+      extensionContext.on("request", (request) => {
+        requestedAddresses.push(request.url());
+      });
+      await extensionContext.route(`${fixtureOrigin}/**`, async (route) => {
+        const isGoldenPage = route.request().url() === fixtureAddressFor(goldenPagePath);
+        await route.fulfill(
+          isGoldenPage
+            ? { status: 200, contentType: "text/html; charset=utf-8", body: goldenPageHtml }
+            : { status: 404, body: "" },
+        );
+      });
+      const serviceWorker =
+        extensionContext.serviceWorkers()[0] ??
+        (await extensionContext.waitForEvent("serviceworker"));
+      const extensionId = new URL(serviceWorker.url()).host;
+
+      // The popup is the real input layer: type the entry, read what it resolved to, add it.
+      const popupPage = await extensionContext.newPage();
+      await popupPage.goto(`chrome-extension://${extensionId}/popup.html`);
+      await popupPage.fill("#pack-entry", "GoT");
+      await expect(popupPage.locator("#pack-resolution")).toContainText("Game of Thrones");
+      await expect(popupPage.locator("#pack-resolution")).toContainText(/\d+ terms/);
+      await popupPage.click("#add-pack");
+      await expect(popupPage.locator("#blocked-packs")).toContainText("Game of Thrones");
+      await popupPage.waitForFunction(async () => {
+        const stored = await chrome.storage.local.get("sg.activeTermSet");
+        return JSON.stringify(stored).includes("game-of-thrones");
+      });
+      await popupPage.close();
+
+      goldenPage = await extensionContext.newPage();
+      await goldenPage.goto(fixtureAddressFor(goldenPagePath));
+      await goldenPage.waitForFunction(
+        () => document.readyState === "complete" && document.querySelector(".sg-pending") === null,
       );
     });
-    const serviceWorker =
-      extensionContext.serviceWorkers()[0] ??
-      (await extensionContext.waitForEvent("serviceworker"));
-    const extensionId = new URL(serviceWorker.url()).host;
 
-    // The popup is the real input layer: type the entry, read what it resolved to, add it.
-    const popupPage = await extensionContext.newPage();
-    await popupPage.goto(`chrome-extension://${extensionId}/popup.html`);
-    await popupPage.fill("#pack-entry", "GoT");
-    await expect(popupPage.locator("#pack-resolution")).toContainText("Game of Thrones");
-    await expect(popupPage.locator("#pack-resolution")).toContainText(/\d+ terms/);
-    await popupPage.click("#add-pack");
-    await expect(popupPage.locator("#blocked-packs")).toContainText("Game of Thrones");
-    await popupPage.waitForFunction(async () => {
-      const stored = await chrome.storage.local.get("sg.activeTermSet");
-      return JSON.stringify(stored).includes("game-of-thrones");
+    test.afterAll(async () => {
+      await extensionContext.close();
     });
-    await popupPage.close();
 
-    goldenPage = await extensionContext.newPage();
-    await goldenPage.goto(fixtureAddressFor(goldenPagePath));
-    await goldenPage.waitForFunction(
-      () => document.readyState === "complete" && document.querySelector(".sg-pending") === null,
-    );
-  });
-
-  test.afterAll(async () => {
-    await extensionContext.close();
-  });
-
-  test(`${blurredAndCleanCase.id}: ${blurredAndCleanCase.statement}`, async () => {
-    const blurredLabels = stringListField(blurredAndCleanCase.expect, "blurred_labels");
-    const visibleLabels = stringListField(blurredAndCleanCase.expect, "visible_labels");
-    expect(blurredLabels.length).toBeGreaterThanOrEqual(Number(blurredAndCleanCase.expect.min_blurred));
-    for (const blurredLabel of blurredLabels) {
-      expect(await isLabelBlurred(goldenPage, blurredLabel), blurredLabel).toBe(true);
-    }
-    for (const visibleLabel of visibleLabels) {
-      expect(await isLabelFullyClear(goldenPage, visibleLabel), visibleLabel).toBe(true);
-    }
-    // The class alone proves nothing if the stylesheet did not load: the blur must be drawn.
-    const firstBlurredFilter = await goldenPage.evaluate((evalLabel) => {
-      const blurredElement = document
-        .querySelector(`[data-eval-label="${evalLabel}"]`)
-        ?.closest(".sg-blur");
-      return blurredElement ? getComputedStyle(blurredElement).filter : "";
-    }, blurredLabels[0] ?? "");
-    expect(firstBlurredFilter).toContain("blur");
-  });
-
-  test(`${pageWorldCase.id}: ${pageWorldCase.statement}`, async () => {
-    const forbiddenWords = stringListField(pageWorldCase.expect, "extension_writes_must_not_contain");
-    const allowedClassNames = stringListField(pageWorldCase.expect, "allowed_class_names");
-    expect(stringField(pageWorldCase.input, "read_from")).toBe("page-world");
-    // page.evaluate runs in the page's own world, where the site's scripts run.
-    const extensionWrites = await goldenPage.evaluate(async () => {
-      const sourceHtml = await (await fetch(location.href)).text();
-      const sourceDocument = new DOMParser().parseFromString(sourceHtml, "text/html");
-      const liveElements = [...document.querySelectorAll("*")];
-      const sourceElements = [...sourceDocument.querySelectorAll("*")];
-      const addedClassNames: string[] = [];
-      const otherDifferences: string[] = [];
-      if (liveElements.length !== sourceElements.length) {
-        otherDifferences.push(`element count ${liveElements.length} != ${sourceElements.length}`);
+    test(`${blurredAndCleanCase.id}: ${blurredAndCleanCase.statement}`, async () => {
+      const blurredLabels = stringListField(blurredAndCleanCase.expect, "blurred_labels");
+      const visibleLabels = stringListField(blurredAndCleanCase.expect, "visible_labels");
+      expect(blurredLabels.length).toBeGreaterThanOrEqual(
+        Number(blurredAndCleanCase.expect.min_blurred),
+      );
+      for (const blurredLabel of blurredLabels) {
+        expect(await isLabelBlurred(goldenPage, blurredLabel), blurredLabel).toBe(true);
       }
-      liveElements.forEach((liveElement, elementIndex) => {
-        const sourceElement = sourceElements[elementIndex];
-        if (!sourceElement || sourceElement.tagName !== liveElement.tagName) {
-          otherDifferences.push(`element ${elementIndex} differs`);
-          return;
-        }
-        const sourceClassNames = new Set(sourceElement.classList);
-        for (const liveClassName of liveElement.classList) {
-          if (!sourceClassNames.has(liveClassName)) addedClassNames.push(liveClassName);
-        }
-        for (const attributeName of liveElement.getAttributeNames()) {
-          if (attributeName === "class") continue;
-          const liveValue = liveElement.getAttribute(attributeName);
-          if (liveValue !== sourceElement.getAttribute(attributeName)) {
-            otherDifferences.push(`${attributeName}="${liveValue}"`);
-          }
-        }
-        if (liveElement.children.length === 0 && liveElement.textContent !== sourceElement.textContent) {
-          otherDifferences.push(`text "${liveElement.textContent}"`);
-        }
-      });
-      return { addedClassNames, otherDifferences };
+      for (const visibleLabel of visibleLabels) {
+        expect(await isLabelFullyClear(goldenPage, visibleLabel), visibleLabel).toBe(true);
+      }
+      // The class alone proves nothing if the stylesheet did not load: the blur must be drawn.
+      const firstBlurredFilter = await goldenPage.evaluate((evalLabel) => {
+        const blurredElement = document
+          .querySelector(`[data-eval-label="${evalLabel}"]`)
+          ?.closest(".sg-blur");
+        return blurredElement ? getComputedStyle(blurredElement).filter : "";
+      }, blurredLabels[0] ?? "");
+      expect(firstBlurredFilter).toContain("blur");
     });
-    expect(extensionWrites.addedClassNames.length).toBeGreaterThan(0);
-    for (const addedClassName of extensionWrites.addedClassNames) {
-      expect(allowedClassNames).toContain(addedClassName);
-    }
-    expect(extensionWrites.otherDifferences).toEqual([]);
-    const everythingWritten = JSON.stringify(extensionWrites).toLowerCase();
-    for (const forbiddenWord of forbiddenWords) {
-      expect(everythingWritten).not.toContain(forbiddenWord.toLowerCase());
-    }
-  });
 
-  test(`${noRemovalCase.id}: ${noRemovalCase.statement}`, async () => {
-    const typedLabel = stringField(noRemovalCase.input, "type_into_label");
-    const typedText = stringField(noRemovalCase.input, "typed_text");
-    await goldenPage.locator(`[data-eval-label="${typedLabel}"] textarea`).fill(typedText);
-    await goldenPage.locator(`[data-eval-label="${typedLabel}"] textarea`).press("Space");
-    for (const visibleLabel of stringListField(noRemovalCase.expect, "visible_labels")) {
-      expect(await isLabelFullyClear(goldenPage, visibleLabel), visibleLabel).toBe(true);
-    }
-    const goldenPagePath = stringField(noRemovalCase.input, "page");
-    const sourceHtml = readFileSync(join(repositoryRoot, goldenPagePath), "utf8");
-    const sourceElementCount = await goldenPage.evaluate(
-      (html) => new DOMParser().parseFromString(html, "text/html").querySelectorAll("*").length,
-      sourceHtml,
-    );
-    const liveElementCount = await goldenPage.evaluate(() => document.querySelectorAll("*").length);
-    expect(noRemovalCase.expect.removed_nodes).toBe(0);
-    expect(sourceElementCount - liveElementCount).toBe(0);
-  });
+    test(`${pageWorldCase.id}: ${pageWorldCase.statement}`, async () => {
+      const forbiddenWords = stringListField(
+        pageWorldCase.expect,
+        "extension_writes_must_not_contain",
+      );
+      const allowedClassNames = stringListField(pageWorldCase.expect, "allowed_class_names");
+      expect(stringField(pageWorldCase.input, "read_from")).toBe("page-world");
+      // page.evaluate runs in the page's own world, where the site's scripts run.
+      const extensionWrites = await goldenPage.evaluate(async () => {
+        const sourceHtml = await (await fetch(location.href)).text();
+        const sourceDocument = new DOMParser().parseFromString(sourceHtml, "text/html");
+        const liveElements = [...document.querySelectorAll("*")];
+        const sourceElements = [...sourceDocument.querySelectorAll("*")];
+        const addedClassNames: string[] = [];
+        const otherDifferences: string[] = [];
+        if (liveElements.length !== sourceElements.length) {
+          otherDifferences.push(`element count ${liveElements.length} != ${sourceElements.length}`);
+        }
+        liveElements.forEach((liveElement, elementIndex) => {
+          const sourceElement = sourceElements[elementIndex];
+          if (!sourceElement || sourceElement.tagName !== liveElement.tagName) {
+            otherDifferences.push(`element ${elementIndex} differs`);
+            return;
+          }
+          const sourceClassNames = new Set(sourceElement.classList);
+          for (const liveClassName of liveElement.classList) {
+            if (!sourceClassNames.has(liveClassName)) addedClassNames.push(liveClassName);
+          }
+          for (const attributeName of liveElement.getAttributeNames()) {
+            if (attributeName === "class") continue;
+            const liveValue = liveElement.getAttribute(attributeName);
+            if (liveValue !== sourceElement.getAttribute(attributeName)) {
+              otherDifferences.push(`${attributeName}="${liveValue}"`);
+            }
+          }
+          if (
+            liveElement.children.length === 0 &&
+            liveElement.textContent !== sourceElement.textContent
+          ) {
+            otherDifferences.push(`text "${liveElement.textContent}"`);
+          }
+        });
+        return { addedClassNames, otherDifferences };
+      });
+      expect(extensionWrites.addedClassNames.length).toBeGreaterThan(0);
+      for (const addedClassName of extensionWrites.addedClassNames) {
+        expect(allowedClassNames).toContain(addedClassName);
+      }
+      expect(extensionWrites.otherDifferences).toEqual([]);
+      const everythingWritten = JSON.stringify(extensionWrites).toLowerCase();
+      for (const forbiddenWord of forbiddenWords) {
+        expect(everythingWritten).not.toContain(forbiddenWord.toLowerCase());
+      }
+    });
 
-  test(`${revealCase.id}: ${revealCase.statement}`, async () => {
-    const clickedLabel = stringField(revealCase.input, "click_label");
-    await goldenPage.click(`[data-eval-label="${clickedLabel}"]`);
-    for (const revealedLabel of stringListField(revealCase.expect, "revealed_labels")) {
-      expect(await isLabelFullyClear(goldenPage, revealedLabel), revealedLabel).toBe(true);
-    }
-    for (const blurredLabel of stringListField(revealCase.expect, "still_blurred_labels")) {
-      expect(await isLabelBlurred(goldenPage, blurredLabel), blurredLabel).toBe(true);
-    }
-    expect(goldenPage.url()).toBe(fixtureAddressFor(stringField(revealCase.input, "page")));
-  });
+    test(`${noRemovalCase.id}: ${noRemovalCase.statement}`, async () => {
+      const typedLabel = stringField(noRemovalCase.input, "type_into_label");
+      const typedText = stringField(noRemovalCase.input, "typed_text");
+      await goldenPage.locator(`[data-eval-label="${typedLabel}"] textarea`).fill(typedText);
+      await goldenPage.locator(`[data-eval-label="${typedLabel}"] textarea`).press("Space");
+      for (const visibleLabel of stringListField(noRemovalCase.expect, "visible_labels")) {
+        expect(await isLabelFullyClear(goldenPage, visibleLabel), visibleLabel).toBe(true);
+      }
+      const goldenPagePath = stringField(noRemovalCase.input, "page");
+      const sourceHtml = readFileSync(join(repositoryRoot, goldenPagePath), "utf8");
+      const sourceElementCount = await goldenPage.evaluate(
+        (html) => new DOMParser().parseFromString(html, "text/html").querySelectorAll("*").length,
+        sourceHtml,
+      );
+      const liveElementCount = await goldenPage.evaluate(
+        () => document.querySelectorAll("*").length,
+      );
+      expect(noRemovalCase.expect.removed_nodes).toBe(0);
+      expect(sourceElementCount - liveElementCount).toBe(0);
+    });
 
-  test(`${noRequestCase.id}: ${noRequestCase.statement}`, async () => {
-    const requestsLeavingTheBrowser = requestedAddresses.filter(
-      (address) =>
-        !address.startsWith(`${fixtureOrigin}/`) && !address.startsWith("chrome-extension://"),
-    );
-    expect(requestedAddresses.length).toBeGreaterThan(0);
-    expect(noRequestCase.expect.extension_requests).toBe(0);
-    expect(requestsLeavingTheBrowser).toEqual([]);
+    test(`${revealCase.id}: ${revealCase.statement}`, async () => {
+      const clickedLabel = stringField(revealCase.input, "click_label");
+      await goldenPage.click(`[data-eval-label="${clickedLabel}"]`);
+      for (const revealedLabel of stringListField(revealCase.expect, "revealed_labels")) {
+        expect(await isLabelFullyClear(goldenPage, revealedLabel), revealedLabel).toBe(true);
+      }
+      for (const blurredLabel of stringListField(revealCase.expect, "still_blurred_labels")) {
+        expect(await isLabelBlurred(goldenPage, blurredLabel), blurredLabel).toBe(true);
+      }
+      expect(goldenPage.url()).toBe(fixtureAddressFor(stringField(revealCase.input, "page")));
+    });
+
+    test(`${noRequestCase.id}: ${noRequestCase.statement}`, async () => {
+      const requestsLeavingTheBrowser = requestedAddresses.filter(
+        (address) =>
+          !address.startsWith(`${fixtureOrigin}/`) && !address.startsWith("chrome-extension://"),
+      );
+      expect(requestedAddresses.length).toBeGreaterThan(0);
+      expect(noRequestCase.expect.extension_requests).toBe(0);
+      expect(requestsLeavingTheBrowser).toEqual([]);
+    });
   });
-});

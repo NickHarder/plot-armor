@@ -9,6 +9,20 @@ make bootstrap    # once per clone: what the gate needs, and the git hooks
 make gate         # everything a push must pass; $0, offline
 ```
 
+`make bootstrap` also installs the Node packages and, outside Claude Code's cloud, Playwright's
+Chromium, which the golden pages run in. It needs Node.js 22 or later.
+
+## Try the extension
+
+```bash
+npm run build     # writes the unpacked extension into dist/
+```
+
+In Chrome, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick
+`dist/`. Open the extension's popup, type `GoT`, choose **Add**, then open any page that names
+"Red Wedding": the block is blurred, and a click reveals it. CI builds the same extension as the
+`spoiler-guard` zip on every pull request.
+
 ## What's here
 
 Skills, which Claude Code and Cursor both run from `.claude/skills/`:

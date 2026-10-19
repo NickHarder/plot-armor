@@ -7,34 +7,36 @@ Last updated: 2026-10-19, from a Claude Code cloud session. The work runs in the
 
 ## Where things stand
 
-Gates 0 to 4 are approved: [docs/PLAN.md](docs/PLAN.md), [docs/DELIVERABLES.md](docs/DELIVERABLES.md),
-[docs/AUDIT.md](docs/AUDIT.md), [docs/USERS.md](docs/USERS.md),
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/KEY_METRICS.md](docs/KEY_METRICS.md) with
-`docs/metrics/`. Gate 5's suite is written: 27 YAML cases under `evals/cases/`, every floor of the
-trace on in `evals/thresholds.yaml`, `make trace` with no gaps, and the schema in
-[docs/guides/evals.md](docs/guides/evals.md). The eight core cases belong to the tracer bullet and
-stay red until Phase 1 builds what they test. The next step is **Phase 1, the tracer bullet**.
+Gates 0 to 5 are approved, and **Phase 1, the tracer bullet, is built and green**: type "GoT" in
+the popup, it resolves to Game of Thrones and its term count, the service worker merges the pack,
+and the content script blurs every labelled spoiler on the golden page before it paints, leaves
+innocent text alone, reveals one block on a click, writes no term into the page and makes no
+request. `make gate` runs it all (groups `lint`, `ts`, `golden`, `secrets`), and CI's `extension`
+job runs the same and uploads the zip. The branch waits for the owner's go to open its pull
+request. The next phase is **Phase 2, the matcher stops over-blocking**.
 
 | Area | State | Proof |
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint (15 skills, bundle check clean) and secrets (gitleaks, no leaks) | `make gate` |
-| Gate ladder | Gates 0–4 approved; Gate 5's eval suite written (27 cases, trace without gaps), waits on the owner; Phase 1 next | `make docs-status`; `make trace` |
-| Product code | None, by design: none before `docs/AUDIT.md` | — |
+| Gate | Green: lint, ts (Biome, `tsc`, 10 Vitest tests), golden (5 Playwright tests in Chromium), secrets | `make gate` |
+| Gate ladder | Gates 0–5 approved; Phase 1 (tracer bullet) green; Phase 2 next | `make docs-status`; `make trace` |
+| Product code | The tracer bullet: `src/` (matcher, packs, storage, worker, popup, content script), `packs/game-of-thrones.json`, `manifest.json` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
 ## Next steps, in order
 
-1. The owner reviews the eval suite (`evals/cases/`, `docs/guides/evals.md`).
-2. Phase 1 of the plan, the tracer bullet: Biome, `tsc`, Vitest and Playwright into the gate and CI;
-   the core cases' tests written first and seen red; the Game of Thrones pack, "GoT" in the popup,
-   blur on any page, click to reveal; gate green.
+1. The owner says to open the pull request for `feat/kit-and-tracer-bullet`; CI's first run of
+   the `extension` job is the proof on GitHub's machines.
+2. Phase 2 of the plan: every pack field, the scorer, attributes and link slugs, five curated packs,
+   the common-word linter, the worked example (MT-04, MT-05, PK-01 first, red).
 
 ## Open, for the owner
 
 - **You act:** the name. "Spoiler Guard" stays the placeholder (the repository is `shield-guard`);
   the owner wants to brainstorm the real name before the store listing (creative call).
-- **You act:** review the eval suite and approve `docs/guides/evals.md` (approval).
+- **You act:** say to open the pull request for this branch (push).
+- **You act:** on the Mac, `make bootstrap` now runs `npm ci` and installs Playwright's Chromium
+  for the gate's `ts` and `golden` groups (install, on your machine).
 - **You act:** "SpoilerGuard" and "Fandom Spoiler Guard" are taken in the store; the name brainstorm
   starts from that (creative call).
 - ai-kit has no TypeScript layer: this project adds its own gate groups in Phase 1, so a later

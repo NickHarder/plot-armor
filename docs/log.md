@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: the tracer bullet (Phase 1 of [the plan](/PLAN.md)): the Game of Thrones pack, the
+  popup, the service worker's merge, the content script's blur and reveal, with the eight core
+  cases written first and seen red, then green. The gate gains the `ts` and `golden` groups and CI
+  the `extension` job, which uploads the zip. The automaton for the one pack built in 0.744 ms on
+  the cloud machine (`tests/unit/matcher.test.ts`), well inside one 8 ms slice, so the
+  build-on-each-page decision of [the architecture](/ARCHITECTURE.md) stands.
 * **Creation**: the eval suite, 27 cases under `evals/cases/` planned from NS-01 down, with every
   floor of the trace on, and [the guide](/guides/evals.md) to its schema. The eight core cases are
   the tracer bullet's and stay red until Phase 1 builds what they test.

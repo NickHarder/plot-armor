@@ -56,3 +56,14 @@ describe(`${strongTermCase.id}: ${strongTermCase.statement}`, () => {
     expect(matcherWithNoPacks.findMatches("Still not over the Red Wedding")).toEqual([]);
   });
 });
+
+describe("the automaton's build cost (docs/ARCHITECTURE.md: the tracer bullet measures it)", () => {
+  test("building the matcher for the Game of Thrones pack fits in one 8 ms scan slice", () => {
+    const activeTermSet = mergeActivePacks(bundledPacks, ["game-of-thrones"]);
+    const buildStartMilliseconds = performance.now();
+    buildMatcher(activeTermSet);
+    const buildMilliseconds = performance.now() - buildStartMilliseconds;
+    console.log(`automaton build for game-of-thrones: ${buildMilliseconds.toFixed(3)} ms`);
+    expect(buildMilliseconds).toBeLessThan(8);
+  });
+});

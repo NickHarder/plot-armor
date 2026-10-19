@@ -77,7 +77,9 @@ function findEvalCaseFile(caseId: string): string {
     );
   const firstMatchingPath = matchingPaths[0];
   if (matchingPaths.length !== 1 || firstMatchingPath === undefined) {
-    throw new EvalCaseError(`expected one file named ${caseFileName}, found ${matchingPaths.length}`);
+    throw new EvalCaseError(
+      `expected one file named ${caseFileName}, found ${matchingPaths.length}`,
+    );
   }
   return firstMatchingPath;
 }
