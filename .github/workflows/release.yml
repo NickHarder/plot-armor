@@ -1,0 +1,46 @@
+# The release (docs/PLAN.md, Phase 9): a tag v<version> builds the extension with the committed
+# production key, packages it reproducibly, checks that the package is exactly the build and that
+# its manifest's version is the tag's (scripts/package_extension.ts, RL-02), and attaches the zip
+# and its SHA-256 to a draft GitHub release. The owner uploads that zip to the Chrome Web Store.
+#
+# Every action is named by its commit, with the version beside it.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # A store build without the production key would never download the daily file.
+      - name: Require the production signing key
+        run: |
+          if ! grep -q '"kty"' src/worker/keys/daily-signing-public-key.json; then
+            echo "No production signing key is committed: run node scripts/make_signing_key.ts first."
+            exit 1
+          fi
+      - run: node_modules/.bin/vitest run
+      - run: node scripts/build_extension.ts
+      - run: node scripts/package_extension.ts --dist dist --out spoiler-guard.zip --tag "$GITHUB_REF_NAME"
+      - name: Draft the release with the zip and its SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum spoiler-guard.zip > spoiler-guard.zip.sha256
+          gh release create "$GITHUB_REF_NAME" spoiler-guard.zip spoiler-guard.zip.sha256 \
+            --draft --title "$GITHUB_REF_NAME" \
+            --notes "Upload spoiler-guard.zip to the Chrome Web Store. SHA-256: $(cut -d' ' -f1 spoiler-guard.zip.sha256)"

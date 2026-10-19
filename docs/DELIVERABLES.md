@@ -4,7 +4,7 @@ title: "Deliverables: every requirement of the brief and where it is met"
 description: Each requirement, guardrail and pass bar of the Spoiler Guard brief, with the phase of the plan that meets it, its status and how it will be proved.
 tags: [plan, requirements]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:05:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:45:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -77,7 +77,7 @@ project's use cases are defined later, in `docs/USERS.md`.
 | R-47 | Pack linters reject or flag all 200 malicious submissions | Evals | First | Met | Phase 7 | PK-06 in `make gate`: 200 of 200, each caught by the check written for its harm |
 | R-48 | Hidden list: no term shown without the reveal confirmation | Evals | First | Met | Phase 7 | PK-03 in `make gate`, and the popup flow in TR-05 |
 | R-49 | The worked example of *You Can See Everything* behaves as written | Evals | First | Met | Phase 2 | MT-05 (`tests/unit/worked-example.test.ts`) in `make gate` |
-| R-50 | Roadmap step 3: store listing | Roadmap | First | Owner to do | Phase 9 | The published listing |
+| R-50 | Roadmap step 3: store listing | Roadmap | First | Owner to do: the name, the account, the approvals, the upload | Phase 9 | RL-01 to RL-03 in `make gate`; [the listing draft](/listing/store-listing.md); the Release workflow drafts the zip to upload |
 | R-51 | Roadmap step 4: expiring blocks, pack sharing, Firefox | Roadmap | v1.1 | Not yet | Phase 10 | Planned at that phase |
 | R-52 | Roadmap step 5: sports, episode-aware scoping, community packs | Roadmap | v2 | Not yet | Phase 10 | Planned at that phase |
 

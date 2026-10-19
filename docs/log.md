@@ -5,6 +5,13 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: Phase 9 of [the plan](/PLAN.md), what the store listing needs from the project: the
+  release check (RL-01, the manifest asks for exactly the plan's permissions; RL-02, a reproducible
+  package that the check accepts only as the build of its tag; RL-03, the listing justifies every
+  permission), the Release workflow, [the listing draft](/listing/store-listing.md), placeholder
+  icons and store images, and the privacy policy published with the daily file. Drawing the images
+  found two layout bugs, fixed: the hover card clipped its buttons, and the popup's checkboxes
+  stretched to the full width. The name, the account, the approvals and the upload are the owner's.
 * **Creation**: Phase 8 of [the plan](/PLAN.md), privacy, permissions and performance. A probe
   (`scripts/probes/optional_permission_probe.ts`) showed the evals cannot grant an optional host
   permission, so DV-03's narrow default is reversed by its own terms: `<all_urls>` stays,

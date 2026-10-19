@@ -66,7 +66,8 @@ jobs:
       - run: node_modules/.bin/vitest run
       - run: node scripts/build_extension.ts
       - run: node_modules/.bin/playwright test
-      - run: cd dist && zip -r ../spoiler-guard.zip .
+      # Reproducible: the same build always gives the same bytes, and the log names its SHA-256.
+      - run: node scripts/package_extension.ts --dist dist --out spoiler-guard.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: spoiler-guard
