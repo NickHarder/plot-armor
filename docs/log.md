@@ -5,6 +5,10 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Update**: [the users](/USERS.md) take the owner's answers: instant popup, hover and "Not a
+  spoiler"; auto packs by default with a personal opt-out; strict mode for Priya with best-effort
+  episode blurring; computer first, phone second; X, Reddit, Instagram, news; 2 to 3 shows and a
+  backlog of 1 to 2. [The plan](/PLAN.md) adds faster trending to the roadmap.
 * **Creation**: [the users](/USERS.md), the persona gate, drafted after the owner approved the
   audit. It defines the project's own use cases, UC-01 to UC-07, from the brief's first-release use
   cases. Maya and Dev are served; Lena, Priya and Sam mark boundaries. Two anti-personas, from

@@ -4,7 +4,7 @@ title: "Users: who Spoiler Guard serves, the moments it serves them in, and its 
 description: The personas (Maya and Dev served by the first release; Lena, Priya and Sam as boundaries), the actors the product refuses, the moments in their day, and the use cases UC-01 to UC-07 with the alternative each one beats, drawn from the brief, the plan and the approved audit.
 tags: [users, gate]
 status: draft
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:33:29Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:42:11Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -33,6 +33,9 @@ sources:
   - id: performance
     resource: /audit/performance.md
     title: "Audit, performance"
+  - id: owner
+    resource: The owner's answers in the Claude Code session of 2026-10-19
+    title: "The owner's answers, 2026-10-19"
 ---
 
 # How to read this draft
@@ -75,13 +78,13 @@ flash**.[^plan]
 |---|---|
 | Name and role | Maya, the Delayed Watcher. She browses Reddit, X and YouTube as usual while she is 2 to 5 days behind on a show.[^brief] **Owner to answer:** her work or occupation, if it shapes when she browses. |
 | The account they sign in with | In the product, none: there is no account, so nothing ties her block list to her as a person.[^security] Her block list lives in her Chrome profile. On the sites themselves, she reads X logged in, because logged out X shows no timeline ([ARCH-04](/audit/architecture.md)).[^architecture-area] **Owner to answer:** is she logged in on Reddit and YouTube, and does she use more than one Chrome profile or computer? |
-| Setting | One person, on her own computer, in desktop Chrome; the phone apps are out of reach.[^plan] By the audit's reading of the market, she may already use a manual blocker ([CPT-02](/audit/competitors.md)).[^competitors] **Owner to answer:** laptop or desktop, which operating system, and does she also browse these sites on her phone, where nothing protects her? |
-| Volume | The guardrails are sized for up to 20 active packs, at no more than 30 MB of heap.[^brief] That is a design load, not her count. **Owner to answer:** how many shows does she follow at once, how many does she run behind on, and roughly how many pages or feed screens does she open a day? |
+| Setting | One person. Primarily the computer, in desktop Chrome; the phone second, where no extension reaches, so the product cannot protect anyone there, which the listing states.[^owner] By the audit's reading of the market, she may already use a manual blocker ([CPT-02](/audit/competitors.md)).[^competitors] |
+| Volume | She follows 2 to 3 shows at once and keeps a backlog of 1 to 2 she has not started and does not want spoiled, such as *The Sopranos*: about 5 active packs.[^owner] The guardrails are sized for up to 20 active packs, at no more than 30 MB of heap, well above her load.[^brief] |
 | A full day, by the clock | **Owner to answer:** her day hour by hour, including when she watches, when she browses, and when an episode airs relative to her viewing. The brief gives only the lag: 2 to 5 days. |
-| The tools and screens they touch today, in order | Reddit, X and YouTube (brief, in that order, which is not necessarily the order she uses them); Google results, the plan's fourth adapter; her current manual blocker, if she has one.[^brief][^plan][^competitors] **Owner to answer:** the real order in a session, and which blocker or mute settings she uses today. |
+| The tools and screens they touch today, in order | X (Twitter), Reddit, Instagram, then news sites and the rest.[^owner] YouTube, which the brief names.[^brief] Of these, only Reddit and YouTube have an adapter in the first release; X and Instagram fall to the generic fallback until their adapters come after it.[^plan] **Owner to answer:** which blocker or mute settings she uses today, if any. |
 | What they type and what they read | She types: a title or abbreviation into the popup ("GoT"), and her own posts, comments and searches on the sites, which must never be blurred. She reads: post titles and text, video card titles and thumbnails, channel names, comments, link slugs, and the `alt`, `title` and `aria-label` text the matcher also scans.[^brief] |
 | Interruptions and physical environment | **Owner to answer:** where she browses (desk, couch, commute on a laptop), and whether she is interrupted mid-scroll. |
-| Trust posture | She trusts a blur only when it says why: every blur names the term that triggered it.[^brief] She would rather be over-blocked and reveal than be under-blocked without knowing: "over-block, then let the user reveal; never under-block silently."[^brief] For a title the product knows little about, the matching "I don't know" is the quality badge (curated, auto, community-beta) and strict mode, not silence.[^brief] **Owner to answer:** does she accept a pack marked "auto" for a show she cares about, or does she want only curated packs? |
+| Trust posture | She trusts a blur only when it says why: every blur names the term that triggered it.[^brief] She would rather be over-blocked and reveal than be under-blocked without knowing: "over-block, then let the user reveal; never under-block silently."[^brief] For a title the product knows little about, the matching "I don't know" is the quality badge (curated, auto, community-beta) and strict mode, not silence.[^brief] She takes the packs as they come, curated or auto, by default; she can opt out of the auto-built pack for a show and keep a bespoke personal one instead.[^owner] |
 | Tolerances | Latency: no flash, meaning 0% on adapter sites and at most 1% on the generic fallback, and at most 30 ms of added main-thread time per load, p95.[^brief] Miss rate: the golden corpus asks for recall of at least 98% and precision of at least 90%; she reveals no more than 10% of blurs as false positives.[^brief] These are the brief's goals, not measurements. Never acceptable: a spoiler she sees before the blur (a flash); a silent under-block; a post deleted or rewritten; her own typing blurred; the block list handed to a site.[^brief][^security] |
 | What they must never be shown | A pack's term list without the reveal confirmation, because the list itself can spoil. Plot text, such as summaries, which the pipeline never ships ([SEC-03](/audit/security.md)). In the trending list, anything beyond the title and a neutral genre tag.[^brief][^security] |
 | Authorization scope, in the system's own terms | **She can:** add a pack to her block list from the popup, or remove one; add personal terms (layer E, which stays on her device, and her edits always win); reveal one blurred element; create an allow-rule ("Not a spoiler"), and list and delete allow-rules ([CMP-05](/audit/compliance.md)).[^brief][^compliance] **The extension holds, on her behalf:** `storage` (`chrome.storage.local` of her profile); content scripts at `document_start`, either on `<all_urls>` or on a narrow default with other sites granted from the popup through `optional_host_permissions`, which the architecture decides ([CMP-02](/audit/compliance.md)); and one daily fetch of the published JSON.[^compliance][^security] **Nothing is written for her anywhere remote.** No term, pack or score goes into an attribute or text node the page can read ([SEC-01](/audit/security.md)).[^security] |
@@ -100,14 +103,14 @@ scope.
 |---|---|
 | Name and role | Dev, the Theater-Goer. He avoids reviews and twists for a film he has not seen yet.[^brief] **Owner to answer:** his occupation, if it shapes when he browses. |
 | The account they sign in with | In the product, none.[^security] On the sites: **Owner to answer:** which sites he is logged in on. |
-| Setting | One person in desktop Chrome. His titles are films, which TVmaze does not carry, so his packs come from Wikipedia and Wikidata and each title is identified by its Wikidata id ([DQ-05](/audit/data-quality.md)).[^data-quality] **Owner to answer:** his computer, and whether he browses mostly on the phone. |
+| Setting | One person. Primarily the computer, in desktop Chrome; the phone second, where no extension reaches, so the product cannot protect anyone there, which the listing states.[^owner] His titles are films, which TVmaze does not carry, so his packs come from Wikipedia and Wikidata and each title is identified by its Wikidata id ([DQ-05](/audit/data-quality.md)).[^data-quality] |
 | Volume | **Owner to answer:** how many unreleased or unseen films he guards at once, and how long each one stays on his list (from trailer to the night he sees it). |
 | A full day, by the clock | **Owner to answer:** his day, and the gap between a film's release and his viewing. |
-| The tools and screens they touch today, in order | YouTube, where a review card is the brief's example of a spoiler ("You Can See Everything — review").[^brief] **Owner to answer:** his other sites in order, and what he uses today to avoid reviews. |
+| The tools and screens they touch today, in order | X (Twitter), Reddit, Instagram, then news sites and the rest.[^owner] YouTube, where a review card is the brief's example of a spoiler ("You Can See Everything — review").[^brief] **Owner to answer:** what he uses today to avoid reviews. |
 | What they type and what they read | He types a film's title into the popup, or taps a trending suggestion. He reads the trending list (titles and a neutral genre only), video cards and thumbnails, headlines and search results.[^brief] |
 | Interruptions and physical environment | **Owner to answer.** |
-| Trust posture | The same principle as Maya: every blur names its term, and he reveals rather than being under-blocked.[^brief] A trending suggestion is a ranking by a fixed formula, with ties broken alphabetically, never a guess.[^brief] **Owner to answer:** does he accept a suggestion that arrives several days into a film's run? |
-| Tolerances | The same flash and latency guardrails as Maya.[^brief] Freshness: Wikipedia's pageviews are published three to four days late, so "nudged the week it trends" means the week after for a film that trends over one weekend ([DQ-01](/audit/data-quality.md)).[^data-quality] Never acceptable: a suggestion whose text spoils (summaries are never shipped, [SEC-03](/audit/security.md)); a film's pack built from a different title of the same name ([DQ-05](/audit/data-quality.md)).[^security][^data-quality] **Owner to answer:** how late a suggestion can be before it is useless to him. |
+| Trust posture | The same principle as Maya: every blur names its term, and he reveals rather than being under-blocked.[^brief] A trending suggestion is a ranking by a fixed formula, with ties broken alphabetically, never a guess.[^brief] A suggestion three to four days into a film's run is acceptable to him, though sooner is better.[^owner] |
+| Tolerances | The same flash and latency guardrails as Maya.[^brief] Freshness: Wikipedia's pageviews are published three to four days late, so "nudged the week it trends" means the week after for a film that trends over one weekend ([DQ-01](/audit/data-quality.md)).[^data-quality] Never acceptable: a suggestion whose text spoils (summaries are never shipped, [SEC-03](/audit/security.md)); a film's pack built from a different title of the same name ([DQ-05](/audit/data-quality.md)).[^security][^data-quality] Three to four days late is acceptable; faster trending is on the roadmap.[^owner][^plan] |
 | What they must never be shown | The film's term list without the reveal confirmation; plot text; anything in the trending list beyond the title and a neutral genre tag.[^brief] |
 | Authorization scope, in the system's own terms | The same as Maya's, plus: he consumes data he did not choose, namely the daily `trending.json` and the packs behind it. This is the boundary he marks. A downloaded pack is used only after it passes the signature check with the bundled public key, the schema and the on-device linters, and a pack that fails leaves the last good one in place ([SEC-02](/audit/security.md)).[^security] |
 | Success, in one sentence | He is nudged to block the film while it trends, and sees it unspoiled.[^brief] |
@@ -132,20 +135,20 @@ scope.
 
 ### P-04: Priya, the Binger and Book Reader
 
-Priya is not served by the first release. She marks the boundary of what the product may show.
+Priya is not the first release's target, though strict mode reaches her in it. She marks the boundary of what the product may show.
 
 | Field | Answer |
 |---|---|
 | Name and role | Priya, the Binger and Book Reader. She avoids years-old spoilers in memes and wiki snippets.[^brief] |
 | The account they sign in with | In the product, none.[^security] |
-| Setting | One person in desktop Chrome. **Owner to answer:** the rest. |
-| Volume | **Owner to answer:** how many book series and finished shows she guards at once. |
+| Setting | One person. Primarily the computer, in desktop Chrome; the phone second, where no extension reaches, so the product cannot protect anyone there, which the listing states.[^owner] |
+| Volume | 2 to 3 shows at once and a backlog of 1 to 2 she does not want spoiled, such as *The Sopranos*.[^owner] **Owner to answer:** how many book series on top of these. |
 | A full day, by the clock | **Owner to answer.** |
-| The tools and screens they touch today, in order | Memes and wiki snippets, per the brief, on pages of no particular site, which the generic fallback covers.[^brief] **Owner to answer:** which sites, in order. |
+| The tools and screens they touch today, in order | X (Twitter), Reddit, Instagram, then news sites and the rest.[^owner] There she meets memes and wiki snippets, per the brief.[^brief] |
 | What they type and what they read | She reads memes (often text in images, which the matcher cannot read: the brief's stated limit is to blur the whole card) and wiki snippets.[^brief] **Owner to answer:** what she types. |
 | Interruptions and physical environment | **Owner to answer.** |
-| Trust posture | **Owner to answer:** whether she prefers strict mode, which blurs any page whose title or URL contains the trigger.[^brief] |
-| Tolerances | **Owner to answer.** Never acceptable, by the brief: a term list that spoils by showing a late character's name.[^brief] |
+| Trust posture | She wants strict mode, which blurs any page whose title or URL contains the trigger.[^brief][^owner] When she goes on into a page anyway, the product tries to blur the spoilers for what she has not seen yet, as a best effort with no promise.[^owner] |
+| Tolerances | Over-blocking: strict mode blurs whole pages, which she accepts by choosing it.[^owner] Never acceptable, by the brief: a term list that spoils by showing a late character's name.[^brief] |
 | What they must never be shown | A term from later in the story than she is: the term list is hidden by default and terms carry their first appearance.[^brief] Episode-aware scoping, which would serve her fully, is v2.[^brief] |
 | Authorization scope, in the system's own terms | The same as Maya's. The boundary she marks is on content: the hidden list and its reveal confirmation, and packs that never use plot text.[^brief] |
 | Success, in one sentence | She finishes the series unspoiled.[^brief] |
@@ -221,7 +224,7 @@ the brief's use cases imply, and the fields the inputs do not answer are the own
 | What they were doing 30 seconds before | Scrolling the feed of M-01. |
 | The question, in their own words | **Owner to confirm the wording:** "Why is this blurred, and is it safe to look?"[^brief] |
 | What they would open today to answer it | **Owner to answer:** her blocker's reveal, or nothing. Whether competitors name the triggering term was not measured by the audit. |
-| Time available | **Owner to answer:** how long she will wait for the reason to show on hover. |
+| Time available | Instant: under 100 ms for the reason to show on hover.[^owner] |
 | What they do with the answer | She leaves it blurred, reveals that element, or marks it "Not a spoiler" so it stays visible next time.[^brief] |
 
 ### M-03: Maya adds the show she is behind on
@@ -280,7 +283,7 @@ this over what they open today?"
 | The moment it serves | [M-03](#m-03-maya-adds-the-show-she-is-behind-on) |
 | The exact question or questions | "Block GoT." Does "GoT" mean Game of Thrones, and how many terms will it guard? |
 | The data it needs, and where that lives | The alias table and the bundled packs (Game of Thrones in Phase 1, five curated packs in Phase 2) inside the extension. Packs from the daily download. Her block list in `chrome.storage.local`.[^plan] |
-| Required latency | **Owner to answer:** the brief sets none for the popup. The lookup is on the device. |
+| Required latency | Instant: the resolved title and term count under 100 ms after she stops typing. The lookup is on the device.[^owner] |
 | What a wrong answer costs, and to whom | Maya. A wrong title blocks the wrong show and leaves hers unguarded, which is a silent under-block. A pack that is too thin under-blocks. A pack with common words ("snow", "king") over-blocks the web ([DQ-06](/audit/data-quality.md)).[^data-quality] |
 | Why this product and not the thing they already have | It beats a manual keyword blocker, where she must type every name and alias herself ([CPT-02](/audit/competitors.md)). It also beats Spoilerproof, which expands titles but through a server that receives her id and watch list, and which has not been updated in 33 months ([CPT-01](/audit/competitors.md)). Here the pack works offline with no account.[^competitors] |
 | Refusal behaviors | An ambiguous trigger ("got") matches only in context (`require_context_for`), and `exclude_phrases` holds ("got it").[^brief] An unknown title gets no invented pack: a generated pack carries its quality badge, and the term list stays hidden until she confirms the reveal.[^brief] |
@@ -295,7 +298,7 @@ this over what they open today?"
 | The moment it serves | [M-04](#m-04-dev-opens-the-popup-and-sees-what-is-trending) |
 | The exact question or questions | "Trending now — block?" |
 | The data it needs, and where that lives | `trending.json` and its packs, from the daily download. They are built by a GitHub Action from TVmaze's schedule (TV, same day) and from Wikipedia pageviews, filtered to film and TV, with each title identified by its Wikidata id ([DQ-01](/audit/data-quality.md), [DQ-05](/audit/data-quality.md)). Where the file is published is the owner's decision in Phase 6.[^brief][^data-quality][^plan] |
-| Required latency | Daily. Films trail their spike by three to four days ([DQ-01](/audit/data-quality.md)).[^data-quality] |
+| Required latency | Daily. Films trail their spike by three to four days ([DQ-01](/audit/data-quality.md)), which the owner accepts; a faster source is on the roadmap.[^data-quality][^owner] |
 | What a wrong answer costs, and to whom | Dev. A late suggestion arrives after the reviews are out. A wrong identity attaches another title's cast ([DQ-05](/audit/data-quality.md)). A suggestion carrying plot text spoils by itself ([SEC-03](/audit/security.md)).[^data-quality][^security] |
 | Why this product and not the thing they already have | It beats typing a film's title into a blocker after first hearing of it, which is how UC-01 or any manual tool works. No competitor the audit read offers trending suggestions together with offline packs and no account.[^audit] |
 | Refusal behaviors | It shows only the title and a neutral genre tag, and a genre only when one is known ([DQ-04](/audit/data-quality.md)). It drops non-article pages ([DQ-02](/audit/data-quality.md)). A pack that fails its signature, schema or linters is not used, and the last good file stays ([SEC-02](/audit/security.md)).[^data-quality][^security] |
@@ -325,7 +328,7 @@ this over what they open today?"
 | The moment it serves | [M-02](#m-02-maya-meets-a-blurred-block) |
 | The exact question or questions | "Why is this blurred?" and "Show me this one." |
 | The data it needs, and where that lives | The term, pack and score of each blur, held in the content script's memory and never in the DOM ([SEC-01](/audit/security.md)).[^security] |
-| Required latency | **Owner to answer:** the brief sets none for the hover. |
+| Required latency | Instant: the reason shown under 100 ms after the hover, and the reveal under 100 ms after the click.[^owner] |
 | What a wrong answer costs, and to whom | Maya. Naming the wrong term makes her distrust every blur. Writing the term into the page hands her block list to the site ([SEC-01](/audit/security.md)).[^security] |
 | Why this product and not the thing they already have | Today her choice is to switch the blocker off for the page or delete the keyword, which removes all protection, not just one block. Here a click reveals one element and the hover gives the reason.[^brief] The audit did not measure whether competitors name the term, so this rests on the reveal of one element, not on a claim about them. |
 | Refusal behaviors | It reveals only that element. The hover is drawn in a closed shadow root, and no term goes into an attribute or text node.[^security] |
@@ -340,7 +343,7 @@ this over what they open today?"
 | The moment it serves | [M-02](#m-02-maya-meets-a-blurred-block) |
 | The exact question or questions | "This isn't a spoiler; stop blurring it." |
 | The data it needs, and where that lives | A local allow-rule (term plus domain or container) in `chrome.storage.local`. It is never sent anywhere ([CMP-05](/audit/compliance.md)).[^brief][^compliance] |
-| Required latency | **Owner to answer.** |
+| Required latency | Instant: the block unblurred under 100 ms after the click, and the rule kept for the next page.[^owner] |
 | What a wrong answer costs, and to whom | Maya. A rule that is too broad hides real spoilers later. A rule that stores domains keeps a fragment of her browsing history with no retention limit ([CMP-05](/audit/compliance.md)).[^compliance] |
 | Why this product and not the thing they already have | It beats deleting the keyword from a manual list, which un-protects every page to fix one. |
 | Refusal behaviors | It sends nothing. The popup lists the rules and deletes one or all. Whether a rule stores the domain or only the container is for the architecture ([CMP-05](/audit/compliance.md)).[^compliance] |
@@ -387,10 +390,10 @@ From the first release, with the reason:
 | Blocks that expire ("until Sunday", "until I mark watched") | UC7 | v1.1, by the brief and the plan's Phase 10.[^brief][^plan] |
 | Custom terms, and packs exported and imported as files | UC9 | v1.1 for sharing. Personal terms by selecting text remain in the first release (Phase 5) inside UC-01's pack, so they get no use case of their own.[^plan] |
 | Scores hidden until the game is marked watched | UC10 | v2. Sam ([P-05](#p-05-sam-the-sports-time-shifter)) is a boundary, not a served persona.[^brief] |
-| Spoilers blurred on X by an adapter | none | The X adapter waits until after the first release: logged out, X serves no post markup to record ([ARCH-04](/audit/architecture.md)). The generic fallback covers x.com meanwhile.[^plan][^architecture-area] |
+| Spoilers blurred on X by an adapter | none | X is the first site Maya opens, yet its adapter waits until after the first release: logged out, X serves no post markup to record ([ARCH-04](/audit/architecture.md)). The generic fallback covers x.com meanwhile.[^plan][^architecture-area] |
 | Instagram captions, hashtags and comments by an adapter | none | After the first release, by the owner's decision at kickoff. The generic fallback covers it.[^plan] |
 | "The only extension that expands a title" as a selling point | none | False: Spoilerproof does it ([CPT-01](/audit/competitors.md)). It fails "would they choose this over what they open today?" for anyone who has Spoilerproof, and it must not appear in this document or the listing.[^competitors] |
-| Episode-aware scoping, so terms are blocked only up to where she is | none | v2. It would serve Priya ([P-04](#p-04-priya-the-binger-and-book-reader)); first-appearance tags are the first release's partial answer.[^brief] |
+| Episode-aware scoping, so terms are blocked only up to where she is | none | v2. It would serve Priya ([P-04](#p-04-priya-the-binger-and-book-reader)); first-appearance tags are the first release's best effort, with no promise.[^brief][^owner] |
 
 # 6. Traceability
 
@@ -417,18 +420,14 @@ second demo, after Phase 2.[^brief]
 
 # What waits on the owner
 
-1. **The day, by the clock, for every persona.** For each of P-01 to P-05: occupation, devices, a full
-   day, the order of the sites they use, interruptions and environment, volume (shows or films at
-   once, pages a day), and which tool each uses today. The brief does not give these.
-2. **Each moment's clock time, what came 30 seconds before, and time available** (M-01 to M-06), and
-   whether the questions written here are in the persona's own words.
-3. **Latencies the brief does not set:** the popup lookup (UC-01), the hover (UC-04) and the allow-rule
-   (UC-05).
-4. **Trust:** does Maya accept "auto" packs or only curated ones, and does Priya prefer strict mode;
-   how late can a trending suggestion be before it is useless to Dev ([DQ-01](/audit/data-quality.md)).
-5. **Whether Priya and Sam stay as boundary personas** with mostly empty fields until their releases,
-   or move to a "later personas" note until then.
-6. **Approval of this draft** (`make docs-approve DOC=USERS.md` is the owner's to run).
+The owner answered latencies, trust, devices, sites and volumes on 2026-10-19.[^owner] Still open:
+
+1. **The day, by the clock.** For each persona: occupation, a full day, interruptions and
+   environment, and which tool each uses today. Sam's fields are all open, as are Lena's day and
+   volume.
+2. **Each moment's clock time, what came 30 seconds before, and time available** (M-01, M-03 to
+   M-06), and whether the questions written here are in the persona's own words.
+3. **Approval of this draft** (`make docs-approve DOC=USERS.md` is the owner's to run).
 
 [^brief]: "Spoiler Guard: the product brief"
 [^plan]: "Plan: Spoiler Guard, from the gate ladder to the first release"
@@ -439,3 +438,4 @@ second demo, after Phase 2.[^brief]
 [^data-quality]: "Audit, data quality"
 [^architecture-area]: "Audit, architecture"
 [^performance]: "Audit, performance"
+[^owner]: "The owner's answers, 2026-10-19"

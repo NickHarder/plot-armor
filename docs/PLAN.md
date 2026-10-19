@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:52:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T13:42:11Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -235,7 +235,7 @@ and its manifest asks for no permission the plan does not name. **Verify:** the 
 ## Phase 10 and on: after the first release
 
 Each a vertical slice, planned when it starts: the Instagram adapter (the release after the first),
-the X adapter, expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
+the X adapter, faster trending (Wikipedia's pageviews arrive three to four days late, which the owner accepts for the first release, [DQ-01](/audit/data-quality.md)), expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
 reviewed community packs (v2).
 
 # Cut order
