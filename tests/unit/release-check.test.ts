@@ -1,15 +1,22 @@
 /**
  * The release check (docs/PLAN.md, Phase 9): RL-01, the manifest asks for exactly what the plan
  * names; RL-02, the package is reproducible and the check refuses a zip that is not the build;
- * RL-03, the listing draft justifies every permission and declares no data collected.
+ * RL-03, the listing draft justifies every permission and declares no data collected; RL-04, the
+ * slur filter's list ships only as hashes.
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { checkRelease, packageExtension } from "../../scripts/package_extension.ts";
-import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
+import {
+  findSlurTerms,
+  parseCommonWordList,
+  parseSlurHashList,
+  slurHashOf,
+} from "../../src/packs/linters.ts";
+import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const manifestCase = loadEvalCase("RL-01");
@@ -101,6 +108,54 @@ describe(`${listingCase.id}: ${listingCase.statement}`, () => {
   test("the data disclosure says nothing is collected", () => {
     expect(listing).toContain(
       `Data collected: ${stringField(listingCase.expect, "data_collected")}`,
+    );
+  });
+});
+
+const slurListCase = loadEvalCase("RL-04");
+
+describe(`${slurListCase.id}: ${slurListCase.statement}`, () => {
+  const buildDirectory = join(mkdtempSync(join(tmpdir(), "spoiler-guard-slur-hashes-")), "dist");
+  execFileSync(
+    process.execPath,
+    [join(repositoryRoot, "scripts/build_extension.ts"), "--out", buildDirectory],
+    { stdio: "ignore" },
+  );
+  const listedSlurs = [
+    ...parseCommonWordList(
+      readFileSync(join(repositoryRoot, stringField(slurListCase.input, "slur_list")), "utf8"),
+    ),
+  ];
+  const builtTextFiles = readdirSync(buildDirectory, { recursive: true, encoding: "utf8" }).filter(
+    (relativePath) => /\.(js|html|css|json|txt)$/.test(relativePath),
+  );
+
+  test("the plain list is not shipped, and no built file holds a listed slur as a word", () => {
+    expect(builtTextFiles.some((relativePath) => relativePath.endsWith("slur-words.txt"))).toBe(
+      slurListCase.expect.plain_list_shipped,
+    );
+    const slurFindings = builtTextFiles.flatMap((relativePath) => {
+      const fileText = readFileSync(join(buildDirectory, relativePath), "utf8").toLowerCase();
+      return listedSlurs.filter((slur) =>
+        new RegExp(`(^|[^\\p{L}])${slur}([^\\p{L}]|$)`, "u").test(fileText),
+      );
+    });
+    // The count only: a failure names no slur in the test output.
+    expect(slurFindings.length).toBe(numberField(slurListCase.expect, "slurs_found_in_build"));
+  });
+
+  test("one hash for each listed slur, and the import check refuses a pack holding one", () => {
+    const shippedHashes = parseSlurHashList(
+      readFileSync(join(buildDirectory, stringField(slurListCase.input, "hash_file")), "utf8"),
+    );
+    const listedHashes = new Set(listedSlurs.map((slur) => slurHashOf(slur)));
+    expect(
+      shippedHashes.size === listedHashes.size &&
+        [...listedHashes].every((hash) => shippedHashes.has(hash)),
+    ).toBe(slurListCase.expect.hashes_match_list);
+    const firstSlur = listedSlurs[0] ?? "";
+    expect(findSlurTerms([`Captain ${firstSlur}`, "Ottoline Varga"], shippedHashes)).toHaveLength(
+      1,
     );
   });
 });

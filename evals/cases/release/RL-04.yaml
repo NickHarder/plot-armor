@@ -1,0 +1,18 @@
+id: RL-04
+category: release
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/unit/release-check.test.ts
+statement: "The built extension carries the slur filter's list only as salted SHA-256 hashes: no file of the build holds a listed slur as a word, there is one hash for each listed slur, and the import check still refuses a pack holding one."
+failure_mode: "Anyone who unpacks the extension, a store reviewer included, reads a list of slurs in plain text."
+input:
+  slur_list: "packs/slur-words.txt"
+  hash_file: "word-lists/slur-hashes.txt"
+expect:
+  plain_list_shipped: false
+  slurs_found_in_build: 0
+  hashes_match_list: true
+guards: ["UC-07", "DQ-06"]
+metrics: ["GR-02"]
