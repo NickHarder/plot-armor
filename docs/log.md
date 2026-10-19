@@ -9,6 +9,10 @@ skill has the format.
   (PK-13): a second pass asks each pack's wiki about up to 30 strong terms, the answers are frozen
   with the sources (`fandom_first_titles`), and the later of the guest credit and Fandom's episode
   wins. Before, only TVmaze's guest credits placed terms, which never hold the main characters.
+* **Creation**: Phase 10's seventh slice, hidden scores (UC10, R-16). A team typed under "Hide
+  scores" (`sg.scoreTeams`) becomes a pack whose team matches only in a text that holds a score or
+  a result word (`src/matcher/scores.ts`), until "I watched the game" (GP-12, MT-06). It needs no
+  data source and no league list.
 * **Creation**: first appearances drafted for the four curated TV packs, so episode scoping reaches
   them (PK-12): the later of TVmaze's first guest credit and the episode Fandom names as first
   seen, mapped by title or code to the show's episodes; Heisenberg (an alias that redirects to

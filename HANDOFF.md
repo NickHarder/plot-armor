@@ -35,7 +35,7 @@ drafts. Phase 10 follows, planned as each slice starts.
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint, ts (Biome, `tsc`, 127 Vitest tests), golden (30 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
+| Gate | Green: lint, ts (Biome, `tsc`, 128 Vitest tests), golden (31 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
 | Gate ladder | Gates 0–5 approved; Phases 1–8 and Phase 4b's tools built; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
 | Product code | The tracer bullet: `src/` (matcher, packs, storage, worker, popup, content script), `packs/game-of-thrones.json`, `manifest.json` | `make gate`; `npm run build`, then load `dist/` unpacked |
 

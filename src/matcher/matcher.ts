@@ -4,11 +4,13 @@
  * whole word or phrase. A trigger that is also an ordinary word ("got") matches only as a hashtag,
  * in the exact casing the pack lists, or beside another term of the same pack. An exclude phrase
  * ("got it") cancels any match inside it. A weak term matches only beside an accepted strong term
- * or trigger of the same pack in the same text.
+ * or trigger of the same pack in the same text. A hidden team's score pack matches only in a text
+ * that reads as a result (src/matcher/scores.ts).
  */
 import type { ActiveTermSet } from "../packs/active-term-set.ts";
 import { buildAutomaton } from "./automaton.ts";
 import { normalizeTerm, normalizeText, normalizeWithOffsets } from "./normalize.ts";
+import { holdsScore } from "./scores.ts";
 
 /** One match: the term as the pack writes it, and the pack it belongs to. */
 export interface TermMatch {
@@ -27,6 +29,8 @@ interface PatternMeaning {
   readonly packId: string;
   readonly role: "matching" | "weak" | "exclude";
   readonly requiresContext: boolean;
+  /** Set for a score pack's team: it counts only in a text that reads as a result. */
+  readonly scoresOnly?: boolean;
 }
 
 /** A hit that passed the word-boundary check, with the meaning of its pattern. */
@@ -51,6 +55,7 @@ function listPatternMeanings(activeTermSet: ActiveTermSet): PatternMeaning[] {
       packId: packTerms.packId,
       role: "matching" as const,
       requiresContext: packTerms.requireContextFor.includes(trigger),
+      scoresOnly: packTerms.scoresOnly === true,
     })),
     ...packTerms.strong.map((strongTerm) => ({
       displayTerm: strongTerm,
@@ -106,8 +111,16 @@ export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
             excludeHit.startIndex <= hit.startIndex &&
             hit.endIndex <= excludeHit.endIndex,
         );
+      let textHoldsScore: boolean | undefined; // read once, and only when a score pack's team is hit
+      const readsAsResult = (): boolean => {
+        textHoldsScore ??= holdsScore(originalText);
+        return textHoldsScore;
+      };
       const matchingHits = boundedHits.filter(
-        (hit) => hit.meaning.role === "matching" && !isExcluded(hit),
+        (hit) =>
+          hit.meaning.role === "matching" &&
+          !isExcluded(hit) &&
+          (hit.meaning.scoresOnly !== true || readsAsResult()),
       );
       const packIdsWithUnambiguousHits = new Set(
         matchingHits.filter((hit) => !hit.meaning.requiresContext).map((hit) => hit.meaning.packId),
