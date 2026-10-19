@@ -16,8 +16,9 @@ to five places (TR-06). Phase 10's third slice, expiring blocks, is pull request
 packs shared as files, is pull request #14 (PK-09, PK-10). **The slur list shipping only as
 hashes, at the owner's request, is pull request #15 (RL-04). Firefox, the fifth slice, is pull request
 #16 (RL-05, RL-06); roadmap step 4 is done in code. Episode-aware scoping, the sixth slice, is
-pull request #18 (GP-11, PK-11). **First appearances drafted for the four curated TV packs are in
-this change, waiting for the owner's review** (PK-12). Phase 9
+pull request #18 (GP-11, PK-11). First appearances for the four curated TV packs are pull request
+#19 (PK-12). **Hidden scores, the seventh slice, is merged with this change** (GP-12, MT-06: a
+team's results blur until "I watched the game"). Phase 9
 brought the release check, a reproducible package, the Release
 workflow, the listing draft, placeholder icons and store images. Phase 8 brought the privacy page, sites-only mode, the allow-list, and
 the performance eval, whose bar (PF-01) measured p95 186 ms against 30 ms and waits for the owner
@@ -33,7 +34,7 @@ drafts. Phase 10 follows, planned as each slice starts.
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint, ts (Biome, `tsc`, 125 Vitest tests), golden (30 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
+| Gate | Green: lint, ts (Biome, `tsc`, 126 Vitest tests), golden (31 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
 | Gate ladder | Gates 0–5 approved; Phases 1–8 and Phase 4b's tools built; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
 | Product code | The tracer bullet: `src/` (matcher, packs, storage, worker, popup, content script), `packs/game-of-thrones.json`, `manifest.json` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
@@ -54,7 +55,6 @@ drafts. Phase 10 follows, planned as each slice starts.
 - **You act:** approve DV-11 to DV-14 in `docs/ARCHITECTURE.md`, DQ-09 and the DQ-01 re-measurement in `docs/audit/data-quality.md` and `docs/AUDIT.md`, and re-approve `docs/PLAN.md` and `docs/guides/evals.md` (approval).
 - **You act:** choose the name, then run `node scripts/make_store_images.ts` to redraw the images with it (creative call).
 - **You act:** register the Chrome Web Store developer account and pay its US$5 fee (paid account).
-- **You act:** review the drafted first appearances in `packs/game-of-thrones.json`, `house-of-the-dragon.json`, `breaking-bad.json` and `the-sopranos.json` (evidence in `evals/fixtures/first-appearances/`) before their pull request merges (approval).
 - **You act:** register an addons.mozilla.org developer account; upload `spoiler-guard-firefox.zip` from the draft release with the source the upload asks for (the repository at the tag; `npm ci && npm run build:firefox`) (account).
 - **You act:** approve the listing draft, `docs/listing/store-listing.md`, and the images in `store/images/` (creative call).
 - **You act:** approve the privacy page's wording, `src/popup/privacy.html` (creative call).

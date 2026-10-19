@@ -23,6 +23,8 @@ export const keptPacksStorageKey = "sg.keptPacks";
 export const importedPacksStorageKey = "sg.importedPacks";
 /** Each blocked title's last watched episode (src/storage/episode-scope.ts). */
 export const watchedThroughStorageKey = "sg.watchedThrough";
+/** The teams whose scores the person hides until the game is marked watched (src/matcher/scores.ts). */
+export const scoreTeamsStorageKey = "sg.scoreTeams";
 /** When each blocked title's block ends (src/storage/block-expiry.ts). */
 export const blockExpiryStorageKey = "sg.blockExpiry";
 /** Sites-only mode: the content script runs on the adapter sites only (DV-03). */
