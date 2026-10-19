@@ -32,12 +32,17 @@ import {
   revealedClassName,
   stopMarking,
 } from "./blur.ts";
-import { createContainerFinder } from "./containers.ts";
-import { containerText } from "./extract.ts";
 import { fingerprintText } from "./fingerprint.ts";
 import { installHoverCard } from "./hover.ts";
 import { createScheduler } from "./scheduler.ts";
 import { strictMatchFor } from "./strict.ts";
+import {
+  createPageWalk,
+  type OwnedText,
+  type OwnerRules,
+  ownedTextOf,
+  walkRootOf,
+} from "./walker.ts";
 
 let hasFailedOpen = false; // once protection fails on this page, it stays off
 
@@ -53,16 +58,23 @@ function failOpen(error: unknown): void {
 }
 
 const siteAdapter = adapterForHostname(location.hostname);
-const containerFinder = createContainerFinder(siteAdapter);
-const adapterTextAttributes = siteAdapter?.textAttributes ?? [];
+const cardSelector = siteAdapter?.containerSelectors.join(",") ?? "";
+const ownerRules: OwnerRules = {
+  isCard: (element) => cardSelector !== "" && element.matches(cardSelector),
+  textAttributes: siteAdapter?.textAttributes ?? [],
+};
 let currentMatcher: Matcher | undefined; // built once the active term set is read
 let currentTermSet: ActiveTermSet = emptyActiveTermSet; // for strict mode's page check
 let strictCheckKey = ""; // the address and title the strict check last ran on
 let currentStrictMatch: TermMatch | undefined; // set while the page is about a strict title
+let hasStrictPack = false; // whether any active pack is in strict mode
 
 let currentAllowRules: readonly AllowRule[] = []; // the person's "Not a spoiler" rules
 const packTitleById = new Map<string, string>(); // for the hover card's reason
 let unsentBlurCount = 0; // blurs not yet added to the person's week
+let isObservingPage = false; // set once a non-empty term set has started the first walk
+/** How long the page may stay hidden waiting for the term set before protection fails open. */
+const termSetWaitMilliseconds = 3000;
 
 /** Sends a message to the service worker; a sleeping or reloaded worker loses nothing on the page. */
 function sendToWorker(message: CountMessage | AddAllowRuleMessage): void {
@@ -84,24 +96,25 @@ function strictMatchForPage(): TermMatch | undefined {
   return currentStrictMatch;
 }
 
-/** Scans one container with the current matcher, and blurs or clears it. */
-function scanContainer(container: Element): void {
-  // Removing an absent class still rewrites the attribute, and every rewrite costs a restyle.
-  if (container.classList.contains(pendingClassName)) container.classList.remove(pendingClassName);
-  if (currentMatcher === undefined || container.classList.contains(revealedClassName)) return;
-  const blockText = containerText(container, adapterTextAttributes);
-  // On a page about a strict title, every block with text blurs, named by the trigger.
+/** Matches one finished owner, and blurs or clears it. */
+function scanOwned(owned: OwnedText): void {
+  const owner = owned.owner;
+  if (currentMatcher === undefined || owner.classList.contains(revealedClassName)) return;
+  // A block that holds a text field is never blurred: the person's own typing stays readable.
   const firstMatch =
-    currentMatcher.findMatches(blockText)[0] ??
-    (blockText.trim().length > 0 ? strictMatchForPage() : undefined);
+    owned.holdsField && !owned.isCard
+      ? undefined
+      : (currentMatcher.findMatches(owned.text)[0] ??
+        // On a page about a strict title, every block with text blurs, named by the trigger.
+        (hasStrictPack && owned.text.trim().length > 0 ? strictMatchForPage() : undefined));
   const isAllowed =
     firstMatch !== undefined &&
-    isBlockAllowed(currentAllowRules, firstMatch, fingerprintText(blockText));
+    isBlockAllowed(currentAllowRules, firstMatch, fingerprintText(owned.text));
   if (firstMatch === undefined || isAllowed) {
-    clearContainer(container, containerFinder.isAdapterContainer(container));
+    clearContainer(owner, owned.isCard);
   } else {
-    if (!container.classList.contains(blurClassName)) unsentBlurCount += 1;
-    blurContainer(container, firstMatch);
+    if (!owner.classList.contains(blurClassName)) unsentBlurCount += 1;
+    blurContainer(owner, firstMatch);
   }
 }
 
@@ -116,7 +129,7 @@ function markNotASpoiler(container: Element): void {
   const blurReason = blurReasonOf(container);
   revealContainer(container);
   if (blurReason === undefined) return;
-  const blockFingerprint = fingerprintText(containerText(container, adapterTextAttributes));
+  const blockFingerprint = fingerprintText(ownedTextOf(container, ownerRules));
   currentAllowRules = [
     ...currentAllowRules,
     {
@@ -135,19 +148,34 @@ function markNotASpoiler(container: Element): void {
   countEvent("not-a-spoiler", 1);
 }
 
-const scheduler = createScheduler<Element>({
+const scheduler = createScheduler<Element, OwnedText>({
   onError: failOpen,
-  scanContainer,
-  markPending: (container) => container.classList.add(pendingClassName),
+  createWalk: (root) => createPageWalk(root, ownerRules),
+  scanOwned,
+  markPending: (root) => root.classList.add(pendingClassName),
+  clearPending: (root) => root.classList.remove(pendingClassName),
   now: () => performance.now(),
   deferSlice: (continueQueue) => setTimeout(continueQueue, 0),
 });
 
-/** Queues the containers of changed nodes and of the blocks inside them. */
-function enqueueContainersOf(changedNodes: Iterable<Node>): void {
-  for (const container of containerFinder.findContainersOf(changedNodes)) {
-    scheduler.enqueue(container);
+/**
+ * Queues the walks that cover changed nodes. Only the topmost changes are looked at: a node whose
+ * parent changed in the same batch is inside a part already queued. Whitespace between elements
+ * holds nothing to read.
+ */
+function enqueueWalksOf(changedNodes: readonly Node[]): void {
+  const changedNodeSet = new Set(changedNodes);
+  const walkRoots = new Set<Element>();
+  for (const changedNode of changedNodeSet) {
+    if (changedNode.nodeType === Node.TEXT_NODE && (changedNode.nodeValue ?? "").trim() === "") {
+      continue;
+    }
+    const parentNode = changedNode.parentNode;
+    if (parentNode !== null && changedNodeSet.has(parentNode)) continue;
+    const walkRoot = walkRootOf(changedNode, ownerRules);
+    if (walkRoot !== undefined) walkRoots.add(walkRoot);
   }
+  for (const walkRoot of walkRoots) scheduler.enqueue(walkRoot);
 }
 
 const pageObserver = new MutationObserver((mutationRecords) => {
@@ -157,7 +185,7 @@ const pageObserver = new MutationObserver((mutationRecords) => {
       if (mutationRecord.type === "characterData") changedNodes.push(mutationRecord.target);
       changedNodes.push(...mutationRecord.addedNodes);
     }
-    enqueueContainersOf(changedNodes);
+    enqueueWalksOf(changedNodes);
     scheduler.runSlice();
   } catch (error) {
     failOpen(error);
@@ -180,20 +208,37 @@ async function loadMatcher(): Promise<void> {
   packTitleById.clear();
   for (const packTerms of activeTermSet.packs) packTitleById.set(packTerms.packId, packTerms.title);
   currentTermSet = activeTermSet;
+  hasStrictPack = activeTermSet.packs.some((packTerms) => packTerms.strict === true);
   strictCheckKey = "";
   currentMatcher = buildMatcher(activeTermSet);
-  scheduler.startScanning();
-  enqueueContainersOf([document.documentElement]);
+  if (activeTermSet.packs.length === 0) {
+    // Nothing is blocked: nothing to read or watch until the block list changes.
+    document.documentElement.classList.remove(pendingClassName);
+    return;
+  }
+  if (!isObservingPage) {
+    isObservingPage = true;
+    pageObserver.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+    scheduler.startScanning(document.documentElement);
+  } else {
+    scheduler.enqueue(document.documentElement);
+  }
   scheduler.runSlice();
 }
 
 /** Observes the page from its first moment and installs the reveal, hover and storage listeners. */
 function startProtecting(): void {
-  pageObserver.observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-    characterData: true,
-  });
+  // Until the term set arrives the page stays hidden whole: one mark, and no mutation to read,
+  // since the first walk covers everything parsed by then (PERF-05). A term set that never comes
+  // fails open rather than leave the page blank.
+  document.documentElement.classList.add(pendingClassName);
+  setTimeout(() => {
+    if (currentMatcher === undefined) failOpen(new Error("the term set did not arrive"));
+  }, termSetWaitMilliseconds);
 
   // A click on a blurred block reveals it, and does not follow a link inside it.
   window.addEventListener(

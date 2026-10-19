@@ -4,7 +4,7 @@ title: "Plan: Spoiler Guard, from the gate ladder to the first release"
 description: The plan the owner approves for Spoiler Guard, a deterministic Chrome extension that blurs spoilers; the gates first, then the Game of Thrones tracer bullet, then one vertical slice at a time.
 tags: [plan]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T19:45:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T20:30:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -310,6 +310,13 @@ daily file.
 zip the Release workflow drafts (task, on your machine)
 
 ## Phase 10 and on: after the first release
+
+**The scanner redesign (PF-01), the first slice:** one walk per changed part of the page, every
+text read once by its nearest block (DV-15, GP-10). It brought p95 from 186 to 105 ms
+([PERF-05](/audit/performance.md)); the 30 ms bar still waits for the owner.
+
+**You act:** decide PF-01 again with the new number: a further design change, or a restated bar
+(approval)
 
 Each a vertical slice, planned when it starts: TR-02 and PF-01 as the owner decides them ([DQ-09](/audit/data-quality.md), [PERF-05](/audit/performance.md)), faster trending (Wikipedia's pageviews arrive three to four days late, which the owner accepts for the first release, [DQ-01](/audit/data-quality.md)), expiring blocks, pack sharing as files, Firefox (v1.1), sports scores, episode-aware scoping and
 reviewed community packs (v2).

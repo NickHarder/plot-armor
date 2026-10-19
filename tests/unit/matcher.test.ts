@@ -4,6 +4,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { buildMatcher } from "../../src/matcher/matcher.ts";
+import { normalizeText, normalizeWithOffsets } from "../../src/matcher/normalize.ts";
 import { mergeActivePacks } from "../../src/packs/active-term-set.ts";
 import { bundledPacks } from "../../src/packs/bundled-packs.ts";
 import { loadEvalCase, stringListField } from "../support/eval-cases.ts";
@@ -110,5 +111,18 @@ describe("personal terms", () => {
     expect(matcher.findMatches("I got lunch at the new noodle place")).toEqual([
       { term: "noodle", packId: "personal" },
     ]);
+  });
+});
+
+describe("normalizeText", () => {
+  test("its ASCII path gives what the full normalization gives", () => {
+    for (const sample of [
+      "Jon  Snow\n\tat the `Wall`",
+      "  Leading and trailing  ",
+      "MIXED Case, punctuation! #Hashtag",
+      "line\r\nbreaks\fand\vtabs",
+    ]) {
+      expect(normalizeText(sample)).toBe(normalizeWithOffsets(sample).normalizedText);
+    }
   });
 });
