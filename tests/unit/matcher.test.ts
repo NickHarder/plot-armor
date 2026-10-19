@@ -67,3 +67,38 @@ describe("the automaton's build cost (docs/ARCHITECTURE.md: the tracer bullet me
     expect(buildMilliseconds).toBeLessThan(8);
   });
 });
+
+const normalizationCase = loadEvalCase("MT-04");
+
+describe(`${normalizationCase.id}: ${normalizationCase.statement}`, () => {
+  test("every text of the case matches despite case, diacritics, ligatures, quotes and spacing", () => {
+    const matcher = matcherForCase(normalizationCase.input);
+    const caseTexts = stringListField(normalizationCase.input, "texts");
+    const expectedIndexes = normalizationCase.expect.matched_text_indexes;
+    expect(Array.isArray(expectedIndexes) && expectedIndexes.length > 0).toBe(true);
+    const matchedIndexes = caseTexts
+      .map((caseText, textIndex) => (matcher.findMatches(caseText).length > 0 ? textIndex : -1))
+      .filter((textIndex) => textIndex >= 0);
+    expect(matchedIndexes).toEqual(expectedIndexes);
+  });
+});
+
+describe("weak terms", () => {
+  test("a weak term alone never matches, and matches beside a strong term of its pack", () => {
+    const matcher = buildMatcher(mergeActivePacks(bundledPacks, ["you-can-see-everything"]));
+    expect(matcher.findMatches("Theranos investors settle lawsuit")).toEqual([]);
+    const besideStrongTerm = matcher
+      .findMatches("Nathan Fielder on Theranos")
+      .map((match) => match.term);
+    expect(besideStrongTerm).toContain("Theranos");
+    expect(besideStrongTerm).toContain("Nathan Fielder");
+  });
+
+  test("a weak term does not borrow a strong term from another pack", () => {
+    const matcher = buildMatcher(
+      mergeActivePacks(bundledPacks, ["you-can-see-everything", "game-of-thrones"]),
+    );
+    const terms = matcher.findMatches("Theranos and Winterfell").map((match) => match.term);
+    expect(terms).toEqual(["Winterfell"]);
+  });
+});
