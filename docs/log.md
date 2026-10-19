@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Creation**: [the audit](/AUDIT.md), the hard gate before any product code, with its six areas
+  under `audit/`, the committed profile script and five probes: the owner approved the plan, and
+  the audit had to show what the extension builds on before the personas. Its findings move the
+  common-word linter to Phase 2, put the zero-flash guarantee on the observer rather than on
+  start-of-page hiding, take the canaries off CI, keep the matched term out of the DOM, and correct
+  the brief's claim that no competitor expands a title into terms.
 * **Creation**: [the plan](/PLAN.md) and [the deliverables](/DELIVERABLES.md), from the kickoff
   with [the brief](/references/brief.md), after the owner chose: TypeScript checked in this
   project's gate now, esbuild and `tsc`, no deadline, a CI-built zip before any store listing, and
