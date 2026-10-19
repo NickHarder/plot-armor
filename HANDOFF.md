@@ -30,7 +30,6 @@ Phase 4b, which records real pages on the owner's Mac. The next phase is **Phase
 
 - **You act:** the name. "Spoiler Guard" stays the placeholder (the repository is `shield-guard`);
   the owner wants to brainstorm the real name before the store listing (creative call).
-- **You act:** re-approve `docs/PLAN.md` (the Google adapter and the canaries move to Phase 4b) and `docs/guides/evals.md` (GP-07 added) (approval).
 - **You act:** on the Mac, `make bootstrap` now runs `npm ci` and installs Playwright's Chromium
   for the gate's `ts` and `golden` groups (install, on your machine).
 - **You act:** "SpoilerGuard" and "Fandom Spoiler Guard" are taken in the store; the name brainstorm
