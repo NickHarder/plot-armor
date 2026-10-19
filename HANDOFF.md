@@ -10,10 +10,10 @@ Last updated: 2026-10-19, from a Claude Code cloud session. The work runs in the
 Gates 0 to 5 are approved, and Phases 1 to 5 and Phase 4b's recording tools are merged (pull
 requests #1 to #7); Phases 7 to 9 are pull requests #8 to #10. Phase 10's first slice, the scanner redesign, is
 pull request #11 (PF-01's p95 from 186 to 105 ms; the bar stays at 30 ms and is measured again on
-the owner's recordings). **Phase 10's second slice, faster trending, is merged with this change**:
+the owner's recordings). Phase 10's second slice, faster trending, is pull request #12:
 the run follows the pageviews' publication, and the week's widely covered film releases take up
-to five places (TR-06). Phase 10's third slice, expiring blocks, follows it (UI-07, UI-08:
-until a chosen day, or until marked watched). Phase 9
+to five places (TR-06). Phase 10's third slice, expiring blocks, follows it **and is merged with this change** (UI-07,
+UI-08: until a chosen day, or until marked watched). Phase 9
 brought the release check, a reproducible package, the Release
 workflow, the listing draft, placeholder icons and store images. Phase 8 brought the privacy page, sites-only mode, the allow-list, and
 the performance eval, whose bar (PF-01) measured p95 186 ms against 30 ms and waits for the owner
