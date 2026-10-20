@@ -5,7 +5,7 @@ tier: scenario
 difficulty: straightforward
 phase: "10"
 runner: tests/unit/release-check.test.ts
-statement: "The Firefox build is the Chrome build with a Firefox manifest: the same files and the same permissions, a background script in place of the service worker, and a Gecko id, minimum version and data-collection declaration of none."
+statement: "The Firefox build is the Chrome build with a Firefox manifest: the same files and the same permissions, a background script in place of the service worker, and a Gecko id, minimum version and data-collection declaration of none; the same add-on also declares Firefox for Android, from the first version that reads that declaration."
 failure_mode: "The Firefox add-on asks for more than the Chrome extension, drifts from the code Chrome runs, or is refused by addons.mozilla.org for a missing id or data-collection declaration."
 input:
   browser: "firefox"
@@ -15,10 +15,12 @@ expect:
   background_scripts: ["worker.js"]
   gecko_id: "plot-armor@plot-armor"
   strict_min_version: "140.0"
+  android_strict_min_version: "142.0"
   data_collection_required: ["none"]
   same_files_as_chrome: true
 history:
   - {date: 2026-10-19, reason: "Gecko id renamed from spoiler-guard@shield-guard to plot-armor@plot-armor with the owner's choice of name, before any upload to addons.mozilla.org", ref: R-06}
   - {date: 2026-10-19, reason: "minimum version raised from 129.0 to 140.0 before merge: addons-linter 10.14 warns that data_collection_permissions is read only from Firefox 140, which is also the current extended-support release", ref: RL-05}
+  - {date: 2026-10-20, reason: "Firefox for Android added, the owner's pick from the feature ideas: gecko_android with minimum 142.0, the first Android version that reads data_collection_permissions (addons-linter 10.14 warns below it, and reports nothing at 142.0); the desktop expectations are unchanged", ref: RL-05}
 guards: ["UC-07", "CMP-02"]
 metrics: ["GR-02"]

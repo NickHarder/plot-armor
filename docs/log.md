@@ -4,6 +4,12 @@ What changed in this project and why, newest first. A commit shows the differenc
 gives the reason. The `handoff` skill adds to it at every checkpoint, and the `write-okf-concept`
 skill has the format.
 
+## 2026-10-20
+* **Creation**: Firefox for Android, the owner's pick. The Firefox build's manifest declares
+  `gecko_android` from 142, the first Android version that reads the data-collection declaration;
+  addons-linter 10.14 reports no error, warning or notice on the build. RL-05 gains the
+  expectation, with its history entry. The upload ticks both Firefox and Firefox for Android.
+
 ## 2026-10-19
 * **Fix**: the popup redrew its blocked list on every storage change, so a "watched up to" number
   being typed vanished whenever the worker wrote its term set or a page counted a blur, and a terms
