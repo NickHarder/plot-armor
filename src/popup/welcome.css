@@ -1,15 +1,29 @@
-/* The first-run page: the popup's look, wider, with a sample blur. */
+/* The first-run page: the popup's tokens and look, wider, with a sample blur. */
+body {
+  background: var(--paper);
+}
 .welcome {
   margin: 0 auto;
-  max-width: 560px;
-  padding: 24px 16px;
+  max-width: 600px;
+  padding: 32px 20px 40px;
+}
+.welcome-brand {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  margin-bottom: 8px;
 }
 .welcome h1 {
-  font-size: 20px;
-  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 24px;
+  margin: 0;
+}
+.welcome > p {
+  font-size: 15px;
 }
 .welcome h2 {
-  margin-top: 20px;
+  font-size: 15px;
+  margin-top: 24px;
 }
 .welcome-packs {
   list-style: none;
@@ -17,16 +31,40 @@
 }
 .welcome-packs li {
   align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   display: flex;
   gap: 8px;
   justify-content: space-between;
-  padding: 4px 0;
+  margin: 6px 0;
+  padding: 8px 12px;
+}
+.welcome-packs button {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  padding: 5px 14px;
+}
+.welcome-packs button:disabled {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+  opacity: 1;
+}
+p.sample {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 15px;
+  padding: 12px 14px;
 }
 button.sample {
   background: none;
   border: 0;
   color: inherit;
   font: inherit;
+  font-weight: inherit;
   padding: 0;
 }
 .sample-blurred {
