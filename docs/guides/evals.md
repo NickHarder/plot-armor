@@ -80,7 +80,7 @@ check off.
 | 7 | PK-03, PK-04, PK-05, PK-06, PK-07, PK-08, GP-08, TR-05 |
 | 8 | UI-06, GP-09, PV-03 |
 | 9 | RL-01, RL-02, RL-03 |
-| 10 | GP-10, TR-06, UI-07, UI-08, PK-09, PK-10, RL-04, RL-05, GP-11, PK-11, PK-12, GP-12, MT-06, PK-13, PK-14, RL-07, TR-02 (Wikipedia's cast lists, [DQ-09](/audit/data-quality.md)) |
+| 10 | GP-10, TR-06, UI-07, UI-08, PK-09, PK-10, RL-04, RL-05, GP-11, PK-11, PK-12, GP-12, MT-06, PK-13, PK-14, RL-07, PV-04, UI-10, UI-09, UI-11, TR-02 (Wikipedia's cast lists, [DQ-09](/audit/data-quality.md)) |
 | 10, in CI only (needs Firefox) | RL-06 (`FIREFOX_BINARY=... npm run check:firefox`; CI's `firefox` job) |
 | 10, the owner to decide | PF-01 ([PERF-05](/audit/performance.md): p95 105 ms after the redesign; run with `npm run measure:performance`) |
 
@@ -90,13 +90,13 @@ check off.
 |---|---|---|---|
 | golden-pages | GP-01, GP-02, GP-03, GP-05, GP-06, GP-07, GP-08 | GP-10, GP-11, GP-12 | GP-04, GP-09 |
 | matcher | MT-01, MT-03 | MT-02, MT-05 | MT-04, MT-06 |
-| privacy | PV-01, PV-02, PV-03 | — | — |
+| privacy | PV-01, PV-02, PV-03, PV-04 | — | — |
 | packs | PK-03, PK-04, PK-08, PK-09 | PK-05, PK-07, PK-12, PK-13 | PK-01, PK-02, PK-06, PK-10, PK-11, PK-14 |
 | flash | FL-01 | — | FL-02 |
 | negative-corpus | — | NG-01 | — |
 | performance | PF-01 | — | PF-02 |
 | trending | TR-01, TR-02, TR-03, TR-04, TR-05 | TR-06 | — |
-| reveal-and-allow | UI-01, UI-02, UI-03, UI-04, UI-06, UI-07, UI-08 | — | UI-05 |
+| reveal-and-allow | UI-01, UI-02, UI-03, UI-04, UI-06, UI-07, UI-08, UI-09 | UI-11 | UI-05, UI-10 |
 | release | RL-01, RL-03, RL-04, RL-05, RL-06 | — | RL-02, RL-07 |
 
 Empty cells, written with the phase that reaches them: privacy at the edge (a frame or a new worker joining the request

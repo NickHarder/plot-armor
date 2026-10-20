@@ -203,10 +203,14 @@ function scheduleDailyDownload(): void {
   });
 }
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener((installDetails) => {
   queueWrite(refreshContentScript);
   void refreshActiveTermSet();
   scheduleDailyDownload();
+  // A fresh install opens the first-run page once (UI-09); an update or a reload does not.
+  if (installDetails.reason === "install") {
+    void chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
+  }
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
