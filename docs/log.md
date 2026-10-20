@@ -5,6 +5,18 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-19
+* **Fix**: the popup redrew its blocked list on every storage change, so a "watched up to" number
+  being typed vanished whenever the worker wrote its term set or a page counted a blur, and a terms
+  list the person had opened closed. It now redraws the list only when something it shows changed
+  (UI-10, a regression case). This was GP-11's intermittent failure in CI, reproduced under load
+  on main as well (about one run in 24) and gone after the fix (72 of 72).
+* **Creation**: the popup's report and pack-request links (PV-04), the first of the owner's picks.
+  "Ask for a pack" appears under a title with no pack, and "Something wrong?" offers "A spoiler got
+  through" and "Something was blurred by mistake". Each opens a new issue on the public packs
+  repository, prefilled with what the person typed or sees in the popup and the version, never a
+  page address; nothing is sent until they submit it. The privacy page says so. The golden
+  helper that starts a download now waits for the worker's storage API, which a fresh worker can
+  lack for a moment (seen once as a GP-11 failure).
 * **Update**: the owner lifted the feature freeze and picked from the feature ideas ("Approved,
   go with your recommendations. merege on green and dont ask. just keep building until done"):
   the report and request buttons, the first-run page, the store images, Firefox for Android and
