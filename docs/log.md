@@ -11,6 +11,9 @@ skill has the format.
   "Free. No account. No tracking. No AI."), rendered frame by frame at 30 frames a second and
   encoded with ffmpeg. The listing names them and a support address; it waits for the owner's
   re-approval.
+* **Update**: the owner re-approved the listing with the opt-in sync wording ("approved, run it.")
+  and had the Trending workflow run early, so the published privacy page carries the current text
+  before the store's review.
 * **Fix**: the listing's `storage` justification said nothing is synced, which stopped being true
   when opt-in sync shipped; it now says the choices are synced through the browser's own sync only
   if the person turns it on. The icon and privacy-policy rows describe the current state. The

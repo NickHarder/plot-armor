@@ -17,7 +17,8 @@ sources:
     title: The privacy page the extension carries
 verified:
   - { by: human:nickharder, at: 2026-10-20T00:33:25Z }
-approved_sha256: ea38de9bbdf5627c7b702320eb0e78c3f405673d64f54a7323fc657921c6a16c
+  - { by: human:nickharder, at: 2026-10-20T02:07:51Z }
+approved_sha256: 29f86fccb3c4b67e9d8b38ce00e4ac9aa507c77ec062faaa5c661eec655b31a6
 ---
 
 # What this is
