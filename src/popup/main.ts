@@ -65,6 +65,7 @@ import {
   watchedThroughStorageKey,
   weeklyCountsStorageKey,
 } from "../storage/keys.ts";
+import { syncEnabledStorageKey } from "../storage/sync.ts";
 import { isWeeklyCounts } from "../storage/weekly-counts.ts";
 import { packDetailsView } from "./pack-details.ts";
 
@@ -99,6 +100,7 @@ const trendingAsOfOutput = requiredElement<HTMLParagraphElement>("trending-as-of
 const allowRuleCountOutput = requiredElement<HTMLSpanElement>("allow-rule-count");
 const deleteAllowRulesButton = requiredElement<HTMLButtonElement>("delete-allow-rules");
 const sitesOnlyCheckbox = requiredElement<HTMLInputElement>("sites-only");
+const syncEnabledCheckbox = requiredElement<HTMLInputElement>("sync-enabled");
 const adapterSitesOutput = requiredElement<HTMLSpanElement>("adapter-sites");
 const personalPackTitleInput = requiredElement<HTMLInputElement>("personal-pack-title");
 const exportPersonalTermsButton = requiredElement<HTMLButtonElement>("export-personal-terms");
@@ -601,9 +603,11 @@ async function showStoredState(): Promise<void> {
     importedPacksStorageKey,
     watchedThroughStorageKey,
     scoreTeamsStorageKey,
+    syncEnabledStorageKey,
   ]);
   if (renderNumber !== latestRenderNumber) return;
   sitesOnlyCheckbox.checked = storedItems[sitesOnlyStorageKey] === true;
+  syncEnabledCheckbox.checked = storedItems[syncEnabledStorageKey] === true;
   availablePacks = availablePacksFrom(
     storedItems[trendingStorageKey],
     storedItems[keptPacksStorageKey],
@@ -771,6 +775,9 @@ async function importPackFile(): Promise<void> {
 adapterSitesOutput.textContent = siteAdapters
   .map((adapter) => adapterSiteNames[adapter.siteName] ?? adapter.siteName)
   .join(" and ");
+syncEnabledCheckbox.addEventListener("change", () => {
+  void chrome.storage.local.set({ [syncEnabledStorageKey]: syncEnabledCheckbox.checked });
+});
 sitesOnlyCheckbox.addEventListener("change", () => {
   void chrome.storage.local.set({ [sitesOnlyStorageKey]: sitesOnlyCheckbox.checked });
 });
