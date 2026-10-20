@@ -591,6 +591,7 @@ function showTrending(storedTrending: unknown): void {
 }
 
 let latestRenderNumber = 0; // counts renders, so only the newest read is drawn
+let drawnBlockedListSignature = ""; // what the blocked list was last drawn from
 
 /**
  * Shows everything the popup reads from storage. Several changes can land at once and their reads
@@ -632,11 +633,28 @@ async function showStoredState(): Promise<void> {
     ),
     extensionVersion,
   );
-  blockedPacksList.replaceChildren(
-    ...blockListFrom(storedItems).map((packId) =>
-      blockedPackItem(packId, strictPackIds, blockExpiries, watchedThrough),
-    ),
-  );
+  // The list is redrawn only when something it shows has changed: redrawing it on every storage
+  // change (a page counting a blur, the worker's rebuilt term set) wiped what the person was
+  // typing in it, and closed a terms list they had opened (UI-10).
+  const blockedPackIds = blockListFrom(storedItems);
+  const blockedListSignature = JSON.stringify([
+    blockedPackIds,
+    strictPackIds,
+    blockExpiries,
+    watchedThrough,
+    blockedPackIds.map((packId) => availablePacks.find((pack) => pack.id === packId) ?? packId),
+    [...confirmingPackIds],
+    [...revealedPackIds],
+    [...choosingDayPackIds],
+  ]);
+  if (blockedListSignature !== drawnBlockedListSignature) {
+    drawnBlockedListSignature = blockedListSignature;
+    blockedPacksList.replaceChildren(
+      ...blockedPackIds.map((packId) =>
+        blockedPackItem(packId, strictPackIds, blockExpiries, watchedThrough),
+      ),
+    );
+  }
   scoreTeamsList.replaceChildren(
     ...stringListFrom(storedItems, scoreTeamsStorageKey).map((team) => {
       const listItem = document.createElement("li");

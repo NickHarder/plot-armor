@@ -1,0 +1,18 @@
+id: UI-10
+category: reveal-and-allow
+type: regression
+tier: scenario
+difficulty: edge_case
+phase: "10"
+runner: tests/golden/popup-typing.spec.ts
+statement: "A storage change that alters nothing the popup's blocked list shows, such as the week's counts or the worker's rebuilt term set, leaves what the person is typing in that list exactly as typed."
+failure_mode: "The popup redraws its blocked list on every storage change, so a season number being typed vanishes when the worker writes or a page counts a blur, and the episode the person meant is never stored (seen as GP-11 failing under load)."
+input:
+  daily_bundle: "evals/fixtures/download/daily.json"
+  blocked_pack: "a-generated-show"
+  typed_season: "1"
+  unrelated_writes: ["sg.weeklyCounts", "sg.activeTermSet"]
+expect:
+  season_box_after_writes: "1"
+guards: ["UC-02"]
+metrics: ["NS-01"]
