@@ -3,7 +3,7 @@ type: Store Listing
 title: "Store listing: what the Chrome Web Store form asks, drafted for the owner"
 description: The draft of every field of the Chrome Web Store listing for Plot Armor (name, summary, description, images, single purpose, permission justifications, data disclosures, privacy policy), and how a release reaches the store; the owner chooses the name and approves the rest.
 tags: [listing, release]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-10-20T00:30:00Z }
 sources:
   - id: brief
@@ -15,6 +15,9 @@ sources:
   - id: privacy-page
     resource: ../../src/popup/privacy.html
     title: The privacy page the extension carries
+verified:
+  - { by: human:nickharder, at: 2026-10-20T00:33:25Z }
+approved_sha256: ea38de9bbdf5627c7b702320eb0e78c3f405673d64f54a7323fc657921c6a16c
 ---
 
 # What this is
