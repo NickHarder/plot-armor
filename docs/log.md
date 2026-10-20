@@ -4,6 +4,13 @@ What changed in this project and why, newest first. A commit shows the differenc
 gives the reason. The `handoff` skill adds to it at every checkpoint, and the `write-okf-concept`
 skill has the format.
 
+## 2026-10-20
+* **Creation**: the first-run page (UI-09), the owner's second pick. A fresh install opens
+  `welcome.html` once (not an update or a reload): one-tap Block for each title the extension holds,
+  a sample blur from a made-up show that reveals on a click, the hover reason and "Not a spoiler"
+  explained, where to find the extension on a computer and on Firefox for Android, and the
+  privacy page. It loads nothing from the network.
+
 ## 2026-10-19
 * **Fix**: the popup redrew its blocked list on every storage change, so a "watched up to" number
   being typed vanished whenever the worker wrote its term set or a page counted a blur, and a terms
