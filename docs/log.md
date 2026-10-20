@@ -5,6 +5,9 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-20
+* **Update**: the owner re-approved the listing with the opt-in sync wording ("approved, run it.")
+  and had the Trending workflow run early, so the published privacy page carries the current text
+  before the store's review.
 * **Fix**: the listing's `storage` justification said nothing is synced, which stopped being true
   when opt-in sync shipped; it now says the choices are synced through the browser's own sync only
   if the person turns it on. The icon and privacy-policy rows describe the current state. The
