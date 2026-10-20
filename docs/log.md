@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-20
+* **Creation**: the marquee promo tile (1400x560) and a 19-second promo video for the store
+  listing, drawn by `make_store_images.ts`: the video is a timeline of six scenes (the name, the
+  same forum before and after Plot Armor, the hover reason, typing "GoT", the other features, and
+  "Free. No account. No tracking. No AI."), rendered frame by frame at 30 frames a second and
+  encoded with ffmpeg. The listing names them and a support address; it waits for the owner's
+  re-approval.
 * **Update**: the owner re-approved the listing with the opt-in sync wording ("approved, run it.")
   and had the Trending workflow run early, so the published privacy page carries the current text
   before the store's review.
