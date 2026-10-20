@@ -5,6 +5,10 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-20
+* **Fix**: the listing's `storage` justification said nothing is synced, which stopped being true
+  when opt-in sync shipped; it now says the choices are synced through the browser's own sync only
+  if the person turns it on. The icon and privacy-policy rows describe the current state. The
+  listing waits for the owner's re-approval.
 * **Update**: the design pass before the first release, on the owner's word ("approved, do a
   design pass before tag and release"), who also approved the listing text and the privacy
   wording. One look everywhere: ink navy on warm paper with an amber accent; the icon is a shield
