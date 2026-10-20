@@ -347,7 +347,8 @@ zip beside Chrome's.
 **You act:** register an addons.mozilla.org developer account, then upload
 `plot-armor-firefox.zip` from the draft release with the source code it asks for, since the
 add-on's scripts are bundled by esbuild: the repository at the release tag and `npm ci && npm run
-build:firefox` as the build steps (account)
+build:firefox` as the build steps; tick both Firefox and Firefox for Android when it asks where the
+add-on runs (account)
 
 **Episode-aware scoping, the sixth slice (roadmap step 5, R-52):** a title whose pack places its
 names by episode can be marked watched up to an episode in the popup; the merge then leaves out

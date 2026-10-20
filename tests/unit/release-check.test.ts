@@ -194,6 +194,7 @@ describe(`${firefoxManifestCase.id}: ${firefoxManifestCase.statement}`, () => {
         strict_min_version: string;
         data_collection_permissions: { required: string[] };
       };
+      gecko_android?: { strict_min_version: string };
     };
   };
 
@@ -225,6 +226,9 @@ describe(`${firefoxManifestCase.id}: ${firefoxManifestCase.statement}`, () => {
     );
     expect(gecko.data_collection_permissions.required).toEqual(
       stringListField(firefoxManifestCase.expect, "data_collection_required"),
+    );
+    expect(firefoxManifest.browser_specific_settings.gecko_android?.strict_min_version).toBe(
+      stringField(firefoxManifestCase.expect, "android_strict_min_version"),
     );
   });
 
