@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-20
+* **Creation**: sync across the person's computers (UI-11), the owner's last pick, off by
+  default. A popup switch turns it on; the service worker then mirrors the block list, own terms,
+  strict mode, block ends, watched episodes and hidden score teams through the browser's own sync
+  storage (Chrome sync or Firefox Sync), with no server of ours. Turning it on merges both sides,
+  losing nothing, and only differing values are copied, so nothing loops. Packs, the term set,
+  counts and "Not a spoiler" rules stay on the device. The privacy page and the popup say so.
 * **Update**: the store images, the owner's pick. The popup screenshot is now a sharp close-up of
   typing "GoT" and the block it makes (drawn at twice its size and cropped), where it was the whole
   popup shrunk to a strip; a fourth screenshot shows the first-run page. The icons and the promo

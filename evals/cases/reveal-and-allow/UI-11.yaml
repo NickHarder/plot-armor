@@ -1,0 +1,21 @@
+id: UI-11
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/sync.spec.ts
+statement: "With sync off, nothing reaches the browser's sync storage; turned on, the person's choices merge with those already synced, losing none, and from then on a change on either side reaches the other, while packs, counts and rules stay on the device."
+failure_mode: "Sync sends more than the person's choices, overwrites a list on another computer instead of merging it, or loops writing the same values back and forth."
+input:
+  local_block_list: ["game-of-thrones"]
+  synced_block_list: ["breaking-bad"]
+  remote_added_pack: "the-sopranos"
+  synced_keys: ["sg.blockList", "sg.personalTerms", "sg.strictPacks", "sg.blockExpiry", "sg.watchedThrough", "sg.scoreTeams"]
+expect:
+  synced_while_off: {}
+  block_list_after_turning_on: ["game-of-thrones", "breaking-bad"]
+  block_list_after_remote_change: ["game-of-thrones", "breaking-bad", "the-sopranos"]
+  never_synced: ["sg.activeTermSet", "sg.trending", "sg.keptPacks", "sg.weeklyCounts", "sg.allowRules", "sg.checkIns"]
+guards: ["UC-01", "UC-07"]
+metrics: ["NS-01", "GR-02"]
