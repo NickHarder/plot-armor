@@ -58,8 +58,9 @@ blurred; click to reveal it, or mark it "Not a spoiler" and it stays visible.
 - Your own terms, for anything a pack misses.
 
 Private by design: it reads pages only to compare their text with your blocked titles, inside your
-browser. It keeps your choices in your browser and sends nothing about you anywhere. Once a day it
-downloads one public file of trending titles and packs. No account, no tracking, no AI. Banks,
+browser. It keeps your choices in your browser (and, only if you turn on sync, in your browser's own
+sync) and sends nothing about you anywhere else. Once a day it downloads one public file of trending
+titles and packs. No account, no tracking, no AI. Banks,
 email and document editors are left alone, and sites-only mode keeps it to YouTube and Reddit.
 
 ## Single purpose
