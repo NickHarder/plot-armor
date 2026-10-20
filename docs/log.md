@@ -11,6 +11,10 @@ skill has the format.
   storage (Chrome sync or Firefox Sync), with no server of ours. Turning it on merges both sides,
   losing nothing, and only differing values are copied, so nothing loops. Packs, the term set,
   counts and "Not a spoiler" rules stay on the device. The privacy page and the popup say so.
+* **Update**: the store images, the owner's pick. The popup screenshot is now a sharp close-up of
+  typing "GoT" and the block it makes (drawn at twice its size and cropped), where it was the whole
+  popup shrunk to a strip; a fourth screenshot shows the first-run page. The icons and the promo
+  tile stay placeholders for the owner's design pass.
 * **Creation**: Firefox for Android, the owner's pick. The Firefox build's manifest declares
   `gecko_android` from 142, the first Android version that reads the data-collection declaration;
   addons-linter 10.14 reports no error, warning or notice on the build. RL-05 gains the
