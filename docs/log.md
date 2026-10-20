@@ -5,6 +5,10 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-20
+* **Update**: the store images, the owner's pick. The popup screenshot is now a sharp close-up of
+  typing "GoT" and the block it makes (drawn at twice its size and cropped), where it was the whole
+  popup shrunk to a strip; a fourth screenshot shows the first-run page. The icons and the promo
+  tile stay placeholders for the owner's design pass.
 * **Creation**: the first-run page (UI-09), the owner's second pick. A fresh install opens
   `welcome.html` once (not an update or a reload): one-tap Block for each title the extension holds,
   a sample blur from a made-up show that reveals on a click, the hover reason and "Not a spoiler"
