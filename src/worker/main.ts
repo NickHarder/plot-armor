@@ -28,6 +28,12 @@ import {
   watchedThroughStorageKey,
   weeklyCountsStorageKey,
 } from "../storage/keys.ts";
+import {
+  changedSyncedValues,
+  mergeForFirstSync,
+  syncEnabledStorageKey,
+  syncedStorageKeys,
+} from "../storage/sync.ts";
 import { addToWeeklyCounts, emptyWeeklyCounts, isWeeklyCounts } from "../storage/weekly-counts.ts";
 import { registerContentScript } from "./content-scripts.ts";
 import { dailyDownloadAlarmName, runDailyDownload } from "./download.ts";
@@ -144,6 +150,42 @@ function queueWrite(write: () => Promise<void>): void {
   });
 }
 
+/** Returns this device's and the sync storage's synced values, and whether sync is on. */
+async function readBothSides(): Promise<{
+  isSyncOn: boolean;
+  deviceItems: Record<string, unknown>;
+  syncedItems: Record<string, unknown>;
+}> {
+  const deviceItems = await chrome.storage.local.get([...syncedStorageKeys, syncEnabledStorageKey]);
+  const syncedItems = await chrome.storage.sync.get([...syncedStorageKeys]);
+  return { isSyncOn: deviceItems[syncEnabledStorageKey] === true, deviceItems, syncedItems };
+}
+
+/** Once sync is turned on, both sides take the merge of their choices; none is lost (UI-11). */
+async function startSync(): Promise<void> {
+  const { isSyncOn, deviceItems, syncedItems } = await readBothSides();
+  if (!isSyncOn) return;
+  const mergedItems = mergeForFirstSync(deviceItems, syncedItems);
+  await chrome.storage.local.set(changedSyncedValues(mergedItems, deviceItems));
+  await chrome.storage.sync.set(changedSyncedValues(mergedItems, syncedItems));
+}
+
+/** Copies this device's changed choices to the sync storage, while sync is on. */
+async function pushToSync(): Promise<void> {
+  const { isSyncOn, deviceItems, syncedItems } = await readBothSides();
+  if (!isSyncOn) return;
+  const changedItems = changedSyncedValues(deviceItems, syncedItems);
+  if (Object.keys(changedItems).length > 0) await chrome.storage.sync.set(changedItems);
+}
+
+/** Copies choices another computer synced to this device, while sync is on. */
+async function pullFromSync(): Promise<void> {
+  const { isSyncOn, deviceItems, syncedItems } = await readBothSides();
+  if (!isSyncOn) return;
+  const changedItems = changedSyncedValues(syncedItems, deviceItems);
+  if (Object.keys(changedItems).length > 0) await chrome.storage.local.set(changedItems);
+}
+
 /** The alarm that ends the next expiring block. */
 const blockExpiryAlarmName = "block-expiry";
 
@@ -179,6 +221,14 @@ chrome.runtime.onStartup.addListener(() => {
 });
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
+  // Sync (UI-11): each copy runs in the write queue and copies only values that differ, so a
+  // copy arriving back from the other side changes nothing and stops there.
+  if (areaName === "sync") queueWrite(pullFromSync);
+  if (areaName === "local" && changes[syncEnabledStorageKey]?.newValue === true) {
+    queueWrite(startSync);
+  } else if (areaName === "local" && syncedStorageKeys.some((syncedKey) => syncedKey in changes)) {
+    queueWrite(pushToSync);
+  }
   if (areaName === "local" && sitesOnlyStorageKey in changes) queueWrite(refreshContentScript);
   if (
     areaName === "local" &&
