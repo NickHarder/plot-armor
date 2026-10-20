@@ -281,7 +281,7 @@ performance eval (20 heavy pages, 20 packs).
 **Tests and eval cases, written first:** the performance eval; the allow-list tests. **Files:**
 `src/`, `docs/`. **Verify:** `make gate`. **Effort:** about 10 hours. **Cost:** $0.
 
-**You act:** approve the privacy page's wording, `src/popup/privacy.html` (creative call)
+Done on 2026-10-20: the owner approved the privacy page's wording.
 
 **You act:** decide PF-01: with 20 packs the scanner adds p95 186 ms per heavy page against the
 brief's 30 ms ([PERF-05](/audit/performance.md)); a design change in a later phase, or a restated
@@ -304,7 +304,9 @@ The owner chose the name, Plot Armor, on 2026-10-19.
 
 **You act:** register the Chrome Web Store developer account and pay its fee (paid account)
 
-**You act:** approve the listing text and images (creative call)
+Done on 2026-10-20: the owner approved the listing text and asked for a design pass before the
+tag; the design pass (a shield icon, the promo tile, the popup, first-run, privacy page and hover
+card in one look, light and dark) redrew the images.
 
 **You act:** commit the production signing key, raise the version, tag `v<version>`, and upload the
 zip the Release workflow drafts (task, on your machine)

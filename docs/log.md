@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-20
+* **Update**: the design pass before the first release, on the owner's word ("approved, do a
+  design pass before tag and release"), who also approved the listing text and the privacy
+  wording. One look everywhere: ink navy on warm paper with an amber accent; the icon is a shield
+  holding a clear line and a blurred one; the popup, first-run page, privacy page and the hover
+  card on pages share it, in light and dark mode; the promo tile and the screenshots are redrawn.
+  The hover card keeps its size, which tests measure.
 * **Creation**: sync across the person's computers (UI-11), the owner's last pick, off by
   default. A popup switch turns it on; the service worker then mirrors the block list, own terms,
   strict mode, block ends, watched episodes and hidden score teams through the browser's own sync
