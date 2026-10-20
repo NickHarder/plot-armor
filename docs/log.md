@@ -5,6 +5,11 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-10-20
+* **Update**: the first release. `v0.1.0` was tagged on the design pass's merge (the owner created
+  the tag through the GitHub API, since this session could not push tags); the Release workflow
+  drafted the Chrome and Firefox zips, the Chrome zip byte for byte the local build. The owner
+  filled the listing, uploaded the promo video to YouTube and submitted the extension to the
+  Chrome Web Store, where it is pending review.
 * **Creation**: the marquee promo tile (1400x560) and a 19-second promo video for the store
   listing, drawn by `make_store_images.ts`: the video is a timeline of six scenes (the name, the
   same forum before and after Plot Armor, the hover reason, typing "GoT", the other features, and
