@@ -22,13 +22,19 @@ const cardHeightPixels = 64;
 const cardStyle = `
   :host { all: initial; }
   .card { box-sizing: border-box; width: ${cardWidthPixels}px; height: ${cardHeightPixels}px;
-    font: 13px/1.3 system-ui, sans-serif; background: #fff; color: #111; border: 1px solid #888;
-    border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); overflow: hidden; }
+    font: 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; background: #1d2a44;
+    color: #f5f1e8; border: 1px solid #1d2a44; border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.28); overflow: hidden; }
   .reason, .buttons { box-sizing: border-box; }
-  .reason { height: 28px; padding: 6px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .buttons { display: flex; height: 34px; border-top: 1px solid #ddd; }
-  button { flex: 1; font: inherit; border: 0; background: #f4f4f4; cursor: pointer; }
-  button + button { border-left: 1px solid #ddd; }
+  .reason { height: 28px; padding: 6px 10px; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; font-weight: 600; }
+  .buttons { display: flex; height: 34px; border-top: 1px solid rgba(245, 241, 232, 0.16); }
+  button { flex: 1; font: inherit; font-weight: 600; border: 0; background: transparent;
+    color: #f5f1e8; cursor: pointer; }
+  button:first-child { color: #e6a54a; }
+  button:hover { background: rgba(245, 241, 232, 0.08); }
+  button:focus-visible { outline: 2px solid #e6a54a; outline-offset: -2px; }
+  button + button { border-left: 1px solid rgba(245, 241, 232, 0.16); }
 `;
 
 /** Installs the card's listeners on the window; it appears over a blurred block on hover. */

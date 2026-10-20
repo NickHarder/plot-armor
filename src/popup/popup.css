@@ -1,42 +1,177 @@
-/* The popup's look is a placeholder until the owner's design pass. */
+/*
+ * Plot Armor's look (the design pass before the first release): ink navy on warm paper, an amber
+ * accent for the armor, one type scale, and the same tokens in the popup and the first-run page.
+ * Dark mode follows the browser's setting.
+ */
+:root {
+  --ink: #1d2a44;
+  --paper: #f5f1e8;
+  --surface: #ffffff;
+  --text: #1f2430;
+  --muted: #6b6f7b;
+  --line: #e4ded1;
+  --accent: #d9902b;
+  --accent-soft: #fbefd9;
+  --focus: #3b6fd8;
+  --radius: 8px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e9e4d8;
+    --paper: #141a28;
+    --surface: #1d2536;
+    --text: #e9e7e2;
+    --muted: #a3a8b5;
+    --line: #2e384d;
+    --accent: #e6a54a;
+    --accent-soft: #3a2f1c;
+    --focus: #7aa2f7;
+    color-scheme: dark;
+  }
+}
+
 body {
+  background: var(--paper);
+  color: var(--text);
   font:
-    14px / 1.4 system-ui,
+    13px / 1.45 system-ui,
+    -apple-system,
+    "Segoe UI",
     sans-serif;
   margin: 0;
-  min-width: 260px;
+  min-width: 320px;
 }
 main {
-  padding: 12px;
+  padding: 12px 14px 16px;
 }
+a {
+  color: var(--focus);
+}
+
+/* The name at the top. */
+.brand {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  display: flex;
+  font-size: 15px;
+  font-weight: 700;
+  gap: 8px;
+  letter-spacing: 0.01em;
+  margin: -12px -14px 12px;
+  padding: 10px 14px;
+}
+.brand img {
+  display: block;
+}
+
+/* Section headings: small, quiet, spaced. */
 label,
 h2 {
+  color: var(--ink);
   display: block;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 650;
   margin: 0 0 6px;
 }
+h2 {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
 input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   box-sizing: border-box;
+  color: var(--text);
   font: inherit;
-  padding: 6px;
+  padding: 7px 9px;
   width: 100%;
 }
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
 input[type="checkbox"] {
+  accent-color: var(--accent);
   margin: 0 6px 0 0;
   padding: 0;
   vertical-align: middle;
   width: auto;
 }
+select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  padding: 4px 6px;
+}
+
+/* Buttons: quiet by default; Add, the main action, in ink. */
+button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+}
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+#add-pack,
+#add-personal-term,
+#add-score-team {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  padding: 7px 14px;
+}
+
 .strict {
   font-weight: 400;
 }
 #pack-resolution {
+  color: var(--muted);
+  margin: 6px 0;
   min-height: 1.4em;
 }
 ul {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 0;
+}
+li {
+  list-style: none;
+}
+#blocked-packs > li,
+#trending > li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 6px 0;
+  padding: 8px 10px;
+}
+#personal-terms > li,
+#score-teams > li {
+  padding: 3px 0;
+}
+.pack-title {
+  color: var(--ink);
+  font-weight: 650;
 }
 .row {
   display: flex;
@@ -45,27 +180,39 @@ ul {
 .check-in {
   display: block;
   font-size: 12px;
-  margin: 2px 0 6px;
+  margin: 6px 0 0;
 }
 .note {
-  color: #666;
+  color: var(--muted);
   font-size: 12px;
 }
 .badge {
-  border: 1px solid currentColor;
-  border-radius: 3px;
-  font-size: 11px;
-  margin-right: 4px;
-  padding: 0 4px;
+  background: var(--accent-soft);
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 650;
+  margin-right: 6px;
+  padding: 1px 7px;
 }
 .badge-auto {
   color: #8a5a00;
+}
+.badge-imported {
+  color: #8a4b00;
+}
+@media (prefers-color-scheme: dark) {
+  .badge-auto,
+  .badge-imported {
+    color: var(--accent);
+  }
 }
 .strict,
 .pack-terms {
   display: block;
   font-size: 12px;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 .pack-terms h3 {
   font-size: 12px;
@@ -75,33 +222,30 @@ ul {
   font-size: 12px;
 }
 .block-expiry {
-  margin: 2px 0 6px;
+  margin: 4px 0 6px;
 }
 .block-expiry .note {
   margin: 0 0 2px;
 }
 .block-expiry select {
-  font: inherit;
   font-size: 12px;
 }
 .block-expiry input[type="date"] {
   margin-top: 4px;
 }
-.badge-imported {
-  color: #8a4b00;
-}
 input[type="file"] {
+  border: 0;
   font-size: 12px;
   padding: 4px 0;
 }
 .watched-through {
   font-size: 12px;
-  margin: 2px 0 6px;
+  margin: 4px 0 6px;
 }
 .watched-through .note {
   margin: 2px 0 0;
 }
 input.episode-number {
-  padding: 2px 4px;
+  padding: 3px 5px;
   width: 3.5em;
 }
