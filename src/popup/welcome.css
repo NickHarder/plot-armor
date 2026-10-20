@@ -1,0 +1,36 @@
+/* The first-run page: the popup's look, wider, with a sample blur. */
+.welcome {
+  margin: 0 auto;
+  max-width: 560px;
+  padding: 24px 16px;
+}
+.welcome h1 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+.welcome h2 {
+  margin-top: 20px;
+}
+.welcome-packs {
+  list-style: none;
+  padding: 0;
+}
+.welcome-packs li {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+button.sample {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+.sample-blurred {
+  cursor: pointer;
+  filter: blur(0.45em);
+  user-select: none;
+}
