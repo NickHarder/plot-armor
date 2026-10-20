@@ -4,7 +4,7 @@ title: "Store listing: what the Chrome Web Store form asks, drafted for the owne
 description: The draft of every field of the Chrome Web Store listing for Plot Armor (name, summary, description, images, single purpose, permission justifications, data disclosures, privacy policy), and how a release reaches the store; the owner chooses the name and approves the rest.
 tags: [listing, release]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-20T00:55:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-20T02:20:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -41,6 +41,9 @@ to the manifest on every push.
 | Icon | `src/icons/icon-128.png`, the shield of the design pass |
 | Screenshots (1280x800) | `store/images/screenshot-1-blurred.png`, `screenshot-2-why.png`, `screenshot-3-block.png` (the popup, close up), `screenshot-4-welcome.png` (the first-run page) |
 | Small promo tile (440x280) | `store/images/promo-tile-440x280.png` |
+| Marquee promo tile (1400x560) | `store/images/marquee-tile-1400x560.png` |
+| Promo video | `store/promo-video.mp4` (19 seconds, 1280x720), uploaded to YouTube by the owner; the field takes its YouTube address |
+| Support URL | https://github.com/NickHarder/plot-armor-packs/issues, where the popup's report and pack-request links open issues |
 | Privacy policy | https://nickharder.github.io/plot-armor-site/privacy.html, published with the daily file |
 
 The images are drawn by `node scripts/make_store_images.ts` on an invented page
