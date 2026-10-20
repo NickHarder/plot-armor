@@ -53,7 +53,7 @@ because every later choice depends on them.
 | Feature | For | Why | Size | Signal it is wanted |
 |---|---|---|---|---|
 | **Firefox for Android**: the Firefox build already exists, and Firefox on Android runs extensions. | Maya | The phone is where people scroll most, and no Chrome extension reaches it. | S to M | Installs from Android Firefox. |
-| **Sync the block list across your computers** through the browser's own sync, with no server of ours. | Maya, Dev | Blocking a show on the laptop and not the work computer is how spoilers get through. | S | People enable it (a setting, off by default). |
+| **Sync the block list across your computers** (built 2026-10-20, off by default) through the browser's own sync, with no server of ours. | Maya, Dev | Blocking a show on the laptop and not the work computer is how spoilers get through. | S | People enable it (a setting, off by default). |
 | **More sites with their own adapter**: TikTok on the web, Facebook, Tumblr, Discord on the web, news sites' "trending" boxes. | Maya, Dev | The generic fallback covers them roughly; an adapter blurs whole posts and thumbnails. | M each | Reports per site decide the order. |
 | **Safari on iPhone and Mac**: a Safari web extension. | iPhone users | Big reach, but a separate build, an Apple developer account (US$99 a year) and App Store review. | L | Only if many people ask for it. |
 

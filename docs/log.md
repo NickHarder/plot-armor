@@ -4,7 +4,32 @@ What changed in this project and why, newest first. A commit shows the differenc
 gives the reason. The `handoff` skill adds to it at every checkpoint, and the `write-okf-concept`
 skill has the format.
 
+## 2026-10-20
+* **Creation**: sync across the person's computers (UI-11), the owner's last pick, off by
+  default. A popup switch turns it on; the service worker then mirrors the block list, own terms,
+  strict mode, block ends, watched episodes and hidden score teams through the browser's own sync
+  storage (Chrome sync or Firefox Sync), with no server of ours. Turning it on merges both sides,
+  losing nothing, and only differing values are copied, so nothing loops. Packs, the term set,
+  counts and "Not a spoiler" rules stay on the device. The privacy page and the popup say so.
+* **Creation**: the first-run page (UI-09), the owner's second pick. A fresh install opens
+  `welcome.html` once (not an update or a reload): one-tap Block for each title the extension holds,
+  a sample blur from a made-up show that reveals on a click, the hover reason and "Not a spoiler"
+  explained, where to find the extension on a computer and on Firefox for Android, and the
+  privacy page. It loads nothing from the network.
+
 ## 2026-10-19
+* **Fix**: the popup redrew its blocked list on every storage change, so a "watched up to" number
+  being typed vanished whenever the worker wrote its term set or a page counted a blur, and a terms
+  list the person had opened closed. It now redraws the list only when something it shows changed
+  (UI-10, a regression case). This was GP-11's intermittent failure in CI, reproduced under load
+  on main as well (about one run in 24) and gone after the fix (72 of 72).
+* **Creation**: the popup's report and pack-request links (PV-04), the first of the owner's picks.
+  "Ask for a pack" appears under a title with no pack, and "Something wrong?" offers "A spoiler got
+  through" and "Something was blurred by mistake". Each opens a new issue on the public packs
+  repository, prefilled with what the person typed or sees in the popup and the version, never a
+  page address; nothing is sent until they submit it. The privacy page says so. The golden
+  helper that starts a download now waits for the worker's storage API, which a fresh worker can
+  lack for a moment (seen once as a GP-11 failure).
 * **Update**: the owner lifted the feature freeze and picked from the feature ideas ("Approved,
   go with your recommendations. merege on green and dont ask. just keep building until done"):
   the report and request buttons, the first-run page, the store images, Firefox for Android and

@@ -68,6 +68,11 @@ import {
 import { syncEnabledStorageKey } from "../storage/sync.ts";
 import { isWeeklyCounts } from "../storage/weekly-counts.ts";
 import { packDetailsView } from "./pack-details.ts";
+import {
+  falseBlurReportAddress,
+  missedSpoilerReportAddress,
+  packRequestAddress,
+} from "./report-links.ts";
 
 /** One answer to "I watched it — was I spoiled?". */
 interface CheckIn {
@@ -106,6 +111,10 @@ const personalPackTitleInput = requiredElement<HTMLInputElement>("personal-pack-
 const exportPersonalTermsButton = requiredElement<HTMLButtonElement>("export-personal-terms");
 const importPackInput = requiredElement<HTMLInputElement>("import-pack");
 const importResultOutput = requiredElement<HTMLParagraphElement>("import-result");
+const requestPackLink = requiredElement<HTMLAnchorElement>("request-pack");
+const reportMissedLink = requiredElement<HTMLAnchorElement>("report-missed");
+const reportFalseBlurLink = requiredElement<HTMLAnchorElement>("report-false-blur");
+const extensionVersion = chrome.runtime.getManifest().version;
 
 /** The names people know the adapter sites by. */
 const adapterSiteNames: Readonly<Record<string, string>> = { youtube: "YouTube", reddit: "Reddit" };
@@ -166,6 +175,9 @@ function showResolution(): void {
         : ""
       : `${currentResolution.title} · ${currentResolution.termCount} terms`;
   addPackButton.disabled = currentResolution === undefined;
+  // A title with no pack can be asked for: the request holds only what the person typed (PV-04).
+  requestPackLink.hidden = currentResolution !== undefined || !hasEntry;
+  requestPackLink.href = packRequestAddress(packEntryInput.value, extensionVersion);
 }
 
 /** Returns the stored ends of blocks, or none when nothing readable is stored. */
@@ -581,6 +593,7 @@ function showTrending(storedTrending: unknown): void {
 }
 
 let latestRenderNumber = 0; // counts renders, so only the newest read is drawn
+let drawnBlockedListSignature = ""; // what the blocked list was last drawn from
 
 /**
  * Shows everything the popup reads from storage. Several changes can land at once and their reads
@@ -618,11 +631,34 @@ async function showStoredState(): Promise<void> {
   const strictPackIds = stringListFrom(storedItems, strictPacksStorageKey);
   const blockExpiries = blockExpiriesFrom(storedItems);
   const watchedThrough = watchedThroughFrom(storedItems);
-  blockedPacksList.replaceChildren(
-    ...blockListFrom(storedItems).map((packId) =>
-      blockedPackItem(packId, strictPackIds, blockExpiries, watchedThrough),
+  reportMissedLink.href = missedSpoilerReportAddress(
+    blockListFrom(storedItems).map(
+      (packId) => availablePacks.find((pack) => pack.id === packId)?.title ?? packId,
     ),
+    extensionVersion,
   );
+  // The list is redrawn only when something it shows has changed: redrawing it on every storage
+  // change (a page counting a blur, the worker's rebuilt term set) wiped what the person was
+  // typing in it, and closed a terms list they had opened (UI-10).
+  const blockedPackIds = blockListFrom(storedItems);
+  const blockedListSignature = JSON.stringify([
+    blockedPackIds,
+    strictPackIds,
+    blockExpiries,
+    watchedThrough,
+    blockedPackIds.map((packId) => availablePacks.find((pack) => pack.id === packId) ?? packId),
+    [...confirmingPackIds],
+    [...revealedPackIds],
+    [...choosingDayPackIds],
+  ]);
+  if (blockedListSignature !== drawnBlockedListSignature) {
+    drawnBlockedListSignature = blockedListSignature;
+    blockedPacksList.replaceChildren(
+      ...blockedPackIds.map((packId) =>
+        blockedPackItem(packId, strictPackIds, blockExpiries, watchedThrough),
+      ),
+    );
+  }
   scoreTeamsList.replaceChildren(
     ...stringListFrom(storedItems, scoreTeamsStorageKey).map((team) => {
       const listItem = document.createElement("li");
@@ -781,6 +817,7 @@ syncEnabledCheckbox.addEventListener("change", () => {
 sitesOnlyCheckbox.addEventListener("change", () => {
   void chrome.storage.local.set({ [sitesOnlyStorageKey]: sitesOnlyCheckbox.checked });
 });
+reportFalseBlurLink.href = falseBlurReportAddress(extensionVersion);
 packEntryInput.addEventListener("input", showResolution);
 addPackButton.addEventListener("click", () => {
   void addResolvedPack();
