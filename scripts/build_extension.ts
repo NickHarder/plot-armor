@@ -67,6 +67,7 @@ await build({
   entryPoints: {
     content: join(repositoryRoot, "src/content/main.ts"),
     popup: join(repositoryRoot, "src/popup/main.ts"),
+    welcome: join(repositoryRoot, "src/popup/welcome.ts"),
     worker: join(repositoryRoot, "src/worker/main.ts"),
   },
   bundle: true,
@@ -89,6 +90,8 @@ const staticFiles: readonly (readonly [string, string])[] = [
   ["src/popup/popup.html", "popup.html"],
   ["src/popup/popup.css", "popup.css"],
   ["src/popup/privacy.html", "privacy.html"],
+  ["src/popup/welcome.html", "welcome.html"],
+  ["src/popup/welcome.css", "welcome.css"],
   ["src/content/content.css", "content.css"],
 ];
 for (const [sourcePath, distName] of staticFiles) {
