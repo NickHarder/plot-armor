@@ -1,0 +1,20 @@
+id: UI-09
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/welcome.spec.ts
+statement: "On a fresh install a welcome page opens inside the extension; one tap there blocks a show, which then blurs on a page, its sample blur reveals on a click, and the page loads nothing from the network."
+failure_mode: "A person installs, blocks nothing because they never find the popup, and gets no protection; or the first page they see makes a request the privacy promise rules out."
+input:
+  welcome_page: "welcome.html"
+  show_to_block: "game-of-thrones"
+  page: "evals/pages/got-forum-thread.html"
+expect:
+  opens_on_install: true
+  blocked_after_tap: ["game-of-thrones"]
+  sample_revealed_after_click: true
+  network_requests: 0
+guards: ["UC-01", "UC-04", "UC-07"]
+metrics: ["NS-01", "GR-02"]
