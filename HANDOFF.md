@@ -25,11 +25,13 @@ slices are merged too (#11 to #22):
 Trending is live since 2026-10-19: the signed daily file is at
 `https://nickharder.github.io/plot-armor-site/daily.json`, and the extension's check accepts it
 with the production key. This repository is `plot-armor`, private; `plot-armor-site` and
-`plot-armor-packs` are public. What waits on the owner: the Chrome Web Store and addons.mozilla.org accounts and the uploads the Release workflow
-drafts; the approvals of the listing, the images, the privacy wording and the documents changed
-since their approval; the recordings for Phase 4b's adapters and PF-01's
-re-measurement. TR-02 is met: Wikipedia's cast lists give new films their packs, 16 of 20 frozen
-suggestions (DQ-09).
+`plot-armor-packs` are public. **Version 0.1.0 is tagged and submitted to the Chrome Web Store,
+pending review (2026-10-20)**; the Release workflow's draft holds `plot-armor.zip` and
+`plot-armor-firefox.zip`. What waits on the owner: the store's review, then its listing URL; the
+addons.mozilla.org upload; the listing's re-approval (it gained the marquee tile, the video and a
+support address); the documents changed since their approval; the recordings for Phase 4b's
+adapters and PF-01's re-measurement. TR-02 is met: Wikipedia's cast lists give new films their
+packs, 16 of 20 frozen suggestions and 15 of 20 in the live file of 2026-10-20 (DQ-09).
 
 | Area | State | Proof |
 |---|---|---|
@@ -45,10 +47,11 @@ suggestions (DQ-09).
 2. The owner records pages on the Mac; then Phase 4b, part two.
 3. The owner decides PF-01 (a restated bar, or more scanner work; PERF-05 has the measurements:
    p95 88 to 98 ms after the latest cuts, against 30 ms).
-4. Build the owner's picks from `docs/guides/feature-ideas.md`, merging each on green: the
-   report and request buttons, the first-run page, the store images, Firefox for Android, sync.
-   Plot Armor stays free; no paid plan.
-5. The owner's release steps (`docs/listing/store-listing.md`, "How a release reaches the store").
+4. When the store approves 0.1.0: add its listing URL to the README, the site and the promo
+   video's description; then the owner uploads the Firefox zip to addons.mozilla.org.
+5. After launch, choose the next work from what users report (the popup's report and request
+   links open issues in `plot-armor-packs`), per `docs/guides/feature-ideas.md`. Plot Armor stays
+   free; no paid plan.
 6. Community pull requests in `plot-armor-packs` are reviewed and merged by the owner.
 
 ## Open, for the owner
