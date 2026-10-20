@@ -4,7 +4,7 @@ title: "Store listing: what the Chrome Web Store form asks, drafted for the owne
 description: The draft of every field of the Chrome Web Store listing for Plot Armor (name, summary, description, images, single purpose, permission justifications, data disclosures, privacy policy), and how a release reaches the store; the owner chooses the name and approves the rest.
 tags: [listing, release]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-20T00:30:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-10-20T00:55:00Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -37,10 +37,10 @@ to the manifest on every push.
 | Summary (at most 132 characters) | Blurs spoilers for the shows and films you choose, before you read them. Nothing you browse leaves your browser. |
 | Category | Entertainment |
 | Language | English |
-| Icon | `src/icons/icon-128.png`, a placeholder until the design pass |
+| Icon | `src/icons/icon-128.png`, the shield of the design pass |
 | Screenshots (1280x800) | `store/images/screenshot-1-blurred.png`, `screenshot-2-why.png`, `screenshot-3-block.png` (the popup, close up), `screenshot-4-welcome.png` (the first-run page) |
 | Small promo tile (440x280) | `store/images/promo-tile-440x280.png` |
-| Privacy policy | https://nickharder.github.io/plot-armor-site/privacy.html, published with the daily file once GitHub Pages is on |
+| Privacy policy | https://nickharder.github.io/plot-armor-site/privacy.html, published with the daily file |
 
 The images are drawn by `node scripts/make_store_images.ts` on an invented page
 (`store/demo-page.html`), so they can be drawn again after the rename in one command.
@@ -70,7 +70,7 @@ Blur spoilers, on the pages a person reads, for the shows and films that person 
 
 | Permission | Why it is needed |
 |---|---|
-| `storage` | Keeps the person's blocked titles, own terms, strict-mode choices, when each block ends, the episode watched up to, the teams whose scores are hidden, packs imported from files, "Not a spoiler" rules, counts and the last daily file in the browser; nothing is synced or sent |
+| `storage` | Keeps the person's blocked titles, own terms, strict-mode choices, when each block ends, the episode watched up to, the teams whose scores are hidden, packs imported from files, "Not a spoiler" rules, counts and the last daily file in the browser; the person's choices are synced through the browser's own sync only if they turn sync on, and nothing is sent anywhere else |
 | `alarms` | Starts the one daily download of the public trending file, on a timer that has nothing to do with browsing |
 | `scripting` | Registers the content script on every site, or only on YouTube and Reddit in sites-only mode, and never on banks, email or document editors |
 | `<all_urls>` | A spoiler can appear on any page; the content script reads a page's text to compare it with the blocked titles inside the browser, and changes the page only by blurring parts of it |
