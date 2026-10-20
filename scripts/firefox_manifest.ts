@@ -4,8 +4,9 @@
  * as a background script; and addons.mozilla.org needs a Gecko id, which keeps the add-on's storage
  * across updates, a declaration that no data is collected, and a minimum version: 140, the first
  * that reads that declaration (addons-linter warns below it) and the current extended-support
- * release. The daily file's ECDSA P-256 signature is verified with Web Crypto, which Firefox has
- * long supported.
+ * release. The same add-on runs on Firefox for Android, where people scroll most; Android reads
+ * the data-collection declaration from 142, so that is its minimum. The daily file's ECDSA P-256
+ * signature is verified with Web Crypto, which Firefox has long supported.
  */
 
 /** The add-on's id on addons.mozilla.org; changing it after the first upload makes a new add-on. */
@@ -25,6 +26,7 @@ export function firefoxManifestOf(
         strict_min_version: "140.0",
         data_collection_permissions: { required: ["none"] },
       },
+      gecko_android: { strict_min_version: "142.0" },
     },
   };
 }

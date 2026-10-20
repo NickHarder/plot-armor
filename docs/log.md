@@ -9,6 +9,10 @@ skill has the format.
   typing "GoT" and the block it makes (drawn at twice its size and cropped), where it was the whole
   popup shrunk to a strip; a fourth screenshot shows the first-run page. The icons and the promo
   tile stay placeholders for the owner's design pass.
+* **Creation**: Firefox for Android, the owner's pick. The Firefox build's manifest declares
+  `gecko_android` from 142, the first Android version that reads the data-collection declaration;
+  addons-linter 10.14 reports no error, warning or notice on the build. RL-05 gains the
+  expectation, with its history entry. The upload ticks both Firefox and Firefox for Android.
 * **Creation**: the first-run page (UI-09), the owner's second pick. A fresh install opens
   `welcome.html` once (not an update or a reload): one-tap Block for each title the extension holds,
   a sample blur from a made-up show that reveals on a click, the hover reason and "Not a spoiler"
