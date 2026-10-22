@@ -4,6 +4,22 @@ What changed in this project and why, newest first. A commit shows the differenc
 gives the reason. The `handoff` skill adds to it at every checkpoint, and the `write-okf-concept`
 skill has the format.
 
+## 2026-10-22
+* **Update**: the owner reported that the Chrome Web Store published 0.1.0. Its listing URL is
+  still to come from the owner, for the README, the site and the video descriptions.
+* **Creation**: a 38-second promo trailer with music, `store/promo-trailer.mp4` (1920x1080), for
+  YouTube and social posts, on the owner's ask ("make a promo with music to show off all its
+  capabilities ... needs to grab attention in the first 5 seconds"). It opens on a spoiler being
+  typed into an invented post; the real extension blurs it as the character's name completes, on
+  a hit in the music at three seconds, and the script fails if the post blurs any earlier. Then
+  one scene a feature, each cut on a beat: blocking a show, a forum before and after, hover and
+  reveal, the watched-up-to episode, hidden scores, eight more features, the privacy promise and
+  the end card. `scripts/make_promo_trailer.ts` draws it from screenshots of the built extension
+  on invented pages (`store/demo-post.html`, `store/demo-page.html`, `store/demo-scores.html`).
+  The music is synthesized by `scripts/promo_music.ts`, so no one's recording or licence is
+  involved; its tests hold the hit on the blur, the drop and the length. It claims only what 0.1.0
+  does: no Firefox, since the addons.mozilla.org upload has not happened.
+
 ## 2026-10-20
 * **Update**: the first release. `v0.1.0` was tagged on the design pass's merge (the owner created
   the tag through the GitHub API, since this session could not push tags); the Release workflow
