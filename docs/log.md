@@ -7,10 +7,15 @@ skill has the format.
 ## 2026-10-22
 * **Update**: the owner reported that the Chrome Web Store published 0.1.0. Its listing URL is
   still to come from the owner, for the README, the site and the video descriptions.
-* **Creation**: a 40-second promo trailer with music, `store/promo-trailer.mp4` (1920x1080), for
+* **Creation**: a 50-second promo trailer with music, `store/promo-trailer.mp4` (1920x1080), for
   YouTube and social posts. The owner asked for a promo with music that shows off all the
   capabilities and grabs attention in the first five seconds, then for it to be "lighthearted and
-  funny ... tongue in cheek and coy".
+  funny ... tongue in cheek and coy". Then the owner gave ten more seconds for slower pacing,
+  keeping the hook as it was.
+  - **The pacing.** The four-second hook is unchanged. Each feature scene now runs five seconds
+    instead of four, and the opening gags and the end get more time. The music drops the kick for
+    a beat under a reversed cymbal before three of the cuts, so the long loop breathes. The music
+    test's length bound moved from 40 to 50 seconds for the owner's new length.
   - **The hook.** It opens on a spoiler being typed into an invented post. The real extension
     blurs it as the character's name completes, on a hit in the music at three seconds ("Nice try,
     finale_fan."). The script fails if the post blurs any earlier.
