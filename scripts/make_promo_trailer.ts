@@ -1,5 +1,5 @@
 /**
- * Draws the promo trailer (store/promo-trailer.mp4, 40 seconds, 1920x1080, with music), for
+ * Draws the promo trailer (store/promo-trailer.mp4, 50 seconds, 1920x1080, with music), for
  * YouTube and social posts, in a light, tongue-in-cheek voice. It opens on a spoiler being typed
  * into an invented post; the real extension blurs it as the character's name completes, on a hit in
  * the music, three seconds in ("Nice try, finale_fan."). Then "Another spoiler extension???", the
@@ -632,33 +632,33 @@ await drawingPage.evaluate(
     // "Another spoiler extension???", on the drop; then the name.
     scene("#another", dropSeconds, logoSeconds);
     slam("#another-title", dropSeconds);
-    pop("#another-sub", dropSeconds + 0.75, "rotate(-4deg) scale(.8)");
+    pop("#another-sub", dropSeconds + 0.9, "rotate(-4deg) scale(.8)");
     scene("#logo", logoSeconds, blockSeconds);
     pop("#logo-shield", logoSeconds, "scale(.3)");
     slam("#logo-name", logoSeconds + 0.08);
-    pop("#logo-promise", logoSeconds + 0.6);
+    pop("#logo-promise", logoSeconds + 0.7);
 
     // Blocking a show: the title typed, the cursor to Add, the click.
     scene("#block", blockSeconds, forumSeconds);
     pop("#block-title", blockSeconds + 0.05);
-    pop("#block-sub", blockSeconds + 0.3);
+    pop("#block-sub", blockSeconds + 0.4);
     pop("#block-popup", blockSeconds, "translateX(60px)");
-    const clickAddSeconds = blockSeconds + 2.05;
-    sequence("#block-popup > img", [blockSeconds, blockSeconds + 0.7, clickAddSeconds + 0.05]);
+    const clickAddSeconds = blockSeconds + 2.6;
+    sequence("#block-popup > img", [blockSeconds, blockSeconds + 0.9, clickAddSeconds + 0.05]);
     const addPoint = points.addButton;
-    const clickShowSeconds = revealSeconds + 1.85;
+    const clickShowSeconds = revealSeconds + 2.4;
     cursorPath([
       { at: blockSeconds, x: addPoint.x + 160, y: addPoint.y + 200, shown: false },
-      { at: blockSeconds + 1.0, x: addPoint.x + 160, y: addPoint.y + 200, shown: false },
-      { at: blockSeconds + 1.1, x: addPoint.x + 160, y: addPoint.y + 200, shown: true },
-      { at: blockSeconds + 1.8, x: addPoint.x - 4, y: addPoint.y - 4, shown: true },
+      { at: blockSeconds + 1.4, x: addPoint.x + 160, y: addPoint.y + 200, shown: false },
+      { at: blockSeconds + 1.5, x: addPoint.x + 160, y: addPoint.y + 200, shown: true },
+      { at: blockSeconds + 2.3, x: addPoint.x - 4, y: addPoint.y - 4, shown: true },
       { at: forumSeconds - 0.001, x: addPoint.x - 4, y: addPoint.y - 4, shown: true },
       { at: forumSeconds, x: points.hovered.x, y: points.hovered.y, shown: false },
       // Hover and reveal: the cursor over the blurred post, then to "Show".
       { at: revealSeconds - 0.001, x: points.hovered.x, y: points.hovered.y, shown: false },
       { at: revealSeconds, x: points.hovered.x, y: points.hovered.y, shown: true },
-      { at: revealSeconds + 0.9, x: points.hovered.x, y: points.hovered.y, shown: true },
-      { at: revealSeconds + 1.5, x: points.show.x - 4, y: points.show.y - 4, shown: true },
+      { at: revealSeconds + 1.2, x: points.hovered.x, y: points.hovered.y, shown: true },
+      { at: revealSeconds + 1.9, x: points.show.x - 4, y: points.show.y - 4, shown: true },
       { at: trendingSeconds - 0.001, x: points.show.x - 4, y: points.show.y - 4, shown: true },
       { at: trendingSeconds, x: points.show.x - 4, y: points.show.y - 4, shown: false },
     ]);
@@ -666,7 +666,7 @@ await drawingPage.evaluate(
 
     // The forum before and after, the armor sweeping across it.
     scene("#forum", forumSeconds, revealSeconds);
-    const sweepSeconds = forumSeconds + 1.2;
+    const sweepSeconds = forumSeconds + 1.6;
     animate("#forum-before-label", [
       {
         at: forumSeconds + 0.1,
@@ -680,7 +680,7 @@ await drawingPage.evaluate(
     ]);
     animate("#forum-after", [
       { at: sweepSeconds, clipPath: "inset(0 100% 0 0)", easing: "cubic-bezier(.65,0,.35,1)" },
-      { at: sweepSeconds + 0.7, clipPath: "inset(0 0% 0 0)" },
+      { at: sweepSeconds + 0.8, clipPath: "inset(0 0% 0 0)" },
     ]);
     animate("#forum-sweep", [
       { at: sweepSeconds - 0.001, opacity: 0, transform: "translateX(0px)" },
@@ -690,10 +690,10 @@ await drawingPage.evaluate(
         transform: "translateX(0px)",
         easing: "cubic-bezier(.65,0,.35,1)",
       },
-      { at: sweepSeconds + 0.7, opacity: 1, transform: "translateX(894px)" },
-      { at: sweepSeconds + 0.9, opacity: 0, transform: "translateX(894px)" },
+      { at: sweepSeconds + 0.8, opacity: 1, transform: "translateX(894px)" },
+      { at: sweepSeconds + 1.0, opacity: 0, transform: "translateX(894px)" },
     ]);
-    pop("#forum-after-label", sweepSeconds + 0.75);
+    pop("#forum-after-label", sweepSeconds + 0.85);
 
     // Hover and reveal.
     scene("#reveal", revealSeconds, trendingSeconds);
@@ -705,15 +705,15 @@ await drawingPage.evaluate(
     pop("#trending-title", trendingSeconds + 0.05);
     pop("#trending-list", trendingSeconds, "translateX(60px)");
     animate("#trending-arrow", [
-      { at: trendingSeconds + 1.0, opacity: 1, strokeDashoffset: 1, easing: "ease-out" },
-      { at: trendingSeconds + 1.45, opacity: 1, strokeDashoffset: 0 },
+      { at: trendingSeconds + 1.3, opacity: 1, strokeDashoffset: 1, easing: "ease-out" },
+      { at: trendingSeconds + 1.8, opacity: 1, strokeDashoffset: 0 },
     ]);
-    pop("#trending-aside", trendingSeconds + 0.9, "rotate(-3deg) scale(.8)");
+    pop("#trending-aside", trendingSeconds + 1.2, "rotate(-3deg) scale(.8)");
 
     // Hidden scores.
     scene("#scores", scoresSeconds, featuresSeconds);
     pop("#scores-page", scoresSeconds + 0.05);
-    pop("#scores-ring", scoresSeconds + 0.9, "scale(1.15)");
+    pop("#scores-ring", scoresSeconds + 1.2, "scale(1.15)");
 
     // The other features, one a beat.
     scene("#features", featuresSeconds, privacySeconds);
@@ -726,14 +726,14 @@ await drawingPage.evaluate(
     document.querySelectorAll(".privacy").forEach((_line, lineIndex) => {
       slam(`#privacy-${lineIndex}`, privacySeconds + lineIndex);
     });
-    pop("#privacy-aside", privacySeconds + 3.5);
+    pop("#privacy-aside", privacySeconds + 3.7);
 
     // The end card.
     scene("#end", endCardSeconds, totalSeconds);
     pop("#end-shield", endCardSeconds, "scale(.3)");
     slam("#end-name", endCardSeconds + 0.08);
     pop("#end-store", endCardSeconds + 0.5);
-    pop("#end-aside", endCardSeconds + 1.2, "rotate(-3deg) scale(.8)");
+    pop("#end-aside", endCardSeconds + 1.4, "rotate(-3deg) scale(.8)");
 
     for (const animation of document.getAnimations()) animation.pause();
   },

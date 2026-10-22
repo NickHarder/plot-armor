@@ -22,9 +22,10 @@ function loudnessBetween(startSeconds: number, endSeconds: number): number {
 }
 
 describe("the promo trailer's music", () => {
-  test("lasts as long as the trailer, which is 30 to 40 seconds", () => {
+  // The owner asked for 30 to 40 seconds, then gave ten more for slower pacing (2026-10-22).
+  test("lasts as long as the trailer, which is 30 to 50 seconds", () => {
     expect(promoTimeline.totalSeconds).toBeGreaterThanOrEqual(30);
-    expect(promoTimeline.totalSeconds).toBeLessThanOrEqual(40);
+    expect(promoTimeline.totalSeconds).toBeLessThanOrEqual(50);
     expect(music.left.length).toBe(promoTimeline.totalSeconds * music.sampleRate);
     expect(music.right.length).toBe(music.left.length);
   });

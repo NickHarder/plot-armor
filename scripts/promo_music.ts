@@ -56,27 +56,27 @@ export const promoTimeline = {
   /** The beat drops under "Another spoiler extension???". */
   dropSeconds: 4,
   /** The name of the extension. */
-  logoSeconds: 6,
-  /** Blocking a show in the popup. */
-  blockSeconds: 8,
-  /** The forum before and after; the arpeggio joins. */
-  forumSeconds: 12,
-  liftSeconds: 12,
+  logoSeconds: 7,
+  /** Blocking a show in the popup; the arpeggio joins. */
+  blockSeconds: 10,
+  liftSeconds: 10,
+  /** The forum before and after. */
+  forumSeconds: 15,
   /** Hover to see why, click to reveal. */
-  revealSeconds: 16,
+  revealSeconds: 20,
   /** The trending list. */
-  trendingSeconds: 20,
+  trendingSeconds: 25,
   /** Hidden scores. */
-  scoresSeconds: 24,
+  scoresSeconds: 30,
   /** The quick list of the other features, over double-time hats. */
-  featuresSeconds: 28,
+  featuresSeconds: 35,
   /** A two-beat build before the privacy lines. */
-  buildSeconds: 31,
+  buildSeconds: 39,
   /** One stab a second under the privacy lines. */
-  privacySeconds: 32,
+  privacySeconds: 40,
   /** The last hit and chord, under the end card. */
-  endCardSeconds: 36,
-  totalSeconds: 40,
+  endCardSeconds: 45,
+  totalSeconds: 50,
   typedCharacterSeconds: typingSchedule(blurSeconds),
 } as const;
 
@@ -491,6 +491,7 @@ export function renderPromoMusic(): PromoMusic {
   const {
     dropSeconds,
     liftSeconds,
+    forumSeconds,
     trendingSeconds,
     featuresSeconds,
     buildSeconds,
@@ -546,10 +547,20 @@ export function renderPromoMusic(): PromoMusic {
   place(drums, crash(6), blurSeconds, 0.45);
   place(effects, reverseCymbal(0.5, 8), dropSeconds - 0.5, 0.3);
 
-  // The groove, from the drop to the build.
+  // The groove, from the drop to the build. Before three of the cuts the kick drops out for a beat
+  // under a reversed cymbal, so the long loop breathes and the cut lands.
+  const fillCutSeconds = [forumSeconds, trendingSeconds, featuresSeconds];
+  for (const cutSeconds of fillCutSeconds) {
+    place(effects, reverseCymbal(beatSeconds, 900 + cutSeconds), cutSeconds - beatSeconds, 0.22);
+  }
   for (const beatTime of stepsBetween(dropSeconds, buildSeconds, beatSeconds)) {
-    kickSeconds.push(beatTime);
-    place(drums, kickVoice, beatTime, 0.9);
+    const isFillBeat = fillCutSeconds.some(
+      (cutSeconds) => beatTime >= cutSeconds - beatSeconds - 1e-9 && beatTime < cutSeconds - 1e-9,
+    );
+    if (!isFillBeat) {
+      kickSeconds.push(beatTime);
+      place(drums, kickVoice, beatTime, 0.9);
+    }
     const beatInBar = Math.round((beatTime - dropSeconds) / beatSeconds) % 4;
     if (beatInBar === 1 || beatInBar === 3) {
       const clapVoice = clap(200 + Math.round(beatTime * 10));
@@ -571,7 +582,7 @@ export function renderPromoMusic(): PromoMusic {
       }
     }
   }
-  for (const crashSeconds of [dropSeconds, liftSeconds, trendingSeconds, featuresSeconds]) {
+  for (const crashSeconds of [dropSeconds, liftSeconds, ...fillCutSeconds]) {
     place(drums, crash(500 + crashSeconds), crashSeconds, 0.3);
   }
   for (const barStart of stepsBetween(dropSeconds, buildSeconds + beatSeconds, barSeconds)) {
