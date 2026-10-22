@@ -7,18 +7,26 @@ skill has the format.
 ## 2026-10-22
 * **Update**: the owner reported that the Chrome Web Store published 0.1.0. Its listing URL is
   still to come from the owner, for the README, the site and the video descriptions.
-* **Creation**: a 38-second promo trailer with music, `store/promo-trailer.mp4` (1920x1080), for
-  YouTube and social posts, on the owner's ask ("make a promo with music to show off all its
-  capabilities ... needs to grab attention in the first 5 seconds"). It opens on a spoiler being
-  typed into an invented post; the real extension blurs it as the character's name completes, on
-  a hit in the music at three seconds, and the script fails if the post blurs any earlier. Then
-  one scene a feature, each cut on a beat: blocking a show, a forum before and after, hover and
-  reveal, the watched-up-to episode, hidden scores, eight more features, the privacy promise and
-  the end card. `scripts/make_promo_trailer.ts` draws it from screenshots of the built extension
-  on invented pages (`store/demo-post.html`, `store/demo-page.html`, `store/demo-scores.html`).
-  The music is synthesized by `scripts/promo_music.ts`, so no one's recording or licence is
-  involved; its tests hold the hit on the blur, the drop and the length. It claims only what 0.1.0
-  does: no Firefox, since the addons.mozilla.org upload has not happened.
+* **Creation**: a 40-second promo trailer with music, `store/promo-trailer.mp4` (1920x1080), for
+  YouTube and social posts. The owner asked for a promo with music that shows off all the
+  capabilities and grabs attention in the first five seconds, then for it to be "lighthearted and
+  funny ... tongue in cheek and coy".
+  - **The hook.** It opens on a spoiler being typed into an invented post. The real extension
+    blurs it as the character's name completes, on a hit in the music at three seconds ("Nice try,
+    finale_fan."). The script fails if the post blurs any earlier.
+  - **The scenes.** "Another spoiler extension???", "Yes. But hear us out.", then one scene per
+    feature, each cut on a beat and each with an aside: blocking a show, a forum before and after,
+    hover and reveal, the trending list ("No idea what this show is. Apparently someone, somewhere,
+    does."), hidden scores, eight more features, the privacy promise and the end card.
+  - **How it is drawn.** `scripts/make_promo_trailer.ts` draws it from screenshots of the extension,
+    built from this repository with the test signing key, as the golden pages' build is, on
+    invented pages (`store/demo-post.html`, `store/demo-page.html`, `store/demo-scores.html`). The
+    trending list shows invented shows from a daily file signed with the test key, so the joke is
+    about no real show.
+  - **The music.** `scripts/promo_music.ts` synthesizes it, so no one's recording or licence is
+    involved. Its tests hold the hit on the blur, the drop and the length.
+  - **What it claims.** Only what 0.1.0 does: no Firefox, since the addons.mozilla.org upload has
+    not happened.
 
 ## 2026-10-20
 * **Update**: the first release. `v0.1.0` was tagged on the design pass's merge (the owner created

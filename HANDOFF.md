@@ -27,7 +27,7 @@ Trending is live since 2026-10-19: the signed daily file is at
 with the production key. This repository is `plot-armor`, private; `plot-armor-site` and
 `plot-armor-packs` are public. **Version 0.1.0 is published on the Chrome Web Store
 (the owner, 2026-10-22)**; the Release workflow's draft holds `plot-armor.zip` and
-`plot-armor-firefox.zip`. A 38-second promo trailer with music is in `store/promo-trailer.mp4`
+`plot-armor-firefox.zip`. A 40-second, tongue-in-cheek promo trailer with music is in `store/promo-trailer.mp4`
 (`scripts/make_promo_trailer.ts`). What waits on the owner: the store's listing URL; the
 addons.mozilla.org upload; the listing's re-approval (it gained the marquee tile, the video and a
 support address); the documents changed since their approval; the recordings for Phase 4b's

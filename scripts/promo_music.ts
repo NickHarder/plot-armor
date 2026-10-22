@@ -53,19 +53,30 @@ export const promoTimeline = {
   barSeconds,
   /** The spoiler blurs, and the hit lands. */
   blurSeconds,
-  /** The beat drops under the name of the extension. */
+  /** The beat drops under "Another spoiler extension???". */
   dropSeconds: 4,
-  /** The arpeggio joins. */
+  /** The name of the extension. */
+  logoSeconds: 6,
+  /** Blocking a show in the popup. */
+  blockSeconds: 8,
+  /** The forum before and after; the arpeggio joins. */
+  forumSeconds: 12,
   liftSeconds: 12,
+  /** Hover to see why, click to reveal. */
+  revealSeconds: 16,
+  /** The trending list. */
+  trendingSeconds: 20,
+  /** Hidden scores. */
+  scoresSeconds: 24,
   /** The quick list of the other features, over double-time hats. */
-  featuresSeconds: 26,
-  /** A one-bar build before the privacy lines. */
-  buildSeconds: 29,
+  featuresSeconds: 28,
+  /** A two-beat build before the privacy lines. */
+  buildSeconds: 31,
   /** One stab a second under the privacy lines. */
-  privacySeconds: 30,
+  privacySeconds: 32,
   /** The last hit and chord, under the end card. */
-  endCardSeconds: 34,
-  totalSeconds: 38,
+  endCardSeconds: 36,
+  totalSeconds: 40,
   typedCharacterSeconds: typingSchedule(blurSeconds),
 } as const;
 
@@ -480,6 +491,7 @@ export function renderPromoMusic(): PromoMusic {
   const {
     dropSeconds,
     liftSeconds,
+    trendingSeconds,
     featuresSeconds,
     buildSeconds,
     privacySeconds,
@@ -559,7 +571,7 @@ export function renderPromoMusic(): PromoMusic {
       }
     }
   }
-  for (const crashSeconds of [dropSeconds, liftSeconds, 20, featuresSeconds]) {
+  for (const crashSeconds of [dropSeconds, liftSeconds, trendingSeconds, featuresSeconds]) {
     place(drums, crash(500 + crashSeconds), crashSeconds, 0.3);
   }
   for (const barStart of stepsBetween(dropSeconds, buildSeconds + beatSeconds, barSeconds)) {
