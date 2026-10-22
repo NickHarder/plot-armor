@@ -3,7 +3,7 @@
 If you are picking this work up, human or model: read this file top to bottom first. The `handoff` skill
 refreshes it; it describes the current state.
 
-Last updated: 2026-10-19, from a Claude Code cloud session. The work runs in the cloud from here on.
+Last updated: 2026-10-22, from a Claude Code cloud session. The work runs in the cloud from here on.
 
 ## Where things stand
 
@@ -25,9 +25,10 @@ slices are merged too (#11 to #22):
 Trending is live since 2026-10-19: the signed daily file is at
 `https://nickharder.github.io/plot-armor-site/daily.json`, and the extension's check accepts it
 with the production key. This repository is `plot-armor`, private; `plot-armor-site` and
-`plot-armor-packs` are public. **Version 0.1.0 is tagged and submitted to the Chrome Web Store,
-pending review (2026-10-20)**; the Release workflow's draft holds `plot-armor.zip` and
-`plot-armor-firefox.zip`. What waits on the owner: the store's review, then its listing URL; the
+`plot-armor-packs` are public. **Version 0.1.0 is published on the Chrome Web Store
+(the owner, 2026-10-22)**; the Release workflow's draft holds `plot-armor.zip` and
+`plot-armor-firefox.zip`. A 38-second promo trailer with music is in `store/promo-trailer.mp4`
+(`scripts/make_promo_trailer.ts`). What waits on the owner: the store's listing URL; the
 addons.mozilla.org upload; the listing's re-approval (it gained the marquee tile, the video and a
 support address); the documents changed since their approval; the recordings for Phase 4b's
 adapters and PF-01's re-measurement. TR-02 is met: Wikipedia's cast lists give new films their
@@ -37,7 +38,7 @@ packs, 16 of 20 frozen suggestions and 15 of 20 in the live file of 2026-10-20 (
 |---|---|---|
 | Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint, ts (Biome, `tsc`, 146 Vitest tests), golden (35 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
+| Gate | Green: lint, ts (Biome, `tsc`, 153 Vitest tests), golden (35 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
 | Gate ladder | Gates 0–5 approved; Phases 1–10 and Phase 4b's tools built; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
 | Product code | `src/` (matcher, packs, storage, worker, popup, content script, site adapters), five curated packs in `packs/`, `pipeline/` (trending, generated and community packs, signing), `manifest.json` and the Firefox manifest of `scripts/firefox_manifest.ts` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
@@ -47,8 +48,8 @@ packs, 16 of 20 frozen suggestions and 15 of 20 in the live file of 2026-10-20 (
 2. The owner records pages on the Mac; then Phase 4b, part two.
 3. The owner decides PF-01 (a restated bar, or more scanner work; PERF-05 has the measurements:
    p95 88 to 98 ms after the latest cuts, against 30 ms).
-4. When the store approves 0.1.0: add its listing URL to the README, the site and the promo
-   video's description; then the owner uploads the Firefox zip to addons.mozilla.org.
+4. With the store's listing URL from the owner: add it to the README, the site and the promo
+   videos' descriptions; then the owner uploads the Firefox zip to addons.mozilla.org.
 5. After launch, choose the next work from what users report (the popup's report and request
    links open issues in `plot-armor-packs`), per `docs/guides/feature-ideas.md`. Plot Armor stays
    free; no paid plan.
