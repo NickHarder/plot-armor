@@ -4,6 +4,16 @@ What changed in this project and why, newest first. A commit shows the differenc
 gives the reason. The `handoff` skill adds to it at every checkpoint, and the `write-okf-concept`
 skill has the format.
 
+## 2026-10-23
+* **Fix**: a race in the golden pages' daily-download helper. Right after launch, the service
+  worker could be evaluated before its global scope was ready, so the wait loop, which ran inside
+  the worker, failed with "setTimeout is not defined". This failed UI-10 once in the gate and 3
+  times in 36 runs under load. Each readiness check is now one short evaluation, retried from
+  the test, and it fails loudly if the worker never installs. The same runs then passed 80 of 80.
+  The promo trailer's script had the same loop and gets the same fix. Its comment no longer
+  claims byte-identical output: a re-run shows the same frames, but 171 of 1,500 differ by
+  invisible rounding.
+
 ## 2026-10-22
 * **Update**: the owner reported that the Chrome Web Store published 0.1.0. Its listing URL is
   still to come from the owner, for the README, the site and the video descriptions.
