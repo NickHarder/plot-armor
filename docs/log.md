@@ -13,6 +13,15 @@ skill has the format.
   The promo trailer's script had the same loop and gets the same fix. Its comment no longer
   claims byte-identical output: a re-run shows the same frames, but 171 of 1,500 differ by
   invisible rounding.
+* **Update**: the Chrome Web Store listing's address, from the owner:
+  https://chromewebstore.google.com/detail/plot-armor/lgadnhmifdlafjompobnbaoogfjcjnej (item
+  `lgadnhmifdlafjompobnbaoogfjcjnej`, published and public). The README and the site's front page
+  link to it, without the campaign parameters of the link the owner pasted.
+* **Fix**: GitHub Actions ran no job from 2026-10-22 16:17 UTC until the owner fixed the account's
+  billing on 2026-10-23. Every check failed in about two seconds with no runner assigned, and the
+  Trending run of 2026-10-22 failed the same way, so the published daily file stayed at
+  2026-10-20. Once billing was fixed, the promo trailer's checks were re-run and passed, and a
+  manual Trending run (the owner's "run it") published the file of 2026-10-22.
 
 ## 2026-10-22
 * **Update**: the owner reported that the Chrome Web Store published 0.1.0. Its listing URL is
