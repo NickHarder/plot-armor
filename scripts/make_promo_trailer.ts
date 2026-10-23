@@ -12,8 +12,9 @@
  * store/demo-scores.html), so no site's content appears and nothing is drawn to look like the
  * extension. The build carries the test signing key (tests/fixtures/), as the golden pages' build
  * does, so the trending list can show invented shows from a daily file signed here; the code is the
- * release's. The scenes are one page whose animations are paused and set frame by frame, so the
- * trailer is the same on every run:
+ * release's. The scenes are one page whose animations are paused and set frame by frame, so every
+ * run shows the same moment in each frame and the same music; the encoded bytes can differ by a few
+ * pixels' rounding from run to run, never visibly:
  *
  *     node scripts/make_promo_trailer.ts [--shots <directory>]
  *
@@ -184,18 +185,24 @@ await context.route(dailyBundleAddress, (route) =>
     headers: { "access-control-allow-origin": "*" },
   }),
 );
-await serviceWorker.evaluate(async () => {
-  for (let attempt = 0; attempt < 100; attempt += 1) {
-    const storageArea = globalThis.chrome?.storage?.local;
-    if (
-      storageArea !== undefined &&
-      "sg.activeTermSet" in (await storageArea.get("sg.activeTermSet"))
-    ) {
-      return;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  }
-});
+// Right after launch the worker can be evaluated before its global scope is ready (chrome.storage,
+// and even setTimeout, still undefined), so each check is one short evaluation, retried from here.
+let isWorkerInstalled = false;
+for (let attempt = 0; attempt < 100 && !isWorkerInstalled; attempt += 1) {
+  isWorkerInstalled = await serviceWorker
+    .evaluate(async () => {
+      const storageArea = globalThis.chrome?.storage?.local;
+      return (
+        storageArea !== undefined &&
+        "sg.activeTermSet" in (await storageArea.get("sg.activeTermSet"))
+      );
+    })
+    .catch(() => false);
+  if (!isWorkerInstalled) await new Promise((resolve) => setTimeout(resolve, 50));
+}
+if (!isWorkerInstalled) {
+  throw new Error("make_promo_trailer: the extension's service worker never finished installing");
+}
 await serviceWorker.evaluate(() =>
   chrome.alarms.create("daily-download", { when: Date.now() + 50 }),
 );

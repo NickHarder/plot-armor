@@ -101,20 +101,22 @@ export async function downloadDailyFile(
     session.context.serviceWorkers()[0] ?? (await session.context.waitForEvent("serviceworker"));
   // Wait until the worker's install handler has run: it schedules the daily alarm too, and would
   // otherwise replace the one set here with its usual one-minute delay.
-  // Right after launch the worker can be evaluated before its extension APIs are bound
-  // (chrome.storage is still undefined), so that is waited for as well.
-  await serviceWorker.evaluate(async () => {
-    for (let attempt = 0; attempt < 100; attempt += 1) {
-      const storageArea = globalThis.chrome?.storage?.local;
-      if (
-        storageArea !== undefined &&
-        "sg.activeTermSet" in (await storageArea.get("sg.activeTermSet"))
-      ) {
-        return;
-      }
-      await new Promise((resolve) => setTimeout(resolve, 50));
-    }
-  });
+  // Right after launch the worker can be evaluated before its global scope is ready (chrome.storage,
+  // and even setTimeout, still undefined), so each check is one short evaluation, retried from here.
+  let isInstalled = false;
+  for (let attempt = 0; attempt < 100 && !isInstalled; attempt += 1) {
+    isInstalled = await serviceWorker
+      .evaluate(async () => {
+        const storageArea = globalThis.chrome?.storage?.local;
+        return (
+          storageArea !== undefined &&
+          "sg.activeTermSet" in (await storageArea.get("sg.activeTermSet"))
+        );
+      })
+      .catch(() => false);
+    if (!isInstalled) await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  if (!isInstalled) throw new Error("the extension's service worker never finished installing");
   await serviceWorker.evaluate(() =>
     chrome.alarms.create("daily-download", { when: Date.now() + 50 }),
   );
