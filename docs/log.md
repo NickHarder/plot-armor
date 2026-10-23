@@ -4,6 +4,35 @@ What changed in this project and why, newest first. A commit shows the differenc
 gives the reason. The `handoff` skill adds to it at every checkpoint, and the `write-okf-concept`
 skill has the format.
 
+## 2026-10-22
+* **Update**: the owner reported that the Chrome Web Store published 0.1.0. Its listing URL is
+  still to come from the owner, for the README, the site and the video descriptions.
+* **Creation**: a 50-second promo trailer with music, `store/promo-trailer.mp4` (1920x1080), for
+  YouTube and social posts. The owner asked for a promo with music that shows off all the
+  capabilities and grabs attention in the first five seconds, then for it to be "lighthearted and
+  funny ... tongue in cheek and coy". Then the owner gave ten more seconds for slower pacing,
+  keeping the hook as it was.
+  - **The pacing.** The four-second hook is unchanged. Each feature scene now runs five seconds
+    instead of four, and the opening gags and the end get more time. The music drops the kick for
+    a beat under a reversed cymbal before three of the cuts, so the long loop breathes. The music
+    test's length bound moved from 40 to 50 seconds for the owner's new length.
+  - **The hook.** It opens on a spoiler being typed into an invented post. The real extension
+    blurs it as the character's name completes, on a hit in the music at three seconds ("Nice try,
+    finale_fan."). The script fails if the post blurs any earlier.
+  - **The scenes.** "Another spoiler extension???", "Yes. But hear us out.", then one scene per
+    feature, each cut on a beat and each with an aside: blocking a show, a forum before and after,
+    hover and reveal, the trending list ("No idea what this show is. Apparently someone, somewhere,
+    does."), hidden scores, eight more features, the privacy promise and the end card.
+  - **How it is drawn.** `scripts/make_promo_trailer.ts` draws it from screenshots of the extension,
+    built from this repository with the test signing key, as the golden pages' build is, on
+    invented pages (`store/demo-post.html`, `store/demo-page.html`, `store/demo-scores.html`). The
+    trending list shows invented shows from a daily file signed with the test key, so the joke is
+    about no real show.
+  - **The music.** `scripts/promo_music.ts` synthesizes it, so no one's recording or licence is
+    involved. Its tests hold the hit on the blur, the drop and the length.
+  - **What it claims.** Only what 0.1.0 does: no Firefox, since the addons.mozilla.org upload has
+    not happened.
+
 ## 2026-10-20
 * **Update**: the first release. `v0.1.0` was tagged on the design pass's merge (the owner created
   the tag through the GitHub API, since this session could not push tags); the Release workflow
