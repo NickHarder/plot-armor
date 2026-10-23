@@ -3,7 +3,7 @@
 If you are picking this work up, human or model: read this file top to bottom first. The `handoff` skill
 refreshes it; it describes the current state.
 
-Last updated: 2026-10-22, from a Claude Code cloud session. The work runs in the cloud from here on.
+Last updated: 2026-10-23, from a Claude Code cloud session. The work runs in the cloud from here on.
 
 ## Where things stand
 
@@ -26,9 +26,10 @@ Trending is live since 2026-10-19: the signed daily file is at
 `https://nickharder.github.io/plot-armor-site/daily.json`, and the extension's check accepts it
 with the production key. This repository is `plot-armor`, private; `plot-armor-site` and
 `plot-armor-packs` are public. **Version 0.1.0 is published on the Chrome Web Store
-(the owner, 2026-10-22)**; the Release workflow's draft holds `plot-armor.zip` and
+(the owner, 2026-10-22), at
+https://chromewebstore.google.com/detail/plot-armor/lgadnhmifdlafjompobnbaoogfjcjnej**; the Release workflow's draft holds `plot-armor.zip` and
 `plot-armor-firefox.zip`. A 50-second, tongue-in-cheek promo trailer with music is in `store/promo-trailer.mp4`
-(`scripts/make_promo_trailer.ts`). What waits on the owner: the store's listing URL; the
+(`scripts/make_promo_trailer.ts`). What waits on the owner: the
 addons.mozilla.org upload; the listing's re-approval (it gained the marquee tile, the video and a
 support address); the documents changed since their approval; the recordings for Phase 4b's
 adapters and PF-01's re-measurement. TR-02 is met: Wikipedia's cast lists give new films their
@@ -48,8 +49,8 @@ packs, 16 of 20 frozen suggestions and 15 of 20 in the live file of 2026-10-20 (
 2. The owner records pages on the Mac; then Phase 4b, part two.
 3. The owner decides PF-01 (a restated bar, or more scanner work; PERF-05 has the measurements:
    p95 88 to 98 ms after the latest cuts, against 30 ms).
-4. With the store's listing URL from the owner: add it to the README, the site and the promo
-   videos' descriptions; then the owner uploads the Firefox zip to addons.mozilla.org.
+4. The owner uploads the Firefox zip to addons.mozilla.org; then the README and the site name it
+   beside the Chrome Web Store link.
 5. After launch, choose the next work from what users report (the popup's report and request
    links open issues in `plot-armor-packs`), per `docs/guides/feature-ideas.md`. Plot Armor stays
    free; no paid plan.
