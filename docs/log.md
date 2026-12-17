@@ -5,6 +5,7 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-17
+* **Update**: the promo trailer is rendered again from the new popup (pause, folded options), with the hidden-scores team set on the settings page and the popup scaled so it never covers the scene's text; the store images name Inter first, as the brand guide asks, instead of relying on the system font.
 * **Creation**: pausing, as the other two extensions of the family allow. The popup turns Plot
   Armor off for the site of the current tab, or pauses it everywhere (`src/storage/pause.ts`). A
   paused page stands down at once, as a failed one does but quietly, and resuming takes effect on
