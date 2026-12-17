@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Plot Armor settings</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="settings.css">
+  </head>
+  <body>
+    <main class="settings">
+      <header class="brand"><img src="icons/icon-32.png" alt="" width="24" height="24"><h1>Plot Armor settings</h1></header>
+
+      <section>
+        <h2>Your own terms</h2>
+        <p class="note">A name or word you add blurs on every page, on its own.</p>
+        <div class="row">
+          <input id="personal-term" type="text" autocomplete="off" spellcheck="false" placeholder="A name or word" aria-label="A name or word to blur">
+          <button id="add-personal-term" type="button">Add</button>
+        </div>
+        <ul id="personal-terms"></ul>
+      </section>
+
+      <section>
+        <h2>Hide scores</h2>
+        <p class="note">A result naming the team blurs until you say you watched the game. Fixtures and news stay readable.</p>
+        <div class="row">
+          <input id="score-team" type="text" autocomplete="off" spellcheck="false" placeholder="A team" aria-label="A team whose scores to hide">
+          <button id="add-score-team" type="button">Hide</button>
+        </div>
+        <ul id="score-teams"></ul>
+      </section>
+
+      <section>
+        <h2>Share packs</h2>
+        <p class="note">Send a pack file to a friend, or import one. A file is checked before it is used.</p>
+        <label for="personal-pack-title" class="strict">Export your own terms as a pack named</label>
+        <div class="row">
+          <input id="personal-pack-title" type="text" autocomplete="off" spellcheck="false" placeholder="The show's title">
+          <button id="export-personal-terms" type="button">Export</button>
+        </div>
+        <label for="import-pack" class="strict">Import a pack file</label>
+        <input id="import-pack" type="file" accept=".json,application/json">
+        <p id="import-result" class="note" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h2>Sites turned off</h2>
+        <p class="note">Turn a site off from the popup while you are on it.</p>
+        <ul id="paused-sites"></ul>
+      </section>
+
+      <section>
+        <h2>Your week</h2>
+        <p id="protected-watches">Protected watches: 0</p>
+        <p id="weekly-panel">Nothing yet this week.</p>
+        <p><span id="allow-rule-count">0 "Not a spoiler" rules</span> <button id="delete-allow-rules" type="button">Delete all</button></p>
+      </section>
+
+      <section>
+        <h2>Your other computers</h2>
+        <label class="strict"><input id="sync-enabled" type="checkbox"> Sync what you block through your browser's own sync</label>
+        <p class="note">Your blocked titles, your own terms and their settings go to your other computers signed in to the same browser, like your bookmarks. Off unless you turn it on.</p>
+      </section>
+
+      <section>
+        <h2>Where it works</h2>
+        <p class="note" id="every-site-why">A spoiler can be on any page, so Plot Armor reads every site you open. It compares the page's text with your blocked titles inside your browser, and sends nothing.</p>
+        <label id="sites-only-label" class="strict"><input id="sites-only" type="checkbox"> Sites-only: work only on <span id="adapter-sites"></span></label>
+        <p><a id="privacy-link" href="privacy.html" target="_blank">What it reads, keeps and sends</a></p>
+      </section>
+    </main>
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>

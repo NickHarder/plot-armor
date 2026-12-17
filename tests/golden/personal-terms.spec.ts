@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
-import { launchExtensionSession } from "../support/extension-session.ts";
+import { launchExtensionSession, settingsAddress } from "../support/extension-session.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const fixtureOrigin = "https://forum.plot-armor.test";
@@ -22,7 +22,7 @@ test(`${personalTermCase.id}: ${personalTermCase.statement}`, async () => {
     route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: goldenPageHtml }),
   );
   const popupPage = await session.context.newPage();
-  await popupPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
+  await popupPage.goto(settingsAddress(session));
   await popupPage.fill("#personal-term", stringField(personalTermCase.input, "personal_term"));
   await popupPage.click("#add-personal-term");
   await expect(popupPage.locator("#personal-terms")).toContainText("noodle");

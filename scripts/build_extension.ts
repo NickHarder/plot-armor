@@ -1,6 +1,6 @@
 /**
  * Builds the unpacked extension into dist/: one esbuild bundle per entry point (content script,
- * popup, service worker), the hand-written manifest, the popup's page and style, the content
+ * popup, settings page, service worker), the hand-written manifest, the popup's page and style, the content
  * stylesheet, and one stylesheet per site adapter that hides its cards until they are scanned.
  * Every pack is validated and linted first (src/packs/linters.ts), so a broken pack or a common
  * word as a strong term fails the build.
@@ -68,6 +68,7 @@ await build({
     content: join(repositoryRoot, "src/content/main.ts"),
     popup: join(repositoryRoot, "src/popup/main.ts"),
     welcome: join(repositoryRoot, "src/popup/welcome.ts"),
+    settings: join(repositoryRoot, "src/popup/settings.ts"),
     worker: join(repositoryRoot, "src/worker/main.ts"),
   },
   bundle: true,
@@ -92,6 +93,8 @@ const staticFiles: readonly (readonly [string, string])[] = [
   ["src/popup/privacy.html", "privacy.html"],
   ["src/popup/welcome.html", "welcome.html"],
   ["src/popup/welcome.css", "welcome.css"],
+  ["src/popup/settings.html", "settings.html"],
+  ["src/popup/settings.css", "settings.css"],
   ["src/content/content.css", "content.css"],
 ];
 for (const [sourcePath, distName] of staticFiles) {

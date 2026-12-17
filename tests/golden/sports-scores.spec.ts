@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
-import { launchExtensionSession } from "../support/extension-session.ts";
+import { launchExtensionSession, settingsAddress } from "../support/extension-session.ts";
 import { blurredLabels, waitForSettledPage } from "../support/page-marks.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
@@ -24,7 +24,7 @@ test(`${scoresCase.id}: ${scoresCase.statement}`, async () => {
   );
   const team = stringField(scoresCase.input, "team");
   const popupPage = await session.context.newPage();
-  await popupPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
+  await popupPage.goto(settingsAddress(session));
   await popupPage.fill("#score-team", team);
   await popupPage.click("#add-score-team");
   await expect(popupPage.locator("#score-teams")).toContainText(team);

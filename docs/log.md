@@ -4,6 +4,23 @@ What changed in this project and why, newest first. A commit shows the differenc
 gives the reason. The `handoff` skill adds to it at every checkpoint, and the `write-okf-concept`
 skill has the format.
 
+## 2026-12-17
+* **Creation**: pausing, as the other two extensions of the family allow. The popup turns Plot
+  Armor off for the site of the current tab, or pauses it everywhere (`src/storage/pause.ts`). A
+  paused page stands down at once, as a failed one does but quietly, and resuming takes effect on
+  the next load; while paused everywhere the toolbar button says "off". UI-12 checks it end to end.
+* **Update**: the popup is one short screen. It keeps the pause, the lookup, the blocked titles,
+  Trending and the report links. Each title's strict switch, end, episode, terms, export and
+  check-in fold under "Options". Your own terms, hidden scores, sharing packs, the sites turned
+  off, the week's counts and the "Not a spoiler" rules, sync and sites-only move to a settings
+  page (`settings.html`, the manifest's options page). The golden pages that used those controls
+  now open the settings page or the title's options first; what they assert is unchanged.
+* **Update**: the family's brand guide. The manifest's description and the store summary end on
+  "Nothing leaves your browser."; "Trending now — block?" is "Trending now"; the icon is the
+  family's rounded ink square with a white shield, its clear line and its amber blur; the store
+  images add a fifth screenshot, the privacy page. The 50-second trailer was not re-rendered and
+  still shows the old icon and closing line.
+
 ## 2026-10-23
 * **Fix**: a race in the golden pages' daily-download helper. Right after launch, the service
   worker could be evaluated before its global scope was ready, so the wait loop, which ran inside
