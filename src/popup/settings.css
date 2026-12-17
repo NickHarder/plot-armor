@@ -1,0 +1,39 @@
+/*
+ * The settings page: the popup's tokens (popup.css), laid out as a page of short sections on the
+ * family's cream ground.
+ */
+body {
+  font-size: 14px;
+}
+main.settings {
+  margin: 0 auto;
+  max-width: 560px;
+  padding: 24px 20px 40px;
+}
+.settings .brand {
+  margin: 0 0 8px;
+  padding: 0 0 12px;
+}
+.settings h1 {
+  font-size: 20px;
+  margin: 0;
+}
+.settings section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 12px 0;
+  padding: 4px 16px 14px;
+}
+.settings section h2 {
+  border-top: 0;
+  font-size: 14px;
+  margin-top: 12px;
+  padding-top: 0;
+}
+.settings .row {
+  margin: 6px 0;
+}
+#paused-sites > li {
+  padding: 3px 0;
+}

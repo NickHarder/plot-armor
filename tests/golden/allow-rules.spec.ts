@@ -114,7 +114,7 @@ test.describe
       expect(await isLabelClear(goldenPage, "red-wedding-post")).toBe(false);
 
       const popupPage = await extensionContext.newPage();
-      await popupPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
+      await popupPage.goto(`chrome-extension://${session.extensionId}/settings.html`);
       const storedRulesText = await popupPage.evaluate(async () =>
         JSON.stringify(await chrome.storage.local.get("sg.allowRules")),
       );

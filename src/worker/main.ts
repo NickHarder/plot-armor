@@ -28,6 +28,7 @@ import {
   watchedThroughStorageKey,
   weeklyCountsStorageKey,
 } from "../storage/keys.ts";
+import { pausedEverywhereStorageKey } from "../storage/pause.ts";
 import {
   changedSyncedValues,
   mergeForFirstSync,
@@ -195,6 +196,16 @@ async function refreshContentScript(): Promise<void> {
   await registerContentScript(storedItems[sitesOnlyStorageKey] === true);
 }
 
+/** Shows "off" on the toolbar button while Plot Armor is paused everywhere, and nothing otherwise. */
+async function refreshPauseBadge(): Promise<void> {
+  const storedItems = await chrome.storage.local.get(pausedEverywhereStorageKey);
+  const isPausedEverywhere = storedItems[pausedEverywhereStorageKey] === true;
+  await chrome.action.setBadgeText({ text: isPausedEverywhere ? "off" : "" });
+  await chrome.action.setTitle({
+    title: isPausedEverywhere ? "Plot Armor is paused" : "Plot Armor",
+  });
+}
+
 /** Schedules the daily download: soon after install or start, then once a day. */
 function scheduleDailyDownload(): void {
   void chrome.alarms.create(dailyDownloadAlarmName, {
@@ -205,6 +216,7 @@ function scheduleDailyDownload(): void {
 
 chrome.runtime.onInstalled.addListener((installDetails) => {
   queueWrite(refreshContentScript);
+  void refreshPauseBadge();
   void refreshActiveTermSet();
   scheduleDailyDownload();
   // A fresh install opens the first-run page once (UI-09); an update or a reload does not.
@@ -220,6 +232,7 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 
 chrome.runtime.onStartup.addListener(() => {
   queueWrite(refreshContentScript);
+  void refreshPauseBadge();
   void refreshActiveTermSet();
   scheduleDailyDownload();
 });
@@ -234,6 +247,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     queueWrite(pushToSync);
   }
   if (areaName === "local" && sitesOnlyStorageKey in changes) queueWrite(refreshContentScript);
+  if (areaName === "local" && pausedEverywhereStorageKey in changes) void refreshPauseBadge();
   if (
     areaName === "local" &&
     [
