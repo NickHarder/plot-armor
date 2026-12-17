@@ -1,4 +1,4 @@
-# The daily trending file (docs/PLAN.md, Phases 6 and 7): fetches the keyless sources, ranks the
+# The trending file, weekly (docs/PLAN.md, Phases 6 and 7): fetches the keyless sources, ranks the
 # titles and generates packs for those without a curated one (pipeline/), signs the payload with
 # the PLOT_ARMOR_SIGNING_KEY secret, and pushes the one signed file, with the privacy page, to the
 # public site repository NickHarder/plot-armor-site, whose GitHub Pages serve them; this repository
@@ -13,9 +13,10 @@ name: Trending
 
 on:
   schedule:
-    # In the evening (UTC), once yesterday's pageviews are published (DQ-01's re-measurement), so
-    # the ranking is one day old rather than two.
-    - cron: "17 18 * * *"
+    # Once a week, on Monday evening (UTC), once yesterday's pageviews are published (DQ-01's
+    # re-measurement). Weekly rather than daily to stay inside the account's free Actions minutes
+    # (about 7 minutes a run); run it by hand (workflow_dispatch) for a fresher list.
+    - cron: "17 18 * * 1"
   workflow_dispatch:
 
 permissions:
