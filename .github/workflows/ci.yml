@@ -60,7 +60,9 @@ jobs:
   # Chromium through Playwright, the same groups `make gate` runs as `ts` and `golden`. The zip CI
   # builds is the one the owner loads unpacked (docs/PLAN.md, the deploy path).
   extension:
-    runs-on: ubuntu-latest
+    # Ubuntu 24.04, not ubuntu-latest: the pinned Playwright (1.56.1) installs no Chromium on
+    # Ubuntu 26.04, which ubuntu-latest now is. Move with the Playwright pin.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
