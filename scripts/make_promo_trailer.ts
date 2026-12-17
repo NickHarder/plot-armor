@@ -267,9 +267,13 @@ for (let characterCount = 0; characterCount <= hookText.length; characterCount +
 await popupPage.fill("#pack-entry", "GoT");
 await popupPage.click("#add-pack");
 await popupPage.waitForSelector("#remove-game-of-thrones");
-await popupPage.fill("#score-team", "Riverside FC");
-await popupPage.click("#add-score-team");
-await popupPage.waitForTimeout(300);
+// Hidden scores live on the settings page, not the popup.
+const settingsPage = await context.newPage();
+await settingsPage.goto(`chrome-extension://${extensionId}/settings.html`);
+await settingsPage.fill("#score-team", "Riverside FC");
+await settingsPage.click("#add-score-team");
+await settingsPage.waitForTimeout(300);
+await settingsPage.close();
 const forumPage = await context.newPage();
 await forumPage.setViewportSize({ width: 1000, height: 600 });
 await forumPage.goto("https://forum.plot-armor.test/weekend-tv-talk");
@@ -331,8 +335,13 @@ const onStage = (
   y: shotPlace.top + point.y * shotPlace.scale,
 });
 const hookPlace = { left: 105, top: 150, scale: 1.08 };
-const popupScale = 600 / popupCropHeight;
-const popupPlace = { left: 1280 - 90 - 360 * popupScale, top: 60, scale: popupScale };
+// Fills 600 pixels of height, but no more than 1.6 times, so a short popup never covers the text.
+const popupScale = Math.min(600 / popupCropHeight, 1.6);
+const popupPlace = {
+  left: 1280 - 90 - 360 * popupScale,
+  top: 360 - (popupCropHeight * popupScale) / 2,
+  scale: popupScale,
+};
 const forumPlace = { left: 190, top: 150, scale: 0.9 };
 const trendingScale = 1.6;
 const trendingPlace = {
@@ -456,7 +465,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
     <div class="at centered sub pop" id="logo-promise" style="top:470px;font-size:36px">Yes. But hear us out.</div>
   </div>
   <div class="scene light" id="block">
-    <div class="at" style="left:90px;top:230px;width:600px">
+    <div class="at" style="left:90px;top:230px;width:470px">
       <div class="title pop" id="block-title">Type a show.</div>
       <div class="sub pop" id="block-sub" style="margin-top:18px">It memorizes every name you're not allowed to know yet.</div>
     </div>

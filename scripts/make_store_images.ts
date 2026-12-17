@@ -78,7 +78,7 @@ async function drawIcon(page: Page, size: number): Promise<Buffer> {
 /** Frames a screenshot with a caption on a 1280x800 image. */
 async function framed(page: Page, screenshot: Buffer, caption: string): Promise<Buffer> {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.setContent(`<!doctype html><html><body style="margin:0;width:1280px;height:800px;background:${paper};font:600 34px system-ui,sans-serif;color:${ink};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
+  await page.setContent(`<!doctype html><html><body style="margin:0;width:1280px;height:800px;background:${paper};font:600 34px Inter,system-ui,sans-serif;color:${ink};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
     <div>${caption}</div>
     <img src="data:image/png;base64,${screenshot.toString("base64")}" style="max-width:1120px;max-height:620px;box-shadow:0 8px 30px rgba(0,0,0,.18);border-radius:8px">
   </body></html>`);
@@ -192,7 +192,7 @@ writeFileSync(
 );
 await drawingPage.setViewportSize({ width: 440, height: 280 });
 const tileIcon = readFileSync(join(iconDirectory, "icon-128.png")).toString("base64");
-await drawingPage.setContent(`<!doctype html><html><body style="margin:0;width:440px;height:280px;background:${paper};color:${ink};font:800 38px system-ui,sans-serif;display:flex;align-items:center;gap:22px;padding:0 34px;box-sizing:border-box">
+await drawingPage.setContent(`<!doctype html><html><body style="margin:0;width:440px;height:280px;background:${paper};color:${ink};font:800 38px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:22px;padding:0 34px;box-sizing:border-box">
   <img src="data:image/png;base64,${tileIcon}" width="104" height="104" alt="">
   <div>
     <div>${extensionName}</div>
@@ -204,7 +204,7 @@ writeFileSync(join(imageDirectory, "promo-tile-440x280.png"), await drawingPage.
 
 // The marquee tile: the shield, the name and the promise beside a blurred feed.
 await drawingPage.setViewportSize({ width: 1400, height: 560 });
-await drawingPage.setContent(`<!doctype html><html><body style="margin:0;width:1400px;height:560px;background:${paper};color:${ink};font:800 64px system-ui,sans-serif;display:flex;align-items:center;gap:56px;padding:0 72px;box-sizing:border-box;overflow:hidden">
+await drawingPage.setContent(`<!doctype html><html><body style="margin:0;width:1400px;height:560px;background:${paper};color:${ink};font:800 64px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:56px;padding:0 72px;box-sizing:border-box;overflow:hidden">
   <div style="flex:0 0 520px">
     <img src="data:image/png;base64,${tileIcon}" width="120" height="120" alt="">
     <div style="margin-top:18px">${extensionName}</div>
@@ -223,7 +223,7 @@ const shotSource = (shot: Buffer): string => `data:image/png;base64,${shot.toStr
 await drawingPage.setViewportSize({ width: 1280, height: 720 });
 await drawingPage.setContent(`<!doctype html><html><head><style>
   body { margin: 0; width: 1280px; height: 720px; background: ${paper}; color: ${ink}; overflow: hidden;
-    font-family: system-ui, sans-serif; }
+    font-family: "Inter", system-ui, sans-serif; }
   .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
     justify-content: center; gap: 26px; opacity: 0; }
   .title { font-size: 44px; font-weight: 800; text-align: center; }
@@ -232,7 +232,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
   .stack { position: relative; width: 900px; height: 540px; }
   .stack img { position: absolute; inset: 0; }
   .label { position: absolute; top: 14px; right: 14px; padding: 6px 14px; border-radius: 999px;
-    font: 700 18px system-ui, sans-serif; color: #fff; }
+    font: 700 18px "Inter", system-ui, sans-serif; color: #fff; }
   .chips { display: flex; flex-direction: column; gap: 16px; }
   .chip { background: #fff; border: 1px solid #e4ded1; border-radius: 14px; padding: 16px 28px;
     font-size: 30px; font-weight: 650; opacity: 0; }
