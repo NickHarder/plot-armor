@@ -75,7 +75,12 @@ export async function launchFirefox(
       "0",
       "--remote-allow-system-access",
     ],
-    { stdio: ["ignore", "ignore", "pipe"] },
+    {
+      stdio: ["ignore", "ignore", "pipe"],
+      // Firefox 159 dropped the --remote-allow-system-access flag above (kept for Firefox 140 to
+      // 158) for this variable; without either, BiDi refuses to open a moz-extension:// page.
+      env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: "1" },
+    },
   );
   const bidiAddress = await bidiAddressOf(firefoxProcess);
   const socket = new WebSocket(`${bidiAddress}/session`);
