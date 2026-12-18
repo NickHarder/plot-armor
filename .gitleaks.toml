@@ -6,3 +6,11 @@
 
 [extend]
 useDefault = true
+
+# The test builds' manifest keys are public keys (the "key" field of an unpacked extension's
+# manifest, which fixes its id); their private halves were never kept. The pattern is the field.
+[[allowlists]]
+description = "public manifest keys of the test builds"
+paths = ['''^tests/fixtures/test-manifest-key-(plot-armor|image-addon)\.json$''']
+regexes = ['''"manifestKey": "MII[A-Za-z0-9+/=]+"''']
+regexTarget = "line"
