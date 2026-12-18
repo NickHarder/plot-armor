@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Photos from the weekend</title>
+  </head>
+  <body>
+    <!-- A golden page for images (evals/cases/golden-pages/GP-13): an image blurs for the words
+         around it, its caption, its file name, the link it sits in and its alt text, even where no
+         block holds it; an image with innocent words, or words only in its address's query, stays
+         clear. -->
+    <main>
+      <div class="grid">
+        <figure data-eval-label="captioned-figure">
+          <img data-eval-label="captioned-image" src="/photos/8f3a91.jpg" alt="">
+          <figcaption data-eval-label="caption">The Red Wedding, as it was filmed</figcaption>
+        </figure>
+        <figure data-eval-label="innocent-figure">
+          <img data-eval-label="innocent-figure-image" src="/photos/77b2c0.jpg" alt="">
+          <figcaption>A beach at sunset</figcaption>
+        </figure>
+        <div><img data-eval-label="file-named-image" src="/photos/red-wedding-scene.jpg" alt=""></div>
+        <div><a href="/recaps/red-wedding-explained"><img data-eval-label="linked-image" src="/photos/5c11d4.webp" alt=""></a></div>
+        <div><img data-eval-label="alt-image" src="/photos/b0aa17.png" alt="Jon Snow at the Wall"></div>
+        <div><img data-eval-label="srcset-image" srcset="/photos/jon-snow-wall-640.jpg 640w, /photos/jon-snow-wall-1280.jpg 1280w" alt=""></div>
+        <div><img data-eval-label="innocent-image" src="/photos/beach-sunset.jpg" alt="Waves on the shore"></div>
+        <div><img data-eval-label="query-image" src="/photos/9d8e7f.jpg?caption=red-wedding" alt=""></div>
+        <div><img data-eval-label="data-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
+      </div>
+      <div id="late"></div>
+    </main>
+    <script>
+      // An image added after load, as a feed's infinite scroll adds them.
+      setTimeout(() => {
+        const lateImage = document.createElement("img");
+        lateImage.setAttribute("data-eval-label", "late-image");
+        lateImage.setAttribute("src", "/photos/red-wedding-aftermath.jpg");
+        document.getElementById("late").append(lateImage);
+      }, 200);
+    </script>
+  </body>
+</html>

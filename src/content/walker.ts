@@ -2,9 +2,11 @@
  * The scanner's walk (docs/ARCHITECTURE.md, data flow steps 7 and 8; PERF-05). A changed part of
  * the page is walked once, in document order, and every piece of text it holds is handed to its
  * owner: the outermost adapter card around it, or else its nearest block (a paragraph, a list
- * item, a heading...). An owner reads its own text and the alt, title and aria-label of its own
- * elements and the words of its own links, never what a nested block owns, so no text is read
- * twice. An owner is finished, and handed back to be matched, once the walk has left it. The walk
+ * item, a heading, a figure...). An owner reads its own text and the alt, title and aria-label of
+ * its own elements, the words of its own links and the file names of its own images, never what a
+ * nested block owns, so no text is read twice. An image that no card or block holds is its own
+ * owner, and reads the link it sits in as well (GP-13): images are blurred for the words around
+ * them, without looking at their pixels. An owner is finished, and handed back to be matched, once the walk has left it. The walk
  * can stop at any node and go on in a later slice.
  */
 
@@ -50,8 +52,18 @@ export const blockTags: ReadonlySet<string> = new Set([
   "H6",
   "BLOCKQUOTE",
   "TD",
+  "FIGURE",
   "FIGCAPTION",
 ]);
+
+/**
+ * Returns whether an element owns its text as a block. A figure's caption is read with its figure,
+ * so that a caption naming a term blurs the picture it describes, not the caption alone.
+ */
+export function isBlockOwner(element: Element): boolean {
+  if (!blockTags.has(element.tagName)) return false;
+  return !(element.tagName === "FIGCAPTION" && element.parentElement?.tagName === "FIGURE");
+}
 
 /** Tags whose text a person types or picks, or that hold no page text at all. */
 const fieldTags: ReadonlySet<string> = new Set(["INPUT", "TEXTAREA", "SELECT", "OPTION"]);
@@ -86,6 +98,23 @@ export function linkSlugWords(linkAddress: string): string {
   }
 }
 
+/**
+ * Returns the words of an image's file name, from its src or else the first address of its srcset:
+ * the query, fragment and file extension are dropped. An image written into its own address (a
+ * data: or blob: address) has no file name, and gives no words.
+ */
+export function imageFileNameWords(image: Element): string {
+  const sourceAddress = image.getAttribute("src");
+  const firstSourceSetAddress = image.getAttribute("srcset")?.trim().split(/\s+/, 1)[0];
+  const imageAddress =
+    sourceAddress !== null && sourceAddress.trim().length > 0
+      ? sourceAddress.trim()
+      : (firstSourceSetAddress ?? "");
+  if (/^(data|blob):/i.test(imageAddress)) return "";
+  const fileNameWords = linkSlugWords(imageAddress);
+  return fileNameWords.replace(/\.[a-z0-9]{2,5}$/i, "");
+}
+
 /** An owner the walk is inside. */
 interface OpenOwner {
   readonly element: Element;
@@ -116,13 +145,27 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
       const linkAddress = element.getAttribute("href");
       if (linkAddress !== null) owner.attributeParts.push(linkSlugWords(linkAddress));
     }
+    if (element.tagName === "IMG") {
+      owner.attributeParts.push(imageFileNameWords(element));
+      // An image that owns itself reads the link around it, which no owner read before it.
+      if (owner.element === element) {
+        const linkAddress = element.closest("a[href]")?.getAttribute("href");
+        if (linkAddress !== undefined && linkAddress !== null) {
+          owner.attributeParts.push(linkSlugWords(linkAddress));
+        }
+      }
+    }
   }
 
-  /** Opens an owner for an element if it is one: a card, or a block outside any card. */
+  /**
+   * Opens an owner for an element if it is one: a card, a block outside any card, or an image that
+   * no owner holds.
+   */
   function openOwnerFor(element: Element): void {
     if (openOwners.some((owner) => owner.isCard)) return; // the outermost card owns all inside it
     const elementIsCard = rules.isCard(element);
-    if (!elementIsCard && !blockTags.has(element.tagName)) return;
+    const isUnheldImage = element.tagName === "IMG" && openOwners.length === 0;
+    if (!elementIsCard && !isBlockOwner(element) && !isUnheldImage) return;
     openOwners.push({
       element,
       isCard: elementIsCard,
@@ -259,7 +302,7 @@ export function walkRootOf(changedNode: Node, rules: OwnerRules): Element | unde
     ancestor = ancestor.parentElement
   ) {
     if (rules.isCard(ancestor)) outermostCard = ancestor;
-    if (nearestBlock === undefined && blockTags.has(ancestor.tagName)) nearestBlock = ancestor;
+    if (nearestBlock === undefined && isBlockOwner(ancestor)) nearestBlock = ancestor;
   }
   return outermostCard ?? nearestBlock ?? startingElement;
 }
