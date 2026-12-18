@@ -324,7 +324,9 @@ defense](/AUDIT.md)).[^audit]
   session ([ARCH-04](/audit/architecture.md)); a timeline layout the owner did not record is
   untested.
 - **Instagram has no audit finding.** Its markup was never probed; DV-08.
-- **What is not scanned.** Text inside images and thumbnails (the whole card blurs instead), frames,
+- **What is not scanned.** Text inside images and thumbnails (the whole card blurs instead; an
+  image is read only by the words around it: its alt text, its file name, its figure's caption and
+  the link it sits in, GP-13), frames,
   shadow roots no adapter names, and text a site renders on a canvas.
 - **The page's own view of the hover.** A closed shadow root hides the hover's text from page
   scripts' DOM access; the test cannot prove that no other path (selection, accessibility tree)

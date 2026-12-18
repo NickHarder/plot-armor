@@ -1,0 +1,19 @@
+id: GP-13
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/images.spec.ts
+statement: "An image blurs when the words around it name a term: its figure's caption, its file name, the link it sits in or its alt text, even where no block holds it; an image whose words are innocent, or whose term sits only in its address's query, stays clear."
+failure_mode: "A captioned spoiler still shows its picture because only the caption blurred, or an image in a plain div with a spoiling file name, link or alt text is never read; or tracking words in a query blur an innocent picture."
+input:
+  page: "evals/pages/images.html"
+  active_packs: ["game-of-thrones"]
+expect:
+  blurred_labels: ["captioned-figure", "captioned-image", "caption", "file-named-image", "linked-image", "alt-image", "srcset-image", "late-image"]
+  clear_labels: ["innocent-figure", "innocent-figure-image", "innocent-image", "query-image", "data-image"]
+history:
+  - {date: 2026-12-18, reason: "written with image blocking's first phase, the words around an image (no model); before it a figure's caption blurred alone, and an image outside any block was never read", ref: GP-10}
+guards: ["UC-03"]
+metrics: ["GR-01"]
