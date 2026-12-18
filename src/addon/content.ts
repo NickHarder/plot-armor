@@ -59,7 +59,12 @@ function markPicture(picture: HTMLImageElement, match: ImageMatch | undefined): 
     picture.classList.add(clearedClassName);
     return;
   }
-  blurReasonByPicture.set(picture, `Text in picture: "${match.term}" · ${match.title}`);
+  blurReasonByPicture.set(
+    picture,
+    match.by === "text"
+      ? `Text in picture: "${match.term}" · ${match.title}`
+      : `Looks like ${match.title} (picture match, beta)`,
+  );
   picture.classList.remove(clearedClassName);
   picture.classList.add(blurredClassName);
 }

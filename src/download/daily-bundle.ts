@@ -106,29 +106,37 @@ function bytesFromBase64(encoded: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(binaryText, (character) => character.charCodeAt(0));
 }
 
-/** Checks a downloaded file and returns its payload, or why it was refused. */
-export async function acceptDailyBundle(
+/** A signed file's payload text once its signature verified, or why it was refused. */
+export type SignedFileVerdict =
+  | { readonly verified: true; readonly payloadText: string }
+  | { readonly verified: false; readonly reason: string };
+
+/**
+ * Checks a signed file (a payload's text and an ECDSA P-256 signature over it, as
+ * pipeline/sign.ts writes it) and returns the payload's text, or why it was refused. The daily
+ * file and the image add-on's picture references are both signed this way, with the same key.
+ */
+export async function verifySignedFile(
   bundleText: string,
   publicKey: JsonWebKey | undefined,
-  lastGoodSequence: number,
-): Promise<DailyVerdict> {
-  if (publicKey === undefined) return { accepted: false, reason: "no public key is bundled" };
+): Promise<SignedFileVerdict> {
+  if (publicKey === undefined) return { verified: false, reason: "no public key is bundled" };
   let bundle: unknown; // parsed once below; a file that is not JSON is refused
   try {
     bundle = JSON.parse(bundleText);
   } catch {
-    return { accepted: false, reason: "the file is not JSON" };
+    return { verified: false, reason: "the file is not JSON" };
   }
   if (
     typeof bundle !== "object" ||
     bundle === null ||
     !hasExactKeys(bundle, ["payload", "signature"])
   ) {
-    return { accepted: false, reason: "the file is not a payload and a signature" };
+    return { verified: false, reason: "the file is not a payload and a signature" };
   }
   const { payload, signature } = bundle as Record<string, unknown>;
   if (typeof payload !== "string" || typeof signature !== "string") {
-    return { accepted: false, reason: "the payload or the signature is not text" };
+    return { verified: false, reason: "the payload or the signature is not text" };
   }
   let isSignatureValid = false; // stays false if the key or the signature cannot be read
   try {
@@ -148,7 +156,19 @@ export async function acceptDailyBundle(
   } catch {
     isSignatureValid = false;
   }
-  if (!isSignatureValid) return { accepted: false, reason: "the signature does not verify" };
+  if (!isSignatureValid) return { verified: false, reason: "the signature does not verify" };
+  return { verified: true, payloadText: payload };
+}
+
+/** Checks a downloaded file and returns its payload, or why it was refused. */
+export async function acceptDailyBundle(
+  bundleText: string,
+  publicKey: JsonWebKey | undefined,
+  lastGoodSequence: number,
+): Promise<DailyVerdict> {
+  const signedFileVerdict = await verifySignedFile(bundleText, publicKey);
+  if (!signedFileVerdict.verified) return { accepted: false, reason: signedFileVerdict.reason };
+  const payload = signedFileVerdict.payloadText;
   let parsedPayload: unknown; // the signed text, parsed only after the signature verified
   try {
     parsedPayload = JSON.parse(payload);

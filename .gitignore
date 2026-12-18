@@ -24,3 +24,4 @@ playwright-report/
 dist-addon/
 dist-addon-test/
 plot-armor-images.zip
+.cache/

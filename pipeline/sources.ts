@@ -26,9 +26,13 @@ async function pause(milliseconds: number): Promise<void> {
 }
 
 /** Fetches politely; returns undefined for a 404, and throws for any other failure. */
-async function fetchPolitely(address: string, accept: string): Promise<Response | undefined> {
+async function fetchPolitely(
+  address: string,
+  accept: string,
+  pauseMilliseconds: number = pauseBetweenRequestsMilliseconds,
+): Promise<Response | undefined> {
   for (let attempt = 0; attempt <= retryLimit; attempt += 1) {
-    await pause(pauseBetweenRequestsMilliseconds);
+    await pause(pauseMilliseconds);
     const response = await fetch(address, { headers: { "user-agent": userAgent, accept } });
     if (response.status === 404) return undefined;
     if (response.status === 429 && attempt < retryLimit) {
@@ -45,6 +49,15 @@ async function fetchPolitely(address: string, accept: string): Promise<Response 
 /** Fetches JSON politely; returns undefined for a 404, and throws for any other failure. */
 export async function fetchJson(address: string): Promise<unknown> {
   return (await fetchPolitely(address, "application/json"))?.json();
+}
+
+/**
+ * Fetches a picture from a content network politely, with a shorter pause than an API gets;
+ * returns undefined for a 404, and throws for any other failure.
+ */
+export async function fetchPictureBytes(address: string): Promise<Uint8Array | undefined> {
+  const response = await fetchPolitely(address, "image/*", 300);
+  return response === undefined ? undefined : new Uint8Array(await response.arrayBuffer());
 }
 
 /** Fetches text politely; returns undefined for a 404, and throws for any other failure. */

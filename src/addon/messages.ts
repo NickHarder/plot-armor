@@ -12,8 +12,12 @@ export interface CheckImageRequest {
   readonly pageHostname: string;
 }
 
-/** Why a picture is blurred: the term read in it, its pack and the pack's title. */
+/**
+ * Why a picture is blurred: the term read in it ("text"), or the title it looks like ("look", the
+ * picture match, whose term is the title), with its pack and the pack's title.
+ */
 export interface ImageMatch {
+  readonly by: "text" | "look";
   readonly term: string;
   readonly packId: string;
   readonly title: string;
@@ -25,11 +29,21 @@ export type ImageVerdict =
   | { readonly kind: "clear" }
   | { readonly kind: "stand-down" };
 
-/** The worker's question to the offscreen document: read this picture against these terms. */
+/** A blocked title's reference vectors, as the picture matcher reads them. */
+export interface TitleReferencesForMatching {
+  readonly packId: string;
+  readonly vectors: readonly string[];
+}
+
+/**
+ * The worker's question to the offscreen document: read this picture against these terms, and,
+ * when the picture match is on, compare it with these titles' references.
+ */
 export interface ReadImageRequest {
   readonly kind: "pai/read-image";
   readonly imageAddress: string;
   readonly activeTermSet: ActiveTermSet;
+  readonly titleReferences: readonly TitleReferencesForMatching[];
 }
 
 /** The content script's note that the person marked a picture "Not a spoiler". */
@@ -64,7 +78,18 @@ export function isReadImageRequest(message: unknown): message is ReadImageReques
   return (
     request.kind === "pai/read-image" &&
     isShortString(request.imageAddress, longestImageAddressCharacters) &&
-    isActiveTermSet(request.activeTermSet)
+    isActiveTermSet(request.activeTermSet) &&
+    Array.isArray(request.titleReferences) &&
+    request.titleReferences.every(
+      (titleReferences: unknown) =>
+        typeof titleReferences === "object" &&
+        titleReferences !== null &&
+        typeof (titleReferences as { packId?: unknown }).packId === "string" &&
+        Array.isArray((titleReferences as { vectors?: unknown }).vectors) &&
+        (titleReferences as { vectors: unknown[] }).vectors.every(
+          (vector) => typeof vector === "string",
+        ),
+    )
   );
 }
 
@@ -87,6 +112,7 @@ export function isImageVerdict(value: unknown): value is ImageVerdict {
     verdict.kind === "blur" &&
     typeof verdict.match === "object" &&
     verdict.match !== null &&
+    (verdict.match.by === "text" || verdict.match.by === "look") &&
     typeof verdict.match.term === "string" &&
     typeof verdict.match.packId === "string" &&
     typeof verdict.match.title === "string"

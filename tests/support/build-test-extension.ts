@@ -50,6 +50,8 @@ export default function buildTestExtension(): void {
       "tests/fixtures/test-manifest-key-image-addon.json",
       "--plot-armor-id",
       testExtensionIdOf("plot-armor"),
+      "--signing-public-key",
+      "tests/fixtures/test-signing-public-key.json",
     ],
     { cwd: repositoryRoot, stdio: "inherit" },
   );
