@@ -3,7 +3,8 @@
  * every insertion from the first moment, reads the active term set, builds the matcher, blurs each
  * matching container before it paints, and reveals one on a click or from the hover card, which
  * also offers "Not a spoiler". On any error it fails open: every mark is removed and the toolbar
- * icon says the page is unprotected.
+ * icon says the page is unprotected. On a site the person turned off, or while paused everywhere,
+ * it stands down the same way, quietly (src/storage/pause.ts).
  */
 
 import { adapterForHostname } from "../adapters/site-adapter.ts";
@@ -15,6 +16,12 @@ import {
 } from "../packs/active-term-set.ts";
 import { type AllowRule, isAllowRuleList, isBlockAllowed } from "../storage/allow-rules.ts";
 import { activeTermSetStorageKey, allowRulesStorageKey } from "../storage/keys.ts";
+import {
+  isPausedOn,
+  pausedEverywhereStorageKey,
+  pausedSitesStorageKey,
+  pauseStateFrom,
+} from "../storage/pause.ts";
 import type { CountedEvent } from "../storage/weekly-counts.ts";
 import type {
   AddAllowRuleMessage,
@@ -44,17 +51,29 @@ import {
   walkRootOf,
 } from "./walker.ts";
 
-let hasFailedOpen = false; // once protection fails on this page, it stays off
+let hasFailedOpen = false; // once protection fails or is paused on this page, it stays off
 
 /** Stops protecting the page and leaves it exactly as the site sent it. */
-function failOpen(error: unknown): void {
-  if (hasFailedOpen) return;
+function standDown(): void {
   hasFailedOpen = true;
   pageObserver.disconnect();
   stopMarking(document);
+}
+
+/** Stops protecting the page after an error, and has the toolbar icon say it is unprotected. */
+function failOpen(error: unknown): void {
+  if (hasFailedOpen) return;
+  standDown();
   console.warn("Plot Armor stopped protecting this page", error);
   const failureMessage: ProtectionFailedMessage = { type: "protection-failed" };
   void chrome.runtime.sendMessage(failureMessage).catch(() => undefined);
+}
+
+/** Stands the page down, quietly, when the person paused Plot Armor here or everywhere. */
+function standDownIfPaused(storedItems: Readonly<Record<string, unknown>>): boolean {
+  if (hasFailedOpen || !isPausedOn(pauseStateFrom(storedItems), location.hostname)) return false;
+  standDown();
+  return true;
 }
 
 const siteAdapter = adapterForHostname(location.hostname);
@@ -198,7 +217,10 @@ async function loadMatcher(): Promise<void> {
   const storedItems = await chrome.storage.local.get([
     activeTermSetStorageKey,
     allowRulesStorageKey,
+    pausedEverywhereStorageKey,
+    pausedSitesStorageKey,
   ]);
+  if (standDownIfPaused(storedItems)) return;
   const storedTermSet: unknown = storedItems[activeTermSetStorageKey];
   if (storedTermSet !== undefined && !isActiveTermSet(storedTermSet)) {
     throw new Error("the stored active term set is malformed");
@@ -275,7 +297,13 @@ function startProtecting(): void {
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== "local" || hasFailedOpen) return;
-    if (activeTermSetStorageKey in changes) {
+    if (pausedEverywhereStorageKey in changes || pausedSitesStorageKey in changes) {
+      // Pausing applies at once; resuming waits for the page's next load.
+      chrome.storage.local
+        .get([pausedEverywhereStorageKey, pausedSitesStorageKey])
+        .then(standDownIfPaused)
+        .catch(failOpen);
+    } else if (activeTermSetStorageKey in changes) {
       loadMatcher().catch(failOpen);
     } else if (allowRulesStorageKey in changes) {
       const changedRules: unknown = changes[allowRulesStorageKey]?.newValue;

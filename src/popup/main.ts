@@ -1,40 +1,21 @@
 /**
- * The popup: resolves what the person types to a pack and adds it to the block list; shows each
- * blocked pack's badge, its terms only after a confirmation (they can spoil), a strict-mode switch
- * and a Remove button; offers the trending titles that have a pack, one tap each (UC-02); adds the
- * person's own terms; asks "I watched it — was I spoiled?" for each blocked title and shows the
- * protected-watch count (the person's own view of NS-01); shows the week's counts and the
- * "Not a spoiler" rules, which it can delete. A blocked title can end on a chosen day or when it is
- * marked watched (UC7, src/storage/block-expiry.ts). Packs are shared as files: a blocked pack or the
- * person's own terms are exported, and a friend's file is checked and imported (UC9,
- * src/packs/pack-files.ts). A title with first appearances can be marked watched up to an episode, so
- * the names met by then are no longer blurred (src/storage/episode-scope.ts). A team's scores can be
- * hidden until the game is marked watched (src/matcher/scores.ts). Everything stays in chrome.storage.local, and every
- * text is written with textContent (trust boundary TB-06).
+ * The popup, one short screen: turns Plot Armor off on the current site or pauses it everywhere
+ * (src/storage/pause.ts); resolves what the person types to a pack and adds it to the block list;
+ * shows each blocked pack with its badge and Remove, and, behind "Options", its strict-mode switch,
+ * when its block ends (UC7, src/storage/block-expiry.ts), the episode watched up to
+ * (src/storage/episode-scope.ts), its terms only after a confirmation (they can spoil), its export
+ * as a file and "I watched it. Was I spoiled?"; offers the trending titles that have a pack, one tap
+ * each (UC-02); and links to the report forms, the settings page (src/popup/settings.ts) and the
+ * privacy page. Everything stays in chrome.storage.local, and every text is written with
+ * textContent (trust boundary TB-06).
  */
 
-import { siteAdapters } from "../adapters/site-adapter.ts";
 import { isDailyPayload } from "../download/daily-bundle.ts";
-import { scorePackOf } from "../packs/active-term-set.ts";
 import { availablePacksFrom } from "../packs/available-packs.ts";
 import { bundledPacks } from "../packs/bundled-packs.ts";
-import {
-  lintPack,
-  type PackWordLists,
-  parseCommonWordList,
-  parseSlurHashList,
-} from "../packs/linters.ts";
 import type { Pack } from "../packs/pack.ts";
-import {
-  checkPackFile,
-  importedPackLimit,
-  largestPackFileBytes,
-  packFileText,
-  personalPackData,
-} from "../packs/pack-files.ts";
+import { packFileText } from "../packs/pack-files.ts";
 import { type PackResolution, resolvePackEntry } from "../packs/resolve.ts";
-import { PackValidationError, validatePack } from "../packs/validate.ts";
-import { isAllowRuleList } from "../storage/allow-rules.ts";
 import {
   type BlockExpiry,
   type BlockExpiryMap,
@@ -49,120 +30,63 @@ import {
   type WatchedThroughMap,
 } from "../storage/episode-scope.ts";
 import {
-  allowRulesStorageKey,
   blockExpiryStorageKey,
   blockListFrom,
   blockListStorageKey,
   checkInsStorageKey,
   importedPacksStorageKey,
   keptPacksStorageKey,
-  personalTermsStorageKey,
-  scoreTeamsStorageKey,
-  sitesOnlyStorageKey,
   strictPacksStorageKey,
   stringListFrom,
   trendingStorageKey,
   watchedThroughStorageKey,
-  weeklyCountsStorageKey,
 } from "../storage/keys.ts";
-import { syncEnabledStorageKey } from "../storage/sync.ts";
-import { isWeeklyCounts } from "../storage/weekly-counts.ts";
+import {
+  isPausedOn,
+  pausedEverywhereStorageKey,
+  pausedSitesStorageKey,
+  pauseStateFrom,
+  siteOfHostname,
+  withSitePaused,
+  withSiteResumed,
+} from "../storage/pause.ts";
 import { packDetailsView } from "./pack-details.ts";
 import {
   falseBlurReportAddress,
   missedSpoilerReportAddress,
   packRequestAddress,
 } from "./report-links.ts";
-
-/** One answer to "I watched it — was I spoiled?". */
-interface CheckIn {
-  readonly packId: string;
-  readonly spoiled: boolean;
-  readonly answeredAt: string;
-}
-
-/** Returns the element with this id, or throws: the popup's markup is fixed, so absence is a bug. */
-function requiredElement<ElementType extends HTMLElement>(elementId: string): ElementType {
-  const element = document.getElementById(elementId);
-  if (element === null) throw new Error(`the popup has no #${elementId}`);
-  return element as ElementType;
-}
+import {
+  actionButton,
+  addPackToBlockList,
+  type CheckIn,
+  downloadPackFile,
+  isCheckInList,
+  requiredElement,
+} from "./shared.ts";
 
 const packEntryInput = requiredElement<HTMLInputElement>("pack-entry");
 const packResolutionOutput = requiredElement<HTMLParagraphElement>("pack-resolution");
 const addPackButton = requiredElement<HTMLButtonElement>("add-pack");
 const blockedPacksList = requiredElement<HTMLUListElement>("blocked-packs");
-const personalTermInput = requiredElement<HTMLInputElement>("personal-term");
-const addPersonalTermButton = requiredElement<HTMLButtonElement>("add-personal-term");
-const scoreTeamInput = requiredElement<HTMLInputElement>("score-team");
-const addScoreTeamButton = requiredElement<HTMLButtonElement>("add-score-team");
-const scoreTeamsList = requiredElement<HTMLUListElement>("score-teams");
-const personalTermsList = requiredElement<HTMLUListElement>("personal-terms");
-const protectedWatchesOutput = requiredElement<HTMLParagraphElement>("protected-watches");
-const weeklyPanelOutput = requiredElement<HTMLParagraphElement>("weekly-panel");
 const trendingList = requiredElement<HTMLUListElement>("trending");
 const trendingAsOfOutput = requiredElement<HTMLParagraphElement>("trending-as-of");
-const allowRuleCountOutput = requiredElement<HTMLSpanElement>("allow-rule-count");
-const deleteAllowRulesButton = requiredElement<HTMLButtonElement>("delete-allow-rules");
-const sitesOnlyCheckbox = requiredElement<HTMLInputElement>("sites-only");
-const syncEnabledCheckbox = requiredElement<HTMLInputElement>("sync-enabled");
-const adapterSitesOutput = requiredElement<HTMLSpanElement>("adapter-sites");
-const personalPackTitleInput = requiredElement<HTMLInputElement>("personal-pack-title");
-const exportPersonalTermsButton = requiredElement<HTMLButtonElement>("export-personal-terms");
-const importPackInput = requiredElement<HTMLInputElement>("import-pack");
-const importResultOutput = requiredElement<HTMLParagraphElement>("import-result");
+const pauseStatusOutput = requiredElement<HTMLParagraphElement>("pause-status");
+const toggleSiteButton = requiredElement<HTMLButtonElement>("toggle-site");
+const togglePauseButton = requiredElement<HTMLButtonElement>("toggle-pause");
+const openSettingsButton = requiredElement<HTMLButtonElement>("open-settings");
 const requestPackLink = requiredElement<HTMLAnchorElement>("request-pack");
 const reportMissedLink = requiredElement<HTMLAnchorElement>("report-missed");
 const reportFalseBlurLink = requiredElement<HTMLAnchorElement>("report-false-blur");
 const extensionVersion = chrome.runtime.getManifest().version;
-
-/** The names people know the adapter sites by. */
-const adapterSiteNames: Readonly<Record<string, string>> = { youtube: "YouTube", reddit: "Reddit" };
 
 let currentResolution: PackResolution | undefined; // what the entry resolves to right now
 let availablePacks: readonly Pack[] = bundledPacks; // bundled, downloaded and kept packs
 const confirmingPackIds = new Set<string>(); // packs whose reveal warning is showing
 const revealedPackIds = new Set<string>(); // packs whose terms the person chose to see
 const choosingDayPackIds = new Set<string>(); // packs whose "until a date" waits for its day
-let wordListsLoading: Promise<PackWordLists> | undefined; // read once, when a file is first checked
-
-/** Returns the linters' word lists, shipped beside the popup (scripts/build_extension.ts). */
-function loadWordLists(): Promise<PackWordLists> {
-  wordListsLoading ??= Promise.all(
-    ["common-english-words.txt", "slur-hashes.txt"].map(async (wordListFile) => {
-      const response = await fetch(chrome.runtime.getURL(`word-lists/${wordListFile}`));
-      return response.text();
-    }),
-  ).then(([commonWordsText = "", slurHashesText = ""]) => ({
-    commonWords: parseCommonWordList(commonWordsText),
-    slurHashes: parseSlurHashList(slurHashesText),
-  }));
-  return wordListsLoading;
-}
-
-/** Hands the person a file to save, from text the popup made. */
-function downloadPackFile(fileName: string, fileText: string): void {
-  const fileAddress = URL.createObjectURL(new Blob([fileText], { type: "application/json" }));
-  const downloadLink = document.createElement("a");
-  downloadLink.href = fileAddress;
-  downloadLink.download = fileName;
-  downloadLink.click();
-  setTimeout(() => URL.revokeObjectURL(fileAddress), 60_000);
-}
-
-/** Returns whether a stored value is a list of check-ins. */
-function isCheckInList(value: unknown): value is CheckIn[] {
-  return (
-    Array.isArray(value) &&
-    value.every(
-      (item: unknown) =>
-        typeof item === "object" &&
-        item !== null &&
-        typeof (item as Record<string, unknown>).packId === "string" &&
-        typeof (item as Record<string, unknown>).spoiled === "boolean",
-    )
-  );
-}
+const openOptionsPackIds = new Set<string>(); // packs whose options the person opened
+let currentTabHostname: string | undefined; // the hostname of the tab the popup was opened over
 
 /** Shows what the current entry resolves to, and enables Add only for a real pack. */
 function showResolution(): void {
@@ -204,16 +128,6 @@ async function recordCheckIn(packId: string, spoiled: boolean): Promise<void> {
   const newCheckIn: CheckIn = { packId, spoiled, answeredAt: new Date().toISOString() };
   await chrome.storage.local.set({ [checkInsStorageKey]: [...currentCheckIns, newCheckIn] });
   if (blockExpiriesFrom(storedItems)[packId]?.kind === "until-watched") await removePack(packId);
-}
-
-/** Returns a button with an id, a label and a click action. */
-function actionButton(buttonId: string, label: string, onClick: () => void): HTMLButtonElement {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.id = buttonId;
-  button.textContent = label;
-  button.addEventListener("click", onClick);
-  return button;
 }
 
 /** Removes a pack from the block list, from strict mode and from the ends of blocks. */
@@ -480,7 +394,10 @@ function packTermsBlock(pack: Pack): HTMLDivElement {
   return termsBlock;
 }
 
-/** Returns a blocked title's list item: badge, strict switch, its end, terms, Remove, check-in. */
+/**
+ * Returns a blocked title's list item: its title, badge and Remove, then, behind "Options", its
+ * strict switch, its end, the episode watched up to, its terms, its export and the check-in.
+ */
 function blockedPackItem(
   packId: string,
   strictPackIds: readonly string[],
@@ -489,30 +406,40 @@ function blockedPackItem(
 ): HTMLLIElement {
   const listItem = document.createElement("li");
   const pack = availablePacks.find((candidate) => candidate.id === packId);
-  const titleLine = document.createElement("span");
-  titleLine.className = "pack-title";
-  titleLine.textContent = `${pack?.title ?? packId} `;
-  listItem.append(titleLine);
+  const titleLine = document.createElement("div");
+  titleLine.className = "pack-head";
+  const titleText = document.createElement("span");
+  titleText.className = "pack-title";
+  titleText.textContent = `${pack?.title ?? packId} `;
+  titleLine.append(titleText);
   if (pack !== undefined) {
     const badge = document.createElement("span");
     badge.className = `badge badge-${pack.imported === true ? "imported" : pack.quality}`;
     badge.id = `badge-${packId}`;
     badge.textContent = packDetailsView(pack, false).badgeLabel;
-    listItem.append(badge);
+    titleLine.append(badge);
   }
-  listItem.append(
+  titleLine.append(
     actionButton(`remove-${packId}`, "Remove", () => {
       void removePack(packId);
     }),
   );
-  if (pack !== undefined) {
-    listItem.append(
-      " ",
-      actionButton(`export-${packId}`, "Export", () => {
-        downloadPackFile(`${pack.id}.json`, packFileText(pack));
-      }),
-    );
-  }
+  listItem.append(titleLine);
+
+  // The rest is folded away, so a long block list stays one short screen. The fold stays as the
+  // person left it when the list is redrawn.
+  const optionsFold = document.createElement("details");
+  optionsFold.className = "pack-options";
+  optionsFold.id = `options-${packId}`;
+  optionsFold.open = openOptionsPackIds.has(packId);
+  optionsFold.addEventListener("toggle", () => {
+    if (optionsFold.open) openOptionsPackIds.add(packId);
+    else openOptionsPackIds.delete(packId);
+  });
+  const optionsSummary = document.createElement("summary");
+  optionsSummary.textContent = "Options";
+  optionsFold.append(optionsSummary);
+
   const strictLabel = document.createElement("label");
   strictLabel.className = "strict";
   const strictCheckbox = document.createElement("input");
@@ -523,17 +450,17 @@ function blockedPackItem(
     void setStrictMode(packId, strictCheckbox.checked);
   });
   strictLabel.append(strictCheckbox, " Strict: blur whole pages about it");
-  listItem.append(strictLabel, blockExpiryBlock(packId, expiries[packId]));
+  optionsFold.append(strictLabel, blockExpiryBlock(packId, expiries[packId]));
   if (pack !== undefined && Object.keys(pack.firstAppearance).length > 0) {
-    listItem.append(watchedThroughBlock(pack, watchedThrough[packId]));
+    optionsFold.append(watchedThroughBlock(pack, watchedThrough[packId]));
   }
   if (pack !== undefined) {
-    listItem.append(packTermsBlock(pack));
+    optionsFold.append(packTermsBlock(pack));
     if (pack.credit !== undefined) {
       const credit = document.createElement("p");
       credit.className = "note";
       credit.textContent = `Built from ${pack.credit}.`;
-      listItem.append(credit);
+      optionsFold.append(credit);
     }
   }
   const checkInLine = document.createElement("span");
@@ -549,16 +476,19 @@ function blockedPackItem(
       }),
     );
   }
-  listItem.append(checkInLine);
+  optionsFold.append(checkInLine);
+  if (pack !== undefined) {
+    const exportRow = document.createElement("p");
+    exportRow.className = "export-row";
+    exportRow.append(
+      actionButton(`export-${packId}`, "Export as a file", () => {
+        downloadPackFile(`${pack.id}.json`, packFileText(pack));
+      }),
+    );
+    optionsFold.append(exportRow);
+  }
+  listItem.append(optionsFold);
   return listItem;
-}
-
-/** Adds a pack to the block list, once. */
-async function addPackToBlockList(packId: string): Promise<void> {
-  const storedItems = await chrome.storage.local.get(blockListStorageKey);
-  const blockedPackIds = blockListFrom(storedItems);
-  if (blockedPackIds.includes(packId)) return;
-  await chrome.storage.local.set({ [blockListStorageKey]: [...blockedPackIds, packId] });
 }
 
 /** Shows the trending titles that have a pack, each with a one-tap block. */
@@ -604,23 +534,17 @@ async function showStoredState(): Promise<void> {
   const renderNumber = latestRenderNumber;
   const storedItems = await chrome.storage.local.get([
     blockListStorageKey,
-    personalTermsStorageKey,
-    checkInsStorageKey,
-    weeklyCountsStorageKey,
-    allowRulesStorageKey,
     trendingStorageKey,
     keptPacksStorageKey,
     strictPacksStorageKey,
-    sitesOnlyStorageKey,
     blockExpiryStorageKey,
     importedPacksStorageKey,
     watchedThroughStorageKey,
-    scoreTeamsStorageKey,
-    syncEnabledStorageKey,
+    pausedEverywhereStorageKey,
+    pausedSitesStorageKey,
   ]);
   if (renderNumber !== latestRenderNumber) return;
-  sitesOnlyCheckbox.checked = storedItems[sitesOnlyStorageKey] === true;
-  syncEnabledCheckbox.checked = storedItems[syncEnabledStorageKey] === true;
+  showPause(storedItems);
   availablePacks = availablePacksFrom(
     storedItems[trendingStorageKey],
     storedItems[keptPacksStorageKey],
@@ -653,47 +577,19 @@ async function showStoredState(): Promise<void> {
   ]);
   if (blockedListSignature !== drawnBlockedListSignature) {
     drawnBlockedListSignature = blockedListSignature;
+    // The folds keep the state the person left them in, read from the list as drawn: a toggle
+    // event fires after the click, so a redraw in between would otherwise close a fold just opened.
+    for (const optionsFold of blockedPacksList.querySelectorAll("details.pack-options")) {
+      const foldPackId = optionsFold.id.replace(/^options-/, "");
+      if ((optionsFold as HTMLDetailsElement).open) openOptionsPackIds.add(foldPackId);
+      else openOptionsPackIds.delete(foldPackId);
+    }
     blockedPacksList.replaceChildren(
       ...blockedPackIds.map((packId) =>
         blockedPackItem(packId, strictPackIds, blockExpiries, watchedThrough),
       ),
     );
   }
-  scoreTeamsList.replaceChildren(
-    ...stringListFrom(storedItems, scoreTeamsStorageKey).map((team) => {
-      const listItem = document.createElement("li");
-      listItem.textContent = `${team} `;
-      listItem.append(
-        actionButton(
-          `score-watched-${scorePackOf(team).packId.replace(/^scores-/, "")}`,
-          "I watched the game",
-          () => {
-            void removeScoreTeam(team);
-          },
-        ),
-      );
-      return listItem;
-    }),
-  );
-  personalTermsList.replaceChildren(
-    ...stringListFrom(storedItems, personalTermsStorageKey).map((personalTerm) => {
-      const listItem = document.createElement("li");
-      listItem.textContent = personalTerm;
-      return listItem;
-    }),
-  );
-  const storedCheckIns: unknown = storedItems[checkInsStorageKey];
-  const protectedWatchCount = isCheckInList(storedCheckIns)
-    ? storedCheckIns.filter((checkIn) => !checkIn.spoiled).length
-    : 0;
-  protectedWatchesOutput.textContent = `Protected watches: ${protectedWatchCount}`;
-  const storedCounts: unknown = storedItems[weeklyCountsStorageKey];
-  weeklyPanelOutput.textContent = isWeeklyCounts(storedCounts)
-    ? `This week: ${storedCounts.blurred} blurred, ${storedCounts.revealed} revealed, ${storedCounts.notASpoiler} marked not a spoiler.`
-    : "Nothing yet this week.";
-  const storedRules: unknown = storedItems[allowRulesStorageKey];
-  const ruleCount = isAllowRuleList(storedRules) ? storedRules.length : 0;
-  allowRuleCountOutput.textContent = `${ruleCount} "Not a spoiler" rule${ruleCount === 1 ? "" : "s"}`;
 }
 
 /** Adds the resolved pack to the block list, once. */
@@ -703,141 +599,79 @@ async function addResolvedPack(): Promise<void> {
   await addPackToBlockList(resolutionToAdd.packId);
 }
 
-/** Hides a team's scores, once. */
-async function addScoreTeam(): Promise<void> {
-  const team = scoreTeamInput.value.trim();
-  if (team.length === 0 || team.length > 80 || /[<>]/.test(team)) return;
-  const storedItems = await chrome.storage.local.get(scoreTeamsStorageKey);
-  const scoreTeams = stringListFrom(storedItems, scoreTeamsStorageKey);
-  if (!scoreTeams.some((hiddenTeam) => hiddenTeam.toLowerCase() === team.toLowerCase())) {
-    await chrome.storage.local.set({ [scoreTeamsStorageKey]: [...scoreTeams, team] });
-  }
-  scoreTeamInput.value = "";
+/** Shows whether Plot Armor is paused, here or everywhere, and the buttons that change it. */
+function showPause(storedItems: Readonly<Record<string, unknown>>): void {
+  const pauseState = pauseStateFrom(storedItems);
+  const currentSite =
+    currentTabHostname === undefined ? undefined : siteOfHostname(currentTabHostname);
+  const isSitePaused =
+    currentSite !== undefined &&
+    isPausedOn({ pausedEverywhere: false, pausedSites: pauseState.pausedSites }, currentSite);
+  togglePauseButton.textContent = pauseState.pausedEverywhere ? "Resume" : "Pause everywhere";
+  togglePauseButton.setAttribute("aria-pressed", String(pauseState.pausedEverywhere));
+  toggleSiteButton.hidden = currentSite === undefined || pauseState.pausedEverywhere;
+  toggleSiteButton.textContent = isSitePaused
+    ? `Turn on for ${currentSite}`
+    : `Turn off for ${currentSite ?? "this site"}`;
+  toggleSiteButton.setAttribute("aria-pressed", String(isSitePaused));
+  pauseStatusOutput.textContent = pauseState.pausedEverywhere
+    ? "Paused everywhere. Nothing is blurred."
+    : isSitePaused
+      ? `Off on ${currentSite}. Nothing here is blurred.`
+      : "";
+  pauseStatusOutput.hidden = pauseStatusOutput.textContent === "";
+  document.body.classList.toggle("is-paused", pauseState.pausedEverywhere || isSitePaused);
 }
 
-/** Shows a team's scores again: the person watched the game. */
-async function removeScoreTeam(team: string): Promise<void> {
-  const storedItems = await chrome.storage.local.get(scoreTeamsStorageKey);
+/** Pauses Plot Armor everywhere, or resumes it. */
+async function togglePauseEverywhere(): Promise<void> {
+  const storedItems = await chrome.storage.local.get(pausedEverywhereStorageKey);
   await chrome.storage.local.set({
-    [scoreTeamsStorageKey]: stringListFrom(storedItems, scoreTeamsStorageKey).filter(
-      (hiddenTeam) => hiddenTeam !== team,
-    ),
+    [pausedEverywhereStorageKey]: storedItems[pausedEverywhereStorageKey] !== true,
   });
 }
 
-/** Adds the typed personal term, once; it blurs alone, whatever word it is. */
-async function addPersonalTerm(): Promise<void> {
-  const personalTerm = personalTermInput.value.trim();
-  if (personalTerm.length === 0 || personalTerm.length > 80) return;
-  const storedItems = await chrome.storage.local.get(personalTermsStorageKey);
-  const personalTerms = stringListFrom(storedItems, personalTermsStorageKey);
-  if (!personalTerms.includes(personalTerm)) {
-    await chrome.storage.local.set({ [personalTermsStorageKey]: [...personalTerms, personalTerm] });
-  }
-  personalTermInput.value = "";
-}
-
-/** Exports the person's own terms as a pack under the typed title, once it would pass the import. */
-async function exportPersonalTerms(): Promise<void> {
-  const storedItems = await chrome.storage.local.get(personalTermsStorageKey);
-  const personalTerms = stringListFrom(storedItems, personalTermsStorageKey);
-  if (personalTerms.length === 0) {
-    importResultOutput.textContent = "Add some of your own terms first.";
-    return;
-  }
-  let pack: Pack; // the exported pack; assigned inside the try, since validation can throw
-  try {
-    pack = validatePack(personalPackData(personalPackTitleInput.value, personalTerms));
-  } catch (error) {
-    importResultOutput.textContent =
-      error instanceof PackValidationError && error.message.startsWith("id")
-        ? "Give the pack a title with letters or digits."
-        : "Not exported: a term or the title is too long or holds markup.";
-    return;
-  }
-  if (availablePacks.some((knownPack) => knownPack.id === pack.id)) {
-    importResultOutput.textContent = `"${pack.title}" is a pack you can already block; choose another title.`;
-    return;
-  }
-  const lintProblems = lintPack(pack, await loadWordLists());
-  if (lintProblems.length > 0) {
-    importResultOutput.textContent = `Not exported, a friend's import would refuse it: ${lintProblems.slice(0, 3).join("; ")}`;
-    return;
-  }
-  downloadPackFile(`${pack.id}.json`, packFileText(pack));
-  importResultOutput.textContent = `Exported ${pack.title} · ${pack.strong.length} terms.`;
-}
-
-/** Checks the chosen file and, when it passes, keeps the pack and blocks it. */
-async function importPackFile(): Promise<void> {
-  const chosenFile = importPackInput.files?.[0];
-  importPackInput.value = "";
-  if (chosenFile === undefined) return;
-  if (chosenFile.size > largestPackFileBytes) {
-    importResultOutput.textContent =
-      "Not imported: the file is larger than a pack can be (256 KB).";
-    return;
-  }
-  const check = checkPackFile(await chosenFile.text(), await loadWordLists(), availablePacks);
-  if (check.outcome === "refused") {
-    importResultOutput.textContent = `Not imported: ${check.problems.slice(0, 3).join("; ")}`;
-    return;
-  }
-  if (check.outcome === "already-available") {
-    const knownPack = availablePacks.find((candidate) => candidate.id === check.packId);
-    await addPackToBlockList(check.packId);
-    importResultOutput.textContent = `You already have ${knownPack?.title ?? check.packId}; your copy is now blocked.`;
-    return;
-  }
-  const storedItems = await chrome.storage.local.get([
-    blockListStorageKey,
-    importedPacksStorageKey,
-  ]);
-  const storedImportedPacks: unknown = storedItems[importedPacksStorageKey];
-  const otherImportedPacks = (Array.isArray(storedImportedPacks) ? storedImportedPacks : []).filter(
-    (packData: unknown) => (packData as { id?: unknown } | null)?.id !== check.pack.id,
-  );
-  const blockedPackIds = blockListFrom(storedItems);
-  // One write, so the service worker reads the pack and the block list together.
+/** Turns Plot Armor off for the current tab's site, or on again. */
+async function toggleCurrentSite(): Promise<void> {
+  if (currentTabHostname === undefined) return;
+  const storedItems = await chrome.storage.local.get(pausedSitesStorageKey);
+  const pausedSites = pauseStateFrom(storedItems).pausedSites;
+  const isSitePaused = isPausedOn({ pausedEverywhere: false, pausedSites }, currentTabHostname);
   await chrome.storage.local.set({
-    [importedPacksStorageKey]: [...otherImportedPacks, check.packData].slice(-importedPackLimit),
-    [blockListStorageKey]: blockedPackIds.includes(check.pack.id)
-      ? blockedPackIds
-      : [...blockedPackIds, check.pack.id],
+    [pausedSitesStorageKey]: isSitePaused
+      ? withSiteResumed(pausedSites, currentTabHostname)
+      : withSitePaused(pausedSites, currentTabHostname),
   });
-  importResultOutput.textContent = `Imported ${check.pack.title} · ${check.pack.strong.length + check.pack.weak.length} terms; it is now blocked.`;
 }
 
-adapterSitesOutput.textContent = siteAdapters
-  .map((adapter) => adapterSiteNames[adapter.siteName] ?? adapter.siteName)
-  .join(" and ");
-syncEnabledCheckbox.addEventListener("change", () => {
-  void chrome.storage.local.set({ [syncEnabledStorageKey]: syncEnabledCheckbox.checked });
-});
-sitesOnlyCheckbox.addEventListener("change", () => {
-  void chrome.storage.local.set({ [sitesOnlyStorageKey]: sitesOnlyCheckbox.checked });
-});
+/** Reads the hostname of the tab the popup opened over; a browser page has none to turn off. */
+async function readCurrentTabHostname(): Promise<void> {
+  const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const tabAddress = activeTab?.url;
+  if (tabAddress === undefined) return;
+  const parsedAddress = URL.canParse(tabAddress) ? new URL(tabAddress) : undefined;
+  if (parsedAddress?.protocol === "http:" || parsedAddress?.protocol === "https:") {
+    currentTabHostname = parsedAddress.hostname;
+  }
+}
+
 reportFalseBlurLink.href = falseBlurReportAddress(extensionVersion);
 packEntryInput.addEventListener("input", showResolution);
 addPackButton.addEventListener("click", () => {
   void addResolvedPack();
 });
-addScoreTeamButton.addEventListener("click", () => {
-  void addScoreTeam();
+togglePauseButton.addEventListener("click", () => {
+  void togglePauseEverywhere();
 });
-addPersonalTermButton.addEventListener("click", () => {
-  void addPersonalTerm();
+toggleSiteButton.addEventListener("click", () => {
+  void toggleCurrentSite();
 });
-exportPersonalTermsButton.addEventListener("click", () => {
-  void exportPersonalTerms();
-});
-importPackInput.addEventListener("change", () => {
-  void importPackFile();
-});
-deleteAllowRulesButton.addEventListener("click", () => {
-  void chrome.storage.local.remove(allowRulesStorageKey);
+openSettingsButton.addEventListener("click", () => {
+  void chrome.runtime.openOptionsPage();
 });
 chrome.storage.onChanged.addListener((_changes, areaName) => {
   if (areaName === "local") void showStoredState();
 });
-void showStoredState();
+void readCurrentTabHostname()
+  .catch(() => undefined)
+  .then(showStoredState);

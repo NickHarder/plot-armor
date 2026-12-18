@@ -6,7 +6,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
-import { downloadDailyFile, launchExtensionSession } from "../support/extension-session.ts";
+import {
+  downloadDailyFile,
+  launchExtensionSession,
+  openPackOptions,
+} from "../support/extension-session.ts";
 import { blurredLabels, waitForSettledPage } from "../support/page-marks.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
@@ -30,6 +34,7 @@ test(`${scopingCase.id}: ${scopingCase.statement}`, async () => {
   const popupPage = await session.context.newPage();
   await popupPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
   await popupPage.click(`#trending-add-${packId}`);
+  await openPackOptions(popupPage, packId);
   await popupPage.fill(
     `#watched-season-${packId}`,
     String(numberField(scopingCase.input, "watched_season")),

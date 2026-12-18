@@ -249,3 +249,61 @@ input.episode-number {
   padding: 3px 5px;
   width: 3.5em;
 }
+
+/* Pause: the family's "turn off for this site" and "pause everywhere", at the top. */
+.pause {
+  margin: 0 0 12px;
+}
+.pause .row button {
+  flex: 1;
+  padding: 6px 10px;
+}
+.pause-status {
+  background: var(--accent-soft);
+  border-radius: 6px;
+  color: var(--ink);
+  font-weight: 600;
+  margin: 0 0 8px;
+  padding: 6px 9px;
+}
+
+/* A blocked title: its name, badge and Remove on one line, the rest folded under "Options". */
+.pack-head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pack-head {
+  justify-content: flex-start;
+}
+.pack-head > :last-child {
+  margin-left: auto;
+}
+.pack-options {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.pack-options summary {
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 600;
+}
+.pack-options[open] summary {
+  margin-bottom: 4px;
+}
+.pack-options > .export-row {
+  margin: 6px 0 0;
+}
+
+/* The foot: settings, the report forms and the privacy page. */
+.popup-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.footer-links {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0 0;
+}

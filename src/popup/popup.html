@@ -8,6 +8,14 @@
   <body>
     <main>
       <header class="brand"><img src="icons/icon-32.png" alt="" width="20" height="20"><span>Plot Armor</span></header>
+      <section class="pause" aria-label="Pause">
+        <p id="pause-status" class="pause-status" role="status" hidden></p>
+        <div class="row">
+          <button id="toggle-site" type="button" hidden>Turn off for this site</button>
+          <button id="toggle-pause" type="button">Pause everywhere</button>
+        </div>
+      </section>
+
       <label for="pack-entry">Block a show or film</label>
       <input id="pack-entry" type="text" autocomplete="off" spellcheck="false" placeholder="GoT">
       <p id="pack-resolution" aria-live="polite"></p>
@@ -17,55 +25,18 @@
       <h2>Blocked</h2>
       <ul id="blocked-packs"></ul>
 
-      <h2>Trending now — block?</h2>
+      <h2>Trending now</h2>
       <ul id="trending"></ul>
       <p id="trending-as-of" class="note"></p>
 
-      <h2>Your own terms</h2>
-      <div class="row">
-        <input id="personal-term" type="text" autocomplete="off" spellcheck="false" placeholder="A name or word">
-        <button id="add-personal-term" type="button">Add</button>
-      </div>
-      <ul id="personal-terms"></ul>
-
-      <h2>Hide scores</h2>
-      <p class="note">A result naming the team blurs until you say you watched the game; its fixtures and news stay readable.</p>
-      <div class="row">
-        <input id="score-team" type="text" autocomplete="off" spellcheck="false" placeholder="A team">
-        <button id="add-score-team" type="button">Hide</button>
-      </div>
-      <ul id="score-teams"></ul>
-
-      <h2>Share packs</h2>
-      <p class="note">Send a pack file to a friend, or import one. A file is checked before it is used, and a pack you already have keeps your copy.</p>
-      <label for="personal-pack-title" class="strict">Export your own terms as a pack named</label>
-      <div class="row">
-        <input id="personal-pack-title" type="text" autocomplete="off" spellcheck="false" placeholder="The show's title">
-        <button id="export-personal-terms" type="button">Export</button>
-      </div>
-      <label for="import-pack" class="strict">Import a pack file</label>
-      <input id="import-pack" type="file" accept=".json,application/json">
-      <p id="import-result" class="note" aria-live="polite"></p>
-
-      <h2>Your week</h2>
-      <p id="protected-watches">Protected watches: 0</p>
-      <p id="weekly-panel">Nothing yet this week.</p>
-      <p><span id="allow-rule-count">0 "Not a spoiler" rules</span> <button id="delete-allow-rules" type="button">Delete all</button></p>
-      <p class="note">All of this stays in your browser.</p>
-
-      <h2>Something wrong?</h2>
-      <p class="note">Each link opens a GitHub issue you can read and edit before sending. Nothing is sent on its own.</p>
-      <p><a id="report-missed" href="https://github.com/NickHarder/plot-armor-packs/issues/new" target="_blank" rel="noopener noreferrer">A spoiler got through</a></p>
-      <p><a id="report-false-blur" href="https://github.com/NickHarder/plot-armor-packs/issues/new" target="_blank" rel="noopener noreferrer">Something was blurred by mistake</a></p>
-
-      <h2>Your other computers</h2>
-      <label class="strict"><input id="sync-enabled" type="checkbox"> Sync what you block through your browser's own sync</label>
-      <p class="note">Your blocked titles, your own terms and their settings go through Chrome's or Firefox's sync, like your bookmarks, to your other computers signed in to it. Off unless you turn it on.</p>
-
-      <h2>Where it works</h2>
-      <p class="note" id="every-site-why">It needs to read every site you open, because a spoiler can be on any page: it compares each page's text with your blocked titles inside your browser, and sends nothing.</p>
-      <label id="sites-only-label" class="strict"><input id="sites-only" type="checkbox"> Sites-only: work only on <span id="adapter-sites"></span></label>
-      <p><a id="privacy-link" href="privacy.html" target="_blank">What it reads, keeps and sends</a></p>
+      <footer class="popup-footer">
+        <button id="open-settings" type="button">Settings</button>
+        <p class="footer-links">
+          Report: <a id="report-missed" href="https://github.com/NickHarder/plot-armor-packs/issues/new" target="_blank" rel="noopener noreferrer" title="Opens a GitHub issue you can read before sending">a spoiler got through</a>
+          · <a id="report-false-blur" href="https://github.com/NickHarder/plot-armor-packs/issues/new" target="_blank" rel="noopener noreferrer" title="Opens a GitHub issue you can read before sending">a wrong blur</a>
+          · <a id="privacy-link" href="privacy.html" target="_blank">Privacy</a>
+        </p>
+      </footer>
     </main>
     <script type="module" src="popup.js"></script>
   </body>

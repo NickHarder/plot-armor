@@ -6,7 +6,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
-import { downloadDailyFile, launchExtensionSession } from "../support/extension-session.ts";
+import {
+  downloadDailyFile,
+  launchExtensionSession,
+  openPackOptions,
+} from "../support/extension-session.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const typingCase = loadEvalCase("UI-10");
@@ -26,6 +30,7 @@ test(`${typingCase.id}: ${typingCase.statement}`, async () => {
       JSON.stringify(await chrome.storage.local.get("sg.activeTermSet")).includes(blockedPackId),
     packId,
   );
+  await openPackOptions(popupPage, packId);
   await popupPage
     .locator(`#watched-season-${packId}`)
     .fill(stringField(typingCase.input, "typed_season"));

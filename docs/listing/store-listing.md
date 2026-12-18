@@ -35,11 +35,11 @@ to the manifest on every push.
 | Field | Draft |
 |---|---|
 | Name | Plot Armor, the owner's choice; the manifest, the popup, the privacy page and the store images carry it |
-| Summary (at most 132 characters) | Blurs spoilers for the shows and films you choose, before you read them. Nothing you browse leaves your browser. |
+| Summary (at most 132 characters) | Blurs spoilers for the shows and films you choose, before you read them. Nothing leaves your browser. |
 | Category | Entertainment |
 | Language | English |
 | Icon | `src/icons/icon-128.png`, the shield of the design pass |
-| Screenshots (1280x800) | `store/images/screenshot-1-blurred.png`, `screenshot-2-why.png`, `screenshot-3-block.png` (the popup, close up), `screenshot-4-welcome.png` (the first-run page) |
+| Screenshots (1280x800) | `store/images/screenshot-1-blurred.png`, `screenshot-2-why.png`, `screenshot-3-block.png` (the popup, close up), `screenshot-4-welcome.png` (the first-run page), `screenshot-5-privacy.png` (the privacy page, "Nothing leaves your browser.") |
 | Small promo tile (440x280) | `store/images/promo-tile-440x280.png` |
 | Marquee promo tile (1400x560) | `store/images/marquee-tile-1400x560.png` |
 | Promo video | `store/promo-video.mp4` (19 seconds, 1280x720), uploaded to YouTube by the owner; the field takes its YouTube address |
