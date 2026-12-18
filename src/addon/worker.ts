@@ -4,6 +4,9 @@
  * the person marked "Not a spoiler", and hands the rest to the offscreen document, which reads the
  * picture's text on this device and matches it. With Plot Armor absent, paused or blocking
  * nothing, every page stands down. Nothing is sent anywhere but to Plot Armor, on this device.
+ * Once a day it downloads two signed files from Plot Armor's site, the community list of spoiler
+ * pictures and the picture references, and keeps each only when it verifies (TB-10). A hover
+ * card's "Ask AI" is passed on to the offscreen document, where Chrome's on-device model is.
  */
 import { verifySignedFile } from "../download/daily-bundle.ts";
 import type { ActiveTermSet } from "../packs/active-term-set.ts";
@@ -11,11 +14,21 @@ import type { ActiveTermSet } from "../packs/active-term-set.ts";
 import { isPausedOn } from "../storage/pause.ts";
 import { isActiveTermsAnswer } from "../worker/companion.ts";
 import {
+  isMemeFingerprintsPayload,
+  type MemeFingerprintsPayload,
+  memeFingerprintsAddress,
+} from "./meme-fingerprints.ts";
+import {
+  type AiAvailabilityRequest,
+  type AskAiRequest,
   type ImageVerdict,
+  isAiAvailabilityRequest,
   isAllowImageRequest,
+  isAskAiRequest,
   isCheckImageRequest,
   isImageVerdict,
   type ReadImageRequest,
+  type TitleFingerprintsForMatching,
   type TitleReferencesForMatching,
 } from "./messages.ts";
 import {
@@ -28,7 +41,9 @@ import {
   allowedImagesStorageKey,
   imageCountsFrom,
   imageCountsStorageKey,
+  matchFingerprintsStorageKey,
   matchPicturesStorageKey,
+  memeFingerprintsStorageKey,
   pictureReferencesStorageKey,
   readTextInImagesStorageKey,
   withAllowedImage,
@@ -38,7 +53,7 @@ declare const PLOT_ARMOR_EXTENSION_ID: string;
 /** The daily file's public key, compiled in by scripts/build_addon.ts; null in a build without one. */
 declare const DAILY_SIGNING_PUBLIC_KEY: JsonWebKey | null;
 
-/** The alarm that starts the download of the picture references. */
+/** The alarm that starts the daily download of the community list and the picture references. */
 const referencesDownloadAlarmName = "picture-references-download";
 
 const offscreenDocumentPath = "offscreen.html";
@@ -85,17 +100,23 @@ async function addToCounts(isBlurred: boolean): Promise<void> {
   });
 }
 
-/** Downloads, checks and stores the picture references; any failure keeps the last good ones. */
-async function downloadPictureReferences(): Promise<void> {
+/**
+ * Downloads, checks and stores one signed file of Plot Armor's site; any failure keeps the last
+ * good one. A file is kept only when its signature verifies with the bundled key, its payload has
+ * the right shape and its sequence is newer than the stored one's.
+ */
+async function downloadSignedFile(
+  fileAddress: string,
+  storageKey: string,
+  isWellFormedPayload: (payload: unknown) => payload is { readonly sequence: number },
+): Promise<void> {
   if (DAILY_SIGNING_PUBLIC_KEY === null) return;
-  const storedItems = await chrome.storage.local.get(pictureReferencesStorageKey);
-  const storedReferences: unknown = storedItems[pictureReferencesStorageKey];
-  const lastGoodSequence = isPictureReferencesPayload(storedReferences)
-    ? storedReferences.sequence
-    : 0;
+  const storedItems = await chrome.storage.local.get(storageKey);
+  const storedPayload: unknown = storedItems[storageKey];
+  const lastGoodSequence = isWellFormedPayload(storedPayload) ? storedPayload.sequence : 0;
   let fileText = ""; // stays empty when the host cannot be reached
   try {
-    const response = await fetch(pictureReferencesAddress, {
+    const response = await fetch(fileAddress, {
       method: "GET",
       cache: "no-store",
       credentials: "omit",
@@ -114,8 +135,39 @@ async function downloadPictureReferences(): Promise<void> {
   } catch {
     return;
   }
-  if (!isPictureReferencesPayload(payload) || payload.sequence <= lastGoodSequence) return;
-  await chrome.storage.local.set({ [pictureReferencesStorageKey]: payload });
+  if (!isWellFormedPayload(payload) || payload.sequence <= lastGoodSequence) return;
+  await chrome.storage.local.set({ [storageKey]: payload });
+}
+
+/** Downloads both daily files, one after the other. */
+async function downloadDailyFiles(): Promise<void> {
+  await downloadSignedFile(
+    memeFingerprintsAddress,
+    memeFingerprintsStorageKey,
+    isMemeFingerprintsPayload,
+  );
+  await downloadSignedFile(
+    pictureReferencesAddress,
+    pictureReferencesStorageKey,
+    isPictureReferencesPayload,
+  );
+}
+
+/** Returns the listed spoiler pictures of the blocked titles, when the community list is on. */
+function fingerprintsForBlockedTitles(
+  storedItems: Readonly<Record<string, unknown>>,
+  activeTermSet: ActiveTermSet,
+): TitleFingerprintsForMatching[] {
+  if (storedItems[matchFingerprintsStorageKey] === false) return [];
+  const storedList: unknown = storedItems[memeFingerprintsStorageKey];
+  if (!isMemeFingerprintsPayload(storedList)) return [];
+  const blockedPackIds = new Set(activeTermSet.packs.map((packTerms) => packTerms.packId));
+  return (storedList as MemeFingerprintsPayload).titles
+    .filter((titleFingerprints) => blockedPackIds.has(titleFingerprints.pack_id))
+    .map((titleFingerprints) => ({
+      packId: titleFingerprints.pack_id,
+      fingerprints: titleFingerprints.fingerprints,
+    }));
 }
 
 /** Returns the reference vectors of the blocked titles, when the picture match is on. */
@@ -141,11 +193,14 @@ async function verdictFor(imageAddress: string, pageHostname: string): Promise<I
     readTextInImagesStorageKey,
     matchPicturesStorageKey,
     pictureReferencesStorageKey,
+    matchFingerprintsStorageKey,
+    memeFingerprintsStorageKey,
     allowedImagesStorageKey,
   ]);
   const readsText = storedItems[readTextInImagesStorageKey] !== false;
   const matchesPictures = storedItems[matchPicturesStorageKey] === true;
-  if (!readsText && !matchesPictures) return { kind: "stand-down" };
+  const matchesFingerprints = storedItems[matchFingerprintsStorageKey] !== false;
+  if (!readsText && !matchesPictures && !matchesFingerprints) return { kind: "stand-down" };
   const plotArmorAnswer = await askPlotArmor();
   if (!isActiveTermsAnswer(plotArmorAnswer)) {
     await chrome.action.setBadgeText({ text: "!" });
@@ -163,9 +218,11 @@ async function verdictFor(imageAddress: string, pageHostname: string): Promise<I
   const readRequest: ReadImageRequest = {
     kind: "pai/read-image",
     imageAddress,
-    // With text reading off, the terms are left out, so only the picture match can blur.
-    activeTermSet: readsText ? activeTermSet : { formatVersion: 1, packs: [] },
+    // The terms always go, for the titles' names; with text reading off they are not read.
+    activeTermSet,
+    readsText,
     titleReferences: referencesForBlockedTitles(storedItems, activeTermSet),
+    titleFingerprints: fingerprintsForBlockedTitles(storedItems, activeTermSet),
   };
   const offscreenAnswer: unknown = await chrome.runtime.sendMessage(readRequest);
   const verdict: ImageVerdict = isImageVerdict(offscreenAnswer)
@@ -183,6 +240,20 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) =>
       sendResponse({ kind: "stand-down" } satisfies ImageVerdict),
     );
     return true; // answered once the picture is read
+  }
+  if (isAskAiRequest(message, "pai/ask-ai")) {
+    const offscreenRequest: AskAiRequest = { ...message, kind: "pai/ask-ai-offscreen" };
+    void ensureOffscreenDocument()
+      .then(() => chrome.runtime.sendMessage(offscreenRequest))
+      .then(sendResponse, () => sendResponse("unsure"));
+    return true; // answered once the model has looked
+  }
+  if (isAiAvailabilityRequest(message, "pai/ai-availability")) {
+    const offscreenRequest: AiAvailabilityRequest = { kind: "pai/ai-availability-offscreen" };
+    void ensureOffscreenDocument()
+      .then(() => chrome.runtime.sendMessage(offscreenRequest))
+      .then(sendResponse, () => sendResponse("unavailable"));
+    return true; // answered once the offscreen document has looked
   }
   if (isAllowImageRequest(message)) {
     void chrome.storage.local.get(allowedImagesStorageKey).then((storedItems) =>
@@ -205,5 +276,5 @@ chrome.runtime.onInstalled.addListener(() => {
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === referencesDownloadAlarmName) void downloadPictureReferences();
+  if (alarm.name === referencesDownloadAlarmName) void downloadDailyFiles();
 });

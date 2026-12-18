@@ -8,6 +8,10 @@
 export const readTextInImagesStorageKey = "pai.readTextInImages";
 /** Whether pictures are also matched by how they look (the beta); off unless the person turns it on. */
 export const matchPicturesStorageKey = "pai.matchPictures";
+/** Whether listed spoiler pictures (the community list) are blurred; on unless the person turned it off. */
+export const matchFingerprintsStorageKey = "pai.matchFingerprints";
+/** The last good signed community list of spoiler pictures, as its payload. */
+export const memeFingerprintsStorageKey = "pai.memeFingerprints";
 /** The last good signed picture references, as their payload. */
 export const pictureReferencesStorageKey = "pai.pictureReferences";
 /** Picture addresses the person marked "Not a spoiler", newest last. */

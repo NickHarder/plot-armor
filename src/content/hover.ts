@@ -14,6 +14,18 @@ export interface HoverCardActions {
   readonly onNotASpoiler: (container: Element) => void;
   /** The class that marks a blurred element; Plot Armor's own unless the image add-on names its. */
   readonly blurredClassName?: string;
+  /** A third button the image add-on offers ("Ask AI"), whose answer replaces the reason line. */
+  readonly extraAction?: HoverCardExtraAction;
+}
+
+/** A third button on the card, offered only where it can act. */
+export interface HoverCardExtraAction {
+  readonly label: string;
+  /** The line shown while the action runs. */
+  readonly pendingLine: string;
+  readonly isOffered: (container: Element) => boolean;
+  /** Runs the action and returns the line that takes the reason's place. */
+  readonly run: (container: Element) => Promise<string>;
 }
 
 /** The host's tag: a custom element name with no attribute and no light-DOM text of its own. */
@@ -86,6 +98,26 @@ export function installHoverCard(actions: HoverCardActions): void {
       hideCard();
     });
     buttonsElement.append(showButton, notASpoilerButton);
+    const extraAction = actions.extraAction;
+    if (extraAction?.isOffered(container)) {
+      const extraButton = document.createElement("button");
+      extraButton.type = "button";
+      extraButton.textContent = extraAction.label;
+      extraButton.addEventListener("click", (clickEvent) => {
+        clickEvent.stopPropagation();
+        extraButton.disabled = true;
+        reasonElement.textContent = extraAction.pendingLine;
+        void extraAction.run(container).then(
+          (answerLine) => {
+            reasonElement.textContent = answerLine;
+          },
+          () => {
+            reasonElement.textContent = reason;
+          },
+        );
+      });
+      buttonsElement.append(extraButton);
+    }
     cardElement.append(reasonElement, buttonsElement);
     shadowRoot.append(styleElement, cardElement);
     document.documentElement.append(host);

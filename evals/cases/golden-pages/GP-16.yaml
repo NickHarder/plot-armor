@@ -1,0 +1,24 @@
+id: GP-16
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/known-spoiler-pictures.spec.ts
+statement: "With a signed community list of spoiler pictures downloaded, a smaller, recompressed copy of a listed picture for a blocked title blurs and says it is a known spoiler picture, though no word names the title and text reading is off; an unrelated picture stays clear; with the list switched off in the add-on's popup, the copy stays clear; on a browser without Chrome's on-device AI, the hover card offers no Ask AI button."
+failure_mode: "A spoiler meme that people have already flagged keeps showing because it was resized or re-saved; or the list blurs unrelated pictures; or the switch does nothing."
+input:
+  page: "evals/pages/known-spoiler-pictures.html"
+  active_packs: ["game-of-thrones"]
+  listed_size: [600, 300]
+  copy_size: [420, 210]
+expect:
+  blurred_labels: ["listed-copy"]
+  clear_labels: ["unrelated"]
+  hover_reason_contains: "Known spoiler picture"
+  # Chromium as the tests run it has no on-device model, so the card offers no "Ask AI".
+  hover_lacks_without_on_device_ai: "Ask AI"
+history:
+  - {date: 2026-12-18, reason: "written with image blocking's fourth phase, the community list of spoiler pictures kept as fingerprints; before it, a known spoiler picture with no words was never caught", ref: GP-15}
+guards: ["UC-03"]
+metrics: ["GR-01"]
