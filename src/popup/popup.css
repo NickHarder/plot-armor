@@ -8,11 +8,11 @@
   --paper: #f5f1e8;
   --surface: #ffffff;
   --text: #1f2430;
-  --muted: #6b6f7b;
+  --muted: #666a76;
   --line: #e4ded1;
   --accent: #d9902b;
   --accent-soft: #fbefd9;
-  --focus: #3b6fd8;
+  --focus: #1d2a44;
   --radius: 8px;
   color-scheme: light;
 }
@@ -26,7 +26,7 @@
     --line: #2e384d;
     --accent: #e6a54a;
     --accent-soft: #3a2f1c;
-    --focus: #7aa2f7;
+    --focus: #e6a54a;
     color-scheme: dark;
   }
 }
@@ -296,14 +296,30 @@ input.episode-number {
   margin: 6px 0 0;
 }
 
-/* The foot: settings, the report forms and the privacy page. */
+/* The family's foot: quiet links over a hairline, the same order in every popup (settings, how
+   it works, privacy, then the ways to report a problem). */
 .popup-footer {
   border-top: 1px solid var(--line);
   margin-top: 16px;
-  padding-top: 12px;
+  padding-top: 10px;
 }
 .footer-links {
   color: var(--muted);
   font-size: 12px;
-  margin: 8px 0 0;
+  margin: 0 0 4px;
+}
+.link-button {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 400;
+  padding: 0;
+}
+.footer-links a,
+.footer-links .link-button {
+  color: var(--muted);
+  text-decoration: underline;
+}
+.footer-nav > * + * {
+  margin-left: 10px;
 }

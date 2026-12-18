@@ -4,6 +4,18 @@ What changed in this project and why, newest first. A commit shows the differenc
 gives the reason. The `handoff` skill adds to it at every checkpoint, and the `write-okf-concept`
 skill has the format.
 
+## 2026-12-18
+* **Update**: one look across the family. The popup's foot is the family's: Settings, How it
+  works and Privacy on one line, then the report links; its links are the accent (navy, amber in
+  the dark) instead of blue, and the muted text is #666a76, which holds 4.5:1 on cream (the
+  guide's #6b6f7b fell just short in the family's axe checks). The store images are drawn by
+  `scripts/store_frames.ts`, the same file the other two extensions carry, with Inter pinned in
+  `store/fonts/` (OFL), and named as the guide asks: screenshot-1-effect, -2-before-after,
+  -3-popup, -4-control, -5-privacy; the tiles carry only the icon and the name. The 50-second
+  trailer is rendered again with the family's square icon and Inter. The listing keeps its
+  approved "Data collected: none" and adds an open question for the owner: the other two listings
+  tick "Website content", which Chrome's FAQ asks for even when content is read only on the device.
+
 ## 2026-12-17
 * **Update**: the promo trailer is rendered again from the new popup (pause, folded options), with the hidden-scores team set on the settings page and the popup scaled so it never covers the scene's text; the store images name Inter first, as the brand guide asks, instead of relying on the system font.
 * **Creation**: pausing, as the other two extensions of the family allow. The popup turns Plot
