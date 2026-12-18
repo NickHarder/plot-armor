@@ -28,6 +28,7 @@ import { chromium, type Page } from "@playwright/test";
 import { signDailyPayload } from "../pipeline/sign.ts";
 import { dailyBundleAddress } from "../src/download/daily-bundle.ts";
 import { hookText, promoTimeline, renderPromoMusic, wavFile } from "./promo_music.ts";
+import { familyFontFaceCss } from "./store_frames.ts";
 
 // Lets context.route answer the service worker's daily download, as playwright.config.ts does.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = "1";
@@ -390,12 +391,16 @@ const privacyLines = [
   "No tracking.",
   "Nothing you browse leaves your browser.",
 ];
-// The shield of the icon (scripts/make_store_images.ts), drawn as a vector so it is sharp at any size.
-const shieldSvg = `<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-  <defs><filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="0.55"/></filter></defs>
-  <path d="M8 .5 14.5 2.6V7.8C14.5 11.6 11.8 14.2 8 15.5 4.2 14.2 1.5 11.6 1.5 7.8V2.6Z" fill="${ink}"/>
-  <rect x="4.5" y="4.6" width="7" height="1.7" rx=".8" fill="${paper}"/>
-  <rect x="4.5" y="8.2" width="7" height="2.4" rx="1" fill="${amber}" filter="url(#soft)"/>
+// The icon (scripts/make_store_images.ts draws the same on a 128-unit grid): the family's navy
+// rounded square holding the white shield, its clear line and its blurred amber line, drawn as a
+// vector so it is sharp at any size. The square fills 96 of the 128 units, so each box below is a
+// third larger than the square it shows.
+const shieldSvg = `<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="${ink}"/>
+  <path d="M64 33 91 41.5V63C91 79 80 90 64 96 48 90 37 79 37 63V41.5Z" fill="#fff"/>
+  <rect x="48" y="51" width="32" height="8" rx="4" fill="${ink}"/>
+  <rect x="48" y="65" width="32" height="11" rx="5" fill="${amber}" filter="url(#soft)"/>
 </svg>`;
 const cursorSvg = `<svg viewBox="0 0 20 28" width="30" height="42" xmlns="http://www.w3.org/2000/svg">
   <path d="M2 2v21l5.5-5.2 3.6 8.2 3.6-1.6-3.6-8.1H18Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
@@ -417,9 +422,10 @@ const drawingPage = await drawingBrowser.newPage({
   deviceScaleFactor: 1.5,
 });
 await drawingPage.setContent(`<!doctype html><html><head><style>
+  ${familyFontFaceCss(repositoryRoot)}
   * { box-sizing: border-box; }
   body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: ${paper}; color: ${ink};
-    font-family: "Inter Display", "Inter", system-ui, sans-serif; }
+    font-family: "Family Inter", sans-serif; }
   .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
   .dark { background: ${ink}; color: ${paper}; }
   .light { background: ${paper}; }
@@ -433,7 +439,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
   .centered { left: 0; right: 0; text-align: center; }
   .window { border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(16, 24, 40, .28); }
   .label { position: absolute; top: 16px; right: 16px; padding: 7px 16px; border-radius: 999px;
-    font: 700 19px "Inter", system-ui, sans-serif; color: #fff; }
+    font: 700 19px "Family Inter", sans-serif; color: #fff; }
   .ring { position: absolute; border: 4px solid ${amber}; border-radius: 12px; opacity: 0;
     box-shadow: 0 0 0 6px rgba(230, 165, 74, .25); }
   .chip { position: absolute; width: 520px; height: 84px; border-radius: 18px; background: rgba(245, 241, 232, .08);
@@ -450,7 +456,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
     <div class="at centered sub pop" id="hook-line" style="top:84px;font-size:30px">The morning after the finale…</div>
     <div class="stack" id="hook-card" style="left:${hookPlace.left}px;top:${hookPlace.top}px">
       ${hookShots.map((shot) => shotImage(shot, "hook-shot", hookPlace)).join("")}
-      <div class="at pop" id="hook-shield" style="left:${980 * hookPlace.scale - 120}px;top:-34px;width:120px;height:120px">${shieldSvg}</div>
+      <div class="at pop" id="hook-shield" style="left:${980 * hookPlace.scale - 140}px;top:-54px;width:160px;height:160px">${shieldSvg}</div>
     </div>
     <div class="at centered title pop" id="hook-close" style="top:560px;font-size:76px;color:${amber}">Nice try, finale_fan.</div>
     <div class="at" id="hook-flash" style="inset:0;background:#fff;opacity:0"></div>
@@ -460,7 +466,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
     <div class="at centered sub aside pop" id="another-sub" style="top:400px;font-size:34px">(you, probably)</div>
   </div>
   <div class="scene light" id="logo">
-    <div class="at pop" id="logo-shield" style="left:560px;top:150px;width:160px;height:160px">${shieldSvg}</div>
+    <div class="at pop" id="logo-shield" style="left:533px;top:123px;width:214px;height:214px">${shieldSvg}</div>
     <div class="at centered title pop" id="logo-name" style="top:340px;font-size:96px">Plot Armor</div>
     <div class="at centered sub pop" id="logo-promise" style="top:470px;font-size:36px">Yes. But hear us out.</div>
   </div>
@@ -516,7 +522,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
     <div class="at centered sub pop" id="privacy-aside" style="top:560px;font-size:28px;font-style:italic">Honestly, we don't want to know what you're watching.</div>
   </div>
   <div class="scene light" id="end">
-    <div class="at pop" id="end-shield" style="left:565px;top:100px;width:150px;height:150px">${shieldSvg}</div>
+    <div class="at pop" id="end-shield" style="left:540px;top:75px;width:200px;height:200px">${shieldSvg}</div>
     <div class="at centered title pop" id="end-name" style="top:276px;font-size:92px">Plot Armor</div>
     <div class="at centered pop" id="end-store" style="top:410px">
       <span style="display:inline-block;background:${ink};color:${paper};border-radius:999px;padding:16px 34px;font-size:32px;font-weight:700">Free on the Chrome Web Store</span>
