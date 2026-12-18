@@ -1,0 +1,8 @@
+/*
+ * Injected by Chromium before the page has any DOM, on the sites Plot Armor has adapters for: every
+ * picture is blurred from its first frame until the image add-on has read it, or the page stood
+ * down (pai-off), so a picture in a fast feed never shows before it is read.
+ */
+html:not(.pai-off) img:not(.pai-clear, .pai-blur, .pai-revealed) {
+  filter: blur(0.6em) !important;
+}

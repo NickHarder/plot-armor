@@ -21,3 +21,6 @@ plot-armor-firefox.zip
 plot-armor.zip
 test-results/
 playwright-report/
+dist-addon/
+dist-addon-test/
+plot-armor-images.zip

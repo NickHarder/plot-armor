@@ -42,7 +42,11 @@
   },
   "overrides": [
     {
-      "includes": ["src/content/content.css"],
+      "includes": [
+        "src/content/content.css",
+        "src/addon/images.css",
+        "src/addon/hide-until-read.css"
+      ],
       "linter": {
         "rules": {
           "complexity": {
