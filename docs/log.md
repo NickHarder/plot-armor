@@ -5,6 +5,7 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-18
+* **Promo relaunch under the Small Print family** (the owner's go on the promo plan, 2026-12-18: "proceed with it all"). The trailer is 40 seconds, not 50: the cold open stays, then the name and the promise "Stay online. Stay unspoiled.", one scene a feature, the other features on one three-second card, the privacy lines "No account. No analytics. No server. Nothing leaves your browser.", and the family's end card with "Add to Chrome. It's free.". The icon sits in the corner from the first frame, and the family's subtract stroke and sting wipe the spoilers off the forum. "Click if you're brave" and "we got carried away" are gone, so every caption says what the extension does. scripts/make_promo_trailer.ts now also cuts the 15-second store/promo-video.mp4 (with music, in place of the silent 19-second one make_store_images drew) and the upright store/promo-short.mp4. The tiles are full bleed in navy, the marquee says "A Small Print extension", the first screenshot leads with "Read the thread without the twist." and scripts/store_frames.ts is the same file as in No Sale, Plainlink and Stand-In.
 * **Creation**: image blocking's fourth step, two parts. The community list of spoiler pictures:
   people flag known spoiler memes and stills in the public packs repository as 64-bit difference
   hashes, never the pictures; the list is checked on each pull request and again before the daily

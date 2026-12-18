@@ -42,14 +42,18 @@ to the manifest on every push.
 | Screenshots (1280x800) | In the brand guide's order and names: `store/images/screenshot-1-effect.png` (a thread with its spoilers blurred), `screenshot-2-before-after.png`, `screenshot-3-popup.png` (the popup, close up), `screenshot-4-control.png` (hover to see why, click to reveal), `screenshot-5-privacy.png` ("Nothing leaves your browser." over the first-run page) |
 | Small promo tile (440x280) | `store/images/promo-tile-440x280.png` |
 | Marquee promo tile (1400x560) | `store/images/marquee-tile-1400x560.png` |
-| Promo video | `store/promo-trailer.mp4` (50 seconds, 1920x1080, with music), uploaded to YouTube by the owner; the field takes its YouTube address. `store/promo-video.mp4` (19 seconds, 1280x720, silent) is for social posts |
+| Promo video | `store/promo-trailer.mp4` (40 seconds, 1920x1080, with music), uploaded to YouTube by the owner; the field takes its YouTube address. `store/promo-video.mp4` (15 seconds, 1280x720, with music) is for X and LinkedIn, and `store/promo-short.mp4` (15 seconds, 1080x1920) for Shorts, Reels and TikTok |
 | Support URL | https://nickharder.github.io/plot-armor-site/support.html#plot-armor, the family's support page, whose links open the same prefilled issues in plot-armor-packs as the popup's report links |
 | Privacy policy | https://nickharder.github.io/plot-armor-site/privacy.html, published with the daily file |
 
 The images are drawn by `node scripts/make_store_images.ts` on an invented page
 (`store/demo-page.html`), in the family's shared frames (`scripts/store_frames.ts`, the same file
-in Plainlink and No Sale) with Inter pinned in `store/fonts/` (SIL Open Font License); the tiles
-carry the icon and the name only, as Chrome's image rules ask.
+in Plainlink, No Sale and Stand-In) with Inter pinned in `store/fonts/` (SIL Open Font License); the
+tiles are full bleed in the family's navy and carry the icon and the name only, as Chrome's image
+rules ask, with "A Small Print extension" on the marquee. The videos are drawn by
+`node scripts/make_promo_trailer.ts`: the cold open, the promise "Stay online. Stay unspoiled.",
+the features, and the family's end card ("Add to Chrome. It's free."), with the icon in the corner
+from the first frame and the family's subtract stroke and sting where the spoilers blur away.
 
 ## Description
 
