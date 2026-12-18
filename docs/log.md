@@ -5,6 +5,15 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-18
+* **Creation**: the picture match, image blocking's third step, a beta in Plot Armor Images that
+  is off until switched on. A picture is turned into a vector on the device by CLIP ViT-B/32
+  (MIT; MobileCLIP was ruled out, as Apple's licence forbids commercial use) and compared with the
+  blocked titles' reference vectors, made weekly in CI from TVmaze's pictures by the add-on's own
+  encoder and signed with the daily file's key (TB-10). Google Images was ruled out as a source:
+  its terms forbid automated querying. The add-on grows to about 114 MB with the model; the
+  threshold (cosine 0.86, two references) is set on drawn pictures and waits for real stills.
+  GP-15 checks it. The read and verdict messages inside the add-on now carry the references and
+  whether a match was by text or by look, so their unit tests were updated to the new shape.
 * **Creation**: Plot Armor Images, the image add-on, image blocking's second step. A separate
   extension, as the owner chose, that reads the text in pictures on the device with Tesseract.js
   (bundled; nothing is downloaded while browsing) and blurs a picture whose text names a blocked

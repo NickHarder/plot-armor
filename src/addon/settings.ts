@@ -6,6 +6,10 @@
 
 /** Whether the add-on reads the text inside pictures; on unless the person turned it off. */
 export const readTextInImagesStorageKey = "pai.readTextInImages";
+/** Whether pictures are also matched by how they look (the beta); off unless the person turns it on. */
+export const matchPicturesStorageKey = "pai.matchPictures";
+/** The last good signed picture references, as their payload. */
+export const pictureReferencesStorageKey = "pai.pictureReferences";
 /** Picture addresses the person marked "Not a spoiler", newest last. */
 export const allowedImagesStorageKey = "pai.allowedImages";
 /** How many pictures were read and how many blurred, since install. */

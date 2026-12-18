@@ -105,12 +105,13 @@ describe("the messages inside the add-on", () => {
     expect(isCheckImageRequest({ kind: "pai/check-image", imageAddress: 1 })).toBe(false);
   });
 
-  test("a read carries a well-formed term set", () => {
+  test("a read carries a well-formed term set and the blocked titles' reference vectors", () => {
     expect(
       isReadImageRequest({
         kind: "pai/read-image",
         imageAddress: "https://i.example/a.jpg",
         activeTermSet: emptyActiveTermSet,
+        titleReferences: [],
       }),
     ).toBe(true);
     expect(
@@ -118,6 +119,15 @@ describe("the messages inside the add-on", () => {
         kind: "pai/read-image",
         imageAddress: "https://i.example/a.jpg",
         activeTermSet: { packs: "all" },
+        titleReferences: [],
+      }),
+    ).toBe(false);
+    expect(
+      isReadImageRequest({
+        kind: "pai/read-image",
+        imageAddress: "https://i.example/a.jpg",
+        activeTermSet: emptyActiveTermSet,
+        titleReferences: [{ packId: "game-of-thrones", vectors: [7] }],
       }),
     ).toBe(false);
   });
@@ -128,9 +138,26 @@ describe("the messages inside the add-on", () => {
     expect(
       isImageVerdict({
         kind: "blur",
-        match: { term: "Red Wedding", packId: "game-of-thrones", title: "Game of Thrones" },
+        match: {
+          term: "Red Wedding",
+          packId: "game-of-thrones",
+          title: "Game of Thrones",
+          by: "text",
+        },
       }),
     ).toBe(true);
+    expect(
+      isImageVerdict({
+        kind: "blur",
+        match: { term: "", packId: "game-of-thrones", title: "Game of Thrones", by: "look" },
+      }),
+    ).toBe(true);
+    expect(
+      isImageVerdict({
+        kind: "blur",
+        match: { term: "x", packId: "game-of-thrones", title: "Game of Thrones", by: "smell" },
+      }),
+    ).toBe(false);
     expect(isImageVerdict({ kind: "blur" })).toBe(false);
     expect(isImageVerdict("blur")).toBe(false);
   });

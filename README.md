@@ -35,7 +35,9 @@ Plot Armor Images reads the text inside pictures (memes, screenshots) on the dev
 that name a blocked title. It works only beside Plot Armor: load `dist-addon/` unpacked as well.
 Built this way it asks the published Plot Armor; to try it with an unpacked Plot Armor, build both
 with the test keys as `tests/support/build-test-extension.ts` does. CI builds it as the
-`plot-armor-images` zip. Before it is published, its Chrome Web Store id goes into
+`plot-armor-images` zip. Its popup also has a picture match (beta, off by default) that compares
+pictures with reference vectors of the blocked shows, made weekly by the Trending workflow
+(`pipeline/picture_run.ts`) and published beside the daily file. Before it is published, its Chrome Web Store id goes into
 `src/worker/companion-ids.json`, so Plot Armor answers it.
 
 ## Turn on trending (once)
