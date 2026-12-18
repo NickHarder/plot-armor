@@ -4,6 +4,7 @@
  * boundary TB-09). Only the picture's address and the page's host name cross; never the page's text.
  */
 import { type ActiveTermSet, isActiveTermSet } from "../packs/active-term-set.ts";
+import { isFingerprintText } from "./meme-fingerprints.ts";
 
 /** The content script's question: may this picture be shown? */
 export interface CheckImageRequest {
@@ -13,11 +14,12 @@ export interface CheckImageRequest {
 }
 
 /**
- * Why a picture is blurred: the term read in it ("text"), or the title it looks like ("look", the
- * picture match, whose term is the title), with its pack and the pack's title.
+ * Why a picture is blurred: the term read in it ("text"), the title it looks like ("look", the
+ * picture match, whose term is the title), or a listed spoiler picture it is a copy of
+ * ("fingerprint", the community list, whose term is the title), with its pack and the pack's title.
  */
 export interface ImageMatch {
-  readonly by: "text" | "look";
+  readonly by: "text" | "look" | "fingerprint";
   readonly term: string;
   readonly packId: string;
   readonly title: string;
@@ -35,21 +37,50 @@ export interface TitleReferencesForMatching {
   readonly vectors: readonly string[];
 }
 
+/** A blocked title's listed spoiler pictures, as fingerprints, from the community list. */
+export interface TitleFingerprintsForMatching {
+  readonly packId: string;
+  readonly fingerprints: readonly string[];
+}
+
 /**
- * The worker's question to the offscreen document: read this picture against these terms, and,
- * when the picture match is on, compare it with these titles' references.
+ * The worker's question to the offscreen document: is this picture a listed spoiler picture of
+ * these titles; read it against these terms; and, when the picture match is on, compare it with
+ * these titles' references.
  */
 export interface ReadImageRequest {
   readonly kind: "pai/read-image";
   readonly imageAddress: string;
   readonly activeTermSet: ActiveTermSet;
+  /** Whether the picture's text is read; the terms come either way, for the titles' names. */
+  readonly readsText: boolean;
   readonly titleReferences: readonly TitleReferencesForMatching[];
+  readonly titleFingerprints: readonly TitleFingerprintsForMatching[];
 }
 
 /** The content script's note that the person marked a picture "Not a spoiler". */
 export interface AllowImageRequest {
   readonly kind: "pai/allow-image";
   readonly imageAddress: string;
+}
+
+/**
+ * The content script's question, from the hover card's "Ask AI": does this blurred picture spoil
+ * this title? The worker passes it on to the offscreen document as "pai/ask-ai-offscreen".
+ */
+export interface AskAiRequest {
+  readonly kind: "pai/ask-ai" | "pai/ask-ai-offscreen";
+  readonly imageAddress: string;
+  readonly title: string;
+}
+
+/**
+ * The content script's question: can the on-device AI be asked here? The worker passes it on to
+ * the offscreen document as "pai/ai-availability-offscreen", since the model is reached only from
+ * a document.
+ */
+export interface AiAvailabilityRequest {
+  readonly kind: "pai/ai-availability" | "pai/ai-availability-offscreen";
 }
 
 /** Returns whether a value is a string of at most this many characters. */
@@ -79,6 +110,7 @@ export function isReadImageRequest(message: unknown): message is ReadImageReques
     request.kind === "pai/read-image" &&
     isShortString(request.imageAddress, longestImageAddressCharacters) &&
     isActiveTermSet(request.activeTermSet) &&
+    typeof request.readsText === "boolean" &&
     Array.isArray(request.titleReferences) &&
     request.titleReferences.every(
       (titleReferences: unknown) =>
@@ -89,6 +121,15 @@ export function isReadImageRequest(message: unknown): message is ReadImageReques
         (titleReferences as { vectors: unknown[] }).vectors.every(
           (vector) => typeof vector === "string",
         ),
+    ) &&
+    Array.isArray(request.titleFingerprints) &&
+    request.titleFingerprints.every(
+      (titleFingerprints: unknown) =>
+        typeof titleFingerprints === "object" &&
+        titleFingerprints !== null &&
+        typeof (titleFingerprints as { packId?: unknown }).packId === "string" &&
+        Array.isArray((titleFingerprints as { fingerprints?: unknown }).fingerprints) &&
+        (titleFingerprints as { fingerprints: unknown[] }).fingerprints.every(isFingerprintText),
     )
   );
 }
@@ -112,9 +153,36 @@ export function isImageVerdict(value: unknown): value is ImageVerdict {
     verdict.kind === "blur" &&
     typeof verdict.match === "object" &&
     verdict.match !== null &&
-    (verdict.match.by === "text" || verdict.match.by === "look") &&
+    (verdict.match.by === "text" ||
+      verdict.match.by === "look" ||
+      verdict.match.by === "fingerprint") &&
     typeof verdict.match.term === "string" &&
     typeof verdict.match.packId === "string" &&
     typeof verdict.match.title === "string"
+  );
+}
+
+/** Returns whether a message is a well-formed "Ask AI" question, of the given kind. */
+export function isAskAiRequest(
+  message: unknown,
+  kind: AskAiRequest["kind"],
+): message is AskAiRequest {
+  if (typeof message !== "object" || message === null) return false;
+  const request = message as Partial<Record<keyof AskAiRequest, unknown>>;
+  return (
+    request.kind === kind &&
+    isShortString(request.imageAddress, longestImageAddressCharacters) &&
+    isShortString(request.title, 200) &&
+    request.title.length > 0
+  );
+}
+
+/** Returns whether a message asks whether the on-device AI can be asked, of the given kind. */
+export function isAiAvailabilityRequest(
+  message: unknown,
+  kind: AiAvailabilityRequest["kind"],
+): message is AiAvailabilityRequest {
+  return (
+    typeof message === "object" && message !== null && (message as { kind?: unknown }).kind === kind
   );
 }

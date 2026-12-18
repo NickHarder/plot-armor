@@ -37,7 +37,10 @@ Built this way it asks the published Plot Armor; to try it with an unpacked Plot
 with the test keys as `tests/support/build-test-extension.ts` does. CI builds it as the
 `plot-armor-images` zip. Its popup also has a picture match (beta, off by default) that compares
 pictures with reference vectors of the blocked shows, made weekly by the Trending workflow
-(`pipeline/picture_run.ts`) and published beside the daily file. Before it is published, its Chrome Web Store id goes into
+(`pipeline/picture_run.ts`) and published beside the daily file; it blurs known spoiler pictures
+from the community list (fingerprints reviewed in the packs repository; `node
+scripts/fingerprint_picture.ts picture.jpg` prints one); and where Chrome's on-device AI is ready,
+a blurred picture's hover card offers "Ask AI". Before it is published, its Chrome Web Store id goes into
 `src/worker/companion-ids.json`, so Plot Armor answers it.
 
 ## Turn on trending (once)

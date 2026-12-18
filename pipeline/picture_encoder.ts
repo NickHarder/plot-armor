@@ -13,6 +13,8 @@ import { chromium } from "@playwright/test";
 export interface RunningPictureEncoder {
   /** Returns a picture's vector, encoded as the references file carries it. */
   encode(pictureBytes: Uint8Array): Promise<string>;
+  /** Returns a picture's fingerprint, as the community list writes it; undefined if unreadable. */
+  fingerprint(pictureBytes: Uint8Array): Promise<string | undefined>;
   /** Stops the browser and the server. */
   close(): Promise<void>;
 }
@@ -64,6 +66,18 @@ export async function startPictureEncoder(
           (
             globalThis as unknown as { encodePictureBytes(base64: string): Promise<string> }
           ).encodePictureBytes(base64),
+        pictureBase64,
+      );
+    },
+    fingerprint(pictureBytes: Uint8Array): Promise<string | undefined> {
+      const pictureBase64 = Buffer.from(pictureBytes).toString("base64");
+      return page.evaluate(
+        (base64) =>
+          (
+            globalThis as unknown as {
+              fingerprintPictureBytes(base64: string): Promise<string | undefined>;
+            }
+          ).fingerprintPictureBytes(base64),
         pictureBase64,
       );
     },

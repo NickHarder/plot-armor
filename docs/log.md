@@ -5,6 +5,17 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-18
+* **Creation**: image blocking's fourth step, two parts. The community list of spoiler pictures:
+  people flag known spoiler memes and stills in the public packs repository as 64-bit difference
+  hashes, never the pictures; the list is checked on each pull request and again before the daily
+  run signs it as `meme-fingerprints.json`, and the add-on blurs a picture within 6 bits of a
+  listed one for a blocked title (GP-16). It is on by default, as a reviewed list of exact
+  pictures is the least likely signal to be wrong. And "Ask AI" on a blurred picture's hover card,
+  only where Chrome's on-device model is ready: the model is asked, on the device, whether the
+  picture spoils the title, so a person can decide to show it unseen. Gemini Nano is not on the
+  test browsers, so a stand-in plays it in the unit tests. The add-on's read request now says
+  whether text is read and always carries the terms, so a picture matched by look or by the list
+  is named by its title even with text reading off.
 * **Creation**: the picture match, image blocking's third step, a beta in Plot Armor Images that
   is off until switched on. A picture is turned into a vector on the device by CLIP ViT-B/32
   (MIT; MobileCLIP was ruled out, as Apple's licence forbids commercial use) and compared with the
