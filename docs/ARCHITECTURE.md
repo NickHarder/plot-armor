@@ -157,6 +157,28 @@ like <title> (picture match, beta)". The threshold is set on drawn test pictures
 unrelated 0.51 to 0.75) and is still to be measured on real stills. GP-15 checks the match and the
 refusal of a file signed with another key.
 
+The community list of spoiler pictures, on unless switched off, catches the spoiler memes and
+stills people have already flagged. A contributor adds `fingerprints/<pack-id>.json` to the public
+packs repository: the pack, a credit, and each picture as a fingerprint with a short description
+for the reviewer (`scripts/fingerprint_picture.ts` prints the fingerprint the add-on would make).
+The fingerprint is a difference hash of 64 bits (the picture shrunk to 9 by 8 grey pixels, a bit
+per pair of neighbours), which survives resizing and re-saving and cannot be turned back into the
+picture. The same check (`pipeline/meme_fingerprints.ts`) runs on every pull request there and in
+the daily run, which refuses an unknown pack, a missing credit, a doubled fingerprint, a link in a
+description, and a fingerprint too plain to name one picture (under 8 or over 56 set bits); the
+daily run signs the accepted lists as `meme-fingerprints.json` beside the daily file. The add-on
+checks a picture's fingerprint before reading it: within 6 bits of a listed one for a blocked
+title, it blurs as "Known spoiler picture". GP-16 checks it with a smaller, re-saved copy.
+
+"Ask AI" is offered on a blurred picture's hover card only where Chrome's on-device model (Gemini
+Nano, through the Prompt API, in extensions since Chrome 138) says it is ready. A click gives the
+picture and the title's name to the model in the offscreen document (the Prompt API is not
+reached from a worker), with its answer held to "spoiler", "safe" or "unsure"
+(`src/addon/on-device-ai.ts`), and the card shows the answer, so a person can decide to show an
+over-blurred picture without seeing it first. The add-on never downloads the model by itself; its
+popup offers the download on a click, as Chrome requires. The test browsers have no model, so the
+unit tests use a stand-in and GP-16 checks that the button is not offered without one.
+
 Storage is `chrome.storage.local` only, inside its 10,485,760-byte quota, without
 `unlimitedStorage` ([ARCH-08](/audit/architecture.md)): the block list, personal terms and
 opt-outs, allow-rules, the merged active term set, the downloaded packs and `trending.json`, and the
@@ -266,7 +288,7 @@ with where it is recorded and how this design keeps it.
 | TB-07 | A pack file a friend sends ↔ the popup | The file's text, chosen by the person (UC9, Phase 10) | A file that blurs the web with common words, spoils by its own terms, carries a slur or a link, or replaces a curated pack's terms | The popup: at most 256 KiB, the pack schema, then the linters with the word lists shipped beside it (the slur list only as salted SHA-256 hashes, RL-04); a file naming a pack the extension has blocks the person's copy instead; stored imported packs pass the schema again whenever they are read. The blast radius stays the pipeline's: the negative corpus is not shipped | PK-09 (export and import across two profiles), PK-10 (150 malicious submissions refused) |
 | TB-08 | The public packs repository ↔ the daily build | Community pack files, merged by a maintainer after review (R-28, Phase 10) | A pull request that takes a curated pack's id, publishes terms nobody can credit under CC BY-SA, or slips a common word, a spoiler phrase or a slur into every browser | The repository's own check on each pull request, then the daily build again before signing (`pipeline/community_packs.ts`): file named after its id, quality community, credit present, id free, schema, linters, blast radius, term loss against yesterday's file; a failing file is left out alone | PK-14 |
 | TB-09 | Plot Armor ↔ the image add-on (another extension) | The active term set and the pause, on request | Another extension asks for the block list | Plot Armor answers only the exact request, and only from an id compiled into its build; the add-on checks the answer's shape, and sends only a picture's address and the page's host name inside itself | GP-14 and the unit tests of `tests/unit/image-addon.test.ts` |
-| TB-10 | The image add-on ↔ the published picture references | Reference vectors per title, signed | A forged or replayed file that blurs what it likes, or unblurs nothing | The add-on: the signature must verify with the bundled daily public key, the payload must pass `isPictureReferencesPayload` (pack ids, vector sizes, at most 64 per title) and its sequence must be newer; otherwise the last good file stays | GP-15, and the unit tests of `tests/unit/picture-match.test.ts` |
+| TB-10 | The image add-on ↔ the published picture references and community list | Reference vectors and listed fingerprints per title, each file signed | A forged or replayed file that blurs what it likes, or unblurs nothing | The add-on: the signature must verify with the bundled daily public key, the payload must pass `isPictureReferencesPayload` (pack ids, vector sizes, at most 64 per title) or `isMemeFingerprintsPayload` (pack ids, specific fingerprints, at most 200 per title) and its sequence must be newer; otherwise the last good file stays. A listed picture reached the file only through a reviewed pull request and the same check again before signing | GP-15, GP-16, and the unit tests of `tests/unit/picture-match.test.ts` and `tests/unit/meme-fingerprints.test.ts` |
 
 # 3. Data flow: one page, end to end
 

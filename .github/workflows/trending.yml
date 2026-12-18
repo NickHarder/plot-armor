@@ -55,6 +55,7 @@ jobs:
           node pipeline/run.ts --fetch-to "$RUNNER_TEMP/raw-sources.json"
           --fetch-packs-to "$RUNNER_TEMP/pack-sources" --previous "$RUNNER_TEMP/previous.json"
           --community-from community/packs --out site/daily.json
+          --fingerprints-from community/fingerprints --fingerprints-out site/meme-fingerprints.json
         env:
           PLOT_ARMOR_SIGNING_KEY: ${{ secrets.PLOT_ARMOR_SIGNING_KEY }}
       # The image add-on's picture references (pipeline/picture_run.ts): last week's file, so known
@@ -81,12 +82,12 @@ jobs:
       - name: Publish the signed files and the privacy page
         working-directory: site-repository
         run: |
-          cp ../site/daily.json ../site/privacy.html .
+          cp ../site/daily.json ../site/meme-fingerprints.json ../site/privacy.html .
           if [ -f ../site/picture-references.json ]; then cp ../site/picture-references.json .; fi
           touch .nojekyll
           git config user.name "plot-armor-trending"
           git config user.email "plot-armor-trending@users.noreply.github.com"
-          git add daily.json privacy.html .nojekyll
+          git add daily.json meme-fingerprints.json privacy.html .nojekyll
           if [ -f picture-references.json ]; then git add picture-references.json; fi
           if git diff --cached --quiet; then
             echo "Nothing changed since the last publish."

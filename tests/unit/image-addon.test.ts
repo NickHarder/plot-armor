@@ -105,13 +105,15 @@ describe("the messages inside the add-on", () => {
     expect(isCheckImageRequest({ kind: "pai/check-image", imageAddress: 1 })).toBe(false);
   });
 
-  test("a read carries a well-formed term set and the blocked titles' reference vectors", () => {
+  test("a read carries a well-formed term set, whether to read text, and the titles' references and fingerprints", () => {
     expect(
       isReadImageRequest({
         kind: "pai/read-image",
         imageAddress: "https://i.example/a.jpg",
         activeTermSet: emptyActiveTermSet,
+        readsText: true,
         titleReferences: [],
+        titleFingerprints: [],
       }),
     ).toBe(true);
     expect(
@@ -119,7 +121,9 @@ describe("the messages inside the add-on", () => {
         kind: "pai/read-image",
         imageAddress: "https://i.example/a.jpg",
         activeTermSet: { packs: "all" },
+        readsText: true,
         titleReferences: [],
+        titleFingerprints: [],
       }),
     ).toBe(false);
     expect(
@@ -127,7 +131,28 @@ describe("the messages inside the add-on", () => {
         kind: "pai/read-image",
         imageAddress: "https://i.example/a.jpg",
         activeTermSet: emptyActiveTermSet,
+        readsText: true,
         titleReferences: [{ packId: "game-of-thrones", vectors: [7] }],
+        titleFingerprints: [],
+      }),
+    ).toBe(false);
+    expect(
+      isReadImageRequest({
+        kind: "pai/read-image",
+        imageAddress: "https://i.example/a.jpg",
+        activeTermSet: emptyActiveTermSet,
+        readsText: true,
+        titleReferences: [],
+        titleFingerprints: [{ packId: "game-of-thrones", fingerprints: ["not-hex"] }],
+      }),
+    ).toBe(false);
+    expect(
+      isReadImageRequest({
+        kind: "pai/read-image",
+        imageAddress: "https://i.example/a.jpg",
+        activeTermSet: emptyActiveTermSet,
+        titleReferences: [],
+        titleFingerprints: [],
       }),
     ).toBe(false);
   });

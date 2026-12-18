@@ -5,6 +5,8 @@
  *     node pipeline/run.ts --from raw.json --packs-from packs/ --trending-out trending.json
  *     node pipeline/run.ts --from raw.json --packs-from packs/ --previous old.json --out site/daily.json
  *     ... --community-from community/packs   add the packs repository's checked community packs
+ *     ... --fingerprints-from community/fingerprints --fingerprints-out site/meme-fingerprints.json
+ *         sign the community list of spoiler pictures, for the image add-on
  *
  * Trending titles without a curated pack get a generated pack when their sources allow one
  * (pipeline/build_pack.ts); `--previous` reads yesterday's published file so a generated pack
@@ -25,9 +27,10 @@ import {
 import { buildTrending, type RawTrendingSources, serializeTrending } from "./build_trending.ts";
 import { type CommunityPackFile, checkCommunityPackFiles } from "./community_packs.ts";
 import { fandomFirstSeenTermsOf, fetchFandomFirstTitles } from "./first_appearances.ts";
+import { checkFingerprintFiles, type FingerprintFile } from "./meme_fingerprints.ts";
 import { loadNegativeCorpusBlocks } from "./negative_corpus.ts";
 import { fetchPackSources } from "./pack_sources.ts";
-import { signDailyPayload } from "./sign.ts";
+import { signDailyPayload, signPayload } from "./sign.ts";
 import { fetchTrendingSources } from "./sources.ts";
 import { loadPackWordLists } from "./word_lists.ts";
 
@@ -41,6 +44,8 @@ const { values: options } = parseArgs({
     "trending-out": { type: "string" },
     out: { type: "string" },
     "community-from": { type: "string" },
+    "fingerprints-from": { type: "string" },
+    "fingerprints-out": { type: "string" },
   },
 });
 
@@ -54,6 +59,29 @@ function readCommunityPackFiles(communityDirectory: string | undefined): Communi
       fileName,
       text: readFileSync(join(communityDirectory, fileName), "utf8"),
     }));
+}
+
+/** Reads the files of a checkout of the packs repository's fingerprints/ folder. */
+function readFingerprintFiles(fingerprintsDirectory: string | undefined): FingerprintFile[] {
+  if (fingerprintsDirectory === undefined || !existsSync(fingerprintsDirectory)) return [];
+  return readdirSync(fingerprintsDirectory)
+    .filter((fileName) => fileName.endsWith(".json"))
+    .sort()
+    .map((fileName) => ({
+      fileName,
+      text: readFileSync(join(fingerprintsDirectory, fileName), "utf8"),
+    }));
+}
+
+/** Returns the signing key from PLOT_ARMOR_SIGNING_KEY; nothing is ever published unsigned. */
+function signingKeyFromEnvironment(): JsonWebKey {
+  const signingKeyText = process.env.PLOT_ARMOR_SIGNING_KEY;
+  if (signingKeyText === undefined || signingKeyText.trim() === "") {
+    throw new Error(
+      "PLOT_ARMOR_SIGNING_KEY is not set; the daily file is never published unsigned",
+    );
+  }
+  return JSON.parse(signingKeyText) as JsonWebKey;
 }
 
 /** Writes a file, creating its directory. */
@@ -167,12 +195,6 @@ if (options["community-from"] !== undefined) {
   console.log(`pipeline: ${community.accepted.length} community packs pass their checks`);
 }
 if (options.out !== undefined) {
-  const signingKeyText = process.env.PLOT_ARMOR_SIGNING_KEY;
-  if (signingKeyText === undefined || signingKeyText.trim() === "") {
-    throw new Error(
-      "PLOT_ARMOR_SIGNING_KEY is not set; the daily file is never published unsigned",
-    );
-  }
   const dailyFile = await signDailyPayload(
     {
       format_version: 2,
@@ -181,8 +203,34 @@ if (options.out !== undefined) {
       trending: trendingFile.titles,
       packs: [...generated.packs, ...community.accepted],
     },
-    JSON.parse(signingKeyText) as JsonWebKey,
+    signingKeyFromEnvironment(),
   );
   writeOutput(options.out, dailyFile);
   console.log(`pipeline: signed daily file for ${trendingFile.for_date} written to ${options.out}`);
+}
+if (options["fingerprints-out"] !== undefined) {
+  const knownPackIds = [
+    ...bundledPacks.map((pack) => pack.id),
+    ...generated.packs.map((pack) => pack.id),
+    ...community.accepted.map((packData) => (packData as { id: string }).id),
+  ];
+  const fingerprints = checkFingerprintFiles(
+    readFingerprintFiles(options["fingerprints-from"]),
+    knownPackIds,
+  );
+  for (const refusal of fingerprints.refusals)
+    console.log(`pipeline: fingerprint file left out: ${refusal}`);
+  const fingerprintsFile = await signPayload(
+    {
+      format_version: 1,
+      sequence: Number(trendingFile.for_date.replaceAll("-", "")),
+      for_date: trendingFile.for_date,
+      titles: fingerprints.accepted,
+    },
+    signingKeyFromEnvironment(),
+  );
+  writeOutput(options["fingerprints-out"], fingerprintsFile);
+  console.log(
+    `pipeline: ${fingerprints.accepted.length} fingerprint files signed into ${options["fingerprints-out"]}`,
+  );
 }
