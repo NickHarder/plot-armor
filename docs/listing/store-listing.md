@@ -4,7 +4,7 @@ title: "Store listing: what the Chrome Web Store form asks, drafted for the owne
 description: The draft of every field of the Chrome Web Store listing for Plot Armor (name, summary, description, images, single purpose, permission justifications, data disclosures, privacy policy), and how a release reaches the store; the owner chooses the name and approves the rest.
 tags: [listing, release]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-20T02:20:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T05:44:18Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -39,15 +39,17 @@ to the manifest on every push.
 | Category | Entertainment |
 | Language | English |
 | Icon | `src/icons/icon-128.png`, the shield of the design pass |
-| Screenshots (1280x800) | `store/images/screenshot-1-blurred.png`, `screenshot-2-why.png`, `screenshot-3-block.png` (the popup, close up), `screenshot-4-welcome.png` (the first-run page), `screenshot-5-privacy.png` (the privacy page, "Nothing leaves your browser.") |
+| Screenshots (1280x800) | In the brand guide's order and names: `store/images/screenshot-1-effect.png` (a thread with its spoilers blurred), `screenshot-2-before-after.png`, `screenshot-3-popup.png` (the popup, close up), `screenshot-4-control.png` (hover to see why, click to reveal), `screenshot-5-privacy.png` ("Nothing leaves your browser." over the first-run page) |
 | Small promo tile (440x280) | `store/images/promo-tile-440x280.png` |
 | Marquee promo tile (1400x560) | `store/images/marquee-tile-1400x560.png` |
-| Promo video | `store/promo-video.mp4` (19 seconds, 1280x720), uploaded to YouTube by the owner; the field takes its YouTube address |
-| Support URL | https://github.com/NickHarder/plot-armor-packs/issues, where the popup's report and pack-request links open issues |
+| Promo video | `store/promo-trailer.mp4` (50 seconds, 1920x1080, with music), uploaded to YouTube by the owner; the field takes its YouTube address. `store/promo-video.mp4` (19 seconds, 1280x720, silent) is for social posts |
+| Support URL | https://nickharder.github.io/plot-armor-site/support.html#plot-armor, the family's support page, whose links open the same prefilled issues in plot-armor-packs as the popup's report links |
 | Privacy policy | https://nickharder.github.io/plot-armor-site/privacy.html, published with the daily file |
 
 The images are drawn by `node scripts/make_store_images.ts` on an invented page
-(`store/demo-page.html`), so they can be drawn again after the rename in one command.
+(`store/demo-page.html`), in the family's shared frames (`scripts/store_frames.ts`, the same file
+in Plainlink and No Sale) with Inter pinned in `store/fonts/` (SIL Open Font License); the tiles
+carry the icon and the name only, as Chrome's image rules ask.
 
 ## Description
 
@@ -64,8 +66,8 @@ blurred; click to reveal it, or mark it "Not a spoiler" and it stays visible.
 Private by design: it reads pages only to compare their text with your blocked titles, inside your
 browser. It keeps your choices in your browser (and, only if you turn on sync, in your browser's own
 sync) and sends nothing about you anywhere else. Once a day it downloads one public file of trending
-titles and packs. No account, no tracking, no AI. Banks,
-email and document editors are left alone, and sites-only mode keeps it to YouTube and Reddit.
+titles and packs. Banks, email and document editors are left alone, and sites-only mode keeps it to
+YouTube and Reddit. No account, no tracking, no AI. Nothing leaves your browser.
 
 ## Single purpose
 
@@ -91,6 +93,12 @@ Data collected: none. No personally identifiable information, health, financial,
 personal communications, location, web history, user activity or website content is collected
 or transmitted. The certifications all apply: no data is sold, none is used or transferred for
 purposes unrelated to the single purpose, and none is used to determine creditworthiness.
+
+Open for the owner: Chrome's user-data FAQ asks that data handled only on the device be disclosed
+too ("Extensions are required to disclose how they handle user data, even when data is processed
+or stored locally"), and Plainlink's and No Sale's drafts tick "Website content" for that reason.
+Plot Armor reads page text in the same way. Whether to tick it here is the owner's call; the line
+above, and the eval case RL-03 that checks it, stay as approved until then.
 
 # How a release reaches the store
 
