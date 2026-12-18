@@ -5,6 +5,13 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-18
+* **Update**: images are read by the words around them, the first step of image blocking (no
+  model). An image's file name (from `src`, or else `srcset`; never its query, nor a `data:` or
+  `blob:` address) is read beside its alt text; a figure owns its caption, so a caption that names
+  a term blurs the picture too; and an image that no card or block holds is its own owner and reads
+  the link it sits in. Before, an image in a plain `div` was never read, and a captioned picture
+  stayed visible while its caption blurred. GP-13 checks it. Reddit's own spoiler flag is not
+  read: Reddit already blurs those posts, and the flag names no title.
 * **Update**: one look across the family. The popup's foot is the family's: Settings, How it
   works and Privacy on one line, then the report links; its links are the accent (navy, amber in
   the dark) instead of blue, and the muted text is #666a76, which holds 4.5:1 on cream (the
