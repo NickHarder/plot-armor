@@ -9,6 +9,10 @@
  *     node scripts/build_extension.ts --out dist-test --signing-public-key tests/fixtures/test-signing-public-key.json
  *     npm run build:firefox            dist-firefox/, the same files with a Firefox manifest (RL-05)
  *
+ * A test build may also give the manifest a fixed key (--manifest-key, a file with "manifestKey"),
+ * so its extension id is known, and name more ids of the image add-on that may ask for the active
+ * terms (--companion-id), beside those of src/worker/companion-ids.json.
+ *
  * The public key that verifies the daily file is compiled in; a key file without "kty" (no
  * production key yet) compiles to null, and that build downloads nothing.
  */
@@ -31,6 +35,8 @@ const { values: buildOptions } = parseArgs({
       type: "string",
       default: "src/worker/keys/daily-signing-public-key.json",
     },
+    "manifest-key": { type: "string" },
+    "companion-id": { type: "string", multiple: true, default: [] },
   },
 });
 const distDirectory = resolve(repositoryRoot, buildOptions.out);
@@ -45,6 +51,19 @@ const signingPublicKey =
     ? signingKeyFile
     : null;
 const packsDirectory = join(repositoryRoot, "packs");
+const companionIdsFile = JSON.parse(
+  readFileSync(join(repositoryRoot, "src/worker/companion-ids.json"), "utf8"),
+) as { extensionIds: string[] };
+const companionExtensionIds = [...companionIdsFile.extensionIds, ...buildOptions["companion-id"]];
+const manifestKeyFile = buildOptions["manifest-key"];
+const manifestKey =
+  manifestKeyFile === undefined
+    ? undefined
+    : (
+        JSON.parse(readFileSync(join(repositoryRoot, manifestKeyFile), "utf8")) as {
+          manifestKey: string;
+        }
+      ).manifestKey;
 
 const packFileNames = readdirSync(packsDirectory).filter(
   (fileName) => fileName.endsWith(".json") && fileName !== "schema.json",
@@ -77,12 +96,17 @@ await build({
   outdir: distDirectory,
   legalComments: "none",
   logLevel: "warning",
-  define: { DAILY_SIGNING_PUBLIC_KEY: JSON.stringify(signingPublicKey) },
+  define: {
+    DAILY_SIGNING_PUBLIC_KEY: JSON.stringify(signingPublicKey),
+    COMPANION_EXTENSION_IDS: JSON.stringify(companionExtensionIds),
+  },
 });
 
-const chromeManifest = JSON.parse(
+const sourceManifest = JSON.parse(
   readFileSync(join(repositoryRoot, "manifest.json"), "utf8"),
 ) as Record<string, unknown>;
+const chromeManifest =
+  manifestKey === undefined ? sourceManifest : { ...sourceManifest, key: manifestKey };
 writeFileSync(
   join(distDirectory, "manifest.json"),
   `${JSON.stringify(buildOptions.browser === "firefox" ? firefoxManifestOf(chromeManifest) : chromeManifest, null, 2)}\n`,

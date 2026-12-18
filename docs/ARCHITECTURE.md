@@ -123,6 +123,23 @@ download and the pipeline, which arrive with Phase 6 as their own slice.
 | Service worker | `src/worker/` (merge, download, verify) | The extension's origin, woken by events | Merge active packs into one term set on any change; validate writes from content scripts; run the daily download and its checks (Phase 6) |
 | Packs and pipeline | `packs/` (bundled, with `packs/schema.json`), `pipeline/` | The package; a GitHub Action | Bundled curated packs; the daily build of `trending.json` and packs, signed in CI (Phase 6) |
 
+## The image add-on
+
+Plot Armor Images (`src/addon/`, built by `scripts/build_addon.ts` into `dist-addon/`) is a
+second, optional extension that reads the text inside pictures, the owner's choice of 2026-12-18
+to keep image reading out of Plot Armor itself. It holds no terms of its own: its worker asks Plot
+Armor for the active term set and the pause through `chrome.runtime.sendMessage` to Plot Armor's id,
+and Plot Armor answers only an id compiled into its build (`src/worker/companion.ts`,
+`src/worker/companion-ids.json`; TB-09). Its content script watches every `<img>` that comes within
+1,200 px of the viewport; a picture of at least 120 by 48 px is fetched again by the add-on's
+offscreen document, scaled, read by Tesseract.js (its LSTM WebAssembly core and English model are
+bundled, about 15 MB, so nothing is downloaded while browsing) and matched with Plot Armor's own
+matcher. A match blurs the picture with the term on hover ("Text in picture"); a click reveals it;
+"Not a spoiler" remembers the picture's address. On the adapter sites every picture is blurred from
+the first frame until read (`hide-until-read.css`); elsewhere a picture blurs once read. With Plot
+Armor absent, paused or blocking nothing, the add-on stands down (`pai-off`). GP-14 checks it in
+Chromium with both extensions loaded.
+
 Storage is `chrome.storage.local` only, inside its 10,485,760-byte quota, without
 `unlimitedStorage` ([ARCH-08](/audit/architecture.md)): the block list, personal terms and
 opt-outs, allow-rules, the merged active term set, the downloaded packs and `trending.json`, and the
@@ -231,6 +248,7 @@ with where it is recorded and how this design keeps it.
 | TB-06 | The person ↔ the extension at install and in the popup | Permissions; text shown in the popup | A broader grant than needed ([CMP-02](/audit/compliance.md)); source text rendered as markup | Chromium shows and enforces the permissions; the manifest asks for `storage`, `alarms`, the five adapter hosts, and optional hosts only; the popup writes with `textContent` under MV3's default content security policy | The release check of Phase 9: the built manifest asks for nothing the plan does not name |
 | TB-07 | A pack file a friend sends ↔ the popup | The file's text, chosen by the person (UC9, Phase 10) | A file that blurs the web with common words, spoils by its own terms, carries a slur or a link, or replaces a curated pack's terms | The popup: at most 256 KiB, the pack schema, then the linters with the word lists shipped beside it (the slur list only as salted SHA-256 hashes, RL-04); a file naming a pack the extension has blocks the person's copy instead; stored imported packs pass the schema again whenever they are read. The blast radius stays the pipeline's: the negative corpus is not shipped | PK-09 (export and import across two profiles), PK-10 (150 malicious submissions refused) |
 | TB-08 | The public packs repository ↔ the daily build | Community pack files, merged by a maintainer after review (R-28, Phase 10) | A pull request that takes a curated pack's id, publishes terms nobody can credit under CC BY-SA, or slips a common word, a spoiler phrase or a slur into every browser | The repository's own check on each pull request, then the daily build again before signing (`pipeline/community_packs.ts`): file named after its id, quality community, credit present, id free, schema, linters, blast radius, term loss against yesterday's file; a failing file is left out alone | PK-14 |
+| TB-09 | Plot Armor ↔ the image add-on (another extension) | The active term set and the pause, on request | Another extension asks for the block list | Plot Armor answers only the exact request, and only from an id compiled into its build; the add-on checks the answer's shape, and sends only a picture's address and the page's host name inside itself | GP-14 and the unit tests of `tests/unit/image-addon.test.ts` |
 
 # 3. Data flow: one page, end to end
 

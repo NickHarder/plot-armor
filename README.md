@@ -25,6 +25,19 @@ In Chrome, open `chrome://extensions`, turn on Developer mode, choose **Load unp
 "Red Wedding": the block is blurred, and a click reveals it. CI builds the same extension as the
 `plot-armor` zip on every pull request.
 
+## Try the image add-on
+
+```bash
+node scripts/build_addon.ts   # writes Plot Armor Images into dist-addon/
+```
+
+Plot Armor Images reads the text inside pictures (memes, screenshots) on the device and blurs those
+that name a blocked title. It works only beside Plot Armor: load `dist-addon/` unpacked as well.
+Built this way it asks the published Plot Armor; to try it with an unpacked Plot Armor, build both
+with the test keys as `tests/support/build-test-extension.ts` does. CI builds it as the
+`plot-armor-images` zip. Before it is published, its Chrome Web Store id goes into
+`src/worker/companion-ids.json`, so Plot Armor answers it.
+
 ## Turn on trending (once)
 
 The daily trending file is signed in CI and checked by the extension, so the key is yours to make:

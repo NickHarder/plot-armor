@@ -36,6 +36,7 @@ import {
   syncedStorageKeys,
 } from "../storage/sync.ts";
 import { addToWeeklyCounts, emptyWeeklyCounts, isWeeklyCounts } from "../storage/weekly-counts.ts";
+import { isActiveTermsRequest, isCompanionSender, readActiveTermsAnswer } from "./companion.ts";
 import { registerContentScript } from "./content-scripts.ts";
 import { dailyDownloadAlarmName, runDailyDownload } from "./download.ts";
 import {
@@ -279,4 +280,15 @@ chrome.runtime.onMessage.addListener((message: unknown, sender) => {
   } else if (isCountMessage(message)) {
     queueWrite(() => storeCount(message));
   }
+});
+
+declare const COMPANION_EXTENSION_IDS: readonly string[];
+
+// The image add-on asks for the active terms; any other extension gets no answer (TB-09).
+chrome.runtime.onMessageExternal.addListener((message: unknown, sender, sendResponse) => {
+  if (!isCompanionSender(sender.id, COMPANION_EXTENSION_IDS) || !isActiveTermsRequest(message)) {
+    return false;
+  }
+  void readActiveTermsAnswer().then(sendResponse);
+  return true; // the answer is sent once storage has been read
 });

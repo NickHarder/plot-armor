@@ -5,6 +5,13 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-18
+* **Creation**: Plot Armor Images, the image add-on, image blocking's second step. A separate
+  extension, as the owner chose, that reads the text in pictures on the device with Tesseract.js
+  (bundled; nothing is downloaded while browsing) and blurs a picture whose text names a blocked
+  term, saying why on hover. It asks Plot Armor for the active terms, and Plot Armor answers only
+  ids compiled into its build (TB-09). On the adapter sites pictures stay blurred until read, since
+  Maya's persona allows no flash; elsewhere they blur once read. GP-14 runs both extensions in
+  Chromium. The test builds now carry fixed manifest keys, so both ids are known.
 * **Update**: images are read by the words around them, the first step of image blocking (no
   model). An image's file name (from `src`, or else `srcset`; never its query, nor a `data:` or
   `blob:` address) is read beside its alt text; a figure owns its caption, so a caption that names

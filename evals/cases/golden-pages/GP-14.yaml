@@ -1,0 +1,24 @@
+id: GP-14
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/image-addon.spec.ts
+statement: "With Plot Armor Images installed beside Plot Armor, a picture whose text names a blocked term blurs, says why on hover and shows on a click; a picture whose text is innocent, and an icon too small to read, stay clear; with nothing blocked, the add-on stands down and leaves every picture as the site sent it."
+failure_mode: "A meme spells out a spoiler in its picture and shows, because only the page's text was read; or the add-on blurs innocent pictures, reads icons, or keeps blurring after Plot Armor blocks nothing."
+input:
+  page: "evals/pages/image-addon.html"
+  active_packs: ["game-of-thrones"]
+  pictures:
+    meme-spoiler: "WHEN THE RED WEDDING STARTS"
+    meme-innocent: "WHEN THE PIZZA ARRIVES"
+    icon-spoiler: "RED WEDDING"
+expect:
+  blurred_labels: ["meme-spoiler"]
+  clear_labels: ["meme-innocent", "icon-spoiler"]
+  hover_reason_contains: "Red Wedding"
+history:
+  - {date: 2026-12-18, reason: "written with image blocking's second phase, the image add-on that reads the text in pictures on the device; before it, text inside a picture was never read", ref: GP-13}
+guards: ["UC-03"]
+metrics: ["GR-01"]
