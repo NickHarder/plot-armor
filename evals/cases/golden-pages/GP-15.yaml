@@ -1,0 +1,21 @@
+id: GP-15
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/picture-match.spec.ts
+statement: "With the picture match turned on in Plot Armor Images and a signed references file downloaded, a picture that looks like a blocked title's reference pictures blurs and says it is a picture match, though no word names the title; a picture unlike them stays clear; a references file signed with another key is never used."
+failure_mode: "A still from a blocked show, with no words in or around it, shows because only text was read; or every picture blurs because the match is loose; or a forged references file decides what is hidden."
+input:
+  page: "evals/pages/picture-match.html"
+  active_packs: ["game-of-thrones"]
+  reference_variants: 3
+expect:
+  blurred_labels: ["look-alike"]
+  clear_labels: ["unrelated"]
+  hover_reason_contains: "picture match"
+history:
+  - {date: 2026-12-18, reason: "written with image blocking's third phase, the picture match: a picture compared with a blocked title's reference pictures on the device; before it, a picture with no words was never matched", ref: GP-14}
+guards: ["UC-03"]
+metrics: ["GR-01"]

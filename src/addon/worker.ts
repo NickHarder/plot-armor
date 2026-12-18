@@ -5,6 +5,8 @@
  * picture's text on this device and matches it. With Plot Armor absent, paused or blocking
  * nothing, every page stands down. Nothing is sent anywhere but to Plot Armor, on this device.
  */
+import { verifySignedFile } from "../download/daily-bundle.ts";
+import type { ActiveTermSet } from "../packs/active-term-set.ts";
 
 import { isPausedOn } from "../storage/pause.ts";
 import { isActiveTermsAnswer } from "../worker/companion.ts";
@@ -14,17 +16,30 @@ import {
   isCheckImageRequest,
   isImageVerdict,
   type ReadImageRequest,
+  type TitleReferencesForMatching,
 } from "./messages.ts";
+import {
+  isPictureReferencesPayload,
+  type PictureReferencesPayload,
+  pictureReferencesAddress,
+} from "./picture-references.ts";
 import {
   allowedImagesFrom,
   allowedImagesStorageKey,
   imageCountsFrom,
   imageCountsStorageKey,
+  matchPicturesStorageKey,
+  pictureReferencesStorageKey,
   readTextInImagesStorageKey,
   withAllowedImage,
 } from "./settings.ts";
 
 declare const PLOT_ARMOR_EXTENSION_ID: string;
+/** The daily file's public key, compiled in by scripts/build_addon.ts; null in a build without one. */
+declare const DAILY_SIGNING_PUBLIC_KEY: JsonWebKey | null;
+
+/** The alarm that starts the download of the picture references. */
+const referencesDownloadAlarmName = "picture-references-download";
 
 const offscreenDocumentPath = "offscreen.html";
 let offscreenDocumentCreation: Promise<void> | undefined; // set while the document is being made
@@ -70,13 +85,67 @@ async function addToCounts(isBlurred: boolean): Promise<void> {
   });
 }
 
+/** Downloads, checks and stores the picture references; any failure keeps the last good ones. */
+async function downloadPictureReferences(): Promise<void> {
+  if (DAILY_SIGNING_PUBLIC_KEY === null) return;
+  const storedItems = await chrome.storage.local.get(pictureReferencesStorageKey);
+  const storedReferences: unknown = storedItems[pictureReferencesStorageKey];
+  const lastGoodSequence = isPictureReferencesPayload(storedReferences)
+    ? storedReferences.sequence
+    : 0;
+  let fileText = ""; // stays empty when the host cannot be reached
+  try {
+    const response = await fetch(pictureReferencesAddress, {
+      method: "GET",
+      cache: "no-store",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+    });
+    if (!response.ok) return;
+    fileText = await response.text();
+  } catch {
+    return;
+  }
+  const signedFileVerdict = await verifySignedFile(fileText, DAILY_SIGNING_PUBLIC_KEY);
+  if (!signedFileVerdict.verified) return;
+  let payload: unknown; // the signed text, parsed only after the signature verified
+  try {
+    payload = JSON.parse(signedFileVerdict.payloadText);
+  } catch {
+    return;
+  }
+  if (!isPictureReferencesPayload(payload) || payload.sequence <= lastGoodSequence) return;
+  await chrome.storage.local.set({ [pictureReferencesStorageKey]: payload });
+}
+
+/** Returns the reference vectors of the blocked titles, when the picture match is on. */
+function referencesForBlockedTitles(
+  storedItems: Readonly<Record<string, unknown>>,
+  activeTermSet: ActiveTermSet,
+): TitleReferencesForMatching[] {
+  if (storedItems[matchPicturesStorageKey] !== true) return [];
+  const storedReferences: unknown = storedItems[pictureReferencesStorageKey];
+  if (!isPictureReferencesPayload(storedReferences)) return [];
+  const blockedPackIds = new Set(activeTermSet.packs.map((packTerms) => packTerms.packId));
+  return (storedReferences as PictureReferencesPayload).titles
+    .filter((titleReferences) => blockedPackIds.has(titleReferences.pack_id))
+    .map((titleReferences) => ({
+      packId: titleReferences.pack_id,
+      vectors: titleReferences.vectors,
+    }));
+}
+
 /** Decides one picture: stand down, clear, or blur with the term read in it. */
 async function verdictFor(imageAddress: string, pageHostname: string): Promise<ImageVerdict> {
   const storedItems = await chrome.storage.local.get([
     readTextInImagesStorageKey,
+    matchPicturesStorageKey,
+    pictureReferencesStorageKey,
     allowedImagesStorageKey,
   ]);
-  if (storedItems[readTextInImagesStorageKey] === false) return { kind: "stand-down" };
+  const readsText = storedItems[readTextInImagesStorageKey] !== false;
+  const matchesPictures = storedItems[matchPicturesStorageKey] === true;
+  if (!readsText && !matchesPictures) return { kind: "stand-down" };
   const plotArmorAnswer = await askPlotArmor();
   if (!isActiveTermsAnswer(plotArmorAnswer)) {
     await chrome.action.setBadgeText({ text: "!" });
@@ -91,7 +160,13 @@ async function verdictFor(imageAddress: string, pageHostname: string): Promise<I
   }
   if (allowedImagesFrom(storedItems).includes(imageAddress)) return { kind: "clear" };
   await ensureOffscreenDocument();
-  const readRequest: ReadImageRequest = { kind: "pai/read-image", imageAddress, activeTermSet };
+  const readRequest: ReadImageRequest = {
+    kind: "pai/read-image",
+    imageAddress,
+    // With text reading off, the terms are left out, so only the picture match can blur.
+    activeTermSet: readsText ? activeTermSet : { formatVersion: 1, packs: [] },
+    titleReferences: referencesForBlockedTitles(storedItems, activeTermSet),
+  };
   const offscreenAnswer: unknown = await chrome.runtime.sendMessage(readRequest);
   const verdict: ImageVerdict = isImageVerdict(offscreenAnswer)
     ? offscreenAnswer
@@ -120,4 +195,15 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) =>
     );
   }
   return false;
+});
+
+chrome.runtime.onInstalled.addListener(() => {
+  void chrome.alarms.create(referencesDownloadAlarmName, {
+    delayInMinutes: 1,
+    periodInMinutes: 24 * 60,
+  });
+});
+
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === referencesDownloadAlarmName) void downloadPictureReferences();
 });

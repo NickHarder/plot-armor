@@ -140,6 +140,23 @@ the first frame until read (`hide-until-read.css`); elsewhere a picture blurs on
 Armor absent, paused or blocking nothing, the add-on stands down (`pai-off`). GP-14 checks it in
 Chromium with both extensions loaded.
 
+The picture match, a beta that is off until switched on in the add-on's popup, blurs a picture by
+how it looks rather than by its words. The offscreen document turns each picture into a vector of
+512 numbers with OpenAI's CLIP ViT-B/32 image encoder (MIT licence; the int8 ONNX export of
+`Xenova/clip-vit-base-patch32`, pinned by revision and sha256 in `scripts/build_addon.ts`, about
+89 MB, run by onnxruntime-web on one thread, about 155 ms a picture on this machine's CPU), and
+compares it with the reference vectors of the blocked titles: a picture matches a title when at
+least two of its references lie within a cosine of 0.86 (`src/addon/picture-references.ts`). The
+references are computed weekly in CI by `pipeline/picture_run.ts` from each title's TVmaze
+backgrounds, latest episode pictures and a poster, with the add-on's own encoder run in Chromium
+(`pipeline/picture_encoder.ts`), signed with the daily file's key and published as
+`picture-references.json` beside it; only vectors are published, never a picture. The add-on
+downloads that file once a day and keeps it only when the signature verifies with the bundled
+public key, the payload passes its checks and its sequence is newer (TB-10). The hover says "Looks
+like <title> (picture match, beta)". The threshold is set on drawn test pictures (similar 0.95,
+unrelated 0.51 to 0.75) and is still to be measured on real stills. GP-15 checks the match and the
+refusal of a file signed with another key.
+
 Storage is `chrome.storage.local` only, inside its 10,485,760-byte quota, without
 `unlimitedStorage` ([ARCH-08](/audit/architecture.md)): the block list, personal terms and
 opt-outs, allow-rules, the merged active term set, the downloaded packs and `trending.json`, and the
@@ -249,6 +266,7 @@ with where it is recorded and how this design keeps it.
 | TB-07 | A pack file a friend sends ↔ the popup | The file's text, chosen by the person (UC9, Phase 10) | A file that blurs the web with common words, spoils by its own terms, carries a slur or a link, or replaces a curated pack's terms | The popup: at most 256 KiB, the pack schema, then the linters with the word lists shipped beside it (the slur list only as salted SHA-256 hashes, RL-04); a file naming a pack the extension has blocks the person's copy instead; stored imported packs pass the schema again whenever they are read. The blast radius stays the pipeline's: the negative corpus is not shipped | PK-09 (export and import across two profiles), PK-10 (150 malicious submissions refused) |
 | TB-08 | The public packs repository ↔ the daily build | Community pack files, merged by a maintainer after review (R-28, Phase 10) | A pull request that takes a curated pack's id, publishes terms nobody can credit under CC BY-SA, or slips a common word, a spoiler phrase or a slur into every browser | The repository's own check on each pull request, then the daily build again before signing (`pipeline/community_packs.ts`): file named after its id, quality community, credit present, id free, schema, linters, blast radius, term loss against yesterday's file; a failing file is left out alone | PK-14 |
 | TB-09 | Plot Armor ↔ the image add-on (another extension) | The active term set and the pause, on request | Another extension asks for the block list | Plot Armor answers only the exact request, and only from an id compiled into its build; the add-on checks the answer's shape, and sends only a picture's address and the page's host name inside itself | GP-14 and the unit tests of `tests/unit/image-addon.test.ts` |
+| TB-10 | The image add-on ↔ the published picture references | Reference vectors per title, signed | A forged or replayed file that blurs what it likes, or unblurs nothing | The add-on: the signature must verify with the bundled daily public key, the payload must pass `isPictureReferencesPayload` (pack ids, vector sizes, at most 64 per title) and its sequence must be newer; otherwise the last good file stays | GP-15, and the unit tests of `tests/unit/picture-match.test.ts` |
 
 # 3. Data flow: one page, end to end
 
