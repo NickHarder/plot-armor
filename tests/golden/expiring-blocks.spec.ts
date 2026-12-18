@@ -11,6 +11,7 @@ import {
   addPacksThroughPopup,
   type ExtensionSession,
   launchExtensionSession,
+  openPackOptions,
 } from "../support/extension-session.ts";
 import { blurredLabels, waitForSettledPage } from "../support/page-marks.ts";
 
@@ -56,6 +57,7 @@ test(`${untilDateCase.id}: ${untilDateCase.statement}`, async () => {
     route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: pageHtml }),
   );
   const popupPage = await openPopup(session);
+  await openPackOptions(popupPage, packId);
   await popupPage.selectOption(`#expiry-${packId}`, "until-date");
   await popupPage.fill(`#expiry-date-${packId}`, await todayInBrowser(popupPage));
   await popupPage.dispatchEvent(`#expiry-date-${packId}`, "change");
@@ -108,6 +110,7 @@ test(`${untilWatchedCase.id}: ${untilWatchedCase.statement}`, async () => {
   const session = await sessionWithGameOfThrones();
   const packId = stringField(untilWatchedCase.input, "blocked_pack");
   const popupPage = await openPopup(session);
+  await openPackOptions(popupPage, packId);
   await popupPage.selectOption(`#expiry-${packId}`, "until-watched");
   await popupPage.waitForFunction(async (expiringPackId) => {
     const stored = (await chrome.storage.local.get("sg.blockExpiry"))["sg.blockExpiry"] as

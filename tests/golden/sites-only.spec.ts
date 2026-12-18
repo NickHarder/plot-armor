@@ -7,7 +7,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
-import { addPacksThroughPopup, launchExtensionSession } from "../support/extension-session.ts";
+import {
+  addPacksThroughPopup,
+  launchExtensionSession,
+  settingsAddress,
+} from "../support/extension-session.ts";
 import { blurredLabels, countMarkedElements, waitForSettledPage } from "../support/page-marks.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
@@ -38,7 +42,7 @@ test(`${sitesOnlyCase.id}: ${sitesOnlyCase.statement}`, async () => {
     },
   ]);
   const popupPage = await session.context.newPage();
-  await popupPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
+  await popupPage.goto(settingsAddress(session));
   await expect(popupPage.locator("#sites-only-label")).toContainText("YouTube");
   await popupPage.check("#sites-only");
   await popupPage.waitForFunction(

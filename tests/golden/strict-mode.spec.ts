@@ -8,7 +8,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
-import { addPacksThroughPopup, launchExtensionSession } from "../support/extension-session.ts";
+import {
+  addPacksThroughPopup,
+  launchExtensionSession,
+  openPackOptions,
+} from "../support/extension-session.ts";
 import { hoverLabel, readHoverCardTextThroughDevTools } from "../support/hover-card.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
@@ -41,6 +45,7 @@ for (const strictModeOn of [true, false]) {
     if (strictModeOn) {
       const popupPage = await session.context.newPage();
       await popupPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
+      await openPackOptions(popupPage, blockedPackId);
       await popupPage.check(`#strict-${blockedPackId}`);
       await popupPage.waitForFunction(async () =>
         JSON.stringify(await chrome.storage.local.get("sg.activeTermSet")).includes(

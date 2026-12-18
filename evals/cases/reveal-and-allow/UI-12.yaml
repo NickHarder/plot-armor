@@ -1,0 +1,20 @@
+id: UI-12
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/pause.spec.ts
+statement: "Turned off for a site from the popup, Plot Armor leaves that site's open page as the site sent it at once and blurs nothing there on the next load, while other sites still blur; paused everywhere, no site blurs and the toolbar button says off; turned back on, the site blurs again."
+failure_mode: "A paused site still blurs, pausing one site stops every site, the pause is lost on reload, or turning it back on leaves the site unprotected."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  blocked_pack: "game-of-thrones"
+  paused_site: "forum.plot-armor.test"
+  other_site: "other.plot-armor.test"
+expect:
+  blurred_label: "red-wedding-post"
+  badge_while_paused: "off"
+  extension_requests: 0
+guards: ["UC-03"]
+metrics: ["DR-01", "GR-02"]

@@ -6,7 +6,7 @@
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { type BrowserContext, chromium, expect } from "@playwright/test";
+import { type BrowserContext, chromium, expect, type Page } from "@playwright/test";
 import { dailyBundleAddress } from "../../src/download/daily-bundle.ts";
 
 const builtExtensionDirectory = join(import.meta.dirname, "..", "..", "dist-test");
@@ -59,6 +59,22 @@ export interface PackToAdd {
   readonly popupEntry: string;
   readonly expectedTitle: string;
   readonly expectedPackId: string;
+}
+
+/** Returns the address of the settings page, where the popup's longer settings live. */
+export function settingsAddress(session: ExtensionSession): string {
+  return `chrome-extension://${session.extensionId}/settings.html`;
+}
+
+/**
+ * Opens a blocked title's "Options" fold in the popup, where its strict switch, its end, the
+ * episode watched up to, its terms, its export and the check-in are, as a person clicks it open.
+ */
+export async function openPackOptions(popupPage: Page, packId: string): Promise<void> {
+  const optionsFold = popupPage.locator(`#options-${packId}`);
+  if ((await optionsFold.getAttribute("open")) === null) {
+    await optionsFold.locator("summary").click();
+  }
 }
 
 /** Types each entry into the popup, checks what it resolved to, adds it, and waits for the merge. */

@@ -9,7 +9,11 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { dailyBundleAddress } from "../../src/download/daily-bundle.ts";
 import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
-import { downloadDailyFile, launchExtensionSession } from "../support/extension-session.ts";
+import {
+  downloadDailyFile,
+  launchExtensionSession,
+  openPackOptions,
+} from "../support/extension-session.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const oneRequestCase = loadEvalCase("PV-02");
@@ -97,6 +101,7 @@ test(`${generatedPackCase.id}: ${generatedPackCase.statement}`, async () => {
   // The hidden term list (PK-03): no term until the warning is confirmed, then by first appearance.
   const blockedList = popupPage.locator("#blocked-packs");
   await expect(blockedList).not.toContainText("Marisol Quintavalle");
+  await openPackOptions(popupPage, addedPack);
   await popupPage.click(`#show-terms-${addedPack}`);
   await expect(blockedList).toContainText("This list can spoil");
   await expect(blockedList).not.toContainText("Marisol Quintavalle");

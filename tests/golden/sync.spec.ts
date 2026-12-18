@@ -4,7 +4,7 @@
  */
 import { expect, type Page, test } from "@playwright/test";
 import { loadEvalCase, stringField, stringListField } from "../support/eval-cases.ts";
-import { launchExtensionSession } from "../support/extension-session.ts";
+import { launchExtensionSession, settingsAddress } from "../support/extension-session.ts";
 
 const syncCase = loadEvalCase("UI-11");
 
@@ -21,7 +21,7 @@ async function waitForDeviceBlockList(page: Page, expected: readonly string[]): 
 test(`${syncCase.id}: ${syncCase.statement}`, async () => {
   const session = await launchExtensionSession();
   const popupPage = await session.context.newPage();
-  await popupPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
+  await popupPage.goto(settingsAddress(session));
 
   const localBlockList = stringListField(syncCase.input, "local_block_list");
   await popupPage.evaluate(
@@ -56,7 +56,9 @@ test(`${syncCase.id}: ${syncCase.statement}`, async () => {
     popupPage,
     stringListField(syncCase.expect, "block_list_after_remote_change"),
   );
-  await expect(popupPage.locator("#blocked-packs")).toContainText("The Sopranos");
+  const blockedListPage = await session.context.newPage();
+  await blockedListPage.goto(`chrome-extension://${session.extensionId}/popup.html`);
+  await expect(blockedListPage.locator("#blocked-packs")).toContainText("The Sopranos");
 
   const syncedKeys = Object.keys(await popupPage.evaluate(() => chrome.storage.sync.get(null)));
   await session.context.close();

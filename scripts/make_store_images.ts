@@ -1,6 +1,6 @@
 /**
  * Draws the extension's icons (src/icons/, the sizes the manifest and the store ask for) and the
- * store listing's images (store/images/: four 1280x800 screenshots and the 440x280 promo tile), in
+ * store listing's images (store/images/: five 1280x800 screenshots and the 440x280 promo tile), in
  * Playwright's Chromium with the built extension loaded. The icon is a shield holding one clear
  * line of text and one blurred, in amber: what the extension does (the design pass before the first
  * release). The screenshots show the extension on an invented page (store/demo-page.html), so no
@@ -27,53 +27,50 @@ const ink = "#1d2a44";
 const paper = "#f5f1e8";
 const amber = "#e6a54a";
 
-/** Draws the icon at one size: an ink shield, a clear line of text, and a blurred amber line. */
+/**
+ * Draws the icon at one size, to the family's template (the brand guide's "Icon template"): a
+ * rounded ink square filling 96 of 128 pixels, with 16 clear on every side, holding a white shield
+ * with one clear line of text and one blurred, in amber: what the extension does.
+ */
 async function drawIcon(page: Page, size: number): Promise<Buffer> {
   const dataUrl = await page.evaluate(
-    ({ iconSize, inkColor, paperColor, amberColor }) => {
+    ({ iconSize, inkColor, amberColor }) => {
       const canvas = document.createElement("canvas");
       canvas.width = iconSize;
       canvas.height = iconSize;
       const context = canvas.getContext("2d");
       if (context === null) throw new Error("no 2D canvas");
-      const unit = iconSize / 16;
-      // The shield, on a 16-unit grid: flat top, straight sides, a curved point at the bottom.
+      // A 128-unit grid, scaled to the size drawn.
+      const unit = iconSize / 128;
       context.fillStyle = inkColor;
       context.beginPath();
-      context.moveTo(8 * unit, 0.5 * unit);
-      context.lineTo(14.5 * unit, 2.6 * unit);
-      context.lineTo(14.5 * unit, 7.8 * unit);
-      context.bezierCurveTo(
-        14.5 * unit,
-        11.6 * unit,
-        11.8 * unit,
-        14.2 * unit,
-        8 * unit,
-        15.5 * unit,
-      );
-      context.bezierCurveTo(
-        4.2 * unit,
-        14.2 * unit,
-        1.5 * unit,
-        11.6 * unit,
-        1.5 * unit,
-        7.8 * unit,
-      );
-      context.lineTo(1.5 * unit, 2.6 * unit);
+      context.roundRect(16 * unit, 16 * unit, 96 * unit, 96 * unit, 22 * unit);
+      context.fill();
+      // The shield, white, inside the 64-unit box at the tile's centre: flat top, straight sides,
+      // a curved point at the bottom.
+      context.fillStyle = "#ffffff";
+      context.beginPath();
+      context.moveTo(64 * unit, 33 * unit);
+      context.lineTo(91 * unit, 41.5 * unit);
+      context.lineTo(91 * unit, 63 * unit);
+      context.bezierCurveTo(91 * unit, 79 * unit, 80 * unit, 90 * unit, 64 * unit, 96 * unit);
+      context.bezierCurveTo(48 * unit, 90 * unit, 37 * unit, 79 * unit, 37 * unit, 63 * unit);
+      context.lineTo(37 * unit, 41.5 * unit);
       context.closePath();
       context.fill();
-      context.fillStyle = paperColor;
+      // The clear line, in ink, and the blurred line under it, in amber.
+      context.fillStyle = inkColor;
       context.beginPath();
-      context.roundRect(4.5 * unit, 4.6 * unit, 7 * unit, 1.7 * unit, 0.8 * unit);
+      context.roundRect(48 * unit, 51 * unit, 32 * unit, 8 * unit, 4 * unit);
       context.fill();
       context.fillStyle = amberColor;
-      context.filter = `blur(${Math.max(0.5, 0.55 * unit)}px)`;
+      context.filter = `blur(${Math.max(0.5, 2.4 * unit)}px)`;
       context.beginPath();
-      context.roundRect(4.5 * unit, 8.2 * unit, 7 * unit, 2.4 * unit, 1 * unit);
+      context.roundRect(48 * unit, 65 * unit, 32 * unit, 11 * unit, 5 * unit);
       context.fill();
       return canvas.toDataURL("image/png");
     },
-    { iconSize: size, inkColor: ink, paperColor: paper, amberColor: amber },
+    { iconSize: size, inkColor: ink, amberColor: amber },
   );
   return Buffer.from(dataUrl.replace(/^data:image\/png;base64,/, ""), "base64");
 }
@@ -81,7 +78,7 @@ async function drawIcon(page: Page, size: number): Promise<Buffer> {
 /** Frames a screenshot with a caption on a 1280x800 image. */
 async function framed(page: Page, screenshot: Buffer, caption: string): Promise<Buffer> {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.setContent(`<!doctype html><html><body style="margin:0;width:1280px;height:800px;background:${paper};font:600 34px system-ui,sans-serif;color:${ink};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
+  await page.setContent(`<!doctype html><html><body style="margin:0;width:1280px;height:800px;background:${paper};font:600 34px Inter,system-ui,sans-serif;color:${ink};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
     <div>${caption}</div>
     <img src="data:image/png;base64,${screenshot.toString("base64")}" style="max-width:1120px;max-height:620px;box-shadow:0 8px 30px rgba(0,0,0,.18);border-radius:8px">
   </body></html>`);
@@ -156,6 +153,13 @@ await welcomePage.waitForSelector("#welcome-block-game-of-thrones");
 await welcomePage.waitForTimeout(300);
 const welcomeShot = await welcomePage.screenshot();
 
+// The privacy page: what it reads, keeps and sends, for the last screenshot.
+const privacyPage = await context.newPage();
+await privacyPage.setViewportSize({ width: 760, height: 900 });
+await privacyPage.goto(`chrome-extension://${extensionId}/privacy.html`);
+await privacyPage.waitForTimeout(300);
+const privacyShot = await privacyPage.screenshot();
+
 const forumPage = await context.newPage();
 await forumPage.setViewportSize({ width: 1000, height: 600 });
 await forumPage.goto("https://forum.plot-armor.test/weekend-tv-talk");
@@ -182,9 +186,13 @@ writeFileSync(
   join(imageDirectory, "screenshot-4-welcome.png"),
   await framed(drawingPage, welcomeShot, "Pick your shows in one tap"),
 );
+writeFileSync(
+  join(imageDirectory, "screenshot-5-privacy.png"),
+  await framed(drawingPage, privacyShot, "Nothing leaves your browser."),
+);
 await drawingPage.setViewportSize({ width: 440, height: 280 });
 const tileIcon = readFileSync(join(iconDirectory, "icon-128.png")).toString("base64");
-await drawingPage.setContent(`<!doctype html><html><body style="margin:0;width:440px;height:280px;background:${paper};color:${ink};font:800 38px system-ui,sans-serif;display:flex;align-items:center;gap:22px;padding:0 34px;box-sizing:border-box">
+await drawingPage.setContent(`<!doctype html><html><body style="margin:0;width:440px;height:280px;background:${paper};color:${ink};font:800 38px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:22px;padding:0 34px;box-sizing:border-box">
   <img src="data:image/png;base64,${tileIcon}" width="104" height="104" alt="">
   <div>
     <div>${extensionName}</div>
@@ -196,11 +204,11 @@ writeFileSync(join(imageDirectory, "promo-tile-440x280.png"), await drawingPage.
 
 // The marquee tile: the shield, the name and the promise beside a blurred feed.
 await drawingPage.setViewportSize({ width: 1400, height: 560 });
-await drawingPage.setContent(`<!doctype html><html><body style="margin:0;width:1400px;height:560px;background:${paper};color:${ink};font:800 64px system-ui,sans-serif;display:flex;align-items:center;gap:56px;padding:0 72px;box-sizing:border-box;overflow:hidden">
+await drawingPage.setContent(`<!doctype html><html><body style="margin:0;width:1400px;height:560px;background:${paper};color:${ink};font:800 64px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:56px;padding:0 72px;box-sizing:border-box;overflow:hidden">
   <div style="flex:0 0 520px">
     <img src="data:image/png;base64,${tileIcon}" width="120" height="120" alt="">
     <div style="margin-top:18px">${extensionName}</div>
-    <div style="font-weight:500;font-size:26px;line-height:1.4;margin-top:12px">Spoilers blur before you read them. Nothing you browse leaves your browser.</div>
+    <div style="font-weight:500;font-size:26px;line-height:1.4;margin-top:12px">Spoilers blur before you read them. Nothing leaves your browser.</div>
   </div>
   <img src="data:image/png;base64,${blurredShot.toString("base64")}" style="width:700px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18)" alt="">
 </body></html>`);
@@ -215,7 +223,7 @@ const shotSource = (shot: Buffer): string => `data:image/png;base64,${shot.toStr
 await drawingPage.setViewportSize({ width: 1280, height: 720 });
 await drawingPage.setContent(`<!doctype html><html><head><style>
   body { margin: 0; width: 1280px; height: 720px; background: ${paper}; color: ${ink}; overflow: hidden;
-    font-family: system-ui, sans-serif; }
+    font-family: "Inter", system-ui, sans-serif; }
   .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
     justify-content: center; gap: 26px; opacity: 0; }
   .title { font-size: 44px; font-weight: 800; text-align: center; }
@@ -224,7 +232,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
   .stack { position: relative; width: 900px; height: 540px; }
   .stack img { position: absolute; inset: 0; }
   .label { position: absolute; top: 14px; right: 14px; padding: 6px 14px; border-radius: 999px;
-    font: 700 18px system-ui, sans-serif; color: #fff; }
+    font: 700 18px "Inter", system-ui, sans-serif; color: #fff; }
   .chips { display: flex; flex-direction: column; gap: 16px; }
   .chip { background: #fff; border: 1px solid #e4ded1; border-radius: 14px; padding: 16px 28px;
     font-size: 30px; font-weight: 650; opacity: 0; }
