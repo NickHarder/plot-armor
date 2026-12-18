@@ -1,6 +1,7 @@
 /**
  * Draws the extension's icons (src/icons/, the sizes the manifest and the store ask for) and the
- * store listing's images (store/images/: five 1280x800 screenshots and the 440x280 promo tile), in
+ * store listing's images (store/images/: five 1280x800 screenshots and the 440x280 promo tile, in the
+ * family's shared frames of scripts/store_frames.ts), in
  * Playwright's Chromium with the built extension loaded. The icon is a shield holding one clear
  * line of text and one blurred, in amber: what the extension does (the design pass before the first
  * release). The screenshots show the extension on an invented page (store/demo-page.html), so no
@@ -16,6 +17,20 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Page } from "@playwright/test";
+import {
+  beforeAfterPictures,
+  cardPicture,
+  type FamilyMember,
+  familyClosingLine,
+  familyFontFaceCss,
+  marqueeTilePage,
+  marqueeTileSizeInPixels,
+  pictureAreaHeightInPixels,
+  screenshotPage,
+  screenshotSizeInPixels,
+  smallTilePage,
+  smallTileSizeInPixels,
+} from "./store_frames.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..");
 const iconDirectory = join(repositoryRoot, "src/icons");
@@ -75,17 +90,6 @@ async function drawIcon(page: Page, size: number): Promise<Buffer> {
   return Buffer.from(dataUrl.replace(/^data:image\/png;base64,/, ""), "base64");
 }
 
-/** Frames a screenshot with a caption on a 1280x800 image. */
-async function framed(page: Page, screenshot: Buffer, caption: string): Promise<Buffer> {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.setContent(`<!doctype html><html><body style="margin:0;width:1280px;height:800px;background:${paper};font:600 34px Inter,system-ui,sans-serif;color:${ink};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
-    <div>${caption}</div>
-    <img src="data:image/png;base64,${screenshot.toString("base64")}" style="max-width:1120px;max-height:620px;box-shadow:0 8px 30px rgba(0,0,0,.18);border-radius:8px">
-  </body></html>`);
-  await page.waitForLoadState("load");
-  return page.screenshot();
-}
-
 // The icons first, in a browser without the extension: the build needs them to load at all.
 const iconBrowser = await chromium.launch({ channel: "chromium" });
 const iconPage = await iconBrowser.newPage();
@@ -97,6 +101,10 @@ for (const size of iconSizes) {
 const plainPage = await iconBrowser.newPage({ viewport: { width: 1000, height: 600 } });
 await plainPage.setContent(readFileSync(join(repositoryRoot, "store/demo-page.html"), "utf8"));
 const unblurredShot = await plainPage.screenshot();
+// The same page narrower, for the before-and-after pair, where two sit side by side.
+const narrowPageSize = { width: 600, height: 470 };
+await plainPage.setViewportSize(narrowPageSize);
+const unblurredNarrowShot = await plainPage.screenshot();
 await iconBrowser.close();
 execFileSync("node", [join(repositoryRoot, "scripts/build_extension.ts")], { stdio: "ignore" });
 
@@ -148,17 +156,10 @@ const welcomeAddress = `chrome-extension://${extensionId}/welcome.html`;
 const welcomePage =
   context.pages().find((page) => page.url() === welcomeAddress) ?? (await context.newPage());
 if (welcomePage.url() !== welcomeAddress) await welcomePage.goto(welcomeAddress);
-await welcomePage.setViewportSize({ width: 700, height: 900 });
+await welcomePage.setViewportSize({ width: 760, height: 560 });
 await welcomePage.waitForSelector("#welcome-block-game-of-thrones");
 await welcomePage.waitForTimeout(300);
 const welcomeShot = await welcomePage.screenshot();
-
-// The privacy page: what it reads, keeps and sends, for the last screenshot.
-const privacyPage = await context.newPage();
-await privacyPage.setViewportSize({ width: 760, height: 900 });
-await privacyPage.goto(`chrome-extension://${extensionId}/privacy.html`);
-await privacyPage.waitForTimeout(300);
-const privacyShot = await privacyPage.screenshot();
 
 const forumPage = await context.newPage();
 await forumPage.setViewportSize({ width: 1000, height: 600 });
@@ -169,51 +170,104 @@ const blurredShot = await forumPage.screenshot();
 await forumPage.hover('[data-eval-label="spoiler-post"]');
 await forumPage.waitForTimeout(600);
 const hoverShot = await forumPage.screenshot();
+await forumPage.mouse.move(0, 0);
+await forumPage.setViewportSize(narrowPageSize);
+await forumPage.waitForTimeout(600);
+const blurredNarrowShot = await forumPage.screenshot();
 
-writeFileSync(
-  join(imageDirectory, "screenshot-1-blurred.png"),
-  await framed(drawingPage, blurredShot, "Spoilers blur before you read them"),
+// The store images, in the family's shared frames (scripts/store_frames.ts, the same file in
+// Plainlink and No Sale) and in the brand guide's order: the effect, before and after, the popup,
+// control, privacy; then the small tile and the marquee, name and icon only.
+const shotAddress = (shot: Buffer): string => `data:image/png;base64,${shot.toString("base64")}`;
+const largeIconPage = await context.newPage();
+const largeIcon = await drawIcon(largeIconPage, 256);
+await largeIconPage.close();
+const plotArmor: FamilyMember = {
+  name: extensionName,
+  deepAccent: ink,
+  iconDataUrl: shotAddress(largeIcon),
+};
+const fontFaceCss = familyFontFaceCss(repositoryRoot);
+const framingBrowser = await chromium.launch({ channel: "chromium" });
+const framingPage = await framingBrowser.newPage({ deviceScaleFactor: 1 });
+/** Draws one frame at its size and writes it into store/images/. */
+async function writeFrame(
+  fileName: string,
+  size: { readonly width: number; readonly height: number },
+  pageHtml: string,
+): Promise<void> {
+  await framingPage.setViewportSize(size);
+  await framingPage.setContent(pageHtml);
+  await framingPage.evaluate(() => document.fonts.ready);
+  writeFileSync(join(imageDirectory, fileName), await framingPage.screenshot());
+}
+await writeFrame(
+  "screenshot-1-effect.png",
+  screenshotSizeInPixels,
+  screenshotPage(
+    fontFaceCss,
+    "Blur spoilers before you read them.",
+    null,
+    cardPicture(shotAddress(blurredShot), 1120, pictureAreaHeightInPixels.headlineOnly),
+  ),
 );
-writeFileSync(
-  join(imageDirectory, "screenshot-2-why.png"),
-  await framed(drawingPage, hoverShot, "Hover to see why, click to reveal"),
+await writeFrame(
+  "screenshot-2-before-after.png",
+  screenshotSizeInPixels,
+  screenshotPage(
+    fontFaceCss,
+    "Read the thread without the twist.",
+    "Names, places and events from the shows you block blur on any page.",
+    beforeAfterPictures(
+      plotArmor,
+      shotAddress(unblurredNarrowShot),
+      shotAddress(blurredNarrowShot),
+      pictureAreaHeightInPixels.withSubline,
+    ),
+  ),
 );
-writeFileSync(
-  join(imageDirectory, "screenshot-3-block.png"),
-  await framed(drawingPage, popupShot, "Type a show's name; its characters are covered"),
+await writeFrame(
+  "screenshot-3-popup.png",
+  screenshotSizeInPixels,
+  screenshotPage(
+    fontFaceCss,
+    "Type a show. Spoilers blur.",
+    null,
+    cardPicture(shotAddress(popupShot), 640, pictureAreaHeightInPixels.headlineOnly),
+  ),
 );
-writeFileSync(
-  join(imageDirectory, "screenshot-4-welcome.png"),
-  await framed(drawingPage, welcomeShot, "Pick your shows in one tap"),
+await writeFrame(
+  "screenshot-4-control.png",
+  screenshotSizeInPixels,
+  screenshotPage(
+    fontFaceCss,
+    "Hover to see why. Click to reveal.",
+    "Mark it “Not a spoiler” and it stays visible from then on.",
+    cardPicture(shotAddress(hoverShot), 1120, pictureAreaHeightInPixels.withSubline),
+  ),
 );
-writeFileSync(
-  join(imageDirectory, "screenshot-5-privacy.png"),
-  await framed(drawingPage, privacyShot, "Nothing leaves your browser."),
+await writeFrame(
+  "screenshot-5-privacy.png",
+  screenshotSizeInPixels,
+  screenshotPage(
+    fontFaceCss,
+    familyClosingLine,
+    "No account, no tracking, no AI.",
+    cardPicture(shotAddress(welcomeShot), 1000, pictureAreaHeightInPixels.withSubline),
+  ),
 );
-await drawingPage.setViewportSize({ width: 440, height: 280 });
+await writeFrame(
+  "promo-tile-440x280.png",
+  smallTileSizeInPixels,
+  smallTilePage(fontFaceCss, plotArmor),
+);
+await writeFrame(
+  "marquee-tile-1400x560.png",
+  marqueeTileSizeInPixels,
+  marqueeTilePage(fontFaceCss, plotArmor, cardPicture(shotAddress(blurredShot), 700, 420)),
+);
+await framingBrowser.close();
 const tileIcon = readFileSync(join(iconDirectory, "icon-128.png")).toString("base64");
-await drawingPage.setContent(`<!doctype html><html><body style="margin:0;width:440px;height:280px;background:${paper};color:${ink};font:800 38px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:22px;padding:0 34px;box-sizing:border-box">
-  <img src="data:image/png;base64,${tileIcon}" width="104" height="104" alt="">
-  <div>
-    <div>${extensionName}</div>
-    <div style="font-weight:500;font-size:17px;line-height:1.4;margin-top:8px">Blurs spoilers for the shows you choose. Nothing leaves your browser.</div>
-  </div>
-</body></html>`);
-await drawingPage.waitForLoadState("load");
-writeFileSync(join(imageDirectory, "promo-tile-440x280.png"), await drawingPage.screenshot());
-
-// The marquee tile: the shield, the name and the promise beside a blurred feed.
-await drawingPage.setViewportSize({ width: 1400, height: 560 });
-await drawingPage.setContent(`<!doctype html><html><body style="margin:0;width:1400px;height:560px;background:${paper};color:${ink};font:800 64px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:56px;padding:0 72px;box-sizing:border-box;overflow:hidden">
-  <div style="flex:0 0 520px">
-    <img src="data:image/png;base64,${tileIcon}" width="120" height="120" alt="">
-    <div style="margin-top:18px">${extensionName}</div>
-    <div style="font-weight:500;font-size:26px;line-height:1.4;margin-top:12px">Spoilers blur before you read them. Nothing leaves your browser.</div>
-  </div>
-  <img src="data:image/png;base64,${blurredShot.toString("base64")}" style="width:700px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18)" alt="">
-</body></html>`);
-await drawingPage.waitForLoadState("load");
-writeFileSync(join(imageDirectory, "marquee-tile-1400x560.png"), await drawingPage.screenshot());
 
 // The promo video: six scenes on one timeline, every animation paused and set frame by frame, so
 // the video is the same on every run and as sharp as a screenshot.
@@ -222,8 +276,9 @@ const framesPerSecond = 30;
 const shotSource = (shot: Buffer): string => `data:image/png;base64,${shot.toString("base64")}`;
 await drawingPage.setViewportSize({ width: 1280, height: 720 });
 await drawingPage.setContent(`<!doctype html><html><head><style>
+  ${fontFaceCss}
   body { margin: 0; width: 1280px; height: 720px; background: ${paper}; color: ${ink}; overflow: hidden;
-    font-family: "Inter", system-ui, sans-serif; }
+    font-family: "Family Inter", sans-serif; }
   .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
     justify-content: center; gap: 26px; opacity: 0; }
   .title { font-size: 44px; font-weight: 800; text-align: center; }
@@ -232,7 +287,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
   .stack { position: relative; width: 900px; height: 540px; }
   .stack img { position: absolute; inset: 0; }
   .label { position: absolute; top: 14px; right: 14px; padding: 6px 14px; border-radius: 999px;
-    font: 700 18px "Inter", system-ui, sans-serif; color: #fff; }
+    font: 700 18px "Family Inter", sans-serif; color: #fff; }
   .chips { display: flex; flex-direction: column; gap: 16px; }
   .chip { background: #fff; border: 1px solid #e4ded1; border-radius: 14px; padding: 16px 28px;
     font-size: 30px; font-weight: 650; opacity: 0; }
