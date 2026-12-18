@@ -8,8 +8,16 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type BrowserContext, chromium, expect, type Page } from "@playwright/test";
 import { dailyBundleAddress } from "../../src/download/daily-bundle.ts";
+import { testExtensionIdOf } from "./build-test-extension.ts";
 
 const builtExtensionDirectory = join(import.meta.dirname, "..", "..", "dist-test");
+const builtImageAddonDirectory = join(import.meta.dirname, "..", "..", "dist-addon-test");
+
+/** What a session loads beside Plot Armor. */
+export interface SessionOptions {
+  /** Loads the test build of Plot Armor Images, the image add-on, too. */
+  readonly withImageAddon?: boolean;
+}
 
 /** A running browser with the extension loaded. */
 export interface ExtensionSession {
@@ -29,13 +37,18 @@ export interface RequestRecord {
 }
 
 /** Launches Chromium with the extension and waits for its service worker. */
-export async function launchExtensionSession(): Promise<ExtensionSession> {
+export async function launchExtensionSession(
+  sessionOptions: SessionOptions = {},
+): Promise<ExtensionSession> {
   const userDataDirectory = mkdtempSync(join(tmpdir(), "plot-armor-golden-"));
+  const loadedDirectories = sessionOptions.withImageAddon
+    ? `${builtExtensionDirectory},${builtImageAddonDirectory}`
+    : builtExtensionDirectory;
   const context = await chromium.launchPersistentContext(userDataDirectory, {
     channel: "chromium",
     args: [
-      `--disable-extensions-except=${builtExtensionDirectory}`,
-      `--load-extension=${builtExtensionDirectory}`,
+      `--disable-extensions-except=${loadedDirectories}`,
+      `--load-extension=${loadedDirectories}`,
     ],
   });
   const requestedAddresses: string[] = [];
@@ -48,9 +61,13 @@ export async function launchExtensionSession(): Promise<ExtensionSession> {
       bodyBytes: request.postDataBuffer()?.length ?? 0,
     });
   });
-  const serviceWorker =
-    context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
-  const extensionId = new URL(serviceWorker.url()).host;
+  // The test build's manifest key fixes Plot Armor's id; its worker is waited for by that id.
+  const extensionId = testExtensionIdOf("plot-armor");
+  const isPlotArmorWorker = (worker: { url(): string }): boolean =>
+    new URL(worker.url()).host === extensionId;
+  if (!context.serviceWorkers().some(isPlotArmorWorker)) {
+    await context.waitForEvent("serviceworker", { predicate: isPlotArmorWorker });
+  }
   return { context, extensionId, requestedAddresses, requestRecords };
 }
 

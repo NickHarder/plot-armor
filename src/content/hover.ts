@@ -12,6 +12,8 @@ export interface HoverCardActions {
   readonly reasonFor: (container: Element) => string | undefined;
   readonly onShow: (container: Element) => void;
   readonly onNotASpoiler: (container: Element) => void;
+  /** The class that marks a blurred element; Plot Armor's own unless the image add-on names its. */
+  readonly blurredClassName?: string;
 }
 
 /** The host's tag: a custom element name with no attribute and no light-DOM text of its own. */
@@ -96,7 +98,9 @@ export function installHoverCard(actions: HoverCardActions): void {
     (pointerEvent) => {
       if (!(pointerEvent.target instanceof Element) || pointerEvent.target === cardState.host)
         return;
-      const blurredContainer = pointerEvent.target.closest(`.${blurClassName}`);
+      const blurredContainer = pointerEvent.target.closest(
+        `.${actions.blurredClassName ?? blurClassName}`,
+      );
       if (blurredContainer === null || blurredContainer === cardState.container) return;
       const reason = actions.reasonFor(blurredContainer);
       if (reason !== undefined) showCard(blurredContainer, reason);

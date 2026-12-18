@@ -1,0 +1,4 @@
+{
+  "description": "The ids of Plot Armor Images, the image add-on, that may ask Plot Armor for the active terms (src/worker/companion.ts). Add the Chrome Web Store id once the add-on is published.",
+  "extensionIds": []
+}

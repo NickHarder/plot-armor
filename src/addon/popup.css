@@ -1,0 +1,57 @@
+/* The image add-on's popup, in Plot Armor's look: ink navy on warm paper, an amber accent. */
+:root {
+  --ink: #1d2a44;
+  --paper: #f5f1e8;
+  --text: #1f2430;
+  --muted: #666a76;
+  --accent: #d9902b;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e9e4d8;
+    --paper: #141a28;
+    --text: #e9e7e2;
+    --muted: #a3a8b5;
+    --accent: #e6a54a;
+    color-scheme: dark;
+  }
+}
+body {
+  margin: 0;
+  width: 320px;
+  background: var(--paper);
+  color: var(--text);
+  font:
+    13px / 1.45 Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+.addon-popup {
+  padding: 16px;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.status {
+  font-weight: 600;
+}
+.switch-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+.switch-row input {
+  accent-color: var(--accent);
+}
+.muted {
+  color: var(--muted);
+}
+.foot a {
+  color: var(--accent);
+}
