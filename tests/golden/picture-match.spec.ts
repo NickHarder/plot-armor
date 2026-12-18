@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import { type BrowserContext, expect, type Page, test, type Worker } from "@playwright/test";
+import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 import { startPictureEncoder } from "../../pipeline/picture_encoder.ts";
 import { signPayload } from "../../pipeline/sign.ts";
 import { pictureReferencesAddress } from "../../src/addon/picture-references.ts";
@@ -18,10 +18,10 @@ import {
   pictureReferencesStorageKey,
   readTextInImagesStorageKey,
 } from "../../src/addon/settings.ts";
-import { testExtensionIdOf } from "../support/build-test-extension.ts";
 import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
 import { addPacksThroughPopup, launchExtensionSession } from "../support/extension-session.ts";
 import { readHoverCardTextThroughDevTools } from "../support/hover-card.ts";
+import { downloadThroughImageAddon } from "../support/image-addon.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const pictureMatchCase = loadEvalCase("GP-15");
@@ -104,57 +104,17 @@ async function servePictures(
   return { server, origin: `http://127.0.0.1:${port}` };
 }
 
-/** Returns the add-on's service worker, waiting for it to start. */
-async function imageAddonWorker(context: BrowserContext): Promise<Worker> {
-  const addonId = testExtensionIdOf("image-addon");
-  const isAddonWorker = (worker: Worker): boolean => new URL(worker.url()).host === addonId;
-  return (
-    context.serviceWorkers().find(isAddonWorker) ??
-    (await context.waitForEvent("serviceworker", { predicate: isAddonWorker }))
+/** Turns the picture match on and text reading off, and downloads the references file. */
+function downloadReferences(context: BrowserContext, referencesFileText: string): Promise<boolean> {
+  return downloadThroughImageAddon(
+    context,
+    {
+      address: pictureReferencesAddress,
+      text: referencesFileText,
+      storageKey: pictureReferencesStorageKey,
+    },
+    { [matchPicturesStorageKey]: true, [readTextInImagesStorageKey]: false },
   );
-}
-
-/**
- * Turns the picture match on and text reading off, serves the references file at its published
- * address, and starts the download until the add-on either stored references or the time ran out.
- * The add-on's install handler may replace an early alarm with its own, so the alarm is set again
- * on each try.
- */
-async function downloadReferences(
-  context: BrowserContext,
-  referencesFileText: string,
-): Promise<boolean> {
-  await context.route(pictureReferencesAddress, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: referencesFileText,
-      headers: { "access-control-allow-origin": "*" },
-    }),
-  );
-  const addonWorker = await imageAddonWorker(context);
-  const settingsToStore = {
-    [matchPicturesStorageKey]: true,
-    [readTextInImagesStorageKey]: false,
-  };
-  for (let attempt = 0; attempt < 30; attempt += 1) {
-    const hasReferences = await addonWorker
-      .evaluate(
-        async ({ settings, referencesKey }) => {
-          const storageArea = globalThis.chrome?.storage?.local;
-          if (storageArea === undefined) return false;
-          await storageArea.set(settings);
-          if (referencesKey in (await storageArea.get(referencesKey))) return true;
-          await chrome.alarms.create("picture-references-download", { when: Date.now() + 50 });
-          return false;
-        },
-        { settings: settingsToStore, referencesKey: pictureReferencesStorageKey },
-      )
-      .catch(() => false);
-    if (hasReferences) return true;
-    await new Promise((resolve) => setTimeout(resolve, 300));
-  }
-  return false;
 }
 
 /** Waits until every labelled picture is marked read. */

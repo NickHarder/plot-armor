@@ -5,17 +5,21 @@
  * for text. On the sites Plot Armor has adapters for, every picture is blurred from the first
  * frame until it is cleared (images.css, injected before the page has any DOM), since a feed
  * paints faster than a picture can be read; elsewhere a picture is blurred once it is read.
- * Only fixed class names are written into the page; why a picture is blurred stays here.
+ * Only fixed class names are written into the page; why a picture is blurred stays here. Where
+ * Chrome's on-device model is ready, the hover card of a blurred picture offers "Ask AI".
  */
 import { siteAdapters } from "../adapters/site-adapter.ts";
 import { installHoverCard } from "../content/hover.ts";
 import { isWorthReading } from "./image-rules.ts";
 import {
+  type AiAvailabilityRequest,
   type AllowImageRequest,
+  type AskAiRequest,
   type CheckImageRequest,
   type ImageMatch,
   isImageVerdict,
 } from "./messages.ts";
+import { hoverLineOf, type OnDeviceAiAnswer } from "./on-device-ai.ts";
 
 /** The classes the page may see. */
 const blurredClassName = "pai-blur";
@@ -35,7 +39,10 @@ const hidesUntilRead = siteAdapters.some((siteAdapter) =>
 );
 const blurReasonByPicture = new WeakMap<Element, string>();
 const addressCheckedByPicture = new WeakMap<HTMLImageElement, string>();
+const blurTitleByPicture = new WeakMap<Element, string>();
 let hasStoodDown = false;
+let isOnDeviceAiReady = false; // set once the worker says the model is ready, on the first blur
+let onDeviceAiAsked = false; // the worker is asked once a page
 
 /** Returns the address a picture shows: the source the browser chose, or its src. */
 function addressOf(picture: HTMLImageElement): string {
@@ -63,10 +70,38 @@ function markPicture(picture: HTMLImageElement, match: ImageMatch | undefined): 
     picture,
     match.by === "text"
       ? `Text in picture: "${match.term}" · ${match.title}`
-      : `Looks like ${match.title} (picture match, beta)`,
+      : match.by === "fingerprint"
+        ? `Known spoiler picture · ${match.title}`
+        : `Looks like ${match.title} (picture match, beta)`,
   );
+  blurTitleByPicture.set(picture, match.title);
   picture.classList.remove(clearedClassName);
   picture.classList.add(blurredClassName);
+  askOnceWhetherOnDeviceAiIsReady();
+}
+
+/** Asks the worker, once a page and only once a picture is blurred, whether the model is ready. */
+function askOnceWhetherOnDeviceAiIsReady(): void {
+  if (onDeviceAiAsked) return;
+  onDeviceAiAsked = true;
+  const request: AiAvailabilityRequest = { kind: "pai/ai-availability" };
+  void chrome.runtime
+    .sendMessage(request)
+    .then((availability: unknown) => {
+      isOnDeviceAiReady = availability === "available";
+    })
+    .catch(() => undefined);
+}
+
+/** Asks the on-device model, through the worker, whether a blurred picture spoils its title. */
+async function askOnDeviceAi(picture: Element): Promise<string> {
+  const title = blurTitleByPicture.get(picture) ?? "";
+  if (!(picture instanceof HTMLImageElement) || title === "") return hoverLineOf("unsure", title);
+  const request: AskAiRequest = { kind: "pai/ask-ai", imageAddress: addressOf(picture), title };
+  const answer: unknown = await chrome.runtime.sendMessage(request).catch(() => "unsure");
+  const knownAnswer: OnDeviceAiAnswer =
+    answer === "spoiler" || answer === "safe" ? answer : "unsure";
+  return hoverLineOf(knownAnswer, title);
 }
 
 /** Asks the worker about one picture and marks it with the answer. */
@@ -167,6 +202,12 @@ window.addEventListener(
 
 installHoverCard({
   blurredClassName,
+  extraAction: {
+    label: "Ask AI",
+    pendingLine: "Asking the on-device AI…",
+    isOffered: (picture) => isOnDeviceAiReady && blurTitleByPicture.has(picture),
+    run: askOnDeviceAi,
+  },
   reasonFor: (picture) => blurReasonByPicture.get(picture),
   onShow: revealPicture,
   onNotASpoiler: (picture) => {
