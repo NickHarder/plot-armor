@@ -8,7 +8,7 @@
  * music (scripts/promo_music.ts): blocking a show, a forum before and after (the family's subtract
  * stroke wiping the spoilers away), hover and reveal, the trending list, hidden scores, one card of
  * the other features, the privacy promise and the family's end card. The icon sits in the corner
- * from the first frame, as in every video of the Small Print family.
+ * from the first frame, as in every video of the family.
  *
  * Every shot of the extension is a screenshot of the extension, built from this repository, in
  * Playwright's Chromium, on invented pages (store/demo-post.html, store/demo-page.html,
@@ -41,9 +41,9 @@ import {
   familyCallToAction,
   familyClosingLine,
   familyColors,
+  familyEndorser,
   familyFontFaceCss,
   familyLine,
-  familyName,
 } from "./store_frames.ts";
 
 // Lets context.route answer the service worker's daily download, as playwright.config.ts does.
@@ -493,9 +493,10 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
   <div class="scene light" id="forum">
     <div class="at centered title" style="top:52px">Your feed, minus the heartbreak.</div>
     <div class="stack window" style="left:${forumPlace.left}px;top:${forumPlace.top}px;width:900px;height:540px">
-      <img src="${shotSource(forumBeforeShot)}" style="width:900px;opacity:1" alt="">
-      <img id="forum-after" src="${shotSource(forumAfterShot)}" style="width:900px;opacity:1;clip-path:inset(0 100% 0 0)" alt="">
-      <div class="at" id="forum-stroke" style="left:-40px;top:250px;width:980px;height:22px;border-radius:22px;background:${amber};box-shadow:0 0 28px ${amber};transform-origin:left center;transform:rotate(4deg) scaleX(0);opacity:0;z-index:5"></div>
+      <img id="forum-before" src="${shotSource(forumBeforeShot)}" style="width:900px;opacity:1" alt="">
+      <img id="forum-before-b" src="${shotSource(forumBeforeShot)}" style="width:900px;opacity:0" alt="">
+      <img id="forum-after" src="${shotSource(forumAfterShot)}" style="width:900px;opacity:0" alt="">
+      <div class="at" id="forum-stroke" style="left:-40px;top:264px;width:980px;height:10px;border-radius:10px;background:linear-gradient(90deg,transparent,#fff 12%,${amber} 40%,#fff 92%,transparent);box-shadow:0 0 18px ${amber},0 0 42px ${amber};transform-origin:left center;transform:rotate(4deg) scaleX(0);opacity:0;z-index:5"></div>
       <span class="label pop" id="forum-before-label" style="background:#b4413c">Without Plot Armor: ruined</span>
       <span class="label pop" id="forum-after-label" style="background:${ink}">With Plot Armor: blissfully clueless</span>
     </div>
@@ -536,7 +537,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
     <div class="end-pop" id="end-tagline" style="margin-top:18px;font-size:40px;font-weight:700;letter-spacing:-0.01em;line-height:1.15">${tagline}</div>
     <div class="end-pop" id="end-line" style="margin-top:14px;font-size:28px;font-weight:700;color:${ink}">${familyClosingLine}</div>
     <div class="end-pop" id="end-cta" style="margin-top:30px"><span style="display:inline-block;background:${ink};color:#fff;border-radius:999px;padding:14px 34px;font-size:28px;font-weight:700">${familyCallToAction}</span></div>
-    <div class="end-pop" id="end-family" style="margin-top:26px;font-size:19px;font-weight:600;color:${familyColors.muted}">A ${familyName} extension \u00b7 ${familyLine}</div>
+    <div class="end-pop" id="end-family" style="margin-top:26px;font-size:19px;font-weight:600;color:${familyColors.muted}">${familyEndorser} \u00b7 ${familyLine}</div>
   </div>
   <div class="at" id="corner-icon" style="left:18px;top:14px;width:64px;height:64px;border-radius:15px;background:${paper};padding:2px;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.18)"><div style="width:80px;height:80px;margin:-10px">${shieldSvg}</div></div>
   <div class="cursor" id="cursor"><div id="cursor-press">${cursorSvg}</div></div>
@@ -704,7 +705,6 @@ await drawingPage.evaluate(
     // The forum before and after: the family's subtract stroke draws across it and the spoilers
     // go with it, on the sting.
     scene("#forum", forumSeconds, revealSeconds);
-    const strokeSeconds = 0.6;
     animate("#forum-before-label", [
       {
         at: forumSeconds + 0.1,
@@ -721,31 +721,76 @@ await drawingPage.evaluate(
       },
       { at: subtractSeconds + 0.75, opacity: 0, transform: "translateY(60px) rotate(5deg)" },
     ]);
+    // The blade cuts the spoiled forum in two along its line; the halves part and fall, and the
+    // forum with its spoilers blurred flies in.
+    const cutSeconds = subtractSeconds + 0.12;
+    const upperCut = "polygon(0% 0%, 100% 0%, 100% 57%, 0% 43%)";
+    const lowerCut = "polygon(0% 43%, 100% 57%, 100% 100%, 0% 100%)";
+    animate("#forum-before", [
+      {
+        at: cutSeconds - 0.001,
+        opacity: 1,
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+        transform: "none",
+      },
+      { at: cutSeconds, opacity: 1, clipPath: upperCut, transform: "none", easing: "ease-out" },
+      {
+        at: cutSeconds + 0.14,
+        opacity: 1,
+        clipPath: upperCut,
+        transform: "translate(-26px, -12px) rotate(-3deg)",
+        easing: "cubic-bezier(.5,0,.9,.5)",
+      },
+      {
+        at: cutSeconds + 0.75,
+        opacity: 0,
+        clipPath: upperCut,
+        transform: "translate(-80px, 260px) rotate(-9deg)",
+      },
+    ]);
+    animate("#forum-before-b", [
+      { at: cutSeconds - 0.001, opacity: 0, clipPath: lowerCut, transform: "none" },
+      { at: cutSeconds, opacity: 1, clipPath: lowerCut, transform: "none", easing: "ease-out" },
+      {
+        at: cutSeconds + 0.12,
+        opacity: 1,
+        clipPath: lowerCut,
+        transform: "translate(24px, 10px) rotate(2deg)",
+        easing: "cubic-bezier(.5,0,.9,.5)",
+      },
+      {
+        at: cutSeconds + 0.65,
+        opacity: 0,
+        clipPath: lowerCut,
+        transform: "translate(90px, 320px) rotate(10deg)",
+      },
+    ]);
     animate("#forum-after", [
-      { at: subtractSeconds, clipPath: "inset(0 100% 0 0)", easing: "cubic-bezier(.45,0,.2,1)" },
-      { at: subtractSeconds + strokeSeconds, clipPath: "inset(0 0% 0 0)" },
+      {
+        at: cutSeconds + 0.35,
+        opacity: 0,
+        transform: "translate(40px, -160px) scale(1.12) rotate(-3deg)",
+        easing: "cubic-bezier(.25,1.35,.5,1)",
+      },
+      { at: cutSeconds + 0.85, opacity: 1, transform: "none" },
     ]);
     animate("#forum-stroke", [
       {
         at: subtractSeconds,
         opacity: 1,
-        transform: "rotate(4deg) scaleX(0)",
-        easing: "cubic-bezier(.45,0,.2,1)",
+        transform: "rotate(4deg) scaleX(0) scaleY(1)",
+        easing: "cubic-bezier(.7,0,.3,1)",
       },
-      { at: subtractSeconds + strokeSeconds, opacity: 1, transform: "rotate(4deg) scaleX(1)" },
+      { at: subtractSeconds + 0.24, opacity: 1, transform: "rotate(4deg) scaleX(1) scaleY(1)" },
       {
-        at: subtractSeconds + strokeSeconds + 0.05,
+        at: subtractSeconds + 0.3,
         opacity: 1,
-        transform: "rotate(4deg) scaleX(1)",
-        easing: "cubic-bezier(.55,0,.85,.35)",
+        transform: "rotate(4deg) scaleX(1) scaleY(1.6)",
+        easing: "ease-in",
       },
-      {
-        at: subtractSeconds + strokeSeconds + 0.5,
-        opacity: 0,
-        transform: "translateY(90px) rotate(4deg) scaleX(1)",
-      },
+      { at: subtractSeconds + 0.58, opacity: 0, transform: "rotate(4deg) scaleX(1) scaleY(0)" },
     ]);
-    pop("#forum-after-label", subtractSeconds + strokeSeconds + 0.1);
+    pop("#forum-after-label", cutSeconds + 0.95);
 
     // Hover and reveal.
     scene("#reveal", revealSeconds, trendingSeconds);
@@ -880,7 +925,7 @@ await uprightPage.setContent(`<!doctype html><html><head><style>
   .bottom .family { margin-top: 30px; font-size: 32px; font-weight: 600; color: #c9c4b8; }
 </style></head><body>
   <div class="top"><div style="width:190px;height:190px;background:${paper};border-radius:46px;padding:0">${shieldSvg}</div><h1>Plot Armor</h1></div>
-  <div class="bottom"><div class="promise">${tagline}</div><div class="family">A ${familyName} extension</div></div>
+  <div class="bottom"><div class="promise">${tagline}</div><div class="family">${familyEndorser}</div></div>
 </body></html>`);
 await uprightPage.waitForLoadState("load");
 await uprightPage.evaluate(() => document.fonts.ready.then(() => undefined));
