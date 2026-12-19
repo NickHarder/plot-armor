@@ -52,6 +52,7 @@ import {
   type StageAnimation,
   sceneShown,
   shownBetween,
+  shownOnCut,
   slammedIn,
   stills,
   subtractAnimations,
@@ -305,7 +306,8 @@ const uprightCut: Cut = {
 
 /** Moments, in seconds from a scene's start in the trailer; shorter cuts keep the proportions. */
 const problemMoments = { ring: 1.4, cannot: 3.6 } as const;
-const fixMoments = { subtract: 0.5, can: 1.3, blurs: 3.6 } as const;
+/** The answer lands with the new wall, on the frame the blade's work ends. */
+const fixMoments = { subtract: 0.5, blurs: 3.6 } as const;
 const whyMoments = { pointerShown: 0.6, hover: 1.6, click: 4.0 } as const;
 
 /** Where a shot sits on the stage: the part of it shown (CSS pixels), its corner and its scale. */
@@ -456,9 +458,9 @@ function animationsOf(cut: Cut): StageAnimation[] {
     animations.push(sceneShown(`#${sceneName}`, startSeconds, endSeconds, cut.totalSeconds));
     if (sceneName === "problem") {
       animations.push(
-        shownBetween("#problem-hide", at(0.05), at(problemMoments.cannot)),
+        shownBetween("#problem-hide", at(0), at(problemMoments.cannot), 0.001),
         shownBetween("#problem-cannot", at(problemMoments.cannot), endSeconds + 1),
-        poppedIn("#problem-wall", at(0.1), "translateY(40px) scale(.97)"),
+        shownOnCut("#problem-wall", at(0)),
         poppedIn("#problem-ring", at(problemMoments.ring), "scale(1.3)"),
       );
     }
@@ -472,8 +474,8 @@ function animationsOf(cut: Cut): StageAnimation[] {
           "translate(30px, -120px) scale(1.08) rotate(-3deg)",
         ),
         cut.totalSeconds === trailerCut.totalSeconds
-          ? shownBetween("#fix-can", at(fixMoments.can), at(fixMoments.blurs))
-          : slammedIn("#fix-can", at(fixMoments.can)),
+          ? shownBetween("#fix-can", subtractAt + 0.6, at(fixMoments.blurs))
+          : slammedIn("#fix-can", subtractAt + 0.6),
       );
       if (cut.totalSeconds === trailerCut.totalSeconds) {
         animations.push(shownBetween("#fix-blurs", at(fixMoments.blurs), endSeconds + 1));
@@ -482,10 +484,10 @@ function animationsOf(cut: Cut): StageAnimation[] {
     if (sceneName === "why") {
       const hoverOnStage = onStage(hoverPoint, place);
       animations.push(
-        shownBetween("#why-hover", at(0.05), at(whyMoments.click)),
+        shownBetween("#why-hover", at(0), at(whyMoments.click), 0.001),
         shownBetween("#why-click", at(whyMoments.click), endSeconds + 1),
-        shownBetween("#why-hovered", at(whyMoments.hover), at(whyMoments.click) + 0.15, 0.12),
-        shownBetween("#why-revealed", at(whyMoments.click) + 0.1, endSeconds + 1, 0.2),
+        shownBetween("#why-hovered", at(whyMoments.hover), at(whyMoments.click) + 0.2, 0.12),
+        shownBetween("#why-revealed", at(whyMoments.click), endSeconds + 1, 0.2),
       );
       pointerStops.push(
         {
@@ -508,18 +510,21 @@ function animationsOf(cut: Cut): StageAnimation[] {
     }
     if (sceneName === "clear") {
       animations.push(
-        poppedIn("#clear-caption", at(0.05)),
+        shownOnCut("#clear-caption", at(0)),
         poppedIn("#clear-ring-pizza", at(1.2), "scale(1.3)"),
         poppedIn("#clear-ring-coffee", at(1.6), "scale(1.3)"),
       );
     }
     if (sceneName === "privacy") {
       for (const lineIndex of [1, 2, 3, 4]) {
-        const lineAt = at(0.2 + (lineIndex - 1) * 0.75);
+        // The first line is there on the cut; the rest follow it, one a beat and a half.
+        const lineAt = at((lineIndex - 1) * 0.75);
         animations.push(
-          lineIndex === 4
-            ? slammedIn(`#privacy-${lineIndex}`, lineAt)
-            : poppedIn(`#privacy-${lineIndex}`, lineAt),
+          lineIndex === 1
+            ? shownOnCut("#privacy-1", lineAt)
+            : lineIndex === 4
+              ? slammedIn(`#privacy-${lineIndex}`, lineAt)
+              : poppedIn(`#privacy-${lineIndex}`, lineAt),
         );
       }
     }

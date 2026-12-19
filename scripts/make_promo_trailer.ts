@@ -30,6 +30,7 @@ import { join } from "node:path";
 import { chromium, type Page } from "@playwright/test";
 import { signDailyPayload } from "../pipeline/sign.ts";
 import { dailyBundleAddress } from "../src/download/daily-bundle.ts";
+import { entranceNearMisses, type StageAnimation } from "./family_stage.ts";
 import {
   hookText,
   promoTimeline,
@@ -549,15 +550,25 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
   <div class="cursor" id="cursor"><div id="cursor-press">${cursorSvg}</div></div>
 </body></html>`);
 await drawingPage.waitForLoadState("load");
-await drawingPage.evaluate(
-  ({ timeline, points }) => {
+const laidAnimations: StageAnimation[] = await drawingPage.evaluate(
+  ({ timeline, points, filmFramesPerSecond }) => {
     const totalSeconds = timeline.totalSeconds;
     type Frame = { at: number } & Record<string, string | number>;
-    /** Animates an element through frames at absolute times, holding the first and the last. */
+    /** Every animation laid, returned so its entrances can be checked against each other. */
+    const laid: { selector: string; keyframes: Frame[] }[] = [];
+    /**
+     * Animates an element through frames at absolute times, holding the first and the last. Each
+     * time is moved to its nearest whole frame, so every change lands on a frame.
+     */
     const animate = (selector: string, frames: readonly Frame[]): void => {
       const element = document.querySelector(selector);
       if (element === null) throw new Error(`make_promo_trailer: no ${selector} on the stage`);
-      const keyframes: Keyframe[] = frames.map(({ at, ...properties }) => ({
+      const framesOnGrid = frames.map((frame) => ({
+        ...frame,
+        at: Math.round(frame.at * filmFramesPerSecond) / filmFramesPerSecond,
+      }));
+      laid.push({ selector, keyframes: framesOnGrid });
+      const keyframes: Keyframe[] = framesOnGrid.map(({ at, ...properties }) => ({
         ...properties,
         offset: Math.min(1, Math.max(0, at / totalSeconds)),
       }));
@@ -615,6 +626,13 @@ await drawingPage.evaluate(
         ]);
       });
     };
+    /** Shows an element at once, with its scene's cut, so it never fades in behind the rest. */
+    const onCut = (selector: string, at: number): void => {
+      animate(selector, [
+        { at: at - 0.001, opacity: 0 },
+        { at, opacity: 1 },
+      ]);
+    };
     /** Moves the cursor along points at times. */
     const cursorPath = (
       frames: readonly { at: number; x: number; y: number; shown: boolean }[],
@@ -666,7 +684,7 @@ await drawingPage.evaluate(
       { at: blurSeconds, opacity: 0.6, easing: "ease-out" },
       { at: blurSeconds + 0.3, opacity: 0 },
     ]);
-    pop("#hook-shield", blurSeconds + 0.05, "scale(.2) rotate(-20deg)");
+    pop("#hook-shield", blurSeconds, "scale(.2) rotate(-20deg)");
     slam("#hook-close", blurSeconds + 0.2);
 
     // The family's corner icon, from the first frame to the end card.
@@ -679,14 +697,14 @@ await drawingPage.evaluate(
     // The name and the promise, on the drop.
     scene("#logo", logoSeconds, blockSeconds);
     pop("#logo-shield", logoSeconds, "scale(.3)");
-    slam("#logo-name", logoSeconds + 0.08);
+    slam("#logo-name", logoSeconds);
     slam("#logo-promise", logoSeconds + 0.9);
 
     // Blocking a show: the title typed, the cursor to Add, the click.
     scene("#block", blockSeconds, forumSeconds);
-    pop("#block-title", blockSeconds + 0.05);
+    onCut("#block-title", blockSeconds);
     pop("#block-sub", blockSeconds + 0.4);
-    pop("#block-popup", blockSeconds, "translateX(60px)");
+    onCut("#block-popup", blockSeconds);
     const clickAddSeconds = blockSeconds + 2.6;
     sequence("#block-popup > img", [blockSeconds, blockSeconds + 0.9, clickAddSeconds + 0.05]);
     const addPoint = points.addButton;
@@ -712,13 +730,8 @@ await drawingPage.evaluate(
     // go with it, on the sting.
     scene("#forum", forumSeconds, revealSeconds);
     animate("#forum-before-label", [
-      {
-        at: forumSeconds + 0.1,
-        opacity: 0,
-        transform: "translateY(28px) scale(.96)",
-        easing: overshoot,
-      },
-      { at: forumSeconds + 0.38, opacity: 1, transform: "none" },
+      { at: forumSeconds - 0.001, opacity: 0, transform: "none" },
+      { at: forumSeconds, opacity: 1, transform: "none" },
       {
         at: subtractSeconds + 0.3,
         opacity: 1,
@@ -804,8 +817,8 @@ await drawingPage.evaluate(
 
     // The trending list, and the aside about a show no one here has heard of.
     scene("#trending", trendingSeconds, scoresSeconds);
-    pop("#trending-title", trendingSeconds + 0.05);
-    pop("#trending-list", trendingSeconds, "translateX(60px)");
+    onCut("#trending-title", trendingSeconds);
+    onCut("#trending-list", trendingSeconds);
     animate("#trending-arrow", [
       { at: trendingSeconds + 1.3, opacity: 1, strokeDashoffset: 1, easing: "ease-out" },
       { at: trendingSeconds + 1.8, opacity: 1, strokeDashoffset: 0 },
@@ -814,7 +827,7 @@ await drawingPage.evaluate(
 
     // Hidden scores.
     scene("#scores", scoresSeconds, featuresSeconds);
-    pop("#scores-page", scoresSeconds + 0.05);
+    onCut("#scores-page", scoresSeconds);
     pop("#scores-ring", scoresSeconds + 1.2, "scale(1.15)");
 
     // The other features, on one card, a chip every half beat.
@@ -835,19 +848,31 @@ await drawingPage.evaluate(
 
     // The family's end card: icon, name, promise, closing line, the call to action and the family.
     scene("#end", endCardSeconds, totalSeconds);
-    pop("#end-shield", endCardSeconds + 0.05, "scale(.3)");
+    pop("#end-shield", endCardSeconds, "scale(.3)");
     slam("#end-name", endCardSeconds + 0.2);
     ["#end-tagline", "#end-line", "#end-cta", "#end-family"].forEach((selector, index) => {
       pop(selector, endCardSeconds + 0.25 + (index + 2) * 0.35);
     });
 
     for (const animation of document.getAnimations()) animation.pause();
+    return laid;
   },
   {
     timeline: promoTimeline,
     points: { addButton: addButtonPoint, hovered: hoveredPoint, show: showPoint },
+    filmFramesPerSecond: framesPerSecond,
   },
 );
+// The typed post is a flipbook, a picture a keystroke, so its pictures follow each other by design.
+const nearMisses = entranceNearMisses(
+  laidAnimations.filter(({ selector }) => !selector.startsWith("#hook-card > img")),
+  framesPerSecond,
+);
+if (nearMisses.length > 0) {
+  throw new Error(
+    `make_promo_trailer: things arrive a few frames apart; put them on one frame or further apart:\n  ${nearMisses.join("\n  ")}`,
+  );
+}
 
 // The music, then every frame piped to ffmpeg with it.
 const workDirectory = mkdtempSync(join(tmpdir(), "plot-armor-trailer-audio-"));
@@ -900,7 +925,8 @@ for (let frameIndex = 0; frameIndex < frameCount; frameIndex += 1) {
     (timeMilliseconds) => {
       for (const animation of document.getAnimations()) animation.currentTime = timeMilliseconds;
     },
-    (frameIndex * 1000) / framesPerSecond,
+    // The middle of each frame, so a change on a frame's start is never caught half-way.
+    ((frameIndex + 0.5) * 1000) / framesPerSecond,
   );
   const frame = await drawingPage.screenshot();
   if (shotsDirectory !== undefined && frameIndex % framesPerSecond === 0) {
