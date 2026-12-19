@@ -14,7 +14,7 @@
  * Playwright's Chromium, on invented pages (store/demo-post.html, store/demo-page.html,
  * store/demo-scores.html), so no site's content appears and nothing is drawn to look like the
  * extension. The build carries the test signing key (tests/fixtures/), as the golden pages' build
- * does, so the trending list can show invented shows from a daily file signed here; the code is the
+ * does, so the trending list can show this week's real titles from a daily file signed here; the code is the
  * release's. The scenes are one page whose animations are paused and set frame by frame, so every
  * run shows the same moment in each frame and the same music; the encoded bytes can differ by a few
  * pixels' rounding from run to run, never visibly:
@@ -62,29 +62,34 @@ const paper = "#f5f1e8";
 const amber = "#e6a54a";
 
 /**
- * The trending list the trailer shows: invented shows, each with a generated pack, so the joke
- * ("no idea what this show is") is about no real show.
+ * The trending list the trailer shows: the top four titles with packs on the extension's own daily
+ * list of 2026-12-16 (plot-armor-site/daily.json), by title only, with three names from each
+ * real pack. No poster, still or logo of any of them appears.
  */
-const inventedTrendingShows = [
+const trendingShows = [
   {
-    title: "Saltmarsh County",
-    genre: "tv",
-    characters: ["Odile Fenwright", "Barnaby Kestrel", "Ottoline Marsh"],
-  },
-  {
-    title: "The Lantern Keepers",
-    genre: "tv",
-    characters: ["Wren Halloway", "Cassius Drummond", "Imelda Thorne"],
-  },
-  {
-    title: "Velvet Protocol",
+    title: "Avengers: Doomsday",
     genre: "film",
-    characters: ["Sorrel Vane", "Dmitri Kolyanov", "Juniper Ashgrove"],
+    wikidataId: "Q113244839",
+    characters: ["Bucky Barnes", "Kate Bishop", "Johnny Storm"],
   },
   {
-    title: "Moth and Marrow",
+    title: "Dune: Part Three",
+    genre: "film",
+    wikidataId: "Q124714245",
+    characters: ["Paul Atreides", "Alia Atreides", "Leto II Atreides"],
+  },
+  {
+    title: "Spider-Man: Brand New Day",
+    genre: "film",
+    wikidataId: "Q113244935",
+    characters: ["May Parker", "Ned Leeds", "Michelle Jones"],
+  },
+  {
+    title: "The Gilded Age",
     genre: "tv",
-    characters: ["Tamsin Greaves", "Alaric Penhallow", "Bettany Rook"],
+    wikidataId: "Q48816554",
+    characters: ["Carrie Astor Wilson", "Stanford White", "Clara Barton"],
   },
 ] as const;
 
@@ -115,7 +120,7 @@ async function boxOf(page: Page, selector: string) {
   return box;
 }
 
-// The extension, built from this repository with the test signing key, and the invented trending
+// The extension, built from this repository with the test signing key, and the real trending
 // list, signed with the test private key the golden pages use.
 const trailerBuildDirectory = mkdtempSync(join(tmpdir(), "plot-armor-trailer-build-"));
 execFileSync(
@@ -132,22 +137,22 @@ execFileSync(
 const { purpose: _purpose, ...testPrivateKey } = JSON.parse(
   readFileSync(join(repositoryRoot, "tests/fixtures/test-signing-private-key.json"), "utf8"),
 ) as JsonWebKey & { purpose?: string };
-const inventedDailyFile = await signDailyPayload(
+const trendingDailyFile = await signDailyPayload(
   {
     format_version: 2,
     sequence: 20261022,
     for_date: "2026-10-22",
-    trending: inventedTrendingShows.map((show, showIndex) => ({
+    trending: trendingShows.map((show) => ({
       title: show.title,
       genre: show.genre,
       pack: packIdOf(show.title),
-      wikidata_id: `Q99999990${showIndex}`,
+      wikidata_id: show.wikidataId,
     })),
-    packs: inventedTrendingShows.map((show, showIndex) => ({
+    packs: trendingShows.map((show) => ({
       schema_version: 1,
       id: packIdOf(show.title),
       title: show.title,
-      wikidata_id: `Q99999990${showIndex}`,
+      wikidata_id: show.wikidataId,
       quality: "auto",
       aliases: [show.title],
       triggers: [show.title],
@@ -202,7 +207,7 @@ await context.route(dailyBundleAddress, (route) =>
   route.fulfill({
     status: 200,
     contentType: "application/json",
-    body: inventedDailyFile,
+    body: trendingDailyFile,
     headers: { "access-control-allow-origin": "*" },
   }),
 );
@@ -323,8 +328,8 @@ await settled(scoresPage);
 const scoresShot = kept("scores", await scoresPage.screenshot());
 const blurredResultBox = await boxOf(scoresPage, ".sg-blur");
 
-// The trending list: the invented shows, offered one tap each.
-const trendingButtonSelector = `#trending-add-${packIdOf(inventedTrendingShows[0].title)}`;
+// The trending list: this week's real titles, offered one tap each.
+const trendingButtonSelector = `#trending-add-${packIdOf(trendingShows[0].title)}`;
 await popupPage.reload();
 await popupPage.waitForSelector(trendingButtonSelector);
 await popupPage.setViewportSize({ width: 360, height: 1400 });
@@ -405,7 +410,8 @@ const featureChips = [
   "Sync across your computers",
   "Works on every site",
 ];
-const privacyLines = ["No account.", "No analytics.", "No server.", familyClosingLine];
+// The closing line is the end card's, so the privacy scene ends on its own line.
+const privacyLines = ["No account.", "No analytics.", "No server.", "No catch."];
 // The icon (scripts/make_store_images.ts draws the same on a 128-unit grid): the family's navy
 // rounded square holding the white shield, its clear line and its blurred amber line, drawn as a
 // vector so it is sharp at any size. The square fills 96 of the 128 units, so each box below is a
@@ -516,7 +522,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
       <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="${amber}"/></marker></defs>
       <path id="trending-arrow" d="M${trendingArrowStart.x} ${trendingArrowStart.y} Q${arrowControl.x} ${arrowControl.y} ${trendingArrowEnd.x} ${trendingArrowEnd.y}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="${amber}" stroke-width="5" stroke-linecap="round" marker-end="url(#arrowhead)" style="opacity:0"/>
     </svg>
-    <div class="at aside pop" id="trending-aside" style="left:90px;top:470px;width:560px;font-size:31px;line-height:1.3">No idea what this show is.<br><span style="font-size:25px;color:#8a6a35">Apparently someone, somewhere, does.</span></div>
+    <div class="at aside pop" id="trending-aside" style="left:90px;top:470px;width:560px;font-size:31px;line-height:1.3">What everyone is watching this week.<br><span style="font-size:25px;color:#8a6a35">Block it before the internet spoils it.</span></div>
   </div>
   <div class="scene light" id="scores">
     <div class="at centered title" style="top:44px">Hide scores until you've watched.</div>
