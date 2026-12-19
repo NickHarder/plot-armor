@@ -1,17 +1,20 @@
 /**
- * Draws the promo trailer (store/promo-trailer.mp4, 50 seconds, 1920x1080, with music), for
- * YouTube and social posts, in a light, tongue-in-cheek voice. It opens on a spoiler being typed
- * into an invented post; the real extension blurs it as the character's name completes, on a hit in
- * the music, three seconds in ("Nice try, finale_fan."). Then "Another spoiler extension???", the
- * name, and one scene a feature, each cut on a beat of the music (scripts/promo_music.ts): blocking
- * a show, a forum before and after, hover and reveal, the trending list, hidden scores, the other
- * features, the privacy promise and the end card.
+ * Draws the promo trailer (store/promo-trailer.mp4, 40 seconds, 1920x1080, with music), for the
+ * listing's YouTube link, and its 15-second cuts: store/promo-video.mp4 (1280x720, for X and
+ * LinkedIn) and store/promo-short.mp4 (1080x1920, for Shorts, Reels and TikTok). It opens on a
+ * spoiler being typed into an invented post; the real extension blurs it as the character's name
+ * completes, on a hit in the music, three seconds in ("Nice try, finale_fan."). Then the name and
+ * the promise ("Stay online. Stay unspoiled."), and one scene a feature, each cut on a beat of the
+ * music (scripts/promo_music.ts): blocking a show, a forum before and after (the family's subtract
+ * stroke wiping the spoilers away), hover and reveal, the trending list, hidden scores, one card of
+ * the other features, the privacy promise and the family's end card. The icon sits in the corner
+ * from the first frame, as in every video of the family.
  *
  * Every shot of the extension is a screenshot of the extension, built from this repository, in
  * Playwright's Chromium, on invented pages (store/demo-post.html, store/demo-page.html,
  * store/demo-scores.html), so no site's content appears and nothing is drawn to look like the
  * extension. The build carries the test signing key (tests/fixtures/), as the golden pages' build
- * does, so the trending list can show invented shows from a daily file signed here; the code is the
+ * does, so the trending list can show this week's real titles from a daily file signed here; the code is the
  * release's. The scenes are one page whose animations are paused and set frame by frame, so every
  * run shows the same moment in each frame and the same music; the encoded bytes can differ by a few
  * pixels' rounding from run to run, never visibly:
@@ -27,13 +30,31 @@ import { join } from "node:path";
 import { chromium, type Page } from "@playwright/test";
 import { signDailyPayload } from "../pipeline/sign.ts";
 import { dailyBundleAddress } from "../src/download/daily-bundle.ts";
-import { hookText, promoTimeline, renderPromoMusic, wavFile } from "./promo_music.ts";
-import { familyFontFaceCss } from "./store_frames.ts";
+import { entranceNearMisses, type StageAnimation } from "./family_stage.ts";
+import {
+  hookText,
+  promoTimeline,
+  renderPromoMusic,
+  shortCutSpans,
+  wavFile,
+} from "./promo_music.ts";
+import {
+  familyCallToAction,
+  familyClosingLine,
+  familyColors,
+  familyEndorser,
+  familyFontFaceCss,
+  familyLine,
+} from "./store_frames.ts";
 
 // Lets context.route answer the service worker's daily download, as playwright.config.ts does.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = "1";
 const repositoryRoot = join(import.meta.dirname, "..");
 const trailerPath = join(repositoryRoot, "store/promo-trailer.mp4");
+const shortCutPath = join(repositoryRoot, "store/promo-video.mp4");
+const uprightShortPath = join(repositoryRoot, "store/promo-short.mp4");
+/** The promise, the single thing the videos say: the end card's tagline. */
+const tagline = "Stay online. Stay unspoiled.";
 const shotsArgument = process.argv.indexOf("--shots");
 const shotsDirectory = shotsArgument >= 0 ? process.argv[shotsArgument + 1] : undefined;
 const framesPerSecond = 30;
@@ -42,29 +63,34 @@ const paper = "#f5f1e8";
 const amber = "#e6a54a";
 
 /**
- * The trending list the trailer shows: invented shows, each with a generated pack, so the joke
- * ("no idea what this show is") is about no real show.
+ * The trending list the trailer shows: the top four titles with packs on the extension's own daily
+ * list of 2026-12-16 (plot-armor-site/daily.json), by title only, with three names from each
+ * real pack. No poster, still or logo of any of them appears.
  */
-const inventedTrendingShows = [
+const trendingShows = [
   {
-    title: "Saltmarsh County",
-    genre: "tv",
-    characters: ["Odile Fenwright", "Barnaby Kestrel", "Ottoline Marsh"],
-  },
-  {
-    title: "The Lantern Keepers",
-    genre: "tv",
-    characters: ["Wren Halloway", "Cassius Drummond", "Imelda Thorne"],
-  },
-  {
-    title: "Velvet Protocol",
+    title: "Avengers: Doomsday",
     genre: "film",
-    characters: ["Sorrel Vane", "Dmitri Kolyanov", "Juniper Ashgrove"],
+    wikidataId: "Q113244839",
+    characters: ["Bucky Barnes", "Kate Bishop", "Johnny Storm"],
   },
   {
-    title: "Moth and Marrow",
+    title: "Dune: Part Three",
+    genre: "film",
+    wikidataId: "Q124714245",
+    characters: ["Paul Atreides", "Alia Atreides", "Leto II Atreides"],
+  },
+  {
+    title: "Spider-Man: Brand New Day",
+    genre: "film",
+    wikidataId: "Q113244935",
+    characters: ["May Parker", "Ned Leeds", "Michelle Jones"],
+  },
+  {
+    title: "The Gilded Age",
     genre: "tv",
-    characters: ["Tamsin Greaves", "Alaric Penhallow", "Bettany Rook"],
+    wikidataId: "Q48816554",
+    characters: ["Carrie Astor Wilson", "Stanford White", "Clara Barton"],
   },
 ] as const;
 
@@ -95,7 +121,7 @@ async function boxOf(page: Page, selector: string) {
   return box;
 }
 
-// The extension, built from this repository with the test signing key, and the invented trending
+// The extension, built from this repository with the test signing key, and the real trending
 // list, signed with the test private key the golden pages use.
 const trailerBuildDirectory = mkdtempSync(join(tmpdir(), "plot-armor-trailer-build-"));
 execFileSync(
@@ -112,22 +138,22 @@ execFileSync(
 const { purpose: _purpose, ...testPrivateKey } = JSON.parse(
   readFileSync(join(repositoryRoot, "tests/fixtures/test-signing-private-key.json"), "utf8"),
 ) as JsonWebKey & { purpose?: string };
-const inventedDailyFile = await signDailyPayload(
+const trendingDailyFile = await signDailyPayload(
   {
     format_version: 2,
     sequence: 20261022,
     for_date: "2026-10-22",
-    trending: inventedTrendingShows.map((show, showIndex) => ({
+    trending: trendingShows.map((show) => ({
       title: show.title,
       genre: show.genre,
       pack: packIdOf(show.title),
-      wikidata_id: `Q99999990${showIndex}`,
+      wikidata_id: show.wikidataId,
     })),
-    packs: inventedTrendingShows.map((show, showIndex) => ({
+    packs: trendingShows.map((show) => ({
       schema_version: 1,
       id: packIdOf(show.title),
       title: show.title,
-      wikidata_id: `Q99999990${showIndex}`,
+      wikidata_id: show.wikidataId,
       quality: "auto",
       aliases: [show.title],
       triggers: [show.title],
@@ -182,7 +208,7 @@ await context.route(dailyBundleAddress, (route) =>
   route.fulfill({
     status: 200,
     contentType: "application/json",
-    body: inventedDailyFile,
+    body: trendingDailyFile,
     headers: { "access-control-allow-origin": "*" },
   }),
 );
@@ -303,8 +329,8 @@ await settled(scoresPage);
 const scoresShot = kept("scores", await scoresPage.screenshot());
 const blurredResultBox = await boxOf(scoresPage, ".sg-blur");
 
-// The trending list: the invented shows, offered one tap each.
-const trendingButtonSelector = `#trending-add-${packIdOf(inventedTrendingShows[0].title)}`;
+// The trending list: this week's real titles, offered one tap each.
+const trendingButtonSelector = `#trending-add-${packIdOf(trendingShows[0].title)}`;
 await popupPage.reload();
 await popupPage.waitForSelector(trendingButtonSelector);
 await popupPage.setViewportSize({ width: 360, height: 1400 });
@@ -385,12 +411,8 @@ const featureChips = [
   "Sync across your computers",
   "Works on every site",
 ];
-const privacyLines = [
-  "No account.",
-  "No AI.",
-  "No tracking.",
-  "Nothing you browse leaves your browser.",
-];
+// The closing line is the end card's, so the privacy scene ends on its own line.
+const privacyLines = ["No account.", "No analytics.", "No server.", "No catch."];
 // The icon (scripts/make_store_images.ts draws the same on a 128-unit grid): the family's navy
 // rounded square holding the white shield, its clear line and its blurred amber line, drawn as a
 // vector so it is sharp at any size. The square fills 96 of the 128 units, so each box below is a
@@ -450,7 +472,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
     letter-spacing: -0.02em; opacity: 0; }
   .cursor { position: absolute; left: 0; top: 0; opacity: 0; }
   .cursor svg { display: block; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
-  .pop { opacity: 0; }
+  .pop, .end-pop { opacity: 0; }
 </style></head><body>
   <div class="scene dark" id="hook">
     <div class="at centered sub pop" id="hook-line" style="top:84px;font-size:30px">The morning after the finale…</div>
@@ -461,14 +483,10 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
     <div class="at centered title pop" id="hook-close" style="top:560px;font-size:76px;color:${amber}">Nice try, finale_fan.</div>
     <div class="at" id="hook-flash" style="inset:0;background:#fff;opacity:0"></div>
   </div>
-  <div class="scene light" id="another">
-    <div class="at centered title pop" id="another-title" style="top:270px;font-size:84px">Another spoiler extension???</div>
-    <div class="at centered sub aside pop" id="another-sub" style="top:400px;font-size:34px">(you, probably)</div>
-  </div>
   <div class="scene light" id="logo">
-    <div class="at pop" id="logo-shield" style="left:533px;top:123px;width:214px;height:214px">${shieldSvg}</div>
-    <div class="at centered title pop" id="logo-name" style="top:340px;font-size:96px">Plot Armor</div>
-    <div class="at centered sub pop" id="logo-promise" style="top:470px;font-size:36px">Yes. But hear us out.</div>
+    <div class="at pop" id="logo-shield" style="left:533px;top:110px;width:214px;height:214px">${shieldSvg}</div>
+    <div class="at centered title pop" id="logo-name" style="top:330px;font-size:96px">Plot Armor</div>
+    <div class="at centered title pop" id="logo-promise" style="top:460px;font-size:52px;color:${ink}">${tagline}</div>
   </div>
   <div class="scene light" id="block">
     <div class="at" style="left:90px;top:230px;width:470px">
@@ -482,16 +500,16 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
   <div class="scene light" id="forum">
     <div class="at centered title" style="top:52px">Your feed, minus the heartbreak.</div>
     <div class="stack window" style="left:${forumPlace.left}px;top:${forumPlace.top}px;width:900px;height:540px">
-      <img src="${shotSource(forumBeforeShot)}" style="width:900px;opacity:1" alt="">
-      <img id="forum-after" src="${shotSource(forumAfterShot)}" style="width:900px;opacity:1;clip-path:inset(0 100% 0 0)" alt="">
-      <div class="at" id="forum-sweep" style="top:0;left:0;width:6px;height:540px;background:${amber};box-shadow:0 0 24px ${amber};opacity:0"></div>
+      <img id="forum-before" src="${shotSource(forumBeforeShot)}" style="width:900px;opacity:1" alt="">
+      <img id="forum-before-b" src="${shotSource(forumBeforeShot)}" style="width:900px;opacity:0" alt="">
+      <img id="forum-after" src="${shotSource(forumAfterShot)}" style="width:900px;opacity:0" alt="">
+      <div class="at" id="forum-stroke" style="left:-40px;top:264px;width:980px;height:10px;border-radius:10px;background:linear-gradient(90deg,transparent,#fff 12%,${amber} 40%,#fff 92%,transparent);box-shadow:0 0 18px ${amber},0 0 42px ${amber};transform-origin:left center;transform:rotate(4deg) scaleX(0);opacity:0;z-index:5"></div>
       <span class="label pop" id="forum-before-label" style="background:#b4413c">Without Plot Armor: ruined</span>
       <span class="label pop" id="forum-after-label" style="background:${ink}">With Plot Armor: blissfully clueless</span>
     </div>
   </div>
   <div class="scene light" id="reveal">
-    <div class="at centered title" style="top:40px">Hover to see why. Click if you're brave.</div>
-    <div class="at centered sub aside pop" id="reveal-aside" style="top:108px;font-size:26px">We won't judge. (We'll judge a little.)</div>
+    <div class="at centered title" style="top:40px">Hover to see why. Click to reveal.</div>
     <div class="stack window" style="left:${forumPlace.left}px;top:${forumPlace.top + 10}px;width:900px;height:540px">
       ${shotImage(forumHoverShot, "reveal-shot", forumPlace)}${shotImage(forumRevealedShot, "reveal-shot", forumPlace)}
     </div>
@@ -505,7 +523,7 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
       <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="${amber}"/></marker></defs>
       <path id="trending-arrow" d="M${trendingArrowStart.x} ${trendingArrowStart.y} Q${arrowControl.x} ${arrowControl.y} ${trendingArrowEnd.x} ${trendingArrowEnd.y}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="${amber}" stroke-width="5" stroke-linecap="round" marker-end="url(#arrowhead)" style="opacity:0"/>
     </svg>
-    <div class="at aside pop" id="trending-aside" style="left:90px;top:470px;width:560px;font-size:31px;line-height:1.3">No idea what this show is.<br><span style="font-size:25px;color:#8a6a35">Apparently someone, somewhere, does.</span></div>
+    <div class="at aside pop" id="trending-aside" style="left:90px;top:470px;width:560px;font-size:31px;line-height:1.3">What everyone is watching this week.<br><span style="font-size:25px;color:#8a6a35">Block it before the internet spoils it.</span></div>
   </div>
   <div class="scene light" id="scores">
     <div class="at centered title" style="top:44px">Hide scores until you've watched.</div>
@@ -514,33 +532,43 @@ await drawingPage.setContent(`<!doctype html><html><head><style>
     <div class="ring" id="scores-ring" style="left:${scoresRing.x}px;top:${scoresRing.y}px;width:${scoresRing.width}px;height:${scoresRing.height}px"></div>
   </div>
   <div class="scene dark" id="features">
-    <div class="at centered sub aside" style="top:66px;font-size:30px">Other things it does (we got carried away)</div>
+    <div class="at centered title" style="top:52px;font-size:48px">And more, built in.</div>
     ${featureChips.map((chip, chipIndex) => `<div class="chip" id="chip-${chipIndex}" style="left:${chipIndex % 2 === 0 ? 100 : 660}px;top:${150 + Math.floor(chipIndex / 2) * 112}px"><b>✓</b>${chip}</div>`).join("")}
   </div>
   <div class="scene dark" id="privacy">
     ${privacyLines.map((line, lineIndex) => `<div class="privacy" id="privacy-${lineIndex}" style="top:${110 + lineIndex * 104}px${lineIndex === privacyLines.length - 1 ? `;color:${amber};font-size:54px` : ""}">${line}</div>`).join("")}
-    <div class="at centered sub pop" id="privacy-aside" style="top:560px;font-size:28px;font-style:italic">Honestly, we don't want to know what you're watching.</div>
   </div>
-  <div class="scene light" id="end">
-    <div class="at pop" id="end-shield" style="left:540px;top:75px;width:200px;height:200px">${shieldSvg}</div>
-    <div class="at centered title pop" id="end-name" style="top:276px;font-size:92px">Plot Armor</div>
-    <div class="at centered pop" id="end-store" style="top:410px">
-      <span style="display:inline-block;background:${ink};color:${paper};border-radius:999px;padding:16px 34px;font-size:32px;font-weight:700">Free on the Chrome Web Store</span>
-    </div>
-    <div class="at centered sub aside pop" id="end-aside" style="top:520px;font-size:30px">Now go watch your show.</div>
+  <div class="scene light" id="end" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <div class="end-pop" id="end-shield" style="width:186px;height:186px;margin:-23px 0 -23px">${shieldSvg}</div>
+    <div class="end-pop" id="end-name" style="font-size:84px;font-weight:800;letter-spacing:-0.03em;line-height:1.05">Plot Armor</div>
+    <div class="end-pop" id="end-tagline" style="margin-top:18px;font-size:40px;font-weight:700;letter-spacing:-0.01em;line-height:1.15">${tagline}</div>
+    <div class="end-pop" id="end-line" style="margin-top:14px;font-size:28px;font-weight:700;color:${ink}">${familyClosingLine}</div>
+    <div class="end-pop" id="end-cta" style="margin-top:30px"><span style="display:inline-block;background:${ink};color:#fff;border-radius:999px;padding:14px 34px;font-size:28px;font-weight:700">${familyCallToAction}</span></div>
+    <div class="end-pop" id="end-family" style="margin-top:26px;font-size:19px;font-weight:600;color:${familyColors.muted}">${familyEndorser} \u00b7 ${familyLine}</div>
   </div>
+  <div class="at" id="corner-icon" style="left:18px;top:14px;width:64px;height:64px;border-radius:15px;background:${paper};padding:2px;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.18)"><div style="width:80px;height:80px;margin:-10px">${shieldSvg}</div></div>
   <div class="cursor" id="cursor"><div id="cursor-press">${cursorSvg}</div></div>
 </body></html>`);
 await drawingPage.waitForLoadState("load");
-await drawingPage.evaluate(
-  ({ timeline, points }) => {
+const laidAnimations: StageAnimation[] = await drawingPage.evaluate(
+  ({ timeline, points, filmFramesPerSecond }) => {
     const totalSeconds = timeline.totalSeconds;
     type Frame = { at: number } & Record<string, string | number>;
-    /** Animates an element through frames at absolute times, holding the first and the last. */
+    /** Every animation laid, returned so its entrances can be checked against each other. */
+    const laid: { selector: string; keyframes: Frame[] }[] = [];
+    /**
+     * Animates an element through frames at absolute times, holding the first and the last. Each
+     * time is moved to its nearest whole frame, so every change lands on a frame.
+     */
     const animate = (selector: string, frames: readonly Frame[]): void => {
       const element = document.querySelector(selector);
       if (element === null) throw new Error(`make_promo_trailer: no ${selector} on the stage`);
-      const keyframes: Keyframe[] = frames.map(({ at, ...properties }) => ({
+      const framesOnGrid = frames.map((frame) => ({
+        ...frame,
+        at: Math.round(frame.at * filmFramesPerSecond) / filmFramesPerSecond,
+      }));
+      laid.push({ selector, keyframes: framesOnGrid });
+      const keyframes: Keyframe[] = framesOnGrid.map(({ at, ...properties }) => ({
         ...properties,
         offset: Math.min(1, Math.max(0, at / totalSeconds)),
       }));
@@ -598,6 +626,13 @@ await drawingPage.evaluate(
         ]);
       });
     };
+    /** Shows an element at once, with its scene's cut, so it never fades in behind the rest. */
+    const onCut = (selector: string, at: number): void => {
+      animate(selector, [
+        { at: at - 0.001, opacity: 0 },
+        { at, opacity: 1 },
+      ]);
+    };
     /** Moves the cursor along points at times. */
     const cursorPath = (
       frames: readonly { at: number; x: number; y: number; shown: boolean }[],
@@ -629,6 +664,7 @@ await drawingPage.evaluate(
       featuresSeconds,
       privacySeconds,
       endCardSeconds,
+      subtractSeconds,
     } = timeline;
 
     // The hook: typed a character at a time, blurred on the hit, with a flash and a shake.
@@ -648,27 +684,31 @@ await drawingPage.evaluate(
       { at: blurSeconds, opacity: 0.6, easing: "ease-out" },
       { at: blurSeconds + 0.3, opacity: 0 },
     ]);
-    pop("#hook-shield", blurSeconds + 0.05, "scale(.2) rotate(-20deg)");
+    pop("#hook-shield", blurSeconds, "scale(.2) rotate(-20deg)");
     slam("#hook-close", blurSeconds + 0.2);
 
-    // "Another spoiler extension???", on the drop; then the name.
-    scene("#another", dropSeconds, logoSeconds);
-    slam("#another-title", dropSeconds);
-    pop("#another-sub", dropSeconds + 0.9, "rotate(-4deg) scale(.8)");
+    // The family's corner icon, from the first frame to the end card.
+    animate("#corner-icon", [
+      { at: 0, opacity: 1 },
+      { at: endCardSeconds - 0.2, opacity: 1 },
+      { at: endCardSeconds, opacity: 0 },
+    ]);
+
+    // The name and the promise, on the drop.
     scene("#logo", logoSeconds, blockSeconds);
     pop("#logo-shield", logoSeconds, "scale(.3)");
-    slam("#logo-name", logoSeconds + 0.08);
-    pop("#logo-promise", logoSeconds + 0.7);
+    slam("#logo-name", logoSeconds);
+    slam("#logo-promise", logoSeconds + 0.9);
 
     // Blocking a show: the title typed, the cursor to Add, the click.
     scene("#block", blockSeconds, forumSeconds);
-    pop("#block-title", blockSeconds + 0.05);
+    onCut("#block-title", blockSeconds);
     pop("#block-sub", blockSeconds + 0.4);
-    pop("#block-popup", blockSeconds, "translateX(60px)");
+    onCut("#block-popup", blockSeconds);
     const clickAddSeconds = blockSeconds + 2.6;
     sequence("#block-popup > img", [blockSeconds, blockSeconds + 0.9, clickAddSeconds + 0.05]);
     const addPoint = points.addButton;
-    const clickShowSeconds = revealSeconds + 2.4;
+    const clickShowSeconds = revealSeconds + 1.5;
     cursorPath([
       { at: blockSeconds, x: addPoint.x + 160, y: addPoint.y + 200, shown: false },
       { at: blockSeconds + 1.4, x: addPoint.x + 160, y: addPoint.y + 200, shown: false },
@@ -679,53 +719,106 @@ await drawingPage.evaluate(
       // Hover and reveal: the cursor over the blurred post, then to "Show".
       { at: revealSeconds - 0.001, x: points.hovered.x, y: points.hovered.y, shown: false },
       { at: revealSeconds, x: points.hovered.x, y: points.hovered.y, shown: true },
-      { at: revealSeconds + 1.2, x: points.hovered.x, y: points.hovered.y, shown: true },
-      { at: revealSeconds + 1.9, x: points.show.x - 4, y: points.show.y - 4, shown: true },
+      { at: revealSeconds + 0.6, x: points.hovered.x, y: points.hovered.y, shown: true },
+      { at: revealSeconds + 1.2, x: points.show.x - 4, y: points.show.y - 4, shown: true },
       { at: trendingSeconds - 0.001, x: points.show.x - 4, y: points.show.y - 4, shown: true },
       { at: trendingSeconds, x: points.show.x - 4, y: points.show.y - 4, shown: false },
     ]);
     animate("#cursor-press", [...press(clickAddSeconds), ...press(clickShowSeconds)]);
 
-    // The forum before and after, the armor sweeping across it.
+    // The forum before and after: the family's subtract stroke draws across it and the spoilers
+    // go with it, on the sting.
     scene("#forum", forumSeconds, revealSeconds);
-    const sweepSeconds = forumSeconds + 1.6;
     animate("#forum-before-label", [
+      { at: forumSeconds - 0.001, opacity: 0, transform: "none" },
+      { at: forumSeconds, opacity: 1, transform: "none" },
       {
-        at: forumSeconds + 0.1,
-        opacity: 0,
-        transform: "translateY(28px) scale(.96)",
-        easing: overshoot,
+        at: subtractSeconds + 0.3,
+        opacity: 1,
+        transform: "none",
+        easing: "cubic-bezier(.55,0,.85,.35)",
       },
-      { at: forumSeconds + 0.38, opacity: 1, transform: "none" },
-      { at: sweepSeconds, opacity: 1, transform: "none" },
-      { at: sweepSeconds + 0.1, opacity: 0, transform: "none" },
+      { at: subtractSeconds + 0.75, opacity: 0, transform: "translateY(60px) rotate(5deg)" },
+    ]);
+    // The blade cuts the spoiled forum in two along its line; the halves part and fall, and the
+    // forum with its spoilers blurred flies in.
+    const cutSeconds = subtractSeconds + 0.12;
+    const upperCut = "polygon(0% 0%, 100% 0%, 100% 57%, 0% 43%)";
+    const lowerCut = "polygon(0% 43%, 100% 57%, 100% 100%, 0% 100%)";
+    animate("#forum-before", [
+      {
+        at: cutSeconds - 0.001,
+        opacity: 1,
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+        transform: "none",
+      },
+      { at: cutSeconds, opacity: 1, clipPath: upperCut, transform: "none", easing: "ease-out" },
+      {
+        at: cutSeconds + 0.14,
+        opacity: 1,
+        clipPath: upperCut,
+        transform: "translate(-26px, -12px) rotate(-3deg)",
+        easing: "cubic-bezier(.5,0,.9,.5)",
+      },
+      {
+        at: cutSeconds + 0.75,
+        opacity: 0,
+        clipPath: upperCut,
+        transform: "translate(-80px, 260px) rotate(-9deg)",
+      },
+    ]);
+    animate("#forum-before-b", [
+      { at: cutSeconds - 0.001, opacity: 0, clipPath: lowerCut, transform: "none" },
+      { at: cutSeconds, opacity: 1, clipPath: lowerCut, transform: "none", easing: "ease-out" },
+      {
+        at: cutSeconds + 0.12,
+        opacity: 1,
+        clipPath: lowerCut,
+        transform: "translate(24px, 10px) rotate(2deg)",
+        easing: "cubic-bezier(.5,0,.9,.5)",
+      },
+      {
+        at: cutSeconds + 0.65,
+        opacity: 0,
+        clipPath: lowerCut,
+        transform: "translate(90px, 320px) rotate(10deg)",
+      },
     ]);
     animate("#forum-after", [
-      { at: sweepSeconds, clipPath: "inset(0 100% 0 0)", easing: "cubic-bezier(.65,0,.35,1)" },
-      { at: sweepSeconds + 0.8, clipPath: "inset(0 0% 0 0)" },
-    ]);
-    animate("#forum-sweep", [
-      { at: sweepSeconds - 0.001, opacity: 0, transform: "translateX(0px)" },
       {
-        at: sweepSeconds,
-        opacity: 1,
-        transform: "translateX(0px)",
-        easing: "cubic-bezier(.65,0,.35,1)",
+        at: cutSeconds + 0.35,
+        opacity: 0,
+        transform: "translate(40px, -160px) scale(1.12) rotate(-3deg)",
+        easing: "cubic-bezier(.25,1.35,.5,1)",
       },
-      { at: sweepSeconds + 0.8, opacity: 1, transform: "translateX(894px)" },
-      { at: sweepSeconds + 1.0, opacity: 0, transform: "translateX(894px)" },
+      { at: cutSeconds + 0.85, opacity: 1, transform: "none" },
     ]);
-    pop("#forum-after-label", sweepSeconds + 0.85);
+    animate("#forum-stroke", [
+      {
+        at: subtractSeconds,
+        opacity: 1,
+        transform: "rotate(4deg) scaleX(0) scaleY(1)",
+        easing: "cubic-bezier(.7,0,.3,1)",
+      },
+      { at: subtractSeconds + 0.24, opacity: 1, transform: "rotate(4deg) scaleX(1) scaleY(1)" },
+      {
+        at: subtractSeconds + 0.3,
+        opacity: 1,
+        transform: "rotate(4deg) scaleX(1) scaleY(1.6)",
+        easing: "ease-in",
+      },
+      { at: subtractSeconds + 0.58, opacity: 0, transform: "rotate(4deg) scaleX(1) scaleY(0)" },
+    ]);
+    pop("#forum-after-label", cutSeconds + 0.95);
 
     // Hover and reveal.
     scene("#reveal", revealSeconds, trendingSeconds);
     sequence("#reveal .reveal-shot", [revealSeconds, clickShowSeconds + 0.05]);
-    pop("#reveal-aside", clickShowSeconds + 0.3, "rotate(-3deg) scale(.8)");
 
     // The trending list, and the aside about a show no one here has heard of.
     scene("#trending", trendingSeconds, scoresSeconds);
-    pop("#trending-title", trendingSeconds + 0.05);
-    pop("#trending-list", trendingSeconds, "translateX(60px)");
+    onCut("#trending-title", trendingSeconds);
+    onCut("#trending-list", trendingSeconds);
     animate("#trending-arrow", [
       { at: trendingSeconds + 1.3, opacity: 1, strokeDashoffset: 1, easing: "ease-out" },
       { at: trendingSeconds + 1.8, opacity: 1, strokeDashoffset: 0 },
@@ -734,36 +827,52 @@ await drawingPage.evaluate(
 
     // Hidden scores.
     scene("#scores", scoresSeconds, featuresSeconds);
-    pop("#scores-page", scoresSeconds + 0.05);
+    onCut("#scores-page", scoresSeconds);
     pop("#scores-ring", scoresSeconds + 1.2, "scale(1.15)");
 
-    // The other features, one a beat.
+    // The other features, on one card, a chip every half beat.
     scene("#features", featuresSeconds, privacySeconds);
     document.querySelectorAll(".chip").forEach((_chip, chipIndex) => {
-      pop(`#chip-${chipIndex}`, featuresSeconds + chipIndex * timeline.beatSeconds, "scale(.6)");
+      pop(
+        `#chip-${chipIndex}`,
+        featuresSeconds + 0.2 + (chipIndex * timeline.beatSeconds) / 2,
+        "scale(.6)",
+      );
     });
 
-    // The privacy promise, a line a second, and the aside.
+    // The privacy promise, a line a second.
     scene("#privacy", privacySeconds, endCardSeconds);
     document.querySelectorAll(".privacy").forEach((_line, lineIndex) => {
       slam(`#privacy-${lineIndex}`, privacySeconds + lineIndex);
     });
-    pop("#privacy-aside", privacySeconds + 3.7);
 
-    // The end card.
+    // The family's end card: icon, name, promise, closing line, the call to action and the family.
     scene("#end", endCardSeconds, totalSeconds);
     pop("#end-shield", endCardSeconds, "scale(.3)");
-    slam("#end-name", endCardSeconds + 0.08);
-    pop("#end-store", endCardSeconds + 0.5);
-    pop("#end-aside", endCardSeconds + 1.4, "rotate(-3deg) scale(.8)");
+    slam("#end-name", endCardSeconds + 0.2);
+    ["#end-tagline", "#end-line", "#end-cta", "#end-family"].forEach((selector, index) => {
+      pop(selector, endCardSeconds + 0.25 + (index + 2) * 0.35);
+    });
 
     for (const animation of document.getAnimations()) animation.pause();
+    return laid;
   },
   {
     timeline: promoTimeline,
     points: { addButton: addButtonPoint, hovered: hoveredPoint, show: showPoint },
+    filmFramesPerSecond: framesPerSecond,
   },
 );
+// The typed post is a flipbook, a picture a keystroke, so its pictures follow each other by design.
+const nearMisses = entranceNearMisses(
+  laidAnimations.filter(({ selector }) => !selector.startsWith("#hook-card > img")),
+  framesPerSecond,
+);
+if (nearMisses.length > 0) {
+  throw new Error(
+    `make_promo_trailer: things arrive a few frames apart; put them on one frame or further apart:\n  ${nearMisses.join("\n  ")}`,
+  );
+}
 
 // The music, then every frame piped to ffmpeg with it.
 const workDirectory = mkdtempSync(join(tmpdir(), "plot-armor-trailer-audio-"));
@@ -816,7 +925,8 @@ for (let frameIndex = 0; frameIndex < frameCount; frameIndex += 1) {
     (timeMilliseconds) => {
       for (const animation of document.getAnimations()) animation.currentTime = timeMilliseconds;
     },
-    (frameIndex * 1000) / framesPerSecond,
+    // The middle of each frame, so a change on a frame's start is never caught half-way.
+    ((frameIndex + 0.5) * 1000) / framesPerSecond,
   );
   const frame = await drawingPage.screenshot();
   if (shotsDirectory !== undefined && frameIndex % framesPerSecond === 0) {
@@ -828,6 +938,31 @@ for (let frameIndex = 0; frameIndex < frameCount; frameIndex += 1) {
 }
 encoder.stdin.end();
 await encoded;
+
+// The upright short's frame: the wide cut in the middle of a 1080x1920 navy frame, the name above
+// it and the promise below, so a phone held upright reads it without a word of sound.
+const uprightPage = await drawingBrowser.newPage({
+  viewport: { width: 1080, height: 1920 },
+  deviceScaleFactor: 1,
+});
+await uprightPage.setContent(`<!doctype html><html><head><style>
+  ${familyFontFaceCss(repositoryRoot)}
+  html, body { background: transparent; }
+  body { margin: 0; width: 1080px; height: 1920px; color: ${paper};
+    font-family: "Family Inter", sans-serif; text-align: center; }
+  .top { position: absolute; left: 0; right: 0; top: 330px; display: flex; flex-direction: column; align-items: center; }
+  .top h1 { margin: 10px 0 0; font-size: 92px; font-weight: 800; letter-spacing: -0.03em; }
+  .bottom { position: absolute; left: 60px; right: 60px; top: 1330px; }
+  .bottom .promise { font-size: 66px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: ${amber}; }
+  .bottom .family { margin-top: 30px; font-size: 32px; font-weight: 600; color: #c9c4b8; }
+</style></head><body>
+  <div class="top"><div style="width:190px;height:190px;background:${paper};border-radius:46px;padding:0">${shieldSvg}</div><h1>Plot Armor</h1></div>
+  <div class="bottom"><div class="promise">${tagline}</div><div class="family">${familyEndorser}</div></div>
+</body></html>`);
+await uprightPage.waitForLoadState("load");
+await uprightPage.evaluate(() => document.fonts.ready.then(() => undefined));
+const uprightFramePath = join(mkdtempSync(join(tmpdir(), "plot-armor-upright-")), "frame.png");
+writeFileSync(uprightFramePath, await uprightPage.screenshot({ omitBackground: true }));
 await drawingBrowser.close();
 rmSync(workDirectory, { recursive: true, force: true });
 const probe = execFileSync("ffprobe", [
@@ -840,3 +975,68 @@ const probe = execFileSync("ffprobe", [
   trailerPath,
 ]).toString();
 console.log(`make_promo_trailer: store/promo-trailer.mp4\n${probe.trim()}`);
+
+// The 15-second cut: the hook, the forum and the end card, taken from the trailer at bar lines,
+// so the music joins on the beat. Wide for X and LinkedIn, upright for Shorts, Reels and TikTok.
+const cutFilter = shortCutSpans
+  .map(
+    ([startSeconds, endSeconds], spanIndex) =>
+      `[0:v]trim=${startSeconds}:${endSeconds},setpts=PTS-STARTPTS[v${spanIndex}];` +
+      `[0:a]atrim=${startSeconds}:${endSeconds},asetpts=PTS-STARTPTS[a${spanIndex}]`,
+  )
+  .join(";");
+const cutInputs = shortCutSpans
+  .map((_span, spanIndex) => `[v${spanIndex}][a${spanIndex}]`)
+  .join("");
+const joinedFilter = `${cutFilter};${cutInputs}concat=n=${shortCutSpans.length}:v=1:a=1[cv][ca]`;
+const encodingArguments = [
+  "-c:v",
+  "libx264",
+  "-preset",
+  "slow",
+  "-crf",
+  "18",
+  "-pix_fmt",
+  "yuv420p",
+  "-c:a",
+  "aac",
+  "-b:a",
+  "192k",
+  "-movflags",
+  "+faststart",
+];
+execFileSync("ffmpeg", [
+  "-y",
+  "-loglevel",
+  "error",
+  "-i",
+  trailerPath,
+  "-filter_complex",
+  `${joinedFilter};[cv]scale=1280:720:flags=lanczos[out]`,
+  "-map",
+  "[out]",
+  "-map",
+  "[ca]",
+  ...encodingArguments,
+  shortCutPath,
+]);
+execFileSync("ffmpeg", [
+  "-y",
+  "-loglevel",
+  "error",
+  "-i",
+  trailerPath,
+  "-i",
+  uprightFramePath,
+  "-filter_complex",
+  `${joinedFilter};[cv]scale=1080:608:flags=lanczos,pad=1080:1920:0:656:color=${ink}[wide];` +
+    "[wide][1:v]overlay=0:0[out]",
+  "-map",
+  "[out]",
+  "-map",
+  "[ca]",
+  ...encodingArguments,
+  uprightShortPath,
+]);
+rmSync(join(uprightFramePath, ".."), { recursive: true, force: true });
+console.log("make_promo_trailer: store/promo-video.mp4 and store/promo-short.mp4, 15 seconds each");

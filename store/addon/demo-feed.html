@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Meme wall</title>
+    <!-- The feed Plot Armor Images' promo films (scripts/make_addon_promo.ts): an invented meme
+         wall, three posts whose pictures the script draws and serves from this machine. Only the
+         middle picture's words name a blocked term; nothing in the page's own text does. -->
+    <style>
+      html, body { margin: 0; background: #eef1f5; }
+      body { font-family: "Inter", system-ui, sans-serif; color: #0f1419; padding: 28px 32px; }
+      .bar { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+      .bar .dot { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #7b61ff, #3fb8ff); }
+      .bar .tab { margin-left: 18px; font-size: 17px; font-weight: 600; color: #536471; }
+      .wall { display: flex; gap: 24px; }
+      .post { box-sizing: border-box; width: 300px; background: #fff; border-radius: 16px; padding: 14px 14px 12px; box-shadow: 0 6px 20px rgba(15, 20, 25, .08); }
+      .head { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+      .avatar { width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+      .name { font-weight: 700; font-size: 15px; }
+      .handle { color: #536471; font-size: 13px; }
+      .post img { display: block; width: 272px; height: 272px; border-radius: 10px; }
+      .actions { display: flex; gap: 22px; margin: 10px 0 0; color: #536471; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="bar"><span class="dot"></span>memewall<span class="tab">For you</span><span class="tab">Following</span></div>
+    <main class="wall">
+      <article class="post">
+        <div class="head"><div class="avatar" style="background:#f08a5d">PZ</div><div><div class="name">slice_life</div><div class="handle">@slice_life · 2h</div></div></div>
+        <img data-promo="meme-pizza" src="/pictures/meme-pizza.png" alt="">
+        <div class="actions"><span>31 replies</span><span>2.4k likes</span></div>
+      </article>
+      <article class="post">
+        <div class="head"><div class="avatar" style="background:#b83b5e">DR</div><div><div class="name">dracarys_daily</div><div class="handle">@dracarys_daily · 1h</div></div></div>
+        <img data-promo="meme-spoiler" src="/pictures/meme-spoiler.png" alt="">
+        <div class="actions"><span>412 replies</span><span>18k likes</span></div>
+      </article>
+      <article class="post">
+        <div class="head"><div class="avatar" style="background:#3f8f6b">MC</div><div><div class="name">monday_club</div><div class="handle">@monday_club · 3h</div></div></div>
+        <img data-promo="meme-coffee" src="/pictures/meme-coffee.png" alt="">
+        <div class="actions"><span>12 replies</span><span>960 likes</span></div>
+      </article>
+    </main>
+  </body>
+</html>

@@ -3,7 +3,7 @@
  * under the spoiler being typed (a heartbeat, a key click for each character, a drone and a riser),
  * a beat of silence, a hit on the frame the spoiler blurs, then a 120-beats-a-minute track in A
  * minor (A minor, F, C, G) under the features, stabs under the privacy lines and a C major chord
- * under the end card. Every cut of the trailer (scripts/make_promo_trailer.ts) falls on a beat of
+ * under the end card, with the family's sting on the subtract and on the end card. Every cut of the trailer (scripts/make_promo_trailer.ts) falls on a beat of
  * this timeline. Noise comes from a seeded generator, so the track is the same on every run.
  */
 
@@ -53,30 +53,32 @@ export const promoTimeline = {
   barSeconds,
   /** The spoiler blurs, and the hit lands. */
   blurSeconds,
-  /** The beat drops under "Another spoiler extension???". */
+  /** The beat drops under the name and the promise. */
   dropSeconds: 4,
-  /** The name of the extension. */
-  logoSeconds: 7,
+  /** The name of the extension and its promise. */
+  logoSeconds: 4,
   /** Blocking a show in the popup; the arpeggio joins. */
-  blockSeconds: 10,
-  liftSeconds: 10,
+  blockSeconds: 7,
+  liftSeconds: 7,
   /** The forum before and after. */
-  forumSeconds: 15,
+  forumSeconds: 11,
+  /** The family's subtract stroke wipes the spoilers off the forum, with the family's sting. */
+  subtractSeconds: 12.5,
   /** Hover to see why, click to reveal. */
-  revealSeconds: 20,
+  revealSeconds: 15,
   /** The trending list. */
-  trendingSeconds: 25,
+  trendingSeconds: 18,
   /** Hidden scores. */
-  scoresSeconds: 30,
-  /** The quick list of the other features, over double-time hats. */
-  featuresSeconds: 35,
+  scoresSeconds: 22,
+  /** One card of the other features, over double-time hats. */
+  featuresSeconds: 26,
   /** A two-beat build before the privacy lines. */
-  buildSeconds: 39,
+  buildSeconds: 28,
   /** One stab a second under the privacy lines. */
-  privacySeconds: 40,
-  /** The last hit and chord, under the end card. */
-  endCardSeconds: 45,
-  totalSeconds: 50,
+  privacySeconds: 29,
+  /** The last hit and chord, under the family's end card. */
+  endCardSeconds: 33,
+  totalSeconds: 40,
   typedCharacterSeconds: typingSchedule(blurSeconds),
 } as const;
 
@@ -92,6 +94,16 @@ export interface PromoMusic extends StereoBus {
 }
 
 const totalSamples = promoTimeline.totalSeconds * sampleRate;
+
+/**
+ * The 15-second cut (store/promo-video.mp4 and store/promo-short.mp4): the hook, the forum and
+ * the end card, each cut on a bar of this timeline so the music joins without a stumble.
+ */
+export const shortCutSpans = [
+  [0, 4],
+  [promoTimeline.forumSeconds, promoTimeline.revealSeconds],
+  [promoTimeline.endCardSeconds, promoTimeline.totalSeconds],
+] as const;
 
 /** Returns a silent bus the length of the trailer. */
 function silentBus(): StereoBus {
@@ -486,6 +498,28 @@ function chordIndexAt(timeSeconds: number): number {
   return Math.floor((timeSeconds - promoTimeline.dropSeconds) / barSeconds + 1e-9) % 4;
 }
 
+/**
+ * The family's sting, the same shape in every extension's videos: a soft swish, then three plucks
+ * rising (root, fifth, octave), two octaves over the root it is given.
+ */
+function placeFamilySting(bus: StereoBus, rootMidi: number, atSeconds: number): void {
+  const swishSeconds = 0.35;
+  const swish = shaped(
+    filtered(noise(swishSeconds, 4242), "lowpass", () => 2400),
+    (timeSeconds) => Math.sin((Math.PI * timeSeconds) / swishSeconds),
+  );
+  place(bus, swish, atSeconds, 0.22);
+  [0, 7, 12].forEach((interval, noteIndex) => {
+    place(
+      bus,
+      pluck(rootMidi + 24 + interval, 0.5),
+      atSeconds + 0.18 + noteIndex * 0.09,
+      0.2,
+      -0.3 + noteIndex * 0.3,
+    );
+  });
+}
+
 /** Renders the whole track. */
 export function renderPromoMusic(): PromoMusic {
   const {
@@ -497,6 +531,7 @@ export function renderPromoMusic(): PromoMusic {
     buildSeconds,
     privacySeconds,
     endCardSeconds,
+    subtractSeconds,
     totalSeconds,
     typedCharacterSeconds,
   } = promoTimeline;
@@ -670,6 +705,10 @@ export function renderPromoMusic(): PromoMusic {
       place(reverbSend, pluckVoice, noteSeconds, 0.1 * fade, pan);
     },
   );
+
+  // The family's sting: on the subtract, and again as the end card settles, rooted in C.
+  placeFamilySting(effects, 48, subtractSeconds);
+  placeFamilySting(effects, 48, endCardSeconds + 0.6);
 
   // The mix: the pumped bus ducks under every kick, the reverb joins, and the master is softly
   // limited, faded out at the end and brought to just under full scale.
