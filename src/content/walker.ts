@@ -10,6 +10,8 @@
  * can stop at any node and go on in a later slice.
  */
 
+import { spokenBlurLabel } from "./blur.ts";
+
 /** The page's rules for owners, from its site adapter. */
 export interface OwnerRules {
   /** Whether an element is one of the adapter's cards. */
@@ -139,7 +141,10 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
     if (owner === undefined || !element.hasAttributes()) return;
     for (const attributeName of attributesToRead) {
       const attributeValue = element.getAttribute(attributeName);
-      if (attributeValue !== null) owner.attributeParts.push(attributeValue);
+      // A blurred block's own label for screen readers is Plot Armor's words, not the page's.
+      if (attributeValue !== null && attributeValue !== spokenBlurLabel) {
+        owner.attributeParts.push(attributeValue);
+      }
     }
     if (element.tagName === "A") {
       const linkAddress = element.getAttribute("href");

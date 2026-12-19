@@ -2,7 +2,7 @@
  * The tracer bullet end to end: "GoT" typed into the real popup, the block list stored, the service
  * worker's merge, the content script's blur on a golden page, a click to reveal, and the checks
  * that nothing names a term in the page, no node is removed and no request leaves the browser.
- * Cases GP-01 to GP-04 and PV-01 (evals/cases/).
+ * Cases GP-01 to GP-04, GP-17 and PV-01 (evals/cases/).
  */
 import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -19,6 +19,7 @@ const revealCase = loadEvalCase("GP-02");
 const pageWorldCase = loadEvalCase("GP-03");
 const noRemovalCase = loadEvalCase("GP-04");
 const noRequestCase = loadEvalCase("PV-01");
+const screenReaderCase = loadEvalCase("GP-17");
 
 /** Returns the address a golden page file is served at. */
 function fixtureAddressFor(goldenPagePath: string): string {
@@ -110,6 +111,7 @@ test.describe
         "extension_writes_must_not_contain",
       );
       const allowedClassNames = stringListField(pageWorldCase.expect, "allowed_class_names");
+      const allowedAttributes = stringListField(pageWorldCase.expect, "allowed_attributes");
       expect(stringField(pageWorldCase.input, "read_from")).toBe("page-world");
       // page.evaluate runs in the page's own world, where the site's scripts run.
       const extensionWrites = await goldenPage.evaluate(async () => {
@@ -152,7 +154,11 @@ test.describe
       for (const addedClassName of extensionWrites.addedClassNames) {
         expect(allowedClassNames).toContain(addedClassName);
       }
-      expect(extensionWrites.otherDifferences).toEqual([]);
+      expect(
+        extensionWrites.otherDifferences.filter(
+          (difference) => !allowedAttributes.includes(difference),
+        ),
+      ).toEqual([]);
       const everythingWritten = JSON.stringify(extensionWrites).toLowerCase();
       for (const forbiddenWord of forbiddenWords) {
         expect(everythingWritten).not.toContain(forbiddenWord.toLowerCase());
@@ -190,6 +196,29 @@ test.describe
         expect(await isLabelBlurred(goldenPage, blurredLabel), blurredLabel).toBe(true);
       }
       expect(goldenPage.url()).toBe(fixtureAddressFor(stringField(revealCase.input, "page")));
+    });
+
+    test(`${screenReaderCase.id}: ${screenReaderCase.statement}`, async () => {
+      const label = stringField(screenReaderCase.input, "press_enter_on_label");
+      const spokenName = stringField(screenReaderCase.expect, "spoken_name");
+      const blurredBlock = goldenPage
+        .locator(`[data-eval-label="${label}"]`)
+        .locator("xpath=ancestor-or-self::*[contains(concat(' ', @class, ' '), ' sg-blur ')][1]");
+      await expect(blurredBlock).toHaveAttribute("role", "button");
+      await expect(blurredBlock).toHaveAttribute("aria-label", spokenName);
+      await expect(goldenPage.getByRole("button", { name: spokenName }).first()).toBeVisible();
+      const hiddenFromReaders = await blurredBlock.evaluate((block) =>
+        [...block.children].every((child) => child instanceof HTMLElement && child.inert),
+      );
+      expect(hiddenFromReaders).toBe(true);
+      await blurredBlock.focus();
+      await goldenPage.keyboard.press("Enter");
+      for (const revealedLabel of stringListField(screenReaderCase.expect, "revealed_labels")) {
+        expect(await isLabelFullyClear(goldenPage, revealedLabel), revealedLabel).toBe(true);
+      }
+      const revealedBlock = goldenPage.locator(`[data-eval-label="${label}"]`);
+      expect(await revealedBlock.evaluate((element) => element.closest("[inert]"))).toBeNull();
+      expect(goldenPage.url()).toBe(fixtureAddressFor(stringField(screenReaderCase.input, "page")));
     });
 
     test(`${noRequestCase.id}: ${noRequestCase.statement}`, async () => {

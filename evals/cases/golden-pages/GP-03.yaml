@@ -14,8 +14,10 @@ input:
 expect:
   extension_writes_must_not_contain: ["Red Wedding", "Daenerys", "Hodor", "game-of-thrones", "Game of Thrones"]
   allowed_class_names: ["sg-blur", "sg-pending", "sg-revealed", "sg-clear"]
+  allowed_attributes: ['role="button"', 'tabindex="0"', 'aria-label="Spoiler blocked by Plot Armor. Press to show it."', 'inert=""']
 history:
   - {date: 2026-10-19, reason: "sg-revealed added: the architecture reveals a block by swapping sg-blur for sg-revealed (ARCHITECTURE.md, data flow step 15)", ref: GP-02}
   - {date: 2026-10-19, reason: "sg-clear added: a scanned adapter container that does not match is marked clear so the manifest CSS stops hiding it (ARCHITECTURE.md, data flow step 1)", ref: FL-01}
+  - {date: 2026-12-19, reason: "allowed_attributes added: a blurred block is one button for screen readers, named by fixed words, so a screen reader no longer reads the spoiler aloud; the words are the same on every block and name no term or pack", ref: GP-17}
 guards: ["UC-04", "SEC-01"]
 metrics: ["GR-02"]
