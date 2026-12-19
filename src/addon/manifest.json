@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Plot Armor Images",
   "version": "0.1.0",
-  "description": "Adds pictures to Plot Armor: reads the text in memes and screenshots on your device, and blurs spoilers.",
+  "description": "Blurs spoilers in memes and screenshots too, by reading the text in pictures for Plot Armor. Nothing leaves your browser.",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
