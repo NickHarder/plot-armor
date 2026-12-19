@@ -50,10 +50,10 @@ The images are drawn by `node scripts/make_store_images.ts` on an invented page
 (`store/demo-page.html`), in the family's shared frames (`scripts/store_frames.ts`, the same file
 in Plainlink, No Sale and Stand-In) with Inter pinned in `store/fonts/` (SIL Open Font License); the
 tiles are full bleed in the family's navy and carry the icon and the name only, as Chrome's image
-rules ask, with "A Small Print extension" on the marquee. The videos are drawn by
+rules ask, with "An extension by Nick Harder" on the marquee. The videos are drawn by
 `node scripts/make_promo_trailer.ts`: the cold open, the promise "Stay online. Stay unspoiled.",
 the features, and the family's end card ("Add to Chrome. It's free."), with the icon in the corner
-from the first frame and the family's subtract stroke and sting where the spoilers blur away.
+from the first frame and the family's subtract blade and sting cutting the spoiled forum in two while the blurred one flies in.
 
 ## Description
 
