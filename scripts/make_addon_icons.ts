@@ -1,8 +1,8 @@
 /**
  * Draws Plot Armor Images' icons (src/addon/icons/, the sizes its manifest asks for): Plot Armor's
- * own tile and shield, so the two read as one family in the toolbar, but the shield holds a
- * picture instead of two lines of text: an ink mountain under an amber sun, blurred, for the
- * pictures the add-on blurs. Same template as scripts/make_store_images.ts: a rounded ink square
+ * own icon, a little smaller, with an amber photo badge in the bottom-right corner, so it reads as
+ * Plot Armor plus pictures (the owner's pick, option B, 2026-12-19). Same template as
+ * scripts/make_store_images.ts: a rounded ink square
  * filling 96 of 128 pixels, 16 clear on every side.
  *
  *     node scripts/make_addon_icons.ts
@@ -29,11 +29,18 @@ for (const size of iconSizes) {
       const context = canvas.getContext("2d");
       if (context === null) throw new Error("no 2D canvas");
       const unit = iconSize / 128;
-      // The tile and the white shield, exactly as Plot Armor's.
+      // The tile, as Plot Armor's.
       context.fillStyle = inkColor;
       context.beginPath();
       context.roundRect(16 * unit, 16 * unit, 96 * unit, 96 * unit, 22 * unit);
       context.fill();
+      // Plot Armor's shield and its two lines, a little smaller and up and to the left, to make
+      // room for the badge.
+      context.save();
+      context.translate(-5 * unit, -5 * unit);
+      context.translate(64 * unit, 64 * unit);
+      context.scale(0.88, 0.88);
+      context.translate(-64 * unit, -64 * unit);
       context.fillStyle = "#ffffff";
       context.beginPath();
       context.moveTo(64 * unit, 33 * unit);
@@ -44,21 +51,31 @@ for (const size of iconSizes) {
       context.lineTo(37 * unit, 41.5 * unit);
       context.closePath();
       context.fill();
-      // The picture: a blurred amber sun, then an ink mountain with two peaks over it.
-      context.save();
+      context.fillStyle = inkColor;
+      context.beginPath();
+      context.roundRect(48 * unit, 51 * unit, 32 * unit, 8 * unit, 4 * unit);
+      context.fill();
       context.fillStyle = amberColor;
       context.filter = `blur(${Math.max(0.5, 2.4 * unit)}px)`;
       context.beginPath();
-      context.arc(71 * unit, 52 * unit, 7.5 * unit, 0, Math.PI * 2);
+      context.roundRect(48 * unit, 65 * unit, 32 * unit, 11 * unit, 5 * unit);
       context.fill();
       context.restore();
+      // The badge: an amber photo with an ink mountain, ringed in ink so it stands off the shield.
+      context.fillStyle = amberColor;
+      context.strokeStyle = inkColor;
+      context.lineWidth = 4 * unit;
+      context.beginPath();
+      context.roundRect(70 * unit, 72 * unit, 34 * unit, 30 * unit, 7 * unit);
+      context.fill();
+      context.stroke();
       context.fillStyle = inkColor;
       context.beginPath();
-      context.moveTo(44 * unit, 76 * unit);
-      context.lineTo(57 * unit, 56 * unit);
-      context.lineTo(65 * unit, 67 * unit);
-      context.lineTo(70 * unit, 61 * unit);
-      context.lineTo(84 * unit, 76 * unit);
+      context.moveTo(75 * unit, 96 * unit);
+      context.lineTo(84 * unit, 83 * unit);
+      context.lineTo(90 * unit, 90 * unit);
+      context.lineTo(93 * unit, 86 * unit);
+      context.lineTo(100 * unit, 96 * unit);
       context.closePath();
       context.fill();
       return canvas.toDataURL("image/png");
