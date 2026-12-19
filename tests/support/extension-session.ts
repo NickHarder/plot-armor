@@ -17,6 +17,8 @@ const builtImageAddonDirectory = join(import.meta.dirname, "..", "..", "dist-add
 export interface SessionOptions {
   /** Loads the test build of Plot Armor Images, the image add-on, too. */
   readonly withImageAddon?: boolean;
+  /** Device pixels per CSS pixel, for sharp shots (the promo scripts ask for 2); 1 by default. */
+  readonly deviceScaleFactor?: number;
 }
 
 /** A running browser with the extension loaded. */
@@ -46,6 +48,7 @@ export async function launchExtensionSession(
     : builtExtensionDirectory;
   const context = await chromium.launchPersistentContext(userDataDirectory, {
     channel: "chromium",
+    deviceScaleFactor: sessionOptions.deviceScaleFactor ?? 1,
     args: [
       `--disable-extensions-except=${loadedDirectories}`,
       `--load-extension=${loadedDirectories}`,
