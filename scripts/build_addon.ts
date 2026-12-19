@@ -1,7 +1,7 @@
 /**
  * Builds Plot Armor Images, the image add-on (docs/ARCHITECTURE.md, "The image add-on"), into
  * dist-addon/: one esbuild bundle per entry point (content script, worker, offscreen reader,
- * popup), its manifest, pages and stylesheets, Plot Armor's icons, and the text reader's files
+ * popup), its manifest, pages and stylesheets, its own icons, and the text reader's files
  * from node_modules (Tesseract.js's worker, the LSTM builds of its WebAssembly core and the English
  * model), and the picture matcher's files: ONNX Runtime Web's WebAssembly and CLIP's image encoder,
  * downloaded once from Hugging Face at a pinned revision, checked against its SHA-256 and kept in
@@ -137,8 +137,12 @@ for (const pageFile of [
   copyFileSync(join(addonSourceDirectory, pageFile), join(distDirectory, pageFile));
 }
 mkdirSync(join(distDirectory, "icons"), { recursive: true });
-for (const iconFile of readdirSync(join(repositoryRoot, "src/icons"))) {
-  copyFileSync(join(repositoryRoot, "src/icons", iconFile), join(distDirectory, "icons", iconFile));
+// The add-on's own icons (scripts/make_addon_icons.ts): Plot Armor's shield, holding a picture.
+for (const iconFile of readdirSync(join(addonSourceDirectory, "icons"))) {
+  copyFileSync(
+    join(addonSourceDirectory, "icons", iconFile),
+    join(distDirectory, "icons", iconFile),
+  );
 }
 
 // The text reader: its worker script, the LSTM-only builds of its core (it picks the one the

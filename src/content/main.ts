@@ -277,6 +277,27 @@ function startProtecting(): void {
     { capture: true },
   );
 
+  // Enter or Space on a focused blurred block reveals it, as a click does: the block is a button
+  // for the keyboard and screen readers (blur.ts, spokenBlurLabel).
+  window.addEventListener(
+    "keydown",
+    (keyEvent) => {
+      if (hasFailedOpen || (keyEvent.key !== "Enter" && keyEvent.key !== " ")) return;
+      if (!(keyEvent.target instanceof Element)) return;
+      if (!keyEvent.target.classList.contains(blurClassName)) return;
+      keyEvent.preventDefault();
+      keyEvent.stopImmediatePropagation();
+      const revealedBlock = keyEvent.target;
+      revealAndCount(revealedBlock);
+      // Focus stays where the reader is: on the block's first link or control, or on the block.
+      const firstControl = revealedBlock.querySelector<HTMLElement>(
+        "a[href], button, input, select, textarea, [tabindex]",
+      );
+      (firstControl ?? (revealedBlock instanceof HTMLElement ? revealedBlock : null))?.focus();
+    },
+    { capture: true },
+  );
+
   installHoverCard({
     reasonFor: (container) => {
       const blurReason = blurReasonOf(container);
