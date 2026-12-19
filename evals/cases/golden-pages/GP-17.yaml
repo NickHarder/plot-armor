@@ -1,0 +1,20 @@
+id: GP-17
+category: golden-pages
+type: invariant
+tier: core
+difficulty: straightforward
+phase: "1"
+runner: tests/golden/golden-pages.spec.ts
+statement: "A screen reader meets a blurred block as one button named \"Spoiler blocked by Plot Armor. Press to show it.\", never its text, and Enter on it reveals that block and gives back the page's own attributes."
+failure_mode: "The blur is only visual, so a screen reader reads the spoiler aloud, or a keyboard user cannot reveal a block without a mouse."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  active_packs: ["game-of-thrones"]
+  press_enter_on_label: "daenerys-comment"
+expect:
+  spoken_name: "Spoiler blocked by Plot Armor. Press to show it."
+  revealed_labels: ["daenerys-comment"]
+history:
+  - {date: 2026-12-19, reason: "added: Nick asked that blurred spoilers be hidden from screen readers, announced as blocked, and readable once revealed"}
+guards: ["UC-04", "SEC-01"]
+metrics: ["GR-01"]

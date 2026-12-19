@@ -76,7 +76,9 @@ its slice runs. The cost is a brief blank where a scan runs late, never a visibl
 
 **The page learns nothing about the block list.** Page scripts read every attribute the content
 script writes ([SEC-01](/audit/security.md)). The term, pack and score of each blur live in a
-`WeakMap` in the isolated world; the DOM gets fixed class names only, and the hover is drawn in a
+`WeakMap` in the isolated world; the DOM gets fixed class names only, plus fixed screen-reader
+attributes on a blurred block (`role="button"`, `tabindex="0"`, `aria-label="Spoiler blocked by Plot
+Armor. Press to show it."`, and `inert` on its children, all given back on reveal), and the hover is drawn in a
 closed shadow root that exists only while hovered. A site can still see that a block is blurred and
 that the extension is present; the privacy page says so.
 
@@ -192,7 +194,7 @@ download state (last good sequence number and date).
 **Why rejected:** On YouTube the cap expires before the first card exists, and later pages of the tab never run `document_start` again, so it would flash on every page after the first.
 **How to reverse:** None is expected; if Chromium ever ran content scripts per in-site navigation, the start-of-page layer could be added in `src/content/start.ts` without removing the observer.
 
-**Claim:** The DOM receives only fixed class names (`sg-pending`, `sg-clear`, `sg-blur`, `sg-revealed`) and, while hovered, one host element with a closed shadow root; the term, pack and score stay in a `WeakMap` keyed by element in the content script.
+**Claim:** The DOM receives only fixed class names (`sg-pending`, `sg-clear`, `sg-blur`, `sg-revealed`), the fixed screen-reader attributes of a blurred block (the same words on every block) and, while hovered, one host element with a closed shadow root; the term, pack and score stay in a `WeakMap` keyed by element in the content script.
 **Evidence:** [SEC-01](/audit/security.md): the page world read `"pageWorldSeesTermAttribute": "Red Wedding"` and `"pageWorldSeesClass": "audit-blurred"`, while `chrome.runtime` stayed hidden from it.[^security]
 **Alternative considered:** A `data-` attribute or `title` on each blurred block naming its term, which makes the hover trivial and survives re-renders.
 **Why rejected:** It hands each person's unwatched shows to the site and its analytics with no network call by the extension, the leak [AP-02](/USERS.md#ap-02-the-pages-own-scripts-and-analytics) exists to refuse.[^users]
@@ -279,7 +281,7 @@ with where it is recorded and how this design keeps it.
 
 | Id | Boundary | What crosses it | The threat | Who enforces it | The proof |
 |---|---|---|---|---|---|
-| TB-01 | The page's scripts ↔ the content script | The shared DOM, in both directions | The page reads the block list from what the extension writes ([SEC-01](/audit/security.md)); the page feeds hostile text | Chromium isolates the JavaScript worlds; this design enforces the DOM side: fixed class names only, state in a `WeakMap`, the hover in a closed shadow root, `textContent` only | The golden-page eval's page-world check: no attribute or text node the extension added holds a term or pack name |
+| TB-01 | The page's scripts ↔ the content script | The shared DOM, in both directions | The page reads the block list from what the extension writes ([SEC-01](/audit/security.md)); the page feeds hostile text | Chromium isolates the JavaScript worlds; this design enforces the DOM side: fixed class names and fixed screen-reader attributes only, state in a `WeakMap`, the hover in a closed shadow root, `textContent` only | The golden-page eval's page-world check: no attribute or text node the extension added holds a term or pack name |
 | TB-02 | The content script ↔ the service worker and popup | Messages asking for writes; reads of `chrome.storage.local` | A compromised or confused renderer writes a broad rule or a hostile term | The service worker: it accepts messages only from this extension's id, checks each against the storage types, and stores nothing else | Unit tests of the message handlers with malformed and foreign messages |
 | TB-03 | The extension ↔ the daily download host | `index.json`, its signature, `trending.json`, packs | A pushed or poisoned file that blurs the web or under-blocks a show ([SEC-02](/audit/security.md)) | The service worker: signature with the bundled public key, sequence number, per-file SHA-256 from the signed index, the pack schema (which rejects `<`), the on-device linters; last good file on any failure | The tampered-download fixtures: a bad signature, a lowered sequence, a swapped file, a common word as a strong term, each refused |
 | TB-04 | The pipeline ↔ the upstream sources | TVmaze, Wikipedia pageviews and cast lists, Wikidata, Fandom responses | Markup and plot text ([SEC-03](/audit/security.md)); vandalised names ([AP-01](/USERS.md#ap-01-the-bad-faith-pack-editor)); refusals ([DQ-03](/audit/data-quality.md)) | The pipeline: names, ids, dates and a genre only, markup stripped, titles identified by Wikidata id ([DQ-05](/audit/data-quality.md)), the linters, a term-loss check against the last good pack | The pipeline on frozen fixtures, byte for byte, with fixtures that carry markup and a vandalised label |

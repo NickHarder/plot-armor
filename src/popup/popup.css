@@ -65,6 +65,10 @@ a {
 .brand img {
   display: block;
 }
+.brand h1 {
+  font: inherit;
+  margin: 0;
+}
 
 /* Section headings: small, quiet, spaced. */
 label,
@@ -319,6 +323,11 @@ input.episode-number {
 .footer-links .link-button {
   color: var(--muted);
   text-decoration: underline;
+}
+/* Tall enough to hit: 24px is WCAG 2.2's smallest target. */
+.footer-nav > * {
+  display: inline-block;
+  padding: 4px 0;
 }
 .footer-nav > * + * {
   margin-left: 10px;
