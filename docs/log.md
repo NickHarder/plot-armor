@@ -5,6 +5,10 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Decision** (the owner, 2026-12-22): trailers are slower and plainer, one idea each in everyday
+  words, after a first-time viewer could not follow them. Plot Armor Images' three videos are recut
+  to it: a scene lasts as long as its words take to read, one thing moves at a time, and hovering and
+  showing are left to the screenshots. Plot Armor's own trailer keeps its story.
 * **Fix** (the same round, as a new user): the popup finds a title typed in a hurry: without its
   spaces ("gameofthrones"), without "the", with a season, or with one letter wrong in a name of
   eight letters or more ("game of throns"). An entry near two titles is still not guessed (MT-01's

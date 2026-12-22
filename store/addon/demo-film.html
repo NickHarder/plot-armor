@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>memewall</title>
+    <!-- The feed Plot Armor Images' promo videos scroll (scripts/make_addon_promo.ts): two invented
+         posts, large enough to read in one look, whose pictures the script draws and serves from
+         this machine. Only the second picture's words name something blocked: a character of a show
+         that does not exist. -->
+    <style>
+      html, body { margin: 0; background: #eef1f5; }
+      body { box-sizing: border-box; width: 660px; padding: 20px; font-family: "Inter", system-ui, sans-serif; color: #0f1419; }
+      .post { box-sizing: border-box; height: 460px; margin: 0 0 20px; background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 6px 20px rgba(15, 20, 25, .08); }
+      .head { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-weight: 700; font-size: 22px; }
+      .avatar { width: 42px; height: 42px; border-radius: 50%; }
+      .post img { display: block; width: 588px; height: 370px; border-radius: 12px; }
+    </style>
+  </head>
+  <body>
+    <article class="post" id="ordinary-post">
+      <div class="head"><div class="avatar" style="background:#f08a5d"></div>Sam</div>
+      <img data-promo="film-pizza" src="/pictures/film-pizza.png" alt="">
+    </article>
+    <article class="post" id="spoiler-post">
+      <div class="head"><div class="avatar" style="background:#b83b5e"></div>Alex</div>
+      <img data-promo="film-spoiler" src="/pictures/film-spoiler.png" alt="">
+    </article>
+  </body>
+</html>
