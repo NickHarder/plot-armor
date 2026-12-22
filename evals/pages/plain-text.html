@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>A page whose posts sit in plain elements</title>
+  </head>
+  <body>
+    <!-- GP-18: text no paragraph, list item or heading holds. data-expect says what must happen. -->
+    <div data-expect="blurred">Then Ned Stark loses his head in the square</div>
+    <div id="layout">
+      <span data-expect="blurred">Ned Stark loses his head</span>
+      <div data-expect="clear">The weather is fine today</div>
+      <p data-expect="clear">Tickets are on sale.</p>
+    </div>
+    <table><tr><th data-expect="blurred">Ned Stark</th><th data-expect="clear">Price</th></tr></table>
+    <dl><dt data-expect="blurred">Ned Stark</dt><dd data-expect="clear">A role</dd></dl>
+    <pre data-expect="blurred">Ned Stark loses his head</pre>
+    <div data-expect="clear"><input value="x"> Ned Stark</div>
+    <div id="long-layout" data-expect="clear">Ned Stark<div id="filler"></div></div>
+    <script>document.getElementById("filler").textContent = "An ordinary sentence. ".repeat(100);</script>
+    Ned Stark, straight in the body
+  </body>
+</html>

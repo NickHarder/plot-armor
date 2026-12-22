@@ -5,6 +5,19 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Fix**: with nothing blocked, the state of every new install, YouTube's cards and Reddit's posts
+  stayed invisible: the stylesheet hides them until they are read, and nothing read them. They now
+  show, and the hiding ends by itself after four seconds if the content script never comes (GP-20).
+  Version 0.1.0 in the store has this fault.
+* **Fix**: text outside a paragraph, list item or heading (a `div`, `span`, `th`, `dt` or `pre`)
+  was never blurred, which is most of the text on many modern sites. The plain element around it
+  owns it now (GP-18).
+* **Fix**: a blur holds when the page re-renders the block, forges the extension's class or clicks
+  it from a script; a block shown once blurs again when the page reuses it for another spoiler;
+  pictures whose address or description arrives late are read (GP-19).
+* **Update**: tabs open at install are protected without a reload, and blocking the first title,
+  removing the last one, pausing and resuming all take effect at once in open tabs (GP-21). The
+  p95 of the page cost fell from 74 ms to 50 ms on the same machine; the 30 ms bar is still missed.
 * **Fix**: the weekly trending run had failed since ubuntu-latest became Ubuntu 26.04, where the
   pinned Playwright installs no Chromium. It runs on Ubuntu 24.04, and a failure to make the image
   add-on's picture references no longer stops the daily file. The site's privacy page is now the

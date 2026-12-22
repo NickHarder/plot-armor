@@ -72,13 +72,15 @@ export function adapterForHostname(hostname: string): SiteAdapter | undefined {
 /**
  * Returns the stylesheet that hides an adapter's cards until the content script marks them: a
  * card with no mark, and no marked card or stopped page above it, is hidden from its first style
- * computation (ARCH-01), before any script runs.
+ * computation (ARCH-01), before any script runs. The hiding is an animation that ends by itself,
+ * so a card shows after four seconds even on a page where the content script never ran (GP-20).
  */
 export function hiddenUntilScannedStylesheet(adapter: SiteAdapter): string {
   const exemptions =
     ":not(.sg-clear, .sg-blur, .sg-revealed):not(:is(.sg-clear, .sg-blur, .sg-revealed, .sg-off) *)";
   const rules = adapter.containerSelectors.map(
-    (selector) => `${selector}${exemptions} {\n  visibility: hidden !important;\n}`,
+    (selector) =>
+      `${selector}${exemptions} {\n  animation: sg-hide-until-read 4s step-end !important;\n}`,
   );
-  return `/* Generated from src/adapters/${adapter.siteName}/selectors.json by scripts/build_extension.ts. */\n${rules.join("\n")}\n`;
+  return `/* Generated from src/adapters/${adapter.siteName}/selectors.json by scripts/build_extension.ts. */\n@keyframes sg-hide-until-read {\n  from,\n  to {\n    visibility: hidden;\n  }\n}\n${rules.join("\n")}\n`;
 }

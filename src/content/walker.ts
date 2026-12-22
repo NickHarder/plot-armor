@@ -2,7 +2,8 @@
  * The scanner's walk (docs/ARCHITECTURE.md, data flow steps 7 and 8; PERF-05). A changed part of
  * the page is walked once, in document order, and every piece of text it holds is handed to its
  * owner: the outermost adapter card around it, or else its nearest block (a paragraph, a list
- * item, a heading, a figure...). An owner reads its own text and the alt, title and aria-label of
+ * item, a heading, a figure...), or else, for text no block holds, the plain element around it
+ * (GP-18, plainOwnerOf below), since many sites write their posts in bare divs. An owner reads its own text and the alt, title and aria-label of
  * its own elements, the words of its own links and the file names of its own images, never what a
  * nested block owns, so no text is read twice. An image that no card or block holds is its own
  * owner, and reads the link it sits in as well (GP-13): images are blurred for the words around
@@ -10,7 +11,7 @@
  * can stop at any node and go on in a later slice.
  */
 
-import { spokenBlurLabel } from "./blur.ts";
+import { siteAttributeOf } from "./blur.ts";
 
 /** The page's rules for owners, from its site adapter. */
 export interface OwnerRules {
@@ -18,6 +19,8 @@ export interface OwnerRules {
   isCard(element: Element): boolean;
   /** Attributes the adapter names as text, read beside alt, title and aria-label. */
   readonly textAttributes: readonly string[];
+  /** Whether an element is blurred now: it stays its own owner, so it can be cleared again. */
+  isBlurred(element: Element): boolean;
 }
 
 /** One finished owner: the element to blur or clear, and the text the matcher reads. */
@@ -27,6 +30,8 @@ export interface OwnedText {
   /** Whether a text field sits inside it; such an owner is never blurred (GP-04). */
   readonly holdsField: boolean;
   readonly isCard: boolean;
+  /** Set for text loose in an element that also lays out other parts: blurred only when small. */
+  readonly isLoose: boolean;
 }
 
 /** A walk over one part of the page, resumable between slices. */
@@ -65,6 +70,55 @@ export const blockTags: ReadonlySet<string> = new Set([
 export function isBlockOwner(element: Element): boolean {
   if (!blockTags.has(element.tagName)) return false;
   return !(element.tagName === "FIGCAPTION" && element.parentElement?.tagName === "FIGURE");
+}
+
+/** Tags that only style the words inside a line of text. */
+const inlineTags: ReadonlySet<string> = new Set([
+  ..."A ABBR B BDI BDO CITE CODE DATA DEL DFN EM FONT I INS KBD LABEL MARK Q RUBY S SAMP SMALL".split(
+    " ",
+  ),
+  ..."SPAN STRONG SUB SUP TIME U VAR".split(" "),
+]);
+/** What an element holds when it lays out parts of a page, rather than one text. */
+const layoutSelector =
+  "div, p, article, section, main, aside, nav, header, footer, form, ul, ol, dl, table, figure, blockquote, pre, h1, h2, h3, h4, h5, h6";
+const fieldSelector = "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
+
+/** The owner of a text that no card or block holds. */
+interface PlainOwner {
+  readonly element: Element;
+  readonly isLoose: boolean;
+}
+
+/**
+ * Returns the owner of text that no card or block holds, from the element the text is in: the
+ * first element around it that is not inline (a div, a table header, a component), when that holds
+ * this one text. When it lays out other parts too, blurring it would hide them, so the outermost
+ * inline element around the text owns it; text loose in the layout itself is owned by the layout,
+ * marked loose. Text straight in the body has no owner: blurring it would blur the whole page.
+ */
+function plainOwnerOf(
+  textParent: Element,
+  layoutAnswers: Map<Element, boolean>,
+): PlainOwner | undefined {
+  let outermostInline: Element | undefined; // the last inline element met while climbing
+  let container: Element | null = textParent; // climbs to the first element that is not inline
+  while (container !== null && inlineTags.has(container.tagName)) {
+    outermostInline = container;
+    container = container.parentElement;
+  }
+  const inlineOwner =
+    outermostInline === undefined ? undefined : { element: outermostInline, isLoose: false };
+  if (container === null || container.tagName === "BODY" || container.tagName === "HTML") {
+    return inlineOwner;
+  }
+  let laysOutParts = layoutAnswers.get(container); // asked once an element in a walk
+  if (laysOutParts === undefined) {
+    laysOutParts = container.querySelector(layoutSelector) !== null;
+    layoutAnswers.set(container, laysOutParts);
+  }
+  if (!laysOutParts) return { element: container, isLoose: false };
+  return inlineOwner ?? { element: container, isLoose: true };
 }
 
 /** Tags whose text a person types or picks, or that hold no page text at all. */
@@ -121,6 +175,7 @@ export function imageFileNameWords(image: Element): string {
 interface OpenOwner {
   readonly element: Element;
   readonly isCard: boolean;
+  readonly isLoose: boolean;
   textParts: string[];
   readonly attributeParts: string[];
   holdsField: boolean;
@@ -130,6 +185,7 @@ interface OpenOwner {
 export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
   const attributesToRead = [...describingAttributes, ...rules.textAttributes];
   const openOwners: OpenOwner[] = [];
+  const layoutAnswers = new Map<Element, boolean>(); // whether an element lays out other parts
   let walkIsDone = false;
   // A plain depth-first walk over firstChild and nextSibling: leaving an element is a step up the
   // tree, so the walk knows when an owner ends without asking the page whether a node is inside it.
@@ -140,11 +196,9 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
     const owner = openOwners.at(-1);
     if (owner === undefined || !element.hasAttributes()) return;
     for (const attributeName of attributesToRead) {
-      const attributeValue = element.getAttribute(attributeName);
-      // A blurred block's own label for screen readers is Plot Armor's words, not the page's.
-      if (attributeValue !== null && attributeValue !== spokenBlurLabel) {
-        owner.attributeParts.push(attributeValue);
-      }
+      // Read as the site wrote it: a blurred block's label is Plot Armor's words, not the page's.
+      const attributeValue = siteAttributeOf(element, attributeName);
+      if (attributeValue !== null) owner.attributeParts.push(attributeValue);
     }
     if (element.tagName === "A") {
       const linkAddress = element.getAttribute("href");
@@ -170,14 +224,42 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
     if (openOwners.some((owner) => owner.isCard)) return; // the outermost card owns all inside it
     const elementIsCard = rules.isCard(element);
     const isUnheldImage = element.tagName === "IMG" && openOwners.length === 0;
-    if (!elementIsCard && !isBlockOwner(element) && !isUnheldImage) return;
+    const isBlurredPlainOwner = openOwners.length === 0 && rules.isBlurred(element);
+    if (!elementIsCard && !isBlockOwner(element) && !isUnheldImage && !isBlurredPlainOwner) return;
     openOwners.push({
       element,
       isCard: elementIsCard,
+      isLoose: false,
       textParts: [],
       attributeParts: [],
       holdsField: false,
     });
+  }
+
+  /**
+   * Opens the plain owner of a text no owner holds, and reads the attributes of the elements
+   * between the two, which the walk passed before the owner was known.
+   */
+  function openPlainOwnerOf(textNode: Node): void {
+    const textParent = textNode.parentElement;
+    if (textParent === null) return;
+    const plainOwner = plainOwnerOf(textParent, layoutAnswers);
+    if (plainOwner === undefined || !root.contains(plainOwner.element)) return;
+    openOwners.push({
+      element: plainOwner.element,
+      isCard: false,
+      isLoose: plainOwner.isLoose,
+      textParts: [],
+      attributeParts: [],
+      holdsField: plainOwner.element.querySelector(fieldSelector) !== null,
+    });
+    for (
+      let passed: Element | null = textParent;
+      passed !== null;
+      passed = passed === plainOwner.element ? null : passed.parentElement
+    ) {
+      readAttributes(passed);
+    }
   }
 
   /** Closes an owner and returns what it read; its parent owner sees a break where it was. */
@@ -191,6 +273,7 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
       text: [closing.textParts.join(""), ...closing.attributeParts].join("\n"),
       holdsField: closing.holdsField,
       isCard: closing.isCard,
+      isLoose: closing.isLoose,
     };
   }
 
@@ -237,7 +320,9 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
       let node: Node | null = nextNodeToRead; // the node being read
       while (node !== null) {
         if (node.nodeType === Node.TEXT_NODE) {
-          openOwners.at(-1)?.textParts.push(node.nodeValue ?? "");
+          const nodeText = node.nodeValue ?? "";
+          if (openOwners.length === 0 && nodeText.trim() !== "") openPlainOwnerOf(node);
+          openOwners.at(-1)?.textParts.push(nodeText);
           node = stepPast(node, finished);
         } else if (node.nodeType === Node.ELEMENT_NODE) {
           const element = node as Element;
@@ -295,12 +380,13 @@ export function ownedTextOf(owner: Element, rules: OwnerRules): string {
   return finished.find((owned) => owned.owner === owner)?.text ?? "";
 }
 
-/** Returns the element whose walk covers a changed node: its card or block, or itself. */
+/** Returns the element whose walk covers a changed node: its card, block or plain owner, or itself. */
 export function walkRootOf(changedNode: Node, rules: OwnerRules): Element | undefined {
   const startingElement = changedNode instanceof Element ? changedNode : changedNode.parentElement;
   if (startingElement === null) return undefined;
   let outermostCard: Element | undefined; // the last card met while climbing
   let nearestBlock: Element | undefined; // the first block met while climbing
+  let nearestBlurred: Element | undefined; // the first blurred element met while climbing
   for (
     let ancestor: Element | null = startingElement;
     ancestor !== null;
@@ -308,6 +394,14 @@ export function walkRootOf(changedNode: Node, rules: OwnerRules): Element | unde
   ) {
     if (rules.isCard(ancestor)) outermostCard = ancestor;
     if (nearestBlock === undefined && isBlockOwner(ancestor)) nearestBlock = ancestor;
+    if (nearestBlurred === undefined && rules.isBlurred(ancestor)) nearestBlurred = ancestor;
   }
-  return outermostCard ?? nearestBlock ?? startingElement;
+  const isInText = changedNode !== startingElement || inlineTags.has(startingElement.tagName);
+  return (
+    outermostCard ??
+    nearestBlock ??
+    nearestBlurred ??
+    (isInText ? plainOwnerOf(startingElement, new Map())?.element : undefined) ??
+    startingElement
+  );
 }

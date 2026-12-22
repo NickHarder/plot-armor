@@ -4,7 +4,7 @@
  * sites; never the allow-listed banks, email and editors (src/content/allow-list.ts).
  */
 import { siteAdapters } from "../adapters/site-adapter.ts";
-import { allowListMatchPatterns } from "../content/allow-list.ts";
+import { allowListMatchPatterns, isAllowListedAddress } from "../content/allow-list.ts";
 
 /** The id of the one registered content script. */
 const contentScriptId = "plot-armor-content";
@@ -32,4 +32,25 @@ export async function registerContentScript(sitesOnly: boolean): Promise<void> {
   } else {
     await chrome.scripting.registerContentScripts([registration]);
   }
+}
+
+/**
+ * Runs the content script in the tabs already open when the extension is installed: Chrome only
+ * runs it in pages loaded afterwards, so the first title blocked would not blur the page the
+ * person came from (GP-21). A tab that refuses, such as a browser page, is passed over.
+ */
+export async function protectOpenTabs(): Promise<void> {
+  const openTabs = await chrome.tabs.query({ url: ["http://*/*", "https://*/*"] });
+  await Promise.all(
+    openTabs.map(async (openTab) => {
+      if (openTab.id === undefined || isAllowListedAddress(openTab.url ?? "")) return;
+      const target = { tabId: openTab.id };
+      try {
+        await chrome.scripting.insertCSS({ target, files: ["content.css"] });
+        await chrome.scripting.executeScript({ target, files: ["content.js"] });
+      } catch {
+        // The tab closed, or is a page no extension may touch.
+      }
+    }),
+  );
 }

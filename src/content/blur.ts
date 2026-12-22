@@ -13,8 +13,93 @@ export const clearClassName = "sg-clear";
 /** On the root element once protection has stopped, so the stylesheet hides nothing. */
 export const stoppedClassName = "sg-off";
 
+/** The marks a container can carry once it is read; one at a time. */
+type ContainerMark = typeof blurClassName | typeof revealedClassName | typeof clearClassName;
+const containerMarks: readonly ContainerMark[] = [blurClassName, revealedClassName, clearClassName];
+
+/** The mark each container should carry, kept out of the page's reach. */
+const markByContainer = new WeakMap<Element, ContainerMark>();
+/** How often each container's mark was put back after the page rewrote its class. */
+const markRepairsByContainer = new WeakMap<Element, number>();
+/** A page that keeps removing a mark is let have its way after this many repairs. */
+const mostMarkRepairs = 50;
+
+/**
+ * Puts a mark back when the page rewrites a marked container's class or label, as a framework does when it
+ * draws a component again: the blur would otherwise vanish with the page's own change.
+ */
+const markKeeper = new MutationObserver((mutationRecords) => {
+  for (const container of new Set(mutationRecords.map((record) => record.target as Element))) {
+    const expectedMark = markByContainer.get(container);
+    if (expectedMark === undefined) continue;
+    const hasMark = container.classList.contains(expectedMark);
+    const spokenState = spokenStateByContainer.get(container);
+    const siteLabel = container.getAttribute("aria-label");
+    const hasLabel = spokenState === undefined || siteLabel === spokenBlurLabel;
+    if (hasMark && hasLabel) continue;
+    const repairCount = markRepairsByContainer.get(container) ?? 0;
+    if (repairCount >= mostMarkRepairs) continue;
+    markRepairsByContainer.set(container, repairCount + 1);
+    if (!hasMark) container.classList.add(expectedMark);
+    if (!hasLabel) {
+      // The site's new label is given back when the blur ends; until then it could spoil aloud.
+      spokenState?.ownValues.set("aria-label", siteLabel);
+      container.setAttribute("aria-label", spokenBlurLabel);
+    }
+  }
+});
+
+/** Gives a container one mark, or none; an unchanged class is not rewritten (it costs a restyle). */
+function setMark(container: Element, mark: ContainerMark | undefined): void {
+  for (const otherMark of containerMarks) {
+    if (otherMark !== mark && container.classList.contains(otherMark)) {
+      container.classList.remove(otherMark);
+    }
+  }
+  if (mark === undefined) {
+    markByContainer.delete(container);
+    return;
+  }
+  if (!container.classList.contains(mark)) container.classList.add(mark);
+  if (!markByContainer.has(container)) {
+    markKeeper.observe(container, { attributes: true, attributeFilter: ["class", "aria-label"] });
+  }
+  markByContainer.set(container, mark);
+}
+
+/** Returns whether a container is blurred now, whatever classes the page wrote on it. */
+export function isBlurred(container: Element): boolean {
+  return markByContainer.get(container) === blurClassName;
+}
+
 /** Why each blurred container is blurred, kept out of the DOM. */
 const blurReasonByContainer = new WeakMap<Element, TermMatch>();
+
+/** The words each revealed container held when the person revealed it. */
+const revealedWordsByContainer = new WeakMap<Element, ReadonlySet<string>>();
+
+/** Returns a text's distinct words. */
+function wordsOf(text: string): Set<string> {
+  return new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
+}
+
+/**
+ * Returns whether the person revealed this container and it still holds what they revealed: at
+ * least half of its words. A like count that ticks or a "show more" keeps it revealed; a feed that
+ * puts another post in the same element does not.
+ */
+export function isStillRevealed(container: Element, currentText: string): boolean {
+  const revealedWords = revealedWordsByContainer.get(container);
+  if (revealedWords === undefined) return false;
+  const currentWords = wordsOf(currentText);
+  const keptWordCount = [...revealedWords].filter((word) => currentWords.has(word)).length;
+  if (keptWordCount * 2 >= revealedWords.size) {
+    setMark(container, revealedClassName);
+    return true;
+  }
+  revealedWordsByContainer.delete(container);
+  return false;
+}
 
 /**
  * What a screen reader hears in place of a blurred block: fixed words, never the term or pack
@@ -23,39 +108,54 @@ const blurReasonByContainer = new WeakMap<Element, TermMatch>();
 export const spokenBlurLabel = "Spoiler blocked by Plot Armor. Press to show it.";
 
 /** The attributes a blur takes over for screen readers, and gives back when it ends. */
-const spokenAttributeNames = ["role", "tabindex", "aria-label"] as const;
+const spokenAttributeNames = ["role", "tabindex", "aria-label", "title"] as const;
 
 /** A blurred container's own values of those attributes, and the children it made inert. */
 interface SpokenState {
-  readonly ownValues: ReadonlyMap<string, string | null>;
-  readonly inertChildren: readonly HTMLElement[];
+  readonly ownValues: Map<string, string | null>;
+  readonly inertChildren: Set<HTMLElement>;
 }
 const spokenStateByContainer = new WeakMap<Element, SpokenState>();
 
 /**
+ * Returns an attribute as the site wrote it, even while a blur has taken it over, so a block whose
+ * own label names the term is still read by it.
+ */
+export function siteAttributeOf(element: Element, attributeName: string): string | null {
+  const ownValues = spokenStateByContainer.get(element)?.ownValues;
+  return ownValues?.has(attributeName) === true
+    ? (ownValues.get(attributeName) ?? null)
+    : element.getAttribute(attributeName);
+}
+
+/**
  * Has screen readers and the keyboard meet a blurred block as one button named by
  * spokenBlurLabel: its children become inert, so their text and links are neither read nor
- * focused, and Enter or Space on it reveals it (installKeyboardReveal).
+ * focused, and Enter or Space on it reveals it (src/content/main.ts). Its own tooltip goes too,
+ * since a title can hold the spoiler. Called again, it covers children added since.
  */
 function hideFromScreenReaders(container: Element): void {
-  if (spokenStateByContainer.has(container)) return;
-  const ownValues = new Map(
-    spokenAttributeNames.map((attributeName) => [
-      attributeName,
-      container.getAttribute(attributeName),
-    ]),
-  );
-  const inertChildren: HTMLElement[] = [];
+  let spokenState = spokenStateByContainer.get(container); // made on the first call
+  if (spokenState === undefined) {
+    const ownValues = new Map(
+      spokenAttributeNames.map((attributeName) => [
+        attributeName,
+        container.getAttribute(attributeName),
+      ]),
+    );
+    spokenState = { ownValues, inertChildren: new Set() };
+    spokenStateByContainer.set(container, spokenState);
+    container.setAttribute("role", "button");
+    container.setAttribute("tabindex", "0");
+    container.setAttribute("aria-label", spokenBlurLabel);
+    container.removeAttribute("title");
+  }
   for (const child of container.children) {
     if (child instanceof HTMLElement && !child.inert) {
       child.inert = true;
-      inertChildren.push(child);
+      spokenState.inertChildren.add(child);
     }
   }
-  spokenStateByContainer.set(container, { ownValues, inertChildren });
-  container.setAttribute("role", "button");
-  container.setAttribute("tabindex", "0");
-  container.setAttribute("aria-label", spokenBlurLabel);
 }
 
 /** Gives a container back its own attributes and children, as the site wrote them. */
@@ -70,12 +170,10 @@ function restoreForScreenReaders(container: Element): void {
   for (const child of spokenState.inertChildren) child.inert = false;
 }
 
-/** Blurs a container and remembers why, unless the person already revealed it. */
+/** Blurs a container and remembers why. */
 export function blurContainer(container: Element, reason: TermMatch): void {
-  if (container.classList.contains(revealedClassName)) return;
   blurReasonByContainer.set(container, reason);
-  container.classList.remove(clearClassName);
-  container.classList.add(blurClassName);
+  setMark(container, blurClassName);
   hideFromScreenReaders(container);
 }
 
@@ -88,19 +186,15 @@ export function blurReasonOf(container: Element): TermMatch | undefined {
 export function clearContainer(container: Element, marksClear: boolean): void {
   blurReasonByContainer.delete(container);
   restoreForScreenReaders(container);
-  // Removing an absent class still rewrites the attribute, and every rewrite costs a restyle.
-  if (container.classList.contains(blurClassName)) container.classList.remove(blurClassName);
-  if (marksClear && !container.classList.contains(clearClassName)) {
-    container.classList.add(clearClassName);
-  }
+  setMark(container, marksClear ? clearClassName : undefined);
 }
 
-/** Reveals one blurred container, for this view of the page. */
-export function revealContainer(container: Element): void {
+/** Reveals one blurred container, for as long as it holds this text. */
+export function revealContainer(container: Element, ownText: string): void {
   blurReasonByContainer.delete(container);
+  revealedWordsByContainer.set(container, wordsOf(ownText));
   restoreForScreenReaders(container);
-  container.classList.remove(blurClassName);
-  container.classList.add(revealedClassName);
+  setMark(container, revealedClassName);
 }
 
 /**
@@ -109,10 +203,20 @@ export function revealContainer(container: Element): void {
  */
 export function stopMarking(pageDocument: Document): void {
   pageDocument.documentElement.classList.add(stoppedClassName);
-  const markedClassNames = [pendingClassName, blurClassName, revealedClassName, clearClassName];
-  const markedSelector = markedClassNames.map((className) => `.${className}`).join(", ");
+  const markedSelector = [pendingClassName, ...containerMarks]
+    .map((className) => `.${className}`)
+    .join(", ");
   for (const markedElement of pageDocument.querySelectorAll(markedSelector)) {
+    blurReasonByContainer.delete(markedElement);
     restoreForScreenReaders(markedElement);
-    markedElement.classList.remove(...markedClassNames);
+    setMark(markedElement, undefined);
+    markedElement.classList.remove(pendingClassName);
+  }
+}
+
+/** Lets the stylesheet hide unread cards again, once protection starts or resumes. */
+export function startMarking(pageDocument: Document): void {
+  if (pageDocument.documentElement.classList.contains(stoppedClassName)) {
+    pageDocument.documentElement.classList.remove(stoppedClassName);
   }
 }

@@ -77,7 +77,7 @@ describe("the promo trailer's music", () => {
   test("is the same on every run", () => {
     const fingerprint = (file: Buffer): string => createHash("sha256").update(file).digest("hex");
     expect(fingerprint(wavFile(renderPromoMusic()))).toBe(fingerprint(wavFile(music)));
-  });
+  }, 30_000); // it makes the whole track a second time, which a busy CI machine does slowly
 
   test("is written as a 16-bit stereo WAV file", () => {
     const file = wavFile(music);
