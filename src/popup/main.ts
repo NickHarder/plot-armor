@@ -127,7 +127,8 @@ function showResolution(): void {
   // A title with no pack can still be blurred by its own words, and asked for: the request holds
   // only what the person typed (PV-04).
   blurWordsButton.hidden = !isUnknown;
-  blurWordsButton.textContent = `Blur the words “${typedEntry}”`;
+  const wordNoun = /\s/.test(typedEntry.trim()) ? "words" : "word";
+  blurWordsButton.textContent = `Blur the ${wordNoun} “${typedEntry}”`;
   requestPackLink.hidden = !isUnknown;
   requestPackLink.href = packRequestAddress(typedEntry, extensionVersion);
 }
@@ -548,7 +549,11 @@ function offeredTitleItem(pack: Pack, title: string, note: string): HTMLLIElemen
     });
   });
   blockButton.setAttribute("aria-label", `Block ${title}`);
-  listItem.append(titleText, noteText, blockButton);
+  // One text that wraps by itself, so the button keeps its place beside a long title.
+  const titleWithNote = document.createElement("span");
+  titleWithNote.className = "offered-title";
+  titleWithNote.append(titleText, " ", noteText);
+  listItem.append(titleWithNote, blockButton);
   return listItem;
 }
 

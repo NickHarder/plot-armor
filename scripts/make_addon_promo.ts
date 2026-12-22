@@ -139,7 +139,7 @@ async function drawMeme(context: BrowserContext, memeName: MemeName): Promise<Bu
 async function waitForWallRead(page: Page): Promise<void> {
   await page.waitForFunction(
     () =>
-      [...document.querySelectorAll("img[data-promo]")].every(
+      [...document.querySelectorAll("[data-promo]")].every(
         (picture) =>
           picture.classList.contains("pai-blur") || picture.classList.contains("pai-clear"),
       ),
@@ -217,7 +217,7 @@ await wallPage.setViewportSize(feedViewport);
 await wallPage.goto(feedAddress);
 await waitForWallRead(wallPage);
 const blurredMemes = await wallPage.evaluate(() =>
-  [...document.querySelectorAll("img[data-promo].pai-blur")].map((picture) =>
+  [...document.querySelectorAll("[data-promo].pai-blur")].map((picture) =>
     picture.getAttribute("data-promo"),
   ),
 );

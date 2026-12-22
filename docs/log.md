@@ -5,6 +5,13 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Fix** (the same round, as a new user): the popup finds a title typed in a hurry: without its
+  spaces ("gameofthrones"), without "the", with a season, or with one letter wrong in a name of
+  eight letters or more ("game of throns"). An entry near two titles is still not guessed (MT-01's
+  tests). A long trending title no longer pushes its Block button to a second line.
+* **Update**: the store pictures and videos of both extensions show the stronger blur and a video's
+  cover blurred, and the trailer's popup scenes are larger. The listing names hashtags, links, video
+  covers and embedded posts.
 * **Fix** (a polish round that tried some 70 ways a page can show a spoiler): what a blur covered
   could still be made out when it held a headline or a large picture, in both extensions; the blur
   now grows with them, shows on blocks the page gives no box, and cannot be turned off or faded in

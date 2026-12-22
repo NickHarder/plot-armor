@@ -4,7 +4,7 @@ title: "Store listing: what the Chrome Web Store form asks, drafted for the owne
 description: The draft of every field of the Chrome Web Store listing for Plot Armor (name, summary, description, images, single purpose, permission justifications, data disclosures, privacy policy), and how a release reaches the store; the owner chooses the name and approves the rest.
 tags: [listing, release]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T05:44:18Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-22T20:51:35Z }
 sources:
   - id: brief
     resource: /references/brief.md
@@ -61,6 +61,7 @@ Type the name of a show or a film, even "GoT", and Plot Armor blurs what could s
 characters, places and events, on any page, before you read them. Hover a blur to see why it is
 blurred; click to show it, or mark it "Not a spoiler" and it stays visible.
 
+- It reads what people post, not only plain text: hashtags, links, video covers and embedded posts.
 - Curated packs for popular shows, and packs built every week for what is trending, from names only.
 - "Trending now": one tap blocks a show everyone is talking about.
 - Strict mode blurs whole pages about a show, for the episodes you have not seen yet.

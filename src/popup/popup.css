@@ -228,6 +228,11 @@ li {
   overflow-wrap: anywhere;
   padding: 3px 0;
 }
+.offered-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .check-in button {
   margin-right: 6px;
 }
