@@ -1,7 +1,7 @@
 /**
  * The release check (docs/PLAN.md, Phase 9): RL-01, the manifest asks for exactly what the plan
  * names; RL-02, the package is reproducible and the check refuses a zip that is not the build;
- * RL-03 and RL-08, the two listing drafts justify every permission and declare no data collected;
+ * RL-03 and RL-08, the two listing drafts justify every permission and tick the data that is read;
  * RL-04, the slur filter's list ships only as hashes.
  */
 import { execFileSync } from "node:child_process";
@@ -111,10 +111,11 @@ describe.each([listingCase, addonListingCase])("$id: $statement", (oneListingCas
     expect(listedManifest.description.length).toBeLessThanOrEqual(132);
   });
 
-  test("the data disclosure says nothing is collected", () => {
+  test("the data disclosure ticks what is read and says none of it is sent", () => {
     expect(listing).toContain(
-      `Data collected: ${stringField(oneListingCase.expect, "data_collected")}`,
+      `Data types ticked: ${stringField(oneListingCase.expect, "data_types_ticked")} (`,
     );
+    expect(listing.replace(/\s+/g, " ")).toContain("is sent to the developer or to anyone else");
   });
 });
 

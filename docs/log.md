@@ -5,6 +5,8 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Decision** (the owner, 2026-12-22): both store listings tick "Website content" in the privacy
+  answers, as Chrome's user-data FAQ asks even for data handled only in the browser (RL-03, RL-08).
 * **Update**: the store's images and both extensions' videos are drawn again to the family's new
   format: 30-second trailers in five beats and two 15-second cuts each, on the shared stage, with
   `scripts/promo_cuts.ts` holding what the two scripts share. The trailer's own music synthesizer is

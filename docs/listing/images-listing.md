@@ -79,13 +79,12 @@ before use. `wasm-unsafe-eval` is there for the packaged WebAssembly only.
 
 ## Data disclosures
 
-Data collected: none. No picture, text, address or browsing activity is sent to the developer or to
-anyone else. A picture is asked for again from the address the page took it from. The
-certifications all apply: no data is sold, none is used or transferred for purposes unrelated to the
-single purpose, and none is used to determine creditworthiness.
-
-Whether to tick "Website content", which the add-on reads but never sends, is the owner's call, and
-should match the answer in [Plot Armor's listing](/listing/store-listing.md).
+Data types ticked: Website content (the owner's choice, 2026-12-22), because the add-on reads the
+pictures on a page, though only in the browser. Nothing else is ticked. No picture, text, address or
+browsing activity is sent to the developer or to anyone else. A picture is asked for again from the
+address the page took it from. The certifications all apply: no data is sold, none is used or
+transferred for purposes unrelated to the single purpose, and none is used to determine
+creditworthiness.
 
 # Before it is submitted
 

@@ -94,16 +94,13 @@ a signature and a schema before use.
 
 ## Data disclosures
 
-Data collected: none. No personally identifiable information, health, financial, authentication,
-personal communications, location, web history, user activity or website content is collected
-or transmitted. The certifications all apply: no data is sold, none is used or transferred for
-purposes unrelated to the single purpose, and none is used to determine creditworthiness.
-
-Open for the owner: Chrome's user-data FAQ asks that data handled only on the device be disclosed
-too ("Extensions are required to disclose how they handle user data, even when data is processed
-or stored locally"), and Plainlink's and No Sale's drafts tick "Website content" for that reason.
-Plot Armor reads page text in the same way. Whether to tick it here is the owner's call; the line
-above, and the eval case RL-03 that checks it, stay as approved until then.
+Data types ticked: Website content (the owner's choice, 2026-12-22). Chrome's user-data FAQ asks for
+data to be disclosed even when it is handled only in the browser, and Plot Armor reads the text of
+pages there to find spoilers. Nothing else is ticked: no personally identifiable information, health,
+financial, authentication, personal communications, location, web history or user activity is read
+for keeping. None of it, website content included, is sent to the developer or to anyone else. The
+certifications all apply: no data is sold, none is used or transferred for purposes unrelated to the
+single purpose, and none is used to determine creditworthiness.
 
 # How a release reaches the store
 

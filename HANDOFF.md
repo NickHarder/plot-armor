@@ -62,7 +62,6 @@ a text field is never blurred; text in pictures is read in English only.
 
 - **You act:** approve DV-11 to DV-14 in `docs/ARCHITECTURE.md`, DQ-09 and the DQ-01 re-measurement in `docs/audit/data-quality.md` and `docs/AUDIT.md`, and re-approve `docs/PLAN.md` and `docs/guides/evals.md` (approval).
 - **You act:** upload Plot Armor 0.2.0, then Plot Armor Images, to the Chrome Web Store, and the two trailers to YouTube (account).
-- **You act:** decide whether the privacy answers tick "Website content" (approval; `docs/listing/store-listing.md`).
 - **You act:** allow `pull_request_target` for `check.yml` in `plot-armor-packs`: GitHub blocks it by default in public repositories since 2026-12-02, so the packs check no longer starts on pull requests (setting).
 - **You act:** review community pull requests in `plot-armor-packs`; renew its `PLOT_ARMOR_READ_TOKEN` before it expires (`scripts/owner_setup_mac.sh` after deleting the secret) (approval).
 - **You act:** register an addons.mozilla.org developer account; upload `plot-armor-firefox.zip` from the draft release with the source the upload asks for (the repository at the tag; `npm ci && npm run build:firefox`), ticking both Firefox and Firefox for Android (account).
