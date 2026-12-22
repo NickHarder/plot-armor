@@ -4,13 +4,17 @@
  * sg-revealed carries no style: it only keeps a revealed block from being blurred again.
  * A pending part is transparent rather than invisible: opacity is not inherited, so showing it again
  * restyles one element, where visibility would restyle every element inside it (PERF-05).
+ * The blur names an id no page has, twice, so that a site's own "filter: none !important" loses to
+ * it, and no transition, or the blur would fade in over a text that can already be read (GP-29).
  */
 .sg-pending {
   opacity: 0 !important;
+  transition: none !important;
 }
 
-.sg-blur {
+.sg-blur:not(#sg):not(#sg) {
   filter: blur(0.6em) !important;
+  transition: none !important;
   cursor: pointer !important;
   user-select: none !important;
 }

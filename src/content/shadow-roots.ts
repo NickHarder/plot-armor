@@ -9,10 +9,12 @@
 /** The rules of content.css a shadow root needs; tests/unit/shadow-roots.test.ts holds them equal. */
 export const shadowRootStyle = `.sg-pending {
   opacity: 0 !important;
+  transition: none !important;
 }
 
-.sg-blur {
+.sg-blur:not(#sg):not(#sg) {
   filter: blur(0.6em) !important;
+  transition: none !important;
   cursor: pointer !important;
   user-select: none !important;
 }

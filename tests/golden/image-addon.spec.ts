@@ -122,6 +122,15 @@ test.describe("the image add-on", () => {
         await expect(page.locator(`[data-eval-label="${clearLabel}"]`)).toHaveClass(/pai-clear/);
       }
 
+      // The blur grows with the picture, so a meme's large letters cannot be read through it.
+      const { radius, shorterSide } = await page
+        .locator('[data-eval-label="meme-spoiler"]')
+        .evaluate((picture) => ({
+          radius: Number(/blur\(([\d.]+)px\)/.exec(getComputedStyle(picture).filter)?.[1] ?? 0),
+          shorterSide: Math.min(picture.clientWidth, picture.clientHeight),
+        }));
+      expect(radius).toBeGreaterThan(shorterSide * 0.07);
+
       // The hover card names the term read in the picture; a click below it shows the picture.
       const spoilerPicture = page.locator('[data-eval-label="meme-spoiler"]');
       await spoilerPicture.hover({ position: { x: 300, y: 250 } });

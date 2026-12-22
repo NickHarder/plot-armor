@@ -53,7 +53,10 @@ import { createShadowRootFinder } from "./shadow-roots.ts";
 import { strictMatchFor } from "./strict.ts";
 import {
   backgroundFileNameWords,
+  breaksWords,
   createPageWalk,
+  fieldSelector,
+  isField,
   type OwnedText,
   type OwnerRules,
   ownedTextOf,
@@ -104,7 +107,10 @@ let unsentBlurCount = 0; // blurs not yet added to the person's week
 /** Set until the walk of a page that holds no mark yet starts: only it may pass blocks over. */
 let isFirstWalk = false;
 let isObservingPage = false; // set once a non-empty term set has started the first walk
-/** The most text a layout element may hold and still blur whole for words loose in it. */
+/**
+ * The most text a layout element may hold and still blur whole for words loose in it, when those
+ * words are not most of it. A long post with a quote in it is mostly its own words.
+ */
 const longestLooseOwnerCharacters = 1500;
 /** How long the page may stay hidden waiting for the term set before protection fails open. */
 const termSetWaitMilliseconds = 3000;
@@ -129,22 +135,61 @@ function strictMatchForPage(): TermMatch | undefined {
   return currentStrictMatch;
 }
 
+/** Returns whether words loose in a layout element are too little of it for all of it to blur. */
+function isMostlyOtherParts(owner: Element): boolean {
+  const wholeLength = owner.textContent?.length ?? 0;
+  if (wholeLength <= longestLooseOwnerCharacters) return false;
+  let looseLength = 0; // what stands straight in the element, or in words styled inside it
+  for (const child of owner.childNodes) {
+    const isLoose = child.nodeType === Node.TEXT_NODE || !breaksWords(child.nodeName);
+    if (isLoose) looseLength += child.textContent?.length ?? 0;
+  }
+  return looseLength * 2 < wholeLength;
+}
+
+/**
+ * Blurs the parts of a block that holds a text field: a comment with its reply box is a spoiler all
+ * the same. Everything around the field stays readable, and so does what the person types (GP-04).
+ */
+function scanAroundField(block: Element): void {
+  for (const part of block.children) {
+    if (isField(part)) continue;
+    if (part.querySelector(fieldSelector) !== null) {
+      scanAroundField(part);
+      continue;
+    }
+    const ownedTexts = createPageWalk(part, ownerRules).advance(() => false);
+    if (ownedTexts.length === 0) {
+      // Styled words, which the block owned: here they own themselves.
+      const text = part.textContent ?? "";
+      ownedTexts.push({ owner: part, text, holdsField: false, isCard: false, isLoose: false });
+    }
+    for (const owned of ownedTexts) scanOwned(owned);
+  }
+}
+
 /** Matches one finished owner, and blurs or clears it. */
 function scanOwned(owned: OwnedText): void {
   const owner = owned.owner;
   if (currentMatcher === undefined || isStandingDown) return;
   if (isStillRevealed(owner, owned.text)) return;
-  // A block that holds a text field is never blurred: the person's own typing stays readable.
-  const firstMatch =
-    owned.holdsField && !owned.isCard
-      ? undefined
-      : (currentMatcher.findFirstMatch(owned.text) ??
-        // On a page about a strict title, every block with text blurs, named by the trigger.
-        (hasStrictPack && owned.text.trim().length > 0 ? strictMatchForPage() : undefined));
+  // A block that holds a text field is never blurred whole: the person's own typing stays readable.
+  const mayNotBlurWhole = owned.holdsField && !owned.isCard;
+  if (mayNotBlurWhole) {
+    const mayHoldBlur = owner.querySelector(`.${blurClassName}`) !== null; // to be cleared, or not
+    if (mayHoldBlur || currentMatcher.findFirstMatch(owned.text) !== undefined) {
+      scanAroundField(owner);
+    }
+  }
+  const firstMatch = mayNotBlurWhole
+    ? undefined
+    : (currentMatcher.findFirstMatch(owned.text) ??
+      // On a page about a strict title, every block with text blurs, named by the trigger.
+      (hasStrictPack && owned.text.trim().length > 0 ? strictMatchForPage() : undefined));
   const isLeftAlone =
     firstMatch !== undefined &&
     (isBlockAllowed(currentAllowRules, firstMatch, fingerprintText(owned.text)) ||
-      (owned.isLoose && (owner.textContent?.length ?? 0) > longestLooseOwnerCharacters));
+      (owned.isLoose && isMostlyOtherParts(owner)));
   if (firstMatch === undefined || isLeftAlone) {
     clearContainer(owner, owned.isCard);
   } else {

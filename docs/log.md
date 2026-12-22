@@ -5,6 +5,17 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Fix** (a polish round that tried some 70 ways a page can show a spoiler): what a blur covered
+  could still be made out when it held a headline or a large picture, in both extensions; the blur
+  now grows with them, shows on blocks the page gives no box, and cannot be turned off or faded in
+  by the page's own styles (GP-29).
+* **Fix**, from the same round: names match as people write them online: "#RedWedding",
+  "@GameOfThrones", "#RIPNedStark", "red-wedding", "red_wedding", "the Lannisters" (MT-07), a word
+  followed by a note's number, and a link whose address ends in the article's number. A comment with
+  its reply box in it blurs around the box, and a long post with a quote in it blurs (GP-30).
+  Still readable, by choice or for want of a safe way: words set straight in the page's body or
+  beside a text field with no element of their own, list options, words a stylesheet writes, and
+  names cut up with a slash, an emoji or a space between every letter.
 * **Fix**: a spoiler that starts right after a line break, or in the next part of the same block, is
   no longer missed. The last word of one line ran into the first of the next ("died<br>Ned Stark"
   was read as "diedNed Stark"), since the first version (GP-27). A "Not a spoiler" rule made on such

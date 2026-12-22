@@ -14,6 +14,7 @@
  */
 import { siteAdapters } from "../adapters/site-adapter.ts";
 import { blurredContainerOf } from "../content/blur.ts";
+import { createBlurStrength } from "../content/blur-strength.ts";
 import { type HoverCard, installHoverCard } from "../content/hover.ts";
 import { mayProtectHere, pageHostname, startOnceVisible } from "../content/page-context.ts";
 import { isReadableAddress, isWorthReading, longestImageAddressCharacters } from "./image-rules.ts";
@@ -130,6 +131,10 @@ function speakAsBefore(picture: Element): void {
   }
 }
 
+const blurStrength = createBlurStrength(
+  (picture) => markByPicture.get(picture) === blurredClassName,
+);
+
 /** Gives a picture one mark, or none. */
 function setMark(picture: Element, mark: PictureMark | undefined): void {
   if (mark === undefined) markByPicture.delete(picture);
@@ -138,8 +143,13 @@ function setMark(picture: Element, mark: PictureMark | undefined): void {
     if (otherMark !== mark) picture.classList.remove(otherMark);
   }
   if (mark !== undefined) picture.classList.add(mark);
-  if (mark === blurredClassName) speakAsBlurred(picture);
-  else speakAsBefore(picture);
+  if (mark === blurredClassName) {
+    speakAsBlurred(picture);
+    blurStrength.ensure(picture);
+  } else {
+    speakAsBefore(picture);
+    blurStrength.restore(picture);
+  }
 }
 
 /** Leaves every picture as the site sent it: the stylesheet hides nothing more. */
