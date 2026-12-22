@@ -127,6 +127,18 @@ export function normalizeText(originalText: string): string {
   return originalText.replace(asciiWhitespaceRunPattern, " ").toLowerCase().replaceAll("`", "'");
 }
 
+const joinedWordsPattern = /(?<=[\p{L}\p{N}])[-_](?=[\p{L}\p{N}])/gu;
+
+/**
+ * Writes a hyphen or underscore between two words as a space, in normalized text of the same
+ * length: "red-wedding" and "red_wedding" are the phrase "red wedding", and "spider man" is
+ * "Spider-Man". A dash with spaces around it stays one.
+ */
+export function foldJoinedWords(normalizedText: string): string {
+  if (!normalizedText.includes("-") && !normalizedText.includes("_")) return normalizedText;
+  return normalizedText.replace(joinedWordsPattern, " ");
+}
+
 /** Normalizes a term from a pack, trimmed, for building the automaton. */
 export function normalizeTerm(term: string): string {
   return normalizeText(term).trim();

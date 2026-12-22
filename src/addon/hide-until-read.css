@@ -4,5 +4,6 @@
  * down (pai-off), so a picture in a fast feed never shows before it is read.
  */
 html:not(.pai-off) img:not(.pai-clear, .pai-blur, .pai-revealed) {
-  filter: blur(0.6em) !important;
+  filter: blur(24px) !important;
+  transition: none !important;
 }

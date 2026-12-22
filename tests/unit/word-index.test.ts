@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { normalizeTerm, normalizeText } from "../../src/matcher/normalize.ts";
+import { foldJoinedWords, normalizeTerm, normalizeText } from "../../src/matcher/normalize.ts";
 import { buildWordIndex, type PatternHit, wordCodesOf } from "../../src/matcher/word-index.ts";
 import { bundledPacks } from "../../src/packs/bundled-packs.ts";
 
@@ -39,6 +39,7 @@ const awkwardTexts = [
   "r2-d2 r2-d22 xr2-d2",
   "Red\u00a0Wedding, Red\u00adWedding, Red Wed\u00adding",
   "RED WEDDING—Red “Wedding” Red Wedding’s",
+  "red-wedding red_wedding Red-Weddings, the Lannisters and the Night Kings; #gots",
 ];
 
 /** Returns whether the character beside a place is a letter or a number. */
@@ -46,17 +47,21 @@ function isWord(character: string | undefined): boolean {
   return character !== undefined && /[\p{L}\p{N}]/u.test(character);
 }
 
-/** Finds every whole-word occurrence by trying every term at every place. */
-function plainSearch(normalizedText: string): PatternHit[] {
+/** Finds every whole-word occurrence, plurals too, by trying every term at every place. */
+function plainSearch(textToSearch: string): PatternHit[] {
+  const normalizedText = foldJoinedWords(textToSearch);
   const hits: PatternHit[] = [];
   terms.forEach((term, patternIndex) => {
-    const pattern = normalizeTerm(term);
+    const pattern = foldJoinedWords(normalizeTerm(term));
     let startIndex = normalizedText.indexOf(pattern);
     while (startIndex !== -1) {
       const endIndex = startIndex + pattern.length;
       const before = [...normalizedText.slice(0, startIndex)].at(-1);
       const after = [...normalizedText.slice(endIndex, endIndex + 2)][0];
-      if (!isWord(before) && !isWord(after)) hits.push({ patternIndex, startIndex, endIndex });
+      const afterPlural = [...normalizedText.slice(endIndex + 1, endIndex + 3)][0];
+      const isPlural = pattern.length >= 5 && after === "s" && !isWord(afterPlural);
+      if (!isWord(before) && (!isWord(after) || isPlural))
+        hits.push({ patternIndex, startIndex, endIndex });
       startIndex = normalizedText.indexOf(pattern, startIndex + 1);
     }
   });

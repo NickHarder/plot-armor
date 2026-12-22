@@ -1,9 +1,10 @@
 /*
  * Injected by Chromium before the page has any DOM, on every page. Only these fixed classes are
  * written into a page. On the sites Plot Armor has adapters for, hide-until-read.css also blurs
- * every picture until it is read.
+ * every picture until it is read. The script makes the blur stronger or weaker by the picture's size.
  */
-.pai-blur {
-  filter: blur(0.6em) !important;
+.pai-blur:not(#pai):not(#pai) {
+  filter: blur(24px) !important;
+  transition: none !important;
   cursor: pointer !important;
 }

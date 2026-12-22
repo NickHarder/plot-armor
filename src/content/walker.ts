@@ -87,13 +87,16 @@ const inlineTags: ReadonlySet<string> = new Set([
  * would otherwise run into the next line's first ("died<br>Ned" read as "diedNed").
  */
 export function breaksWords(tagName: string): boolean {
+  // A note's number is set against the word it follows: "the wedding<sup>1</sup>".
+  if (tagName === "SUP" || tagName === "SUB") return true;
   return !inlineTags.has(tagName) && tagName !== "WBR";
 }
 
 /** What an element holds when it lays out parts of a page, rather than one text. */
 const layoutSelector =
   "div, p, article, section, main, aside, nav, header, footer, form, ul, ol, dl, table, figure, blockquote, pre, h1, h2, h3, h4, h5, h6";
-const fieldSelector = "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
+export const fieldSelector =
+  "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
 
 /** The owner of a text that no card or block holds. */
 interface PlainOwner {
@@ -153,7 +156,7 @@ export function isField(element: Element, tagName: string = element.tagName): bo
 }
 
 /**
- * Returns the words of a link's last path segment, read from the address as written: the query
+ * Returns the words of a link's last path segment that is more than a number, read from the address as written: the query
  * and fragment are dropped, and so is the host of an absolute address.
  */
 export function linkSlugWords(linkAddress: string): string {
@@ -161,7 +164,12 @@ export function linkSlugWords(linkAddress: string): string {
   const withoutQuery = queryStart === -1 ? linkAddress : linkAddress.slice(0, queryStart);
   let path = withoutQuery.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]*/i, "");
   while (path.endsWith("/")) path = path.slice(0, -1);
-  const lastSegment = path.slice(path.lastIndexOf("/") + 1);
+  let lastSegment = path.slice(path.lastIndexOf("/") + 1);
+  if (/^\d+$/.test(lastSegment)) {
+    // Many sites end an address with the article's number: "/red-wedding/12345".
+    const earlierPath = path.slice(0, -lastSegment.length - 1);
+    lastSegment = earlierPath.slice(earlierPath.lastIndexOf("/") + 1);
+  }
   let words = lastSegment; // decoded only when it holds characters written as codes
   if (lastSegment.includes("%")) {
     try {

@@ -4,6 +4,7 @@
  * read it (SEC-01, trust boundary TB-01).
  */
 import type { TermMatch } from "../matcher/matcher.ts";
+import { createBlurStrength } from "./blur-strength.ts";
 
 /** The classes the page may see; nothing else is ever written. */
 export const pendingClassName = "sg-pending";
@@ -76,6 +77,8 @@ function setMark(container: Element, mark: ContainerMark | undefined): void {
 export function isBlurred(container: Element): boolean {
   return markByContainer.get(container) === blurClassName;
 }
+
+const blurStrength = createBlurStrength(isBlurred);
 
 /** Why each blurred container is blurred, kept out of the DOM. */
 const blurReasonByContainer = new WeakMap<Element, TermMatch>();
@@ -163,8 +166,9 @@ function hideFromScreenReaders(container: Element): void {
   }
 }
 
-/** Gives a container back its own attributes and children, as the site wrote them. */
-function restoreForScreenReaders(container: Element): void {
+/** Gives a container back its own attributes, styles and children, as the site wrote them. */
+function restoreAsWritten(container: Element): void {
+  blurStrength.restore(container);
   const spokenState = spokenStateByContainer.get(container);
   if (spokenState === undefined) return;
   spokenStateByContainer.delete(container);
@@ -180,6 +184,7 @@ export function blurContainer(container: Element, reason: TermMatch): void {
   blurReasonByContainer.set(container, reason);
   setMark(container, blurClassName);
   hideFromScreenReaders(container);
+  blurStrength.ensure(container);
 }
 
 /**
@@ -206,7 +211,7 @@ export function blurReasonOf(container: Element): TermMatch | undefined {
 /** Clears a container's blur when its text does not match; an adapter card is also marked clear. */
 export function clearContainer(container: Element, marksClear: boolean): void {
   blurReasonByContainer.delete(container);
-  restoreForScreenReaders(container);
+  restoreAsWritten(container);
   setMark(container, marksClear ? clearClassName : undefined);
 }
 
@@ -214,7 +219,7 @@ export function clearContainer(container: Element, marksClear: boolean): void {
 export function revealContainer(container: Element, ownText: string): void {
   blurReasonByContainer.delete(container);
   revealedWordsByContainer.set(container, wordsOf(ownText));
-  restoreForScreenReaders(container);
+  restoreAsWritten(container);
   setMark(container, revealedClassName);
 }
 
@@ -232,7 +237,7 @@ export function stopMarking(pageDocument: Document, shadowRoots: readonly Shadow
   ]);
   for (const markedElement of markedElements) {
     blurReasonByContainer.delete(markedElement);
-    restoreForScreenReaders(markedElement);
+    restoreAsWritten(markedElement);
     setMark(markedElement, undefined);
     markedElement.classList.remove(pendingClassName);
   }
