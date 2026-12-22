@@ -1,0 +1,17 @@
+id: GP-24
+category: golden-pages
+type: regression
+tier: core
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/embedded-content.spec.ts
+statement: "A spoiler inside a frame blurs, whether the frame is another site's or written by the page itself, and is counted with the page's own in the popup; a frame follows the pause of the page it is in, and no frame inside a bank, an email site or an editor is touched."
+failure_mode: "Comment boxes and embedded posts are frames, so the comments under an article show every spoiler, or an email's frame is read."
+input:
+  active_packs: ["game-of-thrones"]
+expect:
+  blurred_in_page: 3
+history:
+  - {date: 2026-12-22, reason: "written with the coverage work: 0.2.0 read only the page's own tree, and no picture but an img", ref: UC-03}
+guards: ["UC-03"]
+metrics: ["NS-01"]

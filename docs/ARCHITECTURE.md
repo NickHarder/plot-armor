@@ -114,7 +114,8 @@ require, and marks the toolbar icon so the person knows that page is unprotected
 or a refused source leaves yesterday's data in place.
 
 **The tradeoffs accepted:** adapter selectors ship with each release, so a site redesign waits for
-store review; frames, shadow roots outside the adapters and text inside images are not scanned; and
+store review; closed shadow roots and what a page draws on a canvas are not scanned, and text inside
+images only by the image add-on; and
 canaries on recorded pages cannot see a live redesign, which only the owner's live runs catch. The
 tracer bullet, the Game of Thrones pack through every layer but the download, proves the spine with
 `make gate` before any slice starts.
@@ -139,7 +140,8 @@ second, optional extension that reads the text inside pictures, the owner's choi
 to keep image reading out of Plot Armor itself. It holds no terms of its own: its worker asks Plot
 Armor for the active term set and the pause through `chrome.runtime.sendMessage` to Plot Armor's id,
 and Plot Armor answers only an id compiled into its build (`src/worker/companion.ts`,
-`src/worker/companion-ids.json`; TB-09). Its content script watches every `<img>` that comes within
+`src/worker/companion-ids.json`; TB-09). Its content script watches every picture (an `<img>`,
+a video's poster, a background in an element's own style), in the page and its frames, that comes within
 1,200 px of the viewport; a picture of at least 120 by 48 px is fetched again by the add-on's
 offscreen document, scaled, read by Tesseract.js (its LSTM WebAssembly core and English model are
 bundled, about 15 MB, so nothing is downloaded while browsing) and matched with Plot Armor's own
@@ -247,11 +249,11 @@ download state (last good sequence number and date).
 **Why rejected:** It puts a worker wake-up on the path to the first scan of every page, which the zero-flash design cannot spend.
 **How to reverse:** Call `setAccessLevel` with trusted contexts only in `src/worker/` and move the read in `src/content/start.ts` to a message.
 
-**Claim:** The content script runs in the top frame only, and scans the light DOM, plus shadow roots only where an adapter names them.
-**Evidence:** [ARCH-03](/audit/architecture.md): Reddit's post text is in the light DOM despite 1,031 shadow roots, whose text is page furniture; [PERF-01](/audit/performance.md): the pages are small for a scanner.[^architecture-area][^performance]
-**Alternative considered:** `all_frames: true` and an observer on every open shadow root, which would also cover embedded players and widgets.
-**Why rejected:** Every frame builds its own automaton and observer, which multiplies the cost the 30 ms guardrail bounds, for frames no persona's moment names. It is a stated blind spot, below.
-**How to reverse:** Set `all_frames: true` in `manifest.json`; add shadow-root observation per adapter through `chrome.dom.openOrClosedShadowRoot`.
+**Claim:** The content script runs in every frame large enough to hold a line of text, and scans the light DOM and every open shadow root of a custom element (`src/content/page-context.ts`, `src/content/shadow-roots.ts`). A frame follows the pause of the page around it, and is left alone when any page around it is allow-listed. In sites-only mode, and in Firefox, which does not say what is around a frame, only pages are read.
+**Evidence:** Comment boxes and embedded posts are frames, and sites built from web components keep their text in shadow roots; until December 2026 neither was read, a blind spot the owner asked to close. [ARCH-03](/audit/architecture.md): Reddit's post text is in the light DOM despite 1,031 shadow roots, whose text is page furniture; [PERF-01](/audit/performance.md): the pages are small for a scanner.[^architecture-area][^performance]
+**Alternative considered:** The top frame's light DOM only, as before; and closed shadow roots too, through `chrome.dom.openOrClosedShadowRoot`.
+**Why rejected:** The first shows every spoiler under an article whose comments are embedded. The second could blur a closed root's text but not reveal it, since a click inside one does not say where it was. A frame a few pixels wide starts nothing, and the matcher's build is now a small part of a page's cost.
+**How to reverse:** Set `allFrames` to false in `src/worker/content-scripts.ts`, and drop `onCustomElement` from the owner rules in `src/content/main.ts`.
 
 **Claim:** On an error the content script fails open (the page shown as the site sent it) and the service worker sets a "!" badge on that tab's toolbar icon; the popup says the page is unprotected and why.
 **Evidence:** The plan's invariants: fail open, and never under-block silently; the brief's principle "over-block, then let the user reveal".[^plan][^brief]
@@ -399,8 +401,9 @@ defense](/AUDIT.md)).[^audit]
 - **Instagram has no audit finding.** Its markup was never probed; DV-08.
 - **What is not scanned.** Text inside images and thumbnails (the whole card blurs instead; an
   image is read only by the words around it: its alt text, its file name, its figure's caption and
-  the link it sits in, GP-13), frames,
-  shadow roots no adapter names, and text a site renders on a canvas.
+  the link it sits in, GP-13; a background picture or a video's poster by the same, GP-26), a
+  background a stylesheet sets, closed shadow roots, a component given its root long after it was
+  read, what plays in a video, and text a site renders on a canvas.
 - **The page's own view of the hover.** A closed shadow root hides the hover's text from page
   scripts' DOM access; the test cannot prove that no other path (selection, accessibility tree)
   exposes it while it is shown.
@@ -448,7 +451,7 @@ the budget:
 
 - the generic fallback chooses its block by tag, not by computed style, so it can choose too small a
   block; this is what the 1% generic flash allowance pays for;
-- frames, shadow roots no adapter names, and text in images are not scanned;
+- closed shadow roots, backgrounds set by a stylesheet, and text in images are not scanned;
 - attributes other than `alt`, `title`, `aria-label` and link slugs are not read;
 - viewport-only mode is not built until the performance eval shows a page near the brief's 50,000
   text nodes, which the audited pages are far below ([PERF-01](/audit/performance.md)); DV-07.
@@ -571,7 +574,7 @@ three to the plan's never-cut list on 2026-10-19.
 | Viewport-only mode | No audited page comes near its threshold; DV-07 |
 | Prebuilt index tables stored by the worker | Built only if the measured build breaks its slice |
 | Selectors in the daily download | They would reopen the flash and add a remote switch; a release carries them |
-| Scanning frames and every shadow root | Cost against the 30 ms guardrail, for no named moment |
+| Scanning closed shadow roots | A blur there could not be revealed by a click |
 | "Not a spoiler on this site" | Too broad for Maya's never-acceptable silent under-block; the reversal of the allow-rule decision |
 | Randomized class names per install | They would hide which extension is present, not that one is; the privacy page states the residual leak |
 | `chrome.storage.sync` and a second device | The first release is one Chrome profile on one computer |

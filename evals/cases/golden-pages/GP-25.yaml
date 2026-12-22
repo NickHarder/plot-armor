@@ -1,0 +1,17 @@
+id: GP-25
+category: golden-pages
+type: regression
+tier: core
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/embedded-content.spec.ts
+statement: "A spoiler inside a web component blurs, also when the component is defined after the page was read or changes later; a click on it reveals it and pointing at it says why."
+failure_mode: "Sites built from web components keep their text in shadow roots, where nothing is read and nothing says so."
+input:
+  active_packs: ["game-of-thrones"]
+expect:
+  blurred_in_component: 3
+history:
+  - {date: 2026-12-22, reason: "written with the coverage work: 0.2.0 read only the page's own tree, and no picture but an img", ref: UC-03}
+guards: ["UC-03"]
+metrics: ["NS-01"]

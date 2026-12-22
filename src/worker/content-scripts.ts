@@ -23,7 +23,11 @@ export async function registerContentScript(sitesOnly: boolean): Promise<void> {
     matches: sitesOnly ? [...adapterMatchPatterns] : ["<all_urls>"],
     excludeMatches: [...allowListMatchPatterns],
     runAt: "document_start" as const,
-    allFrames: false,
+    // Comment boxes and embedded posts are frames of other sites. In sites-only mode a frame's own
+    // address says nothing about the page it is in, so only pages run.
+    allFrames: !sitesOnly,
+    // Frames a page writes itself (about:blank, srcdoc) have no address of their own to match.
+    matchOriginAsFallback: !sitesOnly,
     persistAcrossSessions: true,
   };
   const registered = await chrome.scripting.getRegisteredContentScripts({ ids: [contentScriptId] });
@@ -44,7 +48,7 @@ export async function protectOpenTabs(): Promise<void> {
   await Promise.all(
     openTabs.map(async (openTab) => {
       if (openTab.id === undefined || isAllowListedAddress(openTab.url ?? "")) return;
-      const target = { tabId: openTab.id };
+      const target = { tabId: openTab.id, allFrames: true };
       try {
         await chrome.scripting.insertCSS({ target, files: ["content.css"] });
         await chrome.scripting.executeScript({ target, files: ["content.js"] });
