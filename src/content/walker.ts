@@ -67,9 +67,9 @@ export const blockTags: ReadonlySet<string> = new Set([
  * Returns whether an element owns its text as a block. A figure's caption is read with its figure,
  * so that a caption naming a term blurs the picture it describes, not the caption alone.
  */
-export function isBlockOwner(element: Element): boolean {
-  if (!blockTags.has(element.tagName)) return false;
-  return !(element.tagName === "FIGCAPTION" && element.parentElement?.tagName === "FIGURE");
+export function isBlockOwner(element: Element, tagName: string = element.tagName): boolean {
+  if (!blockTags.has(tagName)) return false;
+  return !(tagName === "FIGCAPTION" && element.parentElement?.tagName === "FIGURE");
 }
 
 /** Tags that only style the words inside a line of text. */
@@ -129,8 +129,8 @@ const describingAttributes = ["alt", "title", "aria-label"] as const;
 const nodesBetweenClockReads = 32;
 
 /** Returns whether an element is a text field or an editable region. */
-export function isField(element: Element): boolean {
-  if (fieldTags.has(element.tagName)) return true;
+export function isField(element: Element, tagName: string = element.tagName): boolean {
+  if (fieldTags.has(tagName)) return true;
   if (!element.hasAttribute("contenteditable")) return false;
   return element.getAttribute("contenteditable") !== "false";
 }
@@ -140,18 +140,20 @@ export function isField(element: Element): boolean {
  * and fragment are dropped, and so is the host of an absolute address.
  */
 export function linkSlugWords(linkAddress: string): string {
-  const withoutQuery = linkAddress.split(/[?#]/, 1)[0] ?? "";
-  const path = withoutQuery.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]*/i, "");
-  const lastSegment =
-    path
-      .split("/")
-      .filter((segment) => segment.length > 0)
-      .at(-1) ?? "";
-  try {
-    return decodeURIComponent(lastSegment).replace(/[-_+]+/g, " ");
-  } catch {
-    return lastSegment.replace(/[-_+]+/g, " ");
+  const queryStart = linkAddress.search(/[?#]/);
+  const withoutQuery = queryStart === -1 ? linkAddress : linkAddress.slice(0, queryStart);
+  let path = withoutQuery.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]*/i, "");
+  while (path.endsWith("/")) path = path.slice(0, -1);
+  const lastSegment = path.slice(path.lastIndexOf("/") + 1);
+  let words = lastSegment; // decoded only when it holds characters written as codes
+  if (lastSegment.includes("%")) {
+    try {
+      words = decodeURIComponent(lastSegment);
+    } catch {
+      // Not a real code: read as written.
+    }
   }
+  return words.replace(/[-_+]+/g, " ");
 }
 
 /**
@@ -192,7 +194,7 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
   let nextNodeToRead: Node | null = root.firstChild; // where the walk goes on; null at the end
 
   /** Reads an element's describing attributes and link words into the innermost owner. */
-  function readAttributes(element: Element): void {
+  function readAttributes(element: Element, tagName: string = element.tagName): void {
     const owner = openOwners.at(-1);
     if (owner === undefined || !element.hasAttributes()) return;
     for (const attributeName of attributesToRead) {
@@ -200,11 +202,11 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
       const attributeValue = siteAttributeOf(element, attributeName);
       if (attributeValue !== null) owner.attributeParts.push(attributeValue);
     }
-    if (element.tagName === "A") {
+    if (tagName === "A") {
       const linkAddress = element.getAttribute("href");
       if (linkAddress !== null) owner.attributeParts.push(linkSlugWords(linkAddress));
     }
-    if (element.tagName === "IMG") {
+    if (tagName === "IMG") {
       owner.attributeParts.push(imageFileNameWords(element));
       // An image that owns itself reads the link around it, which no owner read before it.
       if (owner.element === element) {
@@ -220,12 +222,13 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
    * Opens an owner for an element if it is one: a card, a block outside any card, or an image that
    * no owner holds.
    */
-  function openOwnerFor(element: Element): void {
-    if (openOwners.some((owner) => owner.isCard)) return; // the outermost card owns all inside it
+  function openOwnerFor(element: Element, tagName: string = element.tagName): void {
+    if (openOwners[0]?.isCard === true) return; // the outermost card owns all inside it
     const elementIsCard = rules.isCard(element);
-    const isUnheldImage = element.tagName === "IMG" && openOwners.length === 0;
+    const isUnheldImage = tagName === "IMG" && openOwners.length === 0;
     const isBlurredPlainOwner = openOwners.length === 0 && rules.isBlurred(element);
-    if (!elementIsCard && !isBlockOwner(element) && !isUnheldImage && !isBlurredPlainOwner) return;
+    if (!elementIsCard && !isBlockOwner(element, tagName) && !isUnheldImage && !isBlurredPlainOwner)
+      return;
     openOwners.push({
       element,
       isCard: elementIsCard,
@@ -237,12 +240,10 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
   }
 
   /**
-   * Opens the plain owner of a text no owner holds, and reads the attributes of the elements
+   * Opens the plain owner of a text no owner holds, from the element the text is in, and reads the attributes of the elements
    * between the two, which the walk passed before the owner was known.
    */
-  function openPlainOwnerOf(textNode: Node): void {
-    const textParent = textNode.parentElement;
-    if (textParent === null) return;
+  function openPlainOwnerOf(textParent: Element): void {
     const plainOwner = plainOwnerOf(textParent, layoutAnswers);
     if (plainOwner === undefined || !root.contains(plainOwner.element)) return;
     openOwners.push({
@@ -260,6 +261,18 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
     ) {
       readAttributes(passed);
     }
+  }
+
+  /**
+   * Hands a text to the innermost owner, opening its plain owner when nothing holds it. The text
+   * comes from a text node, or from an element that holds nothing else.
+   */
+  function readText(text: string, textNode: Node): void {
+    if (openOwners.length === 0 && text.trim() !== "") {
+      const textParent = textNode instanceof Element ? textNode : textNode.parentElement;
+      if (textParent !== null) openPlainOwnerOf(textParent);
+    }
+    openOwners.at(-1)?.textParts.push(text);
   }
 
   /** Closes an owner and returns what it read; its parent owner sees a break where it was. */
@@ -320,23 +333,28 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
       let node: Node | null = nextNodeToRead; // the node being read
       while (node !== null) {
         if (node.nodeType === Node.TEXT_NODE) {
-          const nodeText = node.nodeValue ?? "";
-          if (openOwners.length === 0 && nodeText.trim() !== "") openPlainOwnerOf(node);
-          openOwners.at(-1)?.textParts.push(nodeText);
+          readText(node.nodeValue ?? "", node);
           node = stepPast(node, finished);
         } else if (node.nodeType === Node.ELEMENT_NODE) {
           const element = node as Element;
-          if (skippedTags.has(element.tagName)) {
+          const tagName = element.tagName; // read once: each read crosses into the browser
+          if (skippedTags.has(tagName)) {
             node = stepPast(element, finished);
-          } else if (isField(element)) {
+          } else if (isField(element, tagName)) {
             // The person's own typing is never read, and its owner is never blurred.
             const owner = openOwners.at(-1);
             if (owner !== undefined) owner.holdsField = true;
             node = stepPast(element, finished);
           } else {
-            openOwnerFor(element);
-            readAttributes(element);
-            node = element.firstChild ?? stepPast(element, finished);
+            openOwnerFor(element, tagName);
+            readAttributes(element, tagName);
+            if (element.firstElementChild === null) {
+              // Nothing but text inside, as in most elements: read at once, not node by node.
+              readText(element.textContent ?? "", element);
+              node = stepPast(element, finished);
+            } else {
+              node = element.firstChild;
+            }
           }
         } else {
           node = stepPast(node, finished); // comments and other nodes hold nothing to read

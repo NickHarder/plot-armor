@@ -51,6 +51,11 @@ const markKeeper = new MutationObserver((mutationRecords) => {
 
 /** Gives a container one mark, or none; an unchanged class is not rewritten (it costs a restyle). */
 function setMark(container: Element, mark: ContainerMark | undefined): void {
+  // Most blocks are read, match nothing and never had a mark: nothing to take off, seen in one look.
+  if (mark === undefined && !(container.getAttribute("class")?.includes("sg-") ?? false)) {
+    markByContainer.delete(container);
+    return;
+  }
   for (const otherMark of containerMarks) {
     if (otherMark !== mark && container.classList.contains(otherMark)) {
       container.classList.remove(otherMark);

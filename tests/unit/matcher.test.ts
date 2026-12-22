@@ -58,13 +58,13 @@ describe(`${strongTermCase.id}: ${strongTermCase.statement}`, () => {
   });
 });
 
-describe("the automaton's build cost (docs/ARCHITECTURE.md: the tracer bullet measures it)", () => {
+describe("the matcher's build cost (docs/ARCHITECTURE.md: the tracer bullet measures it)", () => {
   test("building the matcher for the Game of Thrones pack fits in one 8 ms scan slice", () => {
     const activeTermSet = mergeActivePacks(bundledPacks, ["game-of-thrones"]);
     const buildStartMilliseconds = performance.now();
     buildMatcher(activeTermSet);
     const buildMilliseconds = performance.now() - buildStartMilliseconds;
-    console.log(`automaton build for game-of-thrones: ${buildMilliseconds.toFixed(3)} ms`);
+    console.log(`matcher build for game-of-thrones: ${buildMilliseconds.toFixed(3)} ms`);
     expect(buildMilliseconds).toBeLessThan(8);
   });
 });

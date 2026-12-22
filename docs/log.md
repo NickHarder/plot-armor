@@ -5,6 +5,12 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Update**: the matcher looks terms up by word instead of walking an Aho-Corasick automaton, whose
+  build cost more than most pages' matching. A text is passed over as written unless it holds a
+  term's one word or first two. With a smaller content script, 20 heavy pages take about a quarter
+  less added time than version 0.2.0, measured side by side (PF-01; the 30 ms bar is still missed).
+  Two ideas were built, measured and dropped, being no faster: judging a whole part of a page from
+  its markup, and reading a block whole with selectors.
 * **Fix**: one failed answer no longer stops the weekly trending list. A server error or a dropped
   connection is tried again, an article Wikipedia keeps refusing is left out, and when more than a
   tenth fail nothing is published, so last week's list stays (DQ-03). A single 503 for one article
