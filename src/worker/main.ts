@@ -37,7 +37,7 @@ import {
 } from "../storage/sync.ts";
 import { addToWeeklyCounts, emptyWeeklyCounts, isWeeklyCounts } from "../storage/weekly-counts.ts";
 import { isActiveTermsRequest, isCompanionSender, readActiveTermsAnswer } from "./companion.ts";
-import { registerContentScript } from "./content-scripts.ts";
+import { protectOpenTabs, registerContentScript } from "./content-scripts.ts";
 import { dailyDownloadAlarmName, runDailyDownload } from "./download.ts";
 import {
   type AddAllowRuleMessage,
@@ -222,6 +222,7 @@ chrome.runtime.onInstalled.addListener((installDetails) => {
   scheduleDailyDownload();
   // A fresh install opens the first-run page once (UI-09); an update or a reload does not.
   if (installDetails.reason === "install") {
+    queueWrite(protectOpenTabs);
     void chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
   }
 });

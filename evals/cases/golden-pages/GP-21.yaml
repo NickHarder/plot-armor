@@ -1,0 +1,18 @@
+id: GP-21
+category: golden-pages
+type: regression
+tier: core
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/page-changes.spec.ts
+statement: "A page already open is protected at once when the first title is blocked, is left as the site sent it when the last title is removed, and is protected again when a pause ends, with no reload."
+failure_mode: "Blurs stay on a page after the person unblocks the title, or a page they turned protection back on for goes on showing spoilers."
+input:
+  blocked: "Game of Thrones"
+expect:
+  blurred_when_blocked: 1
+  blurred_when_removed: 0
+  blurred_when_paused: 0
+  blurred_when_resumed: 1
+guards: ["UC-01", "UC-03"]
+metrics: ["NS-01"]

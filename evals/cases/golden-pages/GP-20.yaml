@@ -1,0 +1,15 @@
+id: GP-20
+category: golden-pages
+type: regression
+tier: core
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/page-changes.spec.ts
+statement: "With nothing blocked, every card on YouTube and Reddit is visible; and where the content script never runs, the cards the stylesheet hid show by themselves within five seconds."
+failure_mode: "A person installs Plot Armor, opens YouTube before blocking a title, and finds every video gone."
+input:
+  addresses: ["https://www.youtube.com/", "https://www.reddit.com/"]
+expect:
+  hidden_cards: 0
+guards: ["UC-03", "UC-06"]
+metrics: ["GR-02"]

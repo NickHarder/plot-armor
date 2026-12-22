@@ -72,7 +72,14 @@ while a person browses.[^brief][^plan]
 ([PERF-03](/audit/performance.md)), so hiding timed from page start would release them unscanned. A
 `MutationObserver` scans each inserted subtree in its callback, before the next paint; adapter
 containers stay hidden by manifest CSS until scanned; work past the 8 ms slice stays hidden until
-its slice runs. The cost is a brief blank where a scan runs late, never a visible spoiler.
+its slice runs. The cost is a brief blank where a scan runs late, never a visible spoiler. The
+hiding is a four-second CSS animation, so a card shows by itself if the content script never comes
+(GP-20), and it stands down while nothing is blocked.
+
+**A blur is kept, not just drawn.** A page that re-renders a block, writes its own label or forges
+the extension's class loses to a second observer that puts the mark back, up to 50 times a block so
+that no page can make it loop. Only a click or key the browser marks as the person's own reveals. A
+revealed block that the page fills with other text blurs again (GP-19).
 
 **The page learns nothing about the block list.** Page scripts read every attribute the content
 script writes ([SEC-01](/audit/security.md)). The term, pack and score of each blur live in a
@@ -318,7 +325,9 @@ card.
 7. The **YouTube adapter** (`src/adapters/youtube/`) maps the added node to its card, the container,
    and extracts the title, channel name, `aria-label`, `title`, `alt` and the link's slug. On a page
    no adapter covers, the **generic fallback** picks the nearest block ancestor by tag (`article`,
-   `li`, `p`, a heading, `blockquote`, `td`, `figcaption`), with no style computation.
+   `li`, `p`, a heading, `blockquote`, `td`, `figcaption`), with no style computation. Text that no
+   such block holds is owned by the plain element around it, and by none that lays out other parts
+   of the page or holds a text field (GP-18).
 8. **Normalization** (`src/matcher/normalize.ts`): lowercase, NFKD with marks removed, quotes,
    dashes and whitespace folded.
 9. The **automaton** finds "red wedding"; the boundary check, by Unicode letter and number classes

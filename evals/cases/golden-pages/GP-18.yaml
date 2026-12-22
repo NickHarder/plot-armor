@@ -1,0 +1,15 @@
+id: GP-18
+category: golden-pages
+type: regression
+tier: core
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/page-changes.spec.ts
+statement: "Text that no paragraph, list item or heading holds blurs with the plain element around it, a div, a table header or a span, and never takes the parts of the page laid out beside it, a text field or the whole body with it."
+failure_mode: "A site that writes its posts in bare divs shows every spoiler, with nothing to say Plot Armor missed them."
+input:
+  page: "evals/pages/plain-text.html"
+expect:
+  wrong_elements: []
+guards: ["UC-03"]
+metrics: ["NS-01"]
