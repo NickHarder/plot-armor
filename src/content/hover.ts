@@ -4,7 +4,7 @@
  * shadow root, which exists only while hovered, so the page's scripts cannot read the reason
  * (SEC-01). Text is written with textContent only.
  */
-import { blurClassName } from "./blur.ts";
+import { blurClassName, blurredContainerOf } from "./blur.ts";
 
 /** What the card needs from the content script. */
 export interface HoverCardActions {
@@ -151,26 +151,33 @@ export function installHoverCard(actions: HoverCardActions): HoverCard {
     cardState.container = container;
   };
 
-  window.addEventListener(
-    "pointerover",
-    (pointerEvent) => {
-      if (!(pointerEvent.target instanceof Element) || pointerEvent.target === cardState.host)
-        return;
-      const blurredContainer = pointerEvent.target.closest(
-        `.${actions.blurredClassName ?? blurClassName}`,
-      );
-      if (blurredContainer === null || blurredContainer === cardState.container) return;
-      const reason = actions.reasonFor(blurredContainer);
-      if (reason !== undefined) showCard(blurredContainer, reason);
-    },
-    { capture: true },
-  );
+  /** Shows the card when the pointer is on a blurred container that does not have it yet. */
+  const showCardUnder = (pointerEvent: Event): void => {
+    if (pointerEvent.target === cardState.host) return;
+    const blurredContainer = blurredContainerOf(
+      pointerEvent,
+      actions.blurredClassName ?? blurClassName,
+    );
+    if (blurredContainer === undefined || blurredContainer === cardState.container) return;
+    const reason = actions.reasonFor(blurredContainer);
+    if (reason !== undefined) showCard(blurredContainer, reason);
+  };
+
+  window.addEventListener("pointerover", (pointerEvent) => showCardUnder(pointerEvent), {
+    capture: true,
+  });
 
   window.addEventListener(
     "pointermove",
     (pointerEvent) => {
       const { host, container } = cardState;
-      if (host === undefined || container === undefined) return;
+      if (host === undefined || container === undefined) {
+        // Moving about inside a web component gives the page no pointerover, only these.
+        if (pointerEvent.target instanceof Element && pointerEvent.target.shadowRoot !== null) {
+          showCardUnder(pointerEvent);
+        }
+        return;
+      }
       const eventPath = pointerEvent.composedPath();
       const isOverCardOrBlock = eventPath.includes(host) || eventPath.includes(container);
       if (!isOverCardOrBlock) hideCard();
@@ -182,7 +189,7 @@ export function installHoverCard(actions: HoverCardActions): HoverCard {
   window.addEventListener(
     "focusin",
     (focusEvent) => {
-      const focused = focusEvent.target;
+      const focused = focusEvent.composedPath()[0];
       if (!(focused instanceof Element) || !focused.matches(":focus-visible")) return;
       const reason = focused.classList.contains(actions.blurredClassName ?? blurClassName)
         ? actions.reasonFor(focused)
@@ -199,7 +206,12 @@ export function installHoverCard(actions: HoverCardActions): HoverCard {
     "keydown",
     (keyEvent) => {
       const { container } = cardState;
-      if (container === undefined || keyEvent.target !== container || !keyEvent.isTrusted) return;
+      if (
+        container === undefined ||
+        keyEvent.composedPath()[0] !== container ||
+        !keyEvent.isTrusted
+      )
+        return;
       if (keyEvent.key.toLowerCase() !== "n") return;
       if (keyEvent.ctrlKey || keyEvent.metaKey || keyEvent.altKey) return;
       keyEvent.preventDefault();

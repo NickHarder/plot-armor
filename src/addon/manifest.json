@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Plot Armor Images",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Blurs spoilers in memes and screenshots, by reading the text in pictures for Plot Armor. Nothing about you leaves your browser.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -9,6 +9,7 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
+  "minimum_chrome_version": "120",
   "permissions": ["storage", "offscreen", "alarms"],
   "host_permissions": ["<all_urls>"],
   "background": {
@@ -28,7 +29,8 @@
       "css": ["images.css"],
       "js": ["content.js"],
       "run_at": "document_start",
-      "all_frames": false
+      "all_frames": true,
+      "match_origin_as_fallback": true
     },
     {
       "matches": [

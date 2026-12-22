@@ -182,6 +182,22 @@ export function blurContainer(container: Element, reason: TermMatch): void {
   hideFromScreenReaders(container);
 }
 
+/**
+ * Returns the blurred container a person's event is on, the innermost. The event's own path is read,
+ * not its target: seen from the page, an event inside a web component is on the component.
+ */
+export function blurredContainerOf(
+  personEvent: Event,
+  className: string = blurClassName,
+): Element | undefined {
+  return personEvent
+    .composedPath()
+    .find(
+      (target): target is Element =>
+        target instanceof Element && target.classList.contains(className),
+    );
+}
+
 /** Returns why a container is blurred, from the isolated world's memory, or undefined. */
 export function blurReasonOf(container: Element): TermMatch | undefined {
   return blurReasonByContainer.get(container);
@@ -204,14 +220,17 @@ export function revealContainer(container: Element, ownText: string): void {
 
 /**
  * Leaves the page as the site sent it: the root is marked stopped, so the stylesheet hides no card,
- * and every other class the extension wrote is removed.
+ * and every other class the extension wrote is removed, in the page and in its shadow roots.
  */
-export function stopMarking(pageDocument: Document): void {
+export function stopMarking(pageDocument: Document, shadowRoots: readonly ShadowRoot[]): void {
   pageDocument.documentElement.classList.add(stoppedClassName);
   const markedSelector = [pendingClassName, ...containerMarks]
     .map((className) => `.${className}`)
     .join(", ");
-  for (const markedElement of pageDocument.querySelectorAll(markedSelector)) {
+  const markedElements = [pageDocument, ...shadowRoots].flatMap((tree) => [
+    ...tree.querySelectorAll(markedSelector),
+  ]);
+  for (const markedElement of markedElements) {
     blurReasonByContainer.delete(markedElement);
     restoreForScreenReaders(markedElement);
     setMark(markedElement, undefined);

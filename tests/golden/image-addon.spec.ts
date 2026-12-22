@@ -66,7 +66,7 @@ async function waitForPicturesRead(page: Page): Promise<void> {
   await page.waitForFunction(
     () =>
       document.documentElement.classList.contains("pai-off") ||
-      [...document.querySelectorAll("img[data-eval-label]")].every(
+      [...document.querySelectorAll("[data-eval-label]")].every(
         (picture) =>
           picture.classList.contains("pai-blur") || picture.classList.contains("pai-clear"),
       ),
@@ -78,7 +78,7 @@ async function waitForPicturesRead(page: Page): Promise<void> {
 /** Returns the labels of the pictures the add-on blurred. */
 function blurredPictureLabels(page: Page): Promise<string[]> {
   return page.evaluate(() =>
-    [...document.querySelectorAll("img[data-eval-label].pai-blur")].map(
+    [...document.querySelectorAll("[data-eval-label].pai-blur")].map(
       (picture) => picture.getAttribute("data-eval-label") ?? "",
     ),
   );
@@ -115,6 +115,9 @@ test.describe("the image add-on", () => {
       expect([...blurred].sort()).toEqual(
         [...stringListField(imageAddonCase.expect, "blurred_labels")].sort(),
       );
+      await expect(page.frameLocator("iframe").locator("#framed")).toHaveClass(/pai-blur/, {
+        timeout: 15_000,
+      });
       for (const clearLabel of stringListField(imageAddonCase.expect, "clear_labels")) {
         await expect(page.locator(`[data-eval-label="${clearLabel}"]`)).toHaveClass(/pai-clear/);
       }

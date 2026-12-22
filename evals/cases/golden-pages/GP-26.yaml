@@ -1,0 +1,17 @@
+id: GP-26
+category: golden-pages
+type: regression
+tier: core
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/embedded-content.spec.ts
+statement: "A picture painted as an element's background and a video's poster blur for the words of their file name, label or link, also when the background is set later; a background behind other parts of the page never blurs them."
+failure_mode: "Tiles and video thumbnails, which are backgrounds and posters on many sites, show the scene their own name spells out."
+input:
+  active_packs: ["game-of-thrones"]
+expect:
+  blurred_ids: ["tile", "late-tile", "poster", "labelled-video"]
+history:
+  - {date: 2026-12-22, reason: "written with the coverage work: 0.2.0 read only the page's own tree, and no picture but an img", ref: UC-03}
+guards: ["UC-03"]
+metrics: ["NS-01"]

@@ -55,7 +55,7 @@ It needs Plot Armor, which is free: https://chromewebstore.google.com/detail/plo
 - Pausing Plot Armor, or turning it off on a site, does the same here.
 
 It is a large download, about 80 MB, because the readers come with it instead of running on someone
-else's computer. It does not read video, or pictures a page draws as a background. Banks, email and
+else's computer. It reads a video's cover, not the video itself. Banks, email and
 document editors are left alone. No account, no ads, no analytics. Nothing about you leaves your browser.
 
 ## Single purpose
@@ -88,7 +88,7 @@ creditworthiness.
 
 # Before it is submitted
 
-1. Plot Armor 0.2.0 is live: the add-on follows its pause and its sites from that version on.
+1. Plot Armor 0.2.0 or later is live: the add-on follows its pause and its sites from that version on.
 2. The first upload gives the add-on its id. That id goes into `src/worker/companion-ids.json`, and
    Plot Armor is released again; until then Plot Armor does not answer the add-on.
 
