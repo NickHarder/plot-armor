@@ -3,8 +3,10 @@
  * every insertion from the first moment, reads the active term set, builds the matcher, blurs each
  * matching container before it paints, and reveals one on a click or from the hover card, which
  * also offers "Not a spoiler". On any error it fails open: every mark is removed and the toolbar
- * icon says the page is unprotected. On a site the person turned off, or while paused everywhere,
- * it stands down the same way, quietly (src/storage/pause.ts).
+ * icon says the page is unprotected. On a site the person turned off, while paused everywhere
+ * (src/storage/pause.ts) or with nothing blocked, it stands down the same way, quietly, and starts
+ * again at once when that changes. Only the person's own clicks and keys reveal a block: a click
+ * the page's scripts make up is ignored.
  */
 
 import { adapterForHostname } from "../adapters/site-adapter.ts";
@@ -34,13 +36,15 @@ import {
   blurContainer,
   blurReasonOf,
   clearContainer,
+  isBlurred,
+  isStillRevealed,
   pendingClassName,
   revealContainer,
-  revealedClassName,
+  startMarking,
   stopMarking,
 } from "./blur.ts";
 import { fingerprintText } from "./fingerprint.ts";
-import { installHoverCard } from "./hover.ts";
+import { type HoverCard, installHoverCard } from "./hover.ts";
 import { createScheduler } from "./scheduler.ts";
 import { strictMatchFor } from "./strict.ts";
 import {
@@ -51,29 +55,26 @@ import {
   walkRootOf,
 } from "./walker.ts";
 
-let hasFailedOpen = false; // once protection fails or is paused on this page, it stays off
+let hasFailedOpen = false; // once protection fails on this page, it stays off
+let isStandingDown = false; // set while paused, or while nothing is blocked
 
 /** Stops protecting the page and leaves it exactly as the site sent it. */
 function standDown(): void {
-  hasFailedOpen = true;
+  isStandingDown = true;
+  isObservingPage = false;
   pageObserver.disconnect();
+  hoverCard?.hide();
   stopMarking(document);
 }
 
 /** Stops protecting the page after an error, and has the toolbar icon say it is unprotected. */
 function failOpen(error: unknown): void {
   if (hasFailedOpen) return;
+  hasFailedOpen = true;
   standDown();
   console.warn("Plot Armor stopped protecting this page", error);
   const failureMessage: ProtectionFailedMessage = { type: "protection-failed" };
   void chrome.runtime.sendMessage(failureMessage).catch(() => undefined);
-}
-
-/** Stands the page down, quietly, when the person paused Plot Armor here or everywhere. */
-function standDownIfPaused(storedItems: Readonly<Record<string, unknown>>): boolean {
-  if (hasFailedOpen || !isPausedOn(pauseStateFrom(storedItems), location.hostname)) return false;
-  standDown();
-  return true;
 }
 
 const siteAdapter = adapterForHostname(location.hostname);
@@ -81,7 +82,9 @@ const cardSelector = siteAdapter?.containerSelectors.join(",") ?? "";
 const ownerRules: OwnerRules = {
   isCard: (element) => cardSelector !== "" && element.matches(cardSelector),
   textAttributes: siteAdapter?.textAttributes ?? [],
+  isBlurred,
 };
+let hoverCard: HoverCard | undefined; // installed with the other listeners
 let currentMatcher: Matcher | undefined; // built once the active term set is read
 let currentTermSet: ActiveTermSet = emptyActiveTermSet; // for strict mode's page check
 let strictCheckKey = ""; // the address and title the strict check last ran on
@@ -92,6 +95,8 @@ let currentAllowRules: readonly AllowRule[] = []; // the person's "Not a spoiler
 const packTitleById = new Map<string, string>(); // for the hover card's reason
 let unsentBlurCount = 0; // blurs not yet added to the person's week
 let isObservingPage = false; // set once a non-empty term set has started the first walk
+/** The most text a layout element may hold and still blur whole for words loose in it. */
+const longestLooseOwnerCharacters = 1500;
 /** How long the page may stay hidden waiting for the term set before protection fails open. */
 const termSetWaitMilliseconds = 3000;
 
@@ -118,7 +123,8 @@ function strictMatchForPage(): TermMatch | undefined {
 /** Matches one finished owner, and blurs or clears it. */
 function scanOwned(owned: OwnedText): void {
   const owner = owned.owner;
-  if (currentMatcher === undefined || owner.classList.contains(revealedClassName)) return;
+  if (currentMatcher === undefined || isStandingDown) return;
+  if (isStillRevealed(owner, owned.text)) return;
   // A block that holds a text field is never blurred: the person's own typing stays readable.
   const firstMatch =
     owned.holdsField && !owned.isCard
@@ -126,29 +132,33 @@ function scanOwned(owned: OwnedText): void {
       : (currentMatcher.findMatches(owned.text)[0] ??
         // On a page about a strict title, every block with text blurs, named by the trigger.
         (hasStrictPack && owned.text.trim().length > 0 ? strictMatchForPage() : undefined));
-  const isAllowed =
+  const isLeftAlone =
     firstMatch !== undefined &&
-    isBlockAllowed(currentAllowRules, firstMatch, fingerprintText(owned.text));
-  if (firstMatch === undefined || isAllowed) {
+    (isBlockAllowed(currentAllowRules, firstMatch, fingerprintText(owned.text)) ||
+      (owned.isLoose && (owner.textContent?.length ?? 0) > longestLooseOwnerCharacters));
+  if (firstMatch === undefined || isLeftAlone) {
     clearContainer(owner, owned.isCard);
   } else {
-    if (!owner.classList.contains(blurClassName)) unsentBlurCount += 1;
+    if (!isBlurred(owner)) unsentBlurCount += 1;
     blurContainer(owner, firstMatch);
   }
 }
 
 /** Reveals one blurred container and counts it. */
 function revealAndCount(container: Element): void {
-  revealContainer(container);
+  revealContainer(container, ownedTextOf(container, ownerRules));
+  hoverCard?.hide();
   countEvent("revealed", 1);
 }
 
 /** Reveals a container and stores a rule for its match and text fingerprint, never its address. */
 function markNotASpoiler(container: Element): void {
   const blurReason = blurReasonOf(container);
-  revealContainer(container);
+  const ownText = ownedTextOf(container, ownerRules);
+  revealContainer(container, ownText);
+  hoverCard?.hide();
   if (blurReason === undefined) return;
-  const blockFingerprint = fingerprintText(ownedTextOf(container, ownerRules));
+  const blockFingerprint = fingerprintText(ownText);
   currentAllowRules = [
     ...currentAllowRules,
     {
@@ -198,11 +208,28 @@ function enqueueWalksOf(changedNodes: readonly Node[]): void {
   for (const walkRoot of walkRoots) scheduler.enqueue(walkRoot);
 }
 
+/** The attributes whose changes are read: a picture given its source late, a label rewritten. */
+const watchedAttributes = ["alt", "title", "aria-label", "src", ...ownerRules.textAttributes];
+
+/** Returns whether the site changed a word-holding attribute, not Plot Armor's own label. */
+function isSiteAttributeChange(mutationRecord: MutationRecord): boolean {
+  const element = mutationRecord.target as Element;
+  if (mutationRecord.attributeName === "src") return element.tagName === "IMG";
+  const attributeName = mutationRecord.attributeName ?? "";
+  if (isBlurred(element) && (attributeName === "aria-label" || attributeName === "title")) {
+    return false;
+  }
+  return element.hasAttribute(attributeName);
+}
+
 const pageObserver = new MutationObserver((mutationRecords) => {
   try {
     const changedNodes: Node[] = [];
     for (const mutationRecord of mutationRecords) {
       if (mutationRecord.type === "characterData") changedNodes.push(mutationRecord.target);
+      if (mutationRecord.type === "attributes" && isSiteAttributeChange(mutationRecord)) {
+        changedNodes.push(mutationRecord.target);
+      }
       changedNodes.push(...mutationRecord.addedNodes);
     }
     enqueueWalksOf(changedNodes);
@@ -220,7 +247,8 @@ async function loadMatcher(): Promise<void> {
     pausedEverywhereStorageKey,
     pausedSitesStorageKey,
   ]);
-  if (standDownIfPaused(storedItems)) return;
+  if (hasFailedOpen) return;
+  const isPaused = isPausedOn(pauseStateFrom(storedItems), location.hostname);
   const storedTermSet: unknown = storedItems[activeTermSetStorageKey];
   if (storedTermSet !== undefined && !isActiveTermSet(storedTermSet)) {
     throw new Error("the stored active term set is malformed");
@@ -234,17 +262,22 @@ async function loadMatcher(): Promise<void> {
   hasStrictPack = activeTermSet.packs.some((packTerms) => packTerms.strict === true);
   strictCheckKey = "";
   currentMatcher = buildMatcher(activeTermSet);
-  if (activeTermSet.packs.length === 0) {
-    // Nothing is blocked: nothing to read or watch until the block list changes.
-    document.documentElement.classList.remove(pendingClassName);
+  if (isPaused || activeTermSet.packs.length === 0) {
+    // Nothing to read or watch until the pause or the block list changes. On the adapter sites the
+    // stylesheet hides unread cards, so the page is marked stopped rather than only left alone.
+    standDown();
     return;
   }
+  isStandingDown = false;
+  startMarking(document);
   if (!isObservingPage) {
     isObservingPage = true;
     pageObserver.observe(document.documentElement, {
       childList: true,
       subtree: true,
       characterData: true,
+      attributes: true,
+      attributeFilter: watchedAttributes,
     });
     scheduler.startScanning(document.documentElement);
   } else {
@@ -267,7 +300,9 @@ function startProtecting(): void {
   window.addEventListener(
     "click",
     (clickEvent) => {
-      if (hasFailedOpen || !(clickEvent.target instanceof Element)) return;
+      if (isStandingDown || !clickEvent.isTrusted || !(clickEvent.target instanceof Element)) {
+        return;
+      }
       const blurredContainer = clickEvent.target.closest(`.${blurClassName}`);
       if (blurredContainer === null) return;
       clickEvent.preventDefault();
@@ -282,7 +317,8 @@ function startProtecting(): void {
   window.addEventListener(
     "keydown",
     (keyEvent) => {
-      if (hasFailedOpen || (keyEvent.key !== "Enter" && keyEvent.key !== " ")) return;
+      if (isStandingDown || !keyEvent.isTrusted) return;
+      if (keyEvent.key !== "Enter" && keyEvent.key !== " ") return;
       if (!(keyEvent.target instanceof Element)) return;
       if (!keyEvent.target.classList.contains(blurClassName)) return;
       keyEvent.preventDefault();
@@ -298,10 +334,10 @@ function startProtecting(): void {
     { capture: true },
   );
 
-  installHoverCard({
+  hoverCard = installHoverCard({
     reasonFor: (container) => {
       const blurReason = blurReasonOf(container);
-      if (blurReason === undefined || hasFailedOpen) return undefined;
+      if (blurReason === undefined || isStandingDown) return undefined;
       return `${blurReason.term} · ${packTitleById.get(blurReason.packId) ?? blurReason.packId}`;
     },
     onShow: revealAndCount,
@@ -311,20 +347,18 @@ function startProtecting(): void {
   // Blurs are added to the person's week in batches, so a long feed does not wake the worker per post.
   const blurCountIntervalMilliseconds = 2000;
   setInterval(() => {
-    if (unsentBlurCount === 0 || hasFailedOpen) return;
+    if (unsentBlurCount === 0) return;
     countEvent("blurred", unsentBlurCount);
     unsentBlurCount = 0;
   }, blurCountIntervalMilliseconds);
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== "local" || hasFailedOpen) return;
-    if (pausedEverywhereStorageKey in changes || pausedSitesStorageKey in changes) {
-      // Pausing applies at once; resuming waits for the page's next load.
-      chrome.storage.local
-        .get([pausedEverywhereStorageKey, pausedSitesStorageKey])
-        .then(standDownIfPaused)
-        .catch(failOpen);
-    } else if (activeTermSetStorageKey in changes) {
+    if (
+      activeTermSetStorageKey in changes ||
+      pausedEverywhereStorageKey in changes ||
+      pausedSitesStorageKey in changes
+    ) {
       loadMatcher().catch(failOpen);
     } else if (allowRulesStorageKey in changes) {
       const changedRules: unknown = changes[allowRulesStorageKey]?.newValue;
@@ -335,6 +369,12 @@ function startProtecting(): void {
   loadMatcher().catch(failOpen);
 }
 
+/** Set in this isolated world once the script runs, so a second injection does nothing. */
+const pageState = globalThis as { plotArmorIsRunning?: boolean };
+
 // The service worker never injects this script on an allow-listed site; if it runs there anyway,
-// it touches nothing.
-if (!isAllowListedAddress(location.href)) startProtecting();
+// it touches nothing. On install the worker also runs it in the tabs already open.
+if (!isAllowListedAddress(location.href) && pageState.plotArmorIsRunning !== true) {
+  pageState.plotArmorIsRunning = true;
+  startProtecting();
+}

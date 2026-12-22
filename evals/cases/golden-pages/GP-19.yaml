@@ -1,0 +1,16 @@
+id: GP-19
+category: golden-pages
+type: regression
+tier: core
+difficulty: adversarial
+phase: "10"
+runner: tests/golden/page-changes.spec.ts
+statement: "A blur holds when the page rewrites the block's class or label, writes Plot Armor's own class on a block, or clicks it from a script; a block revealed by the person blurs again when the page puts another spoiler in it, and stays revealed when the text only grows; a name that arrives later in an image's address or alt text blurs."
+failure_mode: "A framework that draws a component again, or a site that wants its spoilers read, takes the blur off; a feed that reuses its elements shows a new spoiler in place of a revealed one."
+input:
+  blocked: "Game of Thrones"
+expect:
+  blurred: ["rerendered", "relabelled", "forged", "script-clicked", "recycled", "late-source", "late-alt"]
+  shown: ["expanded"]
+guards: ["UC-03", "UC-04", "SEC-01"]
+metrics: ["NS-01"]

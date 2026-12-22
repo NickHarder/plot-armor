@@ -18,6 +18,12 @@ export interface HoverCardActions {
   readonly extraAction?: HoverCardExtraAction;
 }
 
+/** The installed card. */
+export interface HoverCard {
+  /** Removes the card, if one is shown. */
+  hide(): void;
+}
+
 /** A third button on the card, offered only where it can act. */
 export interface HoverCardExtraAction {
   readonly label: string;
@@ -52,7 +58,7 @@ const cardStyle = `
 `;
 
 /** Installs the card's listeners on the window; it appears over a blurred block on hover. */
-export function installHoverCard(actions: HoverCardActions): void {
+export function installHoverCard(actions: HoverCardActions): HoverCard {
   const cardState: { host: HTMLElement | undefined; container: Element | undefined } = {
     host: undefined,
     container: undefined,
@@ -69,8 +75,18 @@ export function installHoverCard(actions: HoverCardActions): void {
   const showCard = (container: Element, reason: string): void => {
     hideCard();
     const containerBox = container.getBoundingClientRect();
+    // Over the block's corner, but always inside the window: a long block's corner can be above it,
+    // and a narrow block at the right edge would push the card out.
+    const cardLeft = Math.min(
+      Math.max(containerBox.left, 0),
+      Math.max(document.documentElement.clientWidth - cardWidthPixels, 0),
+    );
+    const cardTop = Math.min(
+      Math.max(containerBox.top, 0),
+      Math.max(window.innerHeight - cardHeightPixels, 0),
+    );
     const host = document.createElement(hoverCardTag);
-    host.style.cssText = `position: absolute; z-index: 2147483647; left: ${containerBox.left + window.scrollX}px; top: ${containerBox.top + window.scrollY}px; width: ${cardWidthPixels}px; height: ${cardHeightPixels}px;`;
+    host.style.cssText = `position: fixed; z-index: 2147483647; left: ${cardLeft}px; top: ${cardTop}px; width: ${cardWidthPixels}px; height: ${cardHeightPixels}px;`;
     const shadowRoot = host.attachShadow({ mode: "closed" });
     const styleElement = document.createElement("style");
     styleElement.textContent = cardStyle;
@@ -89,11 +105,13 @@ export function installHoverCard(actions: HoverCardActions): void {
     notASpoilerButton.textContent = "Not a spoiler";
     showButton.addEventListener("click", (clickEvent) => {
       clickEvent.stopPropagation();
+      if (!clickEvent.isTrusted) return;
       actions.onShow(container);
       hideCard();
     });
     notASpoilerButton.addEventListener("click", (clickEvent) => {
       clickEvent.stopPropagation();
+      if (!clickEvent.isTrusted) return;
       actions.onNotASpoiler(container);
       hideCard();
     });
@@ -151,4 +169,9 @@ export function installHoverCard(actions: HoverCardActions): void {
     },
     { capture: true },
   );
+
+  // The card is fixed to the window: once the page scrolls under it, it points at nothing.
+  window.addEventListener("scroll", hideCard, { capture: true, passive: true });
+
+  return { hide: hideCard };
 }

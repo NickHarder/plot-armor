@@ -1,7 +1,7 @@
 /**
  * Pausing: the person can turn Plot Armor off on one site, or pause it everywhere, from the popup,
  * as Plainlink and No Sale allow. A paused page stands down at once and is left as the site sent
- * it; resuming takes effect on the next load. Kept in chrome.storage.local, never synced.
+ * it; resuming protects it again at once. Kept in chrome.storage.local, never synced.
  */
 
 /** Whether Plot Armor is paused on every site. */

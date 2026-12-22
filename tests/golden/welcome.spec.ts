@@ -17,9 +17,10 @@ test(`${welcomeCase.id}: ${welcomeCase.statement}`, async () => {
   const session = await launchExtensionSession();
   const welcomeAddress = `chrome-extension://${session.extensionId}/${stringField(welcomeCase.input, "welcome_page")}`;
   const isWelcomePage = (page: Page): boolean => page.url() === welcomeAddress;
-  const welcomePage =
-    session.context.pages().find(isWelcomePage) ??
-    (await session.context.waitForEvent("page", { predicate: isWelcomePage, timeout: 5000 }));
+  // Polled, not awaited as a "page" event: a new tab reports itself before it has its address.
+  await expect.poll(() => session.context.pages().some(isWelcomePage)).toBe(true);
+  const welcomePage = session.context.pages().find(isWelcomePage);
+  if (welcomePage === undefined) throw new Error("the welcome page closed");
   expect(isWelcomePage(welcomePage)).toBe(welcomeCase.expect.opens_on_install);
   await welcomePage.waitForLoadState("domcontentloaded");
 
