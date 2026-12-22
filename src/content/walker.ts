@@ -125,7 +125,13 @@ function plainOwnerOf(
 
 /** Tags whose text a person types or picks, or that hold no page text at all. */
 const fieldTags: ReadonlySet<string> = new Set(["INPUT", "TEXTAREA", "SELECT", "OPTION"]);
-const skippedTags: ReadonlySet<string> = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
+const skippedTags: ReadonlySet<string> = new Set([
+  "SCRIPT",
+  "STYLE",
+  "NOSCRIPT",
+  "TEMPLATE",
+  "TITLE",
+]);
 const describingAttributes = ["alt", "title", "aria-label"] as const;
 /** How many nodes the walk visits between looks at the clock. */
 const nodesBetweenClockReads = 32;
@@ -344,7 +350,12 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
   }
 
   // The root may itself be an owner, inside an owner that is not walked (its text is the root's).
-  if (isField(root) || root.closest("[contenteditable]:not([contenteditable='false'])") !== null) {
+  // A script the page adds, or its new title, is a root of its own, and is no more read than below.
+  if (
+    skippedTags.has(root.tagName) ||
+    isField(root) ||
+    root.closest("[contenteditable]:not([contenteditable='false'])") !== null
+  ) {
     walkIsDone = true;
   } else {
     if (root.tagName.includes("-")) rules.onCustomElement?.(root);

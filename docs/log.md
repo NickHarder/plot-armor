@@ -5,6 +5,9 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Fix**: a script or a new title the page adds late is no longer marked as a blurred block and
+  counted in the popup when its text names a term (GP-25).
+* **Decision** (the owner, 2026-12-22): nothing is submitted to a store for now.
 * **Update** (version 0.3.0, not released): Plot Armor reads what a page holds beside its own text:
   frames, which follow the pause and the allow-list of the page around them (GP-24), open shadow
   roots (GP-25), and pictures painted as a background or shown as a video's poster, by the words

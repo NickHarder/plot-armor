@@ -131,6 +131,14 @@ test(`${componentsCase.id}: ${componentsCase.statement}`, async () => {
     const changing = document.querySelector("early-card")?.shadowRoot?.querySelector(".changes");
     if (changing) changing.textContent = text;
   }, spoiler);
+  // Code and the tab's title are not on the page: added late, they are neither marked nor counted.
+  await page.evaluate((text) => {
+    const lateScript = document.createElement("script");
+    lateScript.type = "application/json";
+    lateScript.textContent = JSON.stringify({ text });
+    document.body.append(lateScript);
+    document.title = text;
+  }, spoiler);
   await expect(page.locator("early-card .changes")).toHaveClass(/sg-blur/);
   await expect(page.locator("css=.sg-blur")).toHaveCount(
     numberField(componentsCase.expect, "blurred_in_component"),

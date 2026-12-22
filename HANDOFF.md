@@ -44,13 +44,13 @@ stage (copies of the brand kit; never edit them here).
 
 ## Next steps, in order
 
-1. The owner uploads Plot Armor 0.2.0 (tagged and published on GitHub, 2026-12-22).
-2. The owner uploads Plot Armor Images; its new id goes into `src/worker/companion-ids.json`, so
-   that Plot Armor answers the add-on.
-3. Then `v0.3.0` is tagged, with that id in it: frames, web components, background pictures and
-   video posters, and a faster scan.
+1. Nothing is submitted to a store for now (the owner, 2026-12-22): build on. The store keeps 0.1.0,
+   with its fault on YouTube and Reddit (GP-20), until an update goes up.
+2. When the owner submits again: Plot Armor first, then Plot Armor Images, whose new id goes into
+   `src/worker/companion-ids.json` so that Plot Armor answers the add-on.
+3. `v0.2.0` is tagged. 0.3.0 is not: tagging it also moves the public privacy page to its version.
 4. The owner decides PF-01: restate the bar, or accept the miss (p95 about a quarter below 0.2.0's).
-5. The owner uploads the Firefox zip to addons.mozilla.org; then the README and the site name it.
+5. Later, the owner uploads the Firefox zip to addons.mozilla.org; then the README and the site name it.
 6. The owner records X and Instagram pages on the Mac; then Phase 4b, part two.
 7. Choose the next work from what users report, per `docs/guides/feature-ideas.md`. Plot Armor
    stays free; no paid plan.
@@ -62,7 +62,7 @@ a text field is never blurred; text in pictures is read in English only.
 ## Open, for the owner
 
 - **You act:** approve DV-11 to DV-14 in `docs/ARCHITECTURE.md`, DQ-09 and the DQ-01 re-measurement in `docs/audit/data-quality.md` and `docs/AUDIT.md`, and re-approve `docs/PLAN.md` and `docs/guides/evals.md` (approval).
-- **You act:** upload Plot Armor 0.2.0, then Plot Armor Images, to the Chrome Web Store, and the two trailers to YouTube (account).
+- **You act**, when submitting again: upload Plot Armor, then Plot Armor Images, to the Chrome Web Store, and the two trailers to YouTube (account).
 - **You act:** allow `pull_request_target` for `check.yml` in `plot-armor-packs`: GitHub blocks it by default in public repositories since 2026-12-02, so the packs check no longer starts on pull requests (setting).
 - **You act:** review community pull requests in `plot-armor-packs`; renew its `PLOT_ARMOR_READ_TOKEN` before it expires (`scripts/owner_setup_mac.sh` after deleting the secret) (approval).
 - **You act:** register an addons.mozilla.org developer account; upload `plot-armor-firefox.zip` from the draft release with the source the upload asks for (the repository at the tag; `npm ci && npm run build:firefox`), ticking both Firefox and Firefox for Android (account).
