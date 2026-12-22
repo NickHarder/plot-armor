@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <title>Meme wall</title>
     <!-- The feed Plot Armor Images' promo films (scripts/make_addon_promo.ts): an invented meme
-         wall, three posts whose pictures the script draws and serves from this machine. Only the
-         middle picture's words name a blocked term; nothing in the page's own text does. -->
+         wall, three posts whose pictures the script draws and serves from this machine. The middle one is
+         a video's cover. Only its words name a blocked term; nothing in the page's own text does. -->
     <style>
       html, body { margin: 0; background: #eef1f5; }
       body { font-family: "Inter", system-ui, sans-serif; color: #0f1419; padding: 28px 32px; }
@@ -18,7 +18,9 @@
       .avatar { width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
       .name { font-weight: 700; font-size: 15px; }
       .handle { color: #536471; font-size: 13px; }
-      .post img { display: block; width: 272px; height: 272px; border-radius: 10px; }
+      .post img, .post video { display: block; width: 272px; height: 272px; border-radius: 10px; }
+      .clip { position: relative; }
+      .length { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(15, 20, 25, .8); color: #fff; font-size: 13px; font-weight: 600; pointer-events: none; }
       .actions { display: flex; gap: 22px; margin: 10px 0 0; color: #536471; font-size: 13px; }
     </style>
   </head>
@@ -32,7 +34,7 @@
       </article>
       <article class="post">
         <div class="head"><div class="avatar" style="background:#b83b5e">DR</div><div><div class="name">dracarys_daily</div><div class="handle">@dracarys_daily · 1h</div></div></div>
-        <img data-promo="meme-spoiler" src="/pictures/meme-spoiler.png" alt="">
+        <div class="clip"><video data-promo="meme-spoiler" poster="/pictures/meme-spoiler.png"></video><span class="length">▶ 0:12</span></div>
         <div class="actions"><span>412 replies</span><span>18k likes</span></div>
       </article>
       <article class="post">

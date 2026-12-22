@@ -270,6 +270,7 @@ await popupPage.waitForFunction(() =>
 );
 const popupTypedShot = await shotOf(popupPage, "popup-typed");
 const addButtonBox = await boxOf(popupPage, "#add-pack");
+const entryLabelBox = await boxOf(popupPage, 'label[for="pack-entry"]');
 await popupPage.click("#add-pack");
 await popupPage.waitForSelector("#remove-house-of-the-dragon");
 await popupPage.mouse.move(350, 890);
@@ -377,23 +378,25 @@ const controlPlace: ShotPlace = {
   top: 210,
   scale: 1.7,
 };
-/** The popup's window, from its top to the title just blocked, beside the caption. */
-const popupCropHeight = blockedCardBox.y + blockedCardBox.height + 14;
-const popupScale = Math.min(620 / popupCropHeight, 1.75);
-const popupPlace: ShotPlace = {
-  crop: { x: 0, y: 0, width: 360, height: popupCropHeight },
-  left: stageSize.width - 70 - 360 * popupScale,
-  top: (stageSize.height - popupCropHeight * popupScale) / 2,
-  scale: popupScale,
-};
-/** The trending list's window. */
-const trendingCropHeight = trendingListBox.y + trendingListBox.height + 24 - trendingHeadingBox.y;
-const trendingPlace: ShotPlace = {
-  crop: { x: 0, y: trendingHeadingBox.y - 12, width: 360, height: trendingCropHeight },
-  left: stageSize.width - 70 - 360 * 1.75,
-  top: (stageSize.height - trendingCropHeight * 1.75) / 2,
-  scale: 1.75,
-};
+/** The scale of the popup's windows: large enough to read its small print, beside the caption. */
+const popupScale = 1.95;
+/** Returns the place of a part of the popup, on the right, centred, that starts and ends at a height. */
+function popupPlaceOf(top: number, bottom: number): ShotPlace {
+  const height = Math.min(bottom - top, 640 / popupScale);
+  return {
+    crop: { x: 0, y: top, width: 360, height },
+    left: stageSize.width - 60 - 360 * popupScale,
+    top: (stageSize.height - height * popupScale) / 2,
+    scale: popupScale,
+  };
+}
+/** The popup from the field a show is typed in to the title just blocked. */
+const popupPlace = popupPlaceOf(entryLabelBox.y - 8, blockedCardBox.y + blockedCardBox.height + 14);
+/** The trending list. */
+const trendingPlace = popupPlaceOf(
+  trendingHeadingBox.y - 12,
+  trendingListBox.y + trendingListBox.height + 12,
+);
 
 /** The stage of a cut: its scenes, the corner icon, the pointer and the accent bar. */
 function stageHtmlOf(isUpright: boolean): string {
@@ -410,7 +413,7 @@ function stageHtmlOf(isUpright: boolean): string {
     ${shotWindowHtml("feed-forum", forumShot, forumPlace)}
   </div>
   <div class="scene" id="block">
-    <div class="at" style="left:80px;top:230px;width:${popupPlace.left - 130}px">
+    <div class="at" style="left:70px;top:200px;width:${popupPlace.left - 100}px">
       <div class="caption" id="block-caption" style="padding:0;opacity:0">Type a show. That’s it.</div>
       <div class="sub pop" id="block-sub" style="padding:0;margin-top:24px">Its characters, places and twists blur on every page.</div>
     </div>
@@ -419,7 +422,7 @@ function stageHtmlOf(isUpright: boolean): string {
     ${shotWindowHtml("block-added", popupAddedShot, popupPlace, "opacity:0;box-shadow:none")}
   </div>
   <div class="scene" id="trending">
-    <div class="at" style="left:80px;top:230px;width:${trendingPlace.left - 130}px">
+    <div class="at" style="left:70px;top:200px;width:${trendingPlace.left - 100}px">
       <div class="caption" id="trending-caption" style="padding:0;opacity:0">Or tap what everyone’s watching.</div>
     </div>
     ${shotWindowHtml("trending-list", popupEmptyShot, trendingPlace)}

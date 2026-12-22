@@ -27,6 +27,34 @@ describe(`${aliasResolutionCase.id}: ${aliasResolutionCase.statement}`, () => {
     expect(resolution?.termCount).toBeGreaterThan(0);
   });
 
+  test.each([
+    ["gameofthrones", "game-of-thrones"],
+    ["#GameOfThrones", "game-of-thrones"],
+    ["GoT season 3", "game-of-thrones"],
+    ["game of throns", "game-of-thrones"],
+    ["gmae of thrones", "game-of-thrones"],
+    ["breaking-bad", "breaking-bad"],
+    ["house of dragon", "house-of-the-dragon"],
+    ["house of the dragons", "house-of-the-dragon"],
+  ])("“%s”, as people type it, names its pack", (popupEntry, expectedPackId) => {
+    expect(resolvePackEntry(popupEntry, bundledPacks)?.packId).toBe(expectedPackId);
+  });
+
+  test("a short entry with a wrong letter, and one near two packs, are not guessed", () => {
+    expect(resolvePackEntry("gof", bundledPacks)).toBeUndefined();
+    expect(resolvePackEntry("the", bundledPacks)).toBeUndefined();
+    const [firstPack] = bundledPacks;
+    if (firstPack === undefined) throw new Error("no bundled pack");
+    const nearPacks = ["Harbour Lights", "Harbour Nights"].map((title) => ({
+      ...firstPack,
+      id: title,
+      title,
+      aliases: [],
+    }));
+    expect(resolvePackEntry("harbour kights", nearPacks)).toBeUndefined();
+    expect(resolvePackEntry("harbour lights", nearPacks)?.packId).toBe("Harbour Lights");
+  });
+
   test("an entry that names no pack resolves to nothing rather than a guess", () => {
     expect(resolvePackEntry("a show nobody packed", bundledPacks)).toBeUndefined();
     expect(resolvePackEntry("   ", bundledPacks)).toBeUndefined();

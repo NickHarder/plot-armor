@@ -43,3 +43,17 @@ main.settings {
   justify-content: space-between;
   padding: 3px 0;
 }
+/* The file picker's button, as the other buttons look. */
+input[type="file"]::file-selector-button {
+  background: var(--surface);
+  border: 1px solid var(--button);
+  border-radius: 999px;
+  color: var(--button);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 8px;
+  min-height: 26px;
+  padding: 3px 12px;
+}
