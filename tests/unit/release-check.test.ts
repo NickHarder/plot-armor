@@ -1,8 +1,8 @@
 /**
  * The release check (docs/PLAN.md, Phase 9): RL-01, the manifest asks for exactly what the plan
  * names; RL-02, the package is reproducible and the check refuses a zip that is not the build;
- * RL-03, the listing draft justifies every permission and declares no data collected; RL-04, the
- * slur filter's list ships only as hashes.
+ * RL-03 and RL-08, the two listing drafts justify every permission and tick the data that is read;
+ * RL-04, the slur filter's list ships only as hashes.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -22,6 +22,7 @@ const repositoryRoot = join(import.meta.dirname, "..", "..");
 const manifestCase = loadEvalCase("RL-01");
 const packageCase = loadEvalCase("RL-02");
 const listingCase = loadEvalCase("RL-03");
+const addonListingCase = loadEvalCase("RL-08");
 const manifest = JSON.parse(
   readFileSync(join(repositoryRoot, stringField(manifestCase.input, "manifest")), "utf8"),
 ) as Record<string, unknown>;
@@ -84,19 +85,19 @@ describe(`${packageCase.id}: ${packageCase.statement}`, () => {
   });
 });
 
-describe(`${listingCase.id}: ${listingCase.statement}`, () => {
+describe.each([listingCase, addonListingCase])("$id: $statement", (oneListingCase) => {
   const listing = readFileSync(
-    join(repositoryRoot, stringField(listingCase.input, "listing")),
+    join(repositoryRoot, stringField(oneListingCase.input, "listing")),
     "utf8",
   );
+  const listedManifest = JSON.parse(
+    readFileSync(join(repositoryRoot, stringField(oneListingCase.input, "manifest")), "utf8"),
+  ) as { permissions: string[]; host_permissions: string[]; description: string };
 
   test("every permission the manifest asks for has a justification row", () => {
-    const requested = [
-      ...(manifest.permissions as string[]),
-      ...(manifest.host_permissions as string[]),
-    ].sort();
+    const requested = [...listedManifest.permissions, ...listedManifest.host_permissions].sort();
     expect(requested).toEqual(
-      [...stringListField(listingCase.expect, "justified_permissions")].sort(),
+      [...stringListField(oneListingCase.expect, "justified_permissions")].sort(),
     );
     for (const permission of requested) {
       expect(listing, permission).toMatch(
@@ -105,10 +106,16 @@ describe(`${listingCase.id}: ${listingCase.statement}`, () => {
     }
   });
 
-  test("the data disclosure says nothing is collected", () => {
+  test("the summary is the manifest's description, within the store's 132 characters", () => {
+    expect(listing).toContain(listedManifest.description);
+    expect(listedManifest.description.length).toBeLessThanOrEqual(132);
+  });
+
+  test("the data disclosure ticks what is read and says none of it is sent", () => {
     expect(listing).toContain(
-      `Data collected: ${stringField(listingCase.expect, "data_collected")}`,
+      `Data types ticked: ${stringField(oneListingCase.expect, "data_types_ticked")} (`,
     );
+    expect(listing.replace(/\s+/g, " ")).toContain("is sent to the developer or to anyone else");
   });
 });
 

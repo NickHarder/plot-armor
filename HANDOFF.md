@@ -3,7 +3,7 @@
 If you are picking this work up, human or model: read this file top to bottom first. The `handoff` skill
 refreshes it; it describes the current state.
 
-Last updated: 2026-10-23, from a Claude Code cloud session. The work runs in the cloud from here on.
+Last updated: 2026-12-22, from a Claude Code cloud session.
 
 ## Where things stand
 
@@ -22,44 +22,47 @@ slices are merged too (#11 to #22):
 | Hidden scores (#20) | A team's results blur until "I watched the game" | GP-12, MT-06 |
 | Community packs (#22) | The check, the daily intake and a Community badge; `plot-armor-packs` is open, its check passing | PK-14 |
 
-Trending is live since 2026-10-19: the signed daily file is at
-`https://nickharder.github.io/plot-armor-site/daily.json`, and the extension's check accepts it
-with the production key. This repository is `plot-armor`, private; `plot-armor-site` and
-`plot-armor-packs` are public. **Version 0.1.0 is published on the Chrome Web Store
-(the owner, 2026-10-22), at
-https://chromewebstore.google.com/detail/plot-armor/lgadnhmifdlafjompobnbaoogfjcjnej**; the Release workflow's draft holds `plot-armor.zip` and
-`plot-armor-firefox.zip`. A 50-second, tongue-in-cheek promo trailer with music is in `store/promo-trailer.mp4`
-(`scripts/make_promo_trailer.ts`). What waits on the owner: the
-addons.mozilla.org upload; the listing's re-approval (it gained the marquee tile, the video and a
-support address); the documents changed since their approval; the recordings for Phase 4b's
-adapters and PF-01's re-measurement. TR-02 is met: Wikipedia's cast lists give new films their
-packs, 16 of 20 frozen suggestions and 15 of 20 in the live file of 2026-10-20 (DQ-09).
+Trending is live since 2026-10-19: the signed file at
+`https://nickharder.github.io/plot-armor-site/daily.json` is rebuilt every week (Mondays 18:17 UTC;
+the extension checks it daily). This repository is `plot-armor`, private; `plot-armor-site` and
+`plot-armor-packs` are public. **Version 0.1.0 is on the Chrome Web Store** at
+https://chromewebstore.google.com/detail/plot-armor/lgadnhmifdlafjompobnbaoogfjcjnej, and **0.2.0
+is ready to replace it**: on a new install 0.1.0 leaves YouTube's and Reddit's cards invisible until
+a title is blocked (GP-20), and it misses text outside paragraphs, lists and headings (GP-18).
+Plot Armor Images 0.2.0 is ready too, and not published. Both listings are in `docs/listing/`;
+the images and videos are in `store/` and `store/addon/`, drawn by `scripts/make_store_images.ts`,
+`scripts/make_promo_trailer.ts` and `scripts/make_addon_promo.ts` on the family's shared frames and
+stage (copies of the brand kit; never edit them here).
 
 | Area | State | Proof |
 |---|---|---|
-| Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; matches `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
+| Scaffold | Neutral core, GitHub Actions CI, no Python layer, no demo, skills vendored; at the scaffold, matched `copier copy` of v0.15.2 file for file (only the generated index files and `_src_path` differ) | `.copier-answers.yml` (ai-kit `v0.15.2`) |
 | Brief | Written, draft | `docs/references/brief.md` |
-| Gate | Green: lint, ts (Biome, `tsc`, 153 Vitest tests), golden (35 Playwright tests in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
+| Gate | Green: lint, ts (Biome, `tsc`, Vitest), golden (Playwright in Chromium), secrets; RL-06 in Firefox in CI | `make gate` |
 | Gate ladder | Gates 0–5 approved; Phases 1–10 and Phase 4b's tools built; Phase 4b's adapters wait on recordings | `make docs-status`; `make trace` |
 | Product code | `src/` (matcher, packs, storage, worker, popup, content script, site adapters), five curated packs in `packs/`, `pipeline/` (trending, generated and community packs, signing), `manifest.json` and the Firefox manifest of `scripts/firefox_manifest.ts` | `make gate`; `npm run build`, then load `dist/` unpacked |
 
 ## Next steps, in order
 
-1. Watch the daily Trending run (18:17 UTC); a failed run keeps yesterday's file live.
-2. The owner records pages on the Mac; then Phase 4b, part two.
-3. The owner decides PF-01 (a restated bar, or more scanner work; PERF-05 has the measurements:
-   p95 88 to 98 ms after the latest cuts, against 30 ms).
-4. The owner uploads the Firefox zip to addons.mozilla.org; then the README and the site name it
-   beside the Chrome Web Store link.
-5. After launch, choose the next work from what users report (the popup's report and request
-   links open issues in `plot-armor-packs`), per `docs/guides/feature-ideas.md`. Plot Armor stays
-   free; no paid plan.
-6. Community pull requests in `plot-armor-packs` are reviewed and merged by the owner.
+1. The owner tags `v0.2.0`; the Release workflow drafts the zips; the owner uploads Plot Armor.
+2. The owner uploads Plot Armor Images; its new id goes into `src/worker/companion-ids.json`, and
+   Plot Armor is released again so that it answers the add-on.
+3. Watch the first weekly Trending run since its fix (the first since ubuntu-latest changed); a
+   failed run keeps the last file live.
+4. The owner decides PF-01: restate the bar, or more scanner work (p95 47 ms against 30 ms).
+5. The owner uploads the Firefox zip to addons.mozilla.org; then the README and the site name it.
+6. The owner records X and Instagram pages on the Mac; then Phase 4b, part two.
+7. Choose the next work from what users report, per `docs/guides/feature-ideas.md`. Plot Armor
+   stays free; no paid plan.
+
+Known limits: frames, shadow roots, background pictures and video are not read; a block that holds
+a text field is never blurred; text in pictures is read in English only.
 
 ## Open, for the owner
 
 - **You act:** approve DV-11 to DV-14 in `docs/ARCHITECTURE.md`, DQ-09 and the DQ-01 re-measurement in `docs/audit/data-quality.md` and `docs/AUDIT.md`, and re-approve `docs/PLAN.md` and `docs/guides/evals.md` (approval).
-- **You act:** register the Chrome Web Store developer account and pay its US$5 fee (paid account).
+- **You act:** upload Plot Armor 0.2.0, then Plot Armor Images, to the Chrome Web Store, and the two trailers to YouTube (account).
+- **You act:** allow `pull_request_target` for `check.yml` in `plot-armor-packs`: GitHub blocks it by default in public repositories since 2026-12-02, so the packs check no longer starts on pull requests (setting).
 - **You act:** review community pull requests in `plot-armor-packs`; renew its `PLOT_ARMOR_READ_TOKEN` before it expires (`scripts/owner_setup_mac.sh` after deleting the secret) (approval).
 - **You act:** register an addons.mozilla.org developer account; upload `plot-armor-firefox.zip` from the draft release with the source the upload asks for (the repository at the tag; `npm ci && npm run build:firefox`), ticking both Firefox and Firefox for Android (account).
 - **You act:** approve DV-05's update and DQ-01's Phase 10 note (approval).

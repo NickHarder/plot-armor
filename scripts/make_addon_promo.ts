@@ -4,13 +4,14 @@
  * brand codes (the icon in the corner from the first frame, the blade that cuts the problem in two,
  * the shared end card):
  *
- * - `promo-trailer.mp4`: 40 seconds, 1920x1080, with music (scripts/family_music.ts): a meme wall
+ * - `promo-trailer.mp4`: 30 seconds, 1920x1080, with music (scripts/family_music.ts): a meme wall
  *   where one picture spells out a spoiler that a text blocker cannot read; the blade cuts the
  *   wall and the same wall with the add-on flies in, the spoiler blurred; the hover card says why
- *   and a click shows it; the memes that name nothing stay clear; read on the device; the end card.
+ *   and a click shows it; the memes that name nothing stay clear, each read in the browser; the
+ *   end card.
  * - `promo-video.mp4`: 15 seconds, 1280x720: the problem, the fix, the end card.
  * - `promo-short.mp4`: the same 15 seconds upright, 1080x1920, on the spoiler's own post.
- * - Four 1280x800 screenshots, the 440x280 tile and the 1400x560 marquee, in the family's frames
+ * - Five 1280x800 screenshots, the 440x280 tile and the 1400x560 marquee, in the family's frames
  *   (scripts/store_frames.ts).
  *
  * Every picture of a page is the real add-on beside the real Plot Armor, both built from this
@@ -23,7 +24,7 @@
  *
  * --stills saves two stills of every scene of every cut, and the page shots, and encodes nothing.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
@@ -33,8 +34,9 @@ import {
   addPacksThroughPopup,
   launchExtensionSession,
 } from "../tests/support/extension-session.ts";
-import { beatSeconds, type MusicPlan, promoMusicWav } from "./family_music.ts";
+import { promoMusicWav } from "./family_music.ts";
 import {
+  cameraMovedIn,
   cornerIconHtml,
   cornerIconShown,
   endCardAnimations,
@@ -52,22 +54,33 @@ import {
   type StageAnimation,
   sceneShown,
   shownBetween,
-  shownOnCut,
-  slammedIn,
-  stills,
   subtractAnimations,
   subtractStrokeHtml,
   uprightStageSize,
 } from "./family_stage.ts";
 import {
+  cutFormats,
+  keptShot,
+  musicPlanOf,
+  onStage,
+  type PixelBox,
+  type PromoCut,
+  pngAddress,
+  type ShotPlace,
+  saveStills,
+  shotWindowHtml,
+  stageBoxOf,
+} from "./promo_cuts.ts";
+import {
   beforeAfterPictures,
-  cardPicture,
   croppedPicture,
   type FamilyMember,
+  familyClosingLineWithRequests,
   familyFontFaceCss,
   marqueeTilePage,
   marqueeTileSizeInPixels,
   pictureAreaHeightInPixels,
+  privacyFactsPicture,
   screenshotPage,
   screenshotSizeInPixels,
   smallTilePage,
@@ -103,18 +116,9 @@ const memes = {
 } as const;
 type MemeName = keyof typeof memes;
 
-/** A PNG or SVG as a data address. */
-function dataAddressOf(bytes: Buffer, mimeType = "image/png"): string {
-  return `data:${mimeType};base64,${bytes.toString("base64")}`;
-}
-
 /** Keeps a page shot, and saves it beside the stills when --stills asks for them. */
 function kept(name: string, shot: Buffer): Buffer {
-  if (stillsDirectory !== undefined) {
-    mkdirSync(stillsDirectory, { recursive: true });
-    writeFileSync(join(stillsDirectory, `shot-${name}.png`), shot);
-  }
-  return shot;
+  return keptShot(name, shot, stillsDirectory);
 }
 
 /** Draws one meme, 600x600, and returns its PNG bytes. */
@@ -147,7 +151,7 @@ async function waitForWallRead(page: Page): Promise<void> {
 }
 
 /** Returns an element's box, in CSS pixels, or fails. */
-async function boxOf(page: Page, selector: string) {
+async function boxOf(page: Page, selector: string): Promise<PixelBox> {
   const box = await page.locator(selector).first().boundingBox();
   if (box === null) throw new Error(`make_addon_promo: ${selector} is not on the page`);
   return box;
@@ -238,13 +242,12 @@ await wallPage.waitForTimeout(700);
 const wallRevealedShot = kept("wall-revealed", await wallPage.screenshot());
 
 const addonPopupPage = await session.context.newPage();
-await addonPopupPage.setViewportSize({ width: 360, height: 560 });
+await addonPopupPage.setViewportSize({ width: 320, height: 560 });
 await addonPopupPage.goto(`chrome-extension://${testExtensionIdOf("image-addon")}/popup.html`);
 await addonPopupPage.waitForTimeout(600);
-const addonPopupShot = kept(
-  "addon-popup",
-  await addonPopupPage.screenshot({ clip: { x: 0, y: 0, width: 360, height: 395 } }),
-);
+const addonPopupShot = kept("addon-popup", await addonPopupPage.screenshot());
+const lastSwitchBox = await boxOf(addonPopupPage, "label:has(#match-pictures)");
+const addonPopupCropHeight = Math.ceil(lastSwitchBox.y + lastSwitchBox.height + 14);
 server.close();
 await session.context.close();
 
@@ -253,75 +256,33 @@ await session.context.close();
 
 const brand: FamilyBrand = {
   name: "Plot Armor Images",
-  iconAddress: dataAddressOf(readFileSync(join(addonStoreDirectory, "icon-512.png"))),
+  iconAddress: pngAddress(readFileSync(join(addonStoreDirectory, "icon-512.png"))),
   deepAccent: navy,
   brightAccent: amber,
   tagline: "Stay unspoiled. Even in memes.",
   detail: "Works with Plot Armor.",
+  closingLine: familyClosingLineWithRequests,
 };
 
-/** The scenes, in order; a cut plays some of them. */
-const sceneNames = ["problem", "fix", "why", "clear", "privacy", "close"] as const;
-type SceneName = (typeof sceneNames)[number];
+/** The scenes, in order; the short cuts play the first, the second and the last. */
+type SceneName = "problem" | "fix" | "why" | "clear" | "close";
 
-/** A cut: when each scene starts and ends, its stage, its scale and its file. */
-interface Cut {
-  readonly fileName: string;
-  readonly totalSeconds: number;
-  readonly upright: boolean;
-  readonly scale: number;
-  readonly sceneSeconds: Partial<Record<SceneName, readonly [number, number]>>;
-}
-
-const trailerCut: Cut = {
-  fileName: "promo-trailer.mp4",
-  totalSeconds: 40,
-  upright: false,
-  scale: 1.5,
-  sceneSeconds: {
-    problem: [0, 8],
-    fix: [8, 15],
-    why: [15, 22],
-    clear: [22, 28],
-    privacy: [28, 33],
-    close: [33, 40],
+const shortScenes = { problem: [0, 4], fix: [4, 10], close: [10, 15] } as const;
+const cuts: readonly PromoCut<SceneName>[] = [
+  {
+    ...cutFormats.trailer,
+    subtractSeconds: 5.5,
+    sceneSeconds: {
+      problem: [0, 5],
+      fix: [5, 13],
+      why: [13, 19],
+      clear: [19, 25],
+      close: [25, 30],
+    },
   },
-};
-/** The 15-second cuts: the problem, the fix, the end card. */
-const shortScenes = { problem: [0, 5], fix: [5, 10], close: [10, 15] } as const;
-const shortCut: Cut = {
-  fileName: "promo-video.mp4",
-  totalSeconds: 15,
-  upright: false,
-  scale: 1,
-  sceneSeconds: shortScenes,
-};
-const uprightCut: Cut = {
-  fileName: "promo-short.mp4",
-  totalSeconds: 15,
-  upright: true,
-  scale: 1.5,
-  sceneSeconds: shortScenes,
-};
-
-/** Moments, in seconds from a scene's start in the trailer; shorter cuts keep the proportions. */
-const problemMoments = { ring: 1.4, cannot: 3.6 } as const;
-/** The answer lands with the new wall, on the frame the blade's work ends. */
-const fixMoments = { subtract: 0.5, blurs: 3.6 } as const;
-const whyMoments = { pointerShown: 0.6, hover: 1.6, click: 4.0 } as const;
-
-/** Where a shot sits on the stage: the part of it shown (CSS pixels), its corner and its scale. */
-interface ShotPlace {
-  readonly crop: {
-    readonly x: number;
-    readonly y: number;
-    readonly width: number;
-    readonly height: number;
-  };
-  readonly left: number;
-  readonly top: number;
-  readonly scale: number;
-}
+  { ...cutFormats.wideShort, subtractSeconds: 4.5, sceneSeconds: shortScenes },
+  { ...cutFormats.uprightShort, subtractSeconds: 4.5, sceneSeconds: shortScenes },
+];
 
 /** The wall on the wide stage, and the spoiler's post on the upright one. */
 const widePlace: ShotPlace = {
@@ -337,29 +298,21 @@ const uprightPlace: ShotPlace = {
   scale: 1.9,
 };
 
-/** A point of the page, on the stage. */
-function onStage(point: { x: number; y: number }, place: ShotPlace): { x: number; y: number } {
-  return {
-    x: place.left + (point.x - place.crop.x) * place.scale,
-    y: place.top + (point.y - place.crop.y) * place.scale,
-  };
-}
-
-/** A shot of the page, cropped and scaled to its place, in a window with rounded corners. */
-function shotWindowHtml(id: string, shot: Buffer, place: ShotPlace, extraClass = ""): string {
-  return `<div class="at window ${extraClass}" id="${id}" style="left:${place.left}px;top:${place.top}px;
-    width:${place.crop.width * place.scale}px;height:${place.crop.height * place.scale}px">
-    <img alt="" src="${dataAddressOf(shot)}" style="position:absolute;left:${-place.crop.x * place.scale}px;
-      top:${-place.crop.y * place.scale}px;width:${feedViewport.width * place.scale}px"></div>`;
-}
+/** The hover scene's window: the spoiler's post, close enough to read its hover card. */
+const whyPlace: ShotPlace = {
+  crop: {
+    x: spoilerPostBox.x - 150,
+    y: memeBoxes.spoiler.y - 8,
+    width: spoilerPostBox.width + 300,
+    height: 288,
+  },
+  left: (1280 - (spoilerPostBox.width + 300) * 1.72) / 2,
+  top: 184,
+  scale: 1.72,
+};
 
 /** A ring around one meme, on the stage. */
-function ringHtml(
-  id: string,
-  memeBox: { x: number; y: number; width: number; height: number },
-  place: ShotPlace,
-  color: string,
-): string {
+function ringHtml(id: string, memeBox: PixelBox, place: ShotPlace, color: string): string {
   const corner = onStage(memeBox, place);
   return `<div class="at ring" id="${id}" style="left:${corner.x - 10}px;top:${corner.y - 10}px;
     width:${memeBox.width * place.scale + 20}px;height:${memeBox.height * place.scale + 20}px;border-color:${color}"></div>`;
@@ -370,25 +323,15 @@ function stageHtmlOf(upright: boolean): string {
   const width = upright ? uprightStageSize.width : 1280;
   const height = upright ? uprightStageSize.height : 720;
   const place = upright ? uprightPlace : widePlace;
-  const captionTop = upright ? 150 : 84;
-  const captionSize = upright ? 62 : 54;
+  const captionTop = upright ? 170 : 84;
   const caption = (id: string, text: string): string =>
     `<div class="at centered caption" id="${id}" style="top:${captionTop}px;opacity:0">${text}</div>`;
-  const windowBox = {
-    left: place.left,
-    top: place.top,
-    width: place.crop.width * place.scale,
-    height: place.crop.height * place.scale,
-  };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
   ${familyFontFaceCss(repositoryRoot)}
   ${familyStageCss(width, height)}
-  .caption { font-size: ${captionSize}px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; padding: 0 48px; }
-  .window { border-radius: 16px; overflow: hidden; background: #eef1f5; box-shadow: 0 24px 60px rgba(29, 42, 68, .25); }
   .ring { border: 6px solid ${amber}; border-radius: 16px; opacity: 0; box-shadow: 0 0 0 8px rgba(230, 165, 74, .35); z-index: 5; }
   .pointer { position: absolute; left: 0; top: 0; opacity: 0; z-index: 10; }
   .pointer svg { display: block; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
-  .privacy-line { font-size: 72px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; color: #f5f1e8; opacity: 0; }
 </style></head><body>
   ${cornerIconHtml(brand)}
 
@@ -401,10 +344,12 @@ function stageHtmlOf(upright: boolean): string {
 
   <div class="scene" id="fix">
     ${caption("fix-can", "Plot Armor Images can.")}
-    ${caption("fix-blurs", "It blurs the ones that spoil your show.")}
+    ${caption("fix-blurs", "It blurs the ones that spoil.")}
     ${shotWindowHtml("fix-before", wallBeforeShot, place)}
-    ${shotWindowHtml("fix-after", wallAfterShot, place)}
-    ${subtractStrokeHtml("fix-stroke", brand, windowBox)}
+    <div class="at" id="fix-camera" style="inset:0">
+      ${shotWindowHtml("fix-after", wallAfterShot, place, "opacity:0")}
+    </div>
+    ${subtractStrokeHtml("fix-stroke", brand, stageBoxOf(place))}
   </div>
 
   ${
@@ -413,23 +358,19 @@ function stageHtmlOf(upright: boolean): string {
       : `<div class="scene" id="why">
     ${caption("why-hover", "Hover to see why.")}
     ${caption("why-click", "Click to show it.")}
-    ${shotWindowHtml("why-wall", wallAfterShot, place)}
-    ${shotWindowHtml("why-hovered", wallHoverShot, place)}
-    ${shotWindowHtml("why-revealed", wallRevealedShot, place)}
+    ${shotWindowHtml("why-wall", wallAfterShot, whyPlace)}
+    ${shotWindowHtml("why-hovered", wallHoverShot, whyPlace, "opacity:0;box-shadow:none")}
+    ${shotWindowHtml("why-revealed", wallRevealedShot, whyPlace, "opacity:0;box-shadow:none")}
   </div>
 
   <div class="scene" id="clear">
-    ${caption("clear-caption", "Memes that spoil nothing stay clear.")}
-    ${shotWindowHtml("clear-wall", wallAfterShot, place)}
-    ${ringHtml("clear-ring-pizza", memeBoxes.pizza, place, "#3f8f6b")}
-    ${ringHtml("clear-ring-coffee", memeBoxes.coffee, place, "#3f8f6b")}
-  </div>
-
-  <div class="scene" id="privacy" style="background:${navy};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-    <div class="privacy-line" id="privacy-1">Read on your computer.</div>
-    <div class="privacy-line" id="privacy-2">No upload.</div>
-    <div class="privacy-line" id="privacy-3">No server.</div>
-    <div class="privacy-line" id="privacy-4" style="color:${amber}">No catch.</div>
+    ${caption("clear-stay", "The other memes stay clear.")}
+    ${caption("clear-read", "All read in your browser.")}
+    <div class="at" id="clear-camera" style="inset:0">
+      ${shotWindowHtml("clear-wall", wallAfterShot, place)}
+      ${ringHtml("clear-ring-pizza", memeBoxes.pizza, place, "#3f8f6b")}
+      ${ringHtml("clear-ring-coffee", memeBoxes.coffee, place, "#3f8f6b")}
+    </div>
   </div>`
   }
 
@@ -440,174 +381,102 @@ function stageHtmlOf(upright: boolean): string {
 </body></html>`;
 }
 
+/** The problem: the wall, a ring on the spoiler, and what a text blocker cannot do. */
+function problemAnimations(endSeconds: number): StageAnimation[] {
+  const cannotSeconds = endSeconds * 0.5;
+  return [
+    shownBetween("#problem-hide", -1, cannotSeconds, 0.001),
+    shownBetween("#problem-cannot", cannotSeconds, endSeconds + 1, 0.001),
+    poppedIn("#problem-ring", 0.7, "scale(1.3)"),
+  ];
+}
+
+/** The fix: the blade cuts the wall, the same wall flies in blurred, the camera goes in on it. */
+function fixAnimations(cut: PromoCut<SceneName>, endSeconds: number): StageAnimation[] {
+  const arrivesSeconds = cut.subtractSeconds + 0.6;
+  const blursSeconds = arrivesSeconds + 2.2;
+  return [
+    ...subtractAnimations("fix-stroke", cut.subtractSeconds, ["#fix-before"]),
+    flownIn("#fix-after", arrivesSeconds, "translate(30px, -120px) scale(1.08) rotate(-3deg)"),
+    shownBetween("#fix-can", arrivesSeconds + 0.35, blursSeconds, 0.1),
+    shownBetween("#fix-blurs", blursSeconds, endSeconds + 1, 0.1),
+    cut.upright
+      ? cameraMovedIn("#fix-camera", blursSeconds, endSeconds, { x: 50, y: 62 }, 1.06)
+      : cameraMovedIn("#fix-camera", blursSeconds, endSeconds - 0.6, { x: 50, y: 27 }, 1.14),
+  ];
+}
+
+/** Hover to see why, then a click, and the picture is back. */
+function whyAnimations(start: number, end: number): StageAnimation[] {
+  const hoverSeconds = start + 1.2;
+  const clickSeconds = start + 3.4;
+  const restPoint = onStage(hoverPoint, whyPlace);
+  const fromPoint = { x: restPoint.x + 220, y: restPoint.y + 200 };
+  const pointerStops: PointerStop[] = [
+    { at: 0, ...fromPoint, shown: false },
+    { at: start + 0.3, ...fromPoint, shown: false },
+    { at: start + 0.4, ...fromPoint, shown: true },
+    { at: hoverSeconds, ...restPoint, shown: true },
+    { at: clickSeconds + 0.6, ...restPoint, shown: true },
+    { at: clickSeconds + 0.7, ...restPoint, shown: false },
+  ];
+  return [
+    shownBetween("#why-hover", start - 1, clickSeconds - 0.3, 0.001),
+    shownBetween("#why-click", clickSeconds - 0.3, end + 1, 0.001),
+    shownBetween("#why-hovered", hoverSeconds, clickSeconds + 0.3, 0.12),
+    shownBetween("#why-revealed", clickSeconds + 0.1, end + 1, 0.2),
+    pointerPath("#pointer", pointerStops),
+    pointerPresses("#pointer-press", [clickSeconds]),
+  ];
+}
+
+/** The memes that name nothing: a ring on each, then where the reading happens. */
+function clearAnimations(start: number, end: number): StageAnimation[] {
+  const readSeconds = start + 3;
+  return [
+    shownBetween("#clear-stay", start - 1, readSeconds, 0.001),
+    shownBetween("#clear-read", readSeconds, end + 1, 0.001),
+    poppedIn("#clear-ring-pizza", start + 0.9, "scale(1.3)"),
+    poppedIn("#clear-ring-coffee", start + 1.4, "scale(1.3)"),
+    cameraMovedIn("#clear-camera", readSeconds, end - 0.4, { x: 50, y: 27 }, 1.1),
+  ];
+}
+
 /** Every animation of a cut. */
-function animationsOf(cut: Cut): StageAnimation[] {
-  const place = cut.upright ? uprightPlace : widePlace;
-  const animations: StageAnimation[] = [];
-  const pointerStops: PointerStop[] = [{ at: 0, x: 1300, y: 760, shown: false }];
-  const pointerPressSeconds: number[] = [];
-  const closeStart = cut.sceneSeconds.close?.[0] ?? cut.totalSeconds;
-  animations.push(cornerIconShown(closeStart));
-  for (const sceneName of sceneNames) {
-    const sceneTimes = cut.sceneSeconds[sceneName];
-    if (sceneTimes === undefined) continue;
-    const [startSeconds, endSeconds] = sceneTimes;
-    const trailerTimes = trailerCut.sceneSeconds[sceneName] ?? sceneTimes;
-    const pace = (endSeconds - startSeconds) / (trailerTimes[1] - trailerTimes[0]);
-    const at = (trailerOffsetSeconds: number): number => startSeconds + trailerOffsetSeconds * pace;
-    animations.push(sceneShown(`#${sceneName}`, startSeconds, endSeconds, cut.totalSeconds));
-    if (sceneName === "problem") {
-      animations.push(
-        shownBetween("#problem-hide", at(0), at(problemMoments.cannot), 0.001),
-        shownBetween("#problem-cannot", at(problemMoments.cannot), endSeconds + 1),
-        shownOnCut("#problem-wall", at(0)),
-        poppedIn("#problem-ring", at(problemMoments.ring), "scale(1.3)"),
-      );
-    }
-    if (sceneName === "fix") {
-      const subtractAt = at(fixMoments.subtract);
-      animations.push(
-        ...subtractAnimations("fix-stroke", subtractAt, ["#fix-before"]),
-        flownIn(
-          "#fix-after",
-          subtractAt + 0.6,
-          "translate(30px, -120px) scale(1.08) rotate(-3deg)",
-        ),
-        cut.totalSeconds === trailerCut.totalSeconds
-          ? shownBetween("#fix-can", subtractAt + 0.6, at(fixMoments.blurs))
-          : slammedIn("#fix-can", subtractAt + 0.6),
-      );
-      if (cut.totalSeconds === trailerCut.totalSeconds) {
-        animations.push(shownBetween("#fix-blurs", at(fixMoments.blurs), endSeconds + 1));
-      }
-    }
-    if (sceneName === "why") {
-      const hoverOnStage = onStage(hoverPoint, place);
-      animations.push(
-        shownBetween("#why-hover", at(0), at(whyMoments.click), 0.001),
-        shownBetween("#why-click", at(whyMoments.click), endSeconds + 1),
-        shownBetween("#why-hovered", at(whyMoments.hover), at(whyMoments.click) + 0.2, 0.12),
-        shownBetween("#why-revealed", at(whyMoments.click), endSeconds + 1, 0.2),
-      );
-      pointerStops.push(
-        {
-          at: at(whyMoments.pointerShown),
-          x: hoverOnStage.x + 220,
-          y: hoverOnStage.y + 200,
-          shown: false,
-        },
-        {
-          at: at(whyMoments.pointerShown) + 0.1,
-          x: hoverOnStage.x + 220,
-          y: hoverOnStage.y + 200,
-          shown: true,
-        },
-        { at: at(whyMoments.hover) - 0.1, x: hoverOnStage.x, y: hoverOnStage.y, shown: true },
-        { at: at(whyMoments.click) + 0.6, x: hoverOnStage.x, y: hoverOnStage.y, shown: true },
-        { at: at(whyMoments.click) + 0.7, x: hoverOnStage.x, y: hoverOnStage.y, shown: false },
-      );
-      pointerPressSeconds.push(at(whyMoments.click));
-    }
-    if (sceneName === "clear") {
-      animations.push(
-        shownOnCut("#clear-caption", at(0)),
-        poppedIn("#clear-ring-pizza", at(1.2), "scale(1.3)"),
-        poppedIn("#clear-ring-coffee", at(1.6), "scale(1.3)"),
-      );
-    }
-    if (sceneName === "privacy") {
-      for (const lineIndex of [1, 2, 3, 4]) {
-        // The first line is there on the cut; the rest follow it, one a beat and a half.
-        const lineAt = at((lineIndex - 1) * 0.75);
-        animations.push(
-          lineIndex === 1
-            ? shownOnCut("#privacy-1", lineAt)
-            : lineIndex === 4
-              ? slammedIn(`#privacy-${lineIndex}`, lineAt)
-              : poppedIn(`#privacy-${lineIndex}`, lineAt),
-        );
-      }
-    }
-    if (sceneName === "close") {
-      animations.push(...endCardAnimations(startSeconds, brand.detail !== null));
-    }
+function animationsOf(cut: PromoCut<SceneName>): StageAnimation[] {
+  const { problem, fix, why, clear, close } = cut.sceneSeconds;
+  const animations: StageAnimation[] = [cornerIconShown(close?.[0] ?? cut.totalSeconds)];
+  for (const [sceneName, span] of Object.entries(cut.sceneSeconds)) {
+    animations.push(sceneShown(`#${sceneName}`, span[0], span[1], cut.totalSeconds));
   }
-  animations.push(pointerPath("#pointer", pointerStops));
-  if (pointerPressSeconds.length > 0) {
-    animations.push(pointerPresses("#pointer-press", pointerPressSeconds));
-  }
+  if (problem !== undefined) animations.push(...problemAnimations(problem[1]));
+  if (fix !== undefined) animations.push(...fixAnimations(cut, fix[1]));
+  if (why !== undefined) animations.push(...whyAnimations(...why));
+  if (clear !== undefined) animations.push(...clearAnimations(...clear));
+  if (close !== undefined) animations.push(...endCardAnimations(close[0], brand.detail !== null));
   return animations;
 }
 
-/** The music: A minor under the problem, C major from the fix, the family's sting on the blade. */
-function musicPlanOf(cut: Cut): MusicPlan {
-  const fix = cut.sceneSeconds.fix ?? [0, 0];
-  const close = cut.sceneSeconds.close ?? [cut.totalSeconds, cut.totalSeconds];
-  const trailerFix = trailerCut.sceneSeconds.fix ?? [0, 1];
-  const pace = (fix[1] - fix[0]) / (trailerFix[1] - trailerFix[0]);
-  const subtractAt = fix[0] + fixMoments.subtract * pace;
-  return {
-    totalSeconds: cut.totalSeconds,
-    problemSeconds: 0,
-    fixSeconds: Math.ceil((subtractAt + 0.6) / beatSeconds) * beatSeconds,
-    closeSeconds: close[0],
-    subtractSeconds: subtractAt,
-    problemChords: [
-      [57, 60, 64],
-      [53, 57, 60],
-      [55, 59, 62],
-      [52, 56, 59],
-    ],
-    grooveChords: [
-      [60, 64, 67],
-      [57, 60, 64],
-      [53, 57, 60],
-      [55, 59, 62],
-    ],
-    closingChord: [60, 64, 67],
-  };
-}
-
-/** Saves two stills of every scene of a cut. */
-async function saveStills(cut: Cut, filming: Filming, directory: string): Promise<void> {
-  const moments = sceneNames.flatMap((sceneName) => {
-    const sceneTimes = cut.sceneSeconds[sceneName];
-    if (sceneTimes === undefined) return [];
-    const [startSeconds, endSeconds] = sceneTimes;
-    return [
-      { name: `${sceneName}-a`, seconds: startSeconds + (endSeconds - startSeconds) * 0.3 },
-      { name: `${sceneName}-b`, seconds: endSeconds - 0.3 },
-    ];
-  });
-  const pictures = await stills(
-    filming,
-    moments.map((moment) => moment.seconds),
-  );
-  pictures.forEach((picture, pictureIndex) => {
-    const moment = moments[pictureIndex];
-    if (moment !== undefined)
-      writeFileSync(join(directory, `${cut.fileName}-${moment.name}.png`), picture);
-  });
-}
-
-for (const cut of [trailerCut, shortCut, uprightCut]) {
-  const filming: Filming = {
-    stageHtml: stageHtmlOf(cut.upright),
-    animations: animationsOf(cut),
-    totalSeconds: cut.totalSeconds,
-    framesPerSecond: 30,
-    scale: cut.scale,
-    outputPath: join(addonStoreDirectory, cut.fileName),
-    ...(cut.upright ? { stage: uprightStageSize } : {}),
-    ...(stillsDirectory === undefined ? { musicWav: promoMusicWav(musicPlanOf(cut)) } : {}),
-  };
-  if (stillsDirectory !== undefined) {
-    await saveStills(cut, filming, stillsDirectory);
-    continue;
-  }
-  await film(filming);
-  console.log(`store/addon/${cut.fileName}`);
-}
+await Promise.all(
+  cuts.map(async (cut) => {
+    const filming: Filming = {
+      stageHtml: stageHtmlOf(cut.upright),
+      animations: animationsOf(cut),
+      totalSeconds: cut.totalSeconds,
+      framesPerSecond: 30,
+      scale: cut.scale,
+      outputPath: join(addonStoreDirectory, cut.fileName),
+      ...(cut.upright ? { stage: uprightStageSize } : {}),
+      ...(stillsDirectory === undefined ? { musicWav: promoMusicWav(musicPlanOf(cut)) } : {}),
+    };
+    if (stillsDirectory !== undefined) {
+      await saveStills(cut, filming, stillsDirectory);
+      return;
+    }
+    await film(filming);
+    console.log(`make_addon_promo: store/addon/${cut.fileName}`);
+  }),
+);
 
 // ---------------------------------------------------------------------------------------------
 // The store's images, in the family's frames.
@@ -635,7 +504,12 @@ await writeFrame(
     fontFaceCss,
     "Spoilers in memes blur too.",
     null,
-    cardPicture(dataAddressOf(wallAfterShot), 1120, pictureAreaHeightInPixels.headlineOnly),
+    croppedPicture(
+      pngAddress(wallAfterShot),
+      feedViewport.width,
+      { x: 16, y: 74, width: feedViewport.width - 32, height: 396 },
+      1.14,
+    ),
   ),
 );
 await writeFrame(
@@ -647,8 +521,8 @@ await writeFrame(
     "It reads the words in each picture and blurs the spoilers.",
     beforeAfterPictures(
       member,
-      dataAddressOf(postBeforeShot),
-      dataAddressOf(postAfterShot),
+      pngAddress(postBeforeShot),
+      pngAddress(postAfterShot),
       pictureAreaHeightInPixels.withSubline,
     ),
   ),
@@ -661,21 +535,46 @@ await writeFrame(
     "Hover to see why. Click to show it.",
     "Memes that name nothing you block stay clear.",
     croppedPicture(
-      dataAddressOf(wallHoverShot),
+      pngAddress(wallHoverShot),
       feedViewport.width,
-      { x: 0, y: 60, width: feedViewport.width, height: 410 },
-      1.1,
+      {
+        x: spoilerPostBox.x - 150,
+        y: memeBoxes.spoiler.y - 8,
+        width: spoilerPostBox.width + 300,
+        height: 288,
+      },
+      1.8,
     ),
   ),
 );
 await writeFrame(
-  "screenshot-4-privacy.png",
+  "screenshot-4-control.png",
   screenshotSizeInPixels,
   screenshotPage(
     fontFaceCss,
-    "Read on your computer. Never uploaded.",
+    "Turn each check on or off.",
     "It blurs for the titles you block in Plot Armor.",
-    cardPicture(dataAddressOf(addonPopupShot), 560, pictureAreaHeightInPixels.withSubline),
+    croppedPicture(
+      pngAddress(addonPopupShot),
+      320,
+      { x: 0, y: 0, width: 320, height: addonPopupCropHeight },
+      Math.min(pictureAreaHeightInPixels.withSubline / addonPopupCropHeight, 2),
+    ),
+  ),
+);
+await writeFrame(
+  "screenshot-5-privacy.png",
+  screenshotSizeInPixels,
+  screenshotPage(
+    fontFaceCss,
+    familyClosingLineWithRequests,
+    null,
+    privacyFactsPicture(member, [
+      "Pictures are read inside your browser.",
+      "Nothing is uploaded.",
+      "No account. No ads. No analytics.",
+      "Off on banks, email and documents.",
+    ]),
   ),
 );
 await writeFrame(
@@ -686,7 +585,16 @@ await writeFrame(
 await writeFrame(
   "marquee-tile-1400x560.png",
   marqueeTileSizeInPixels,
-  marqueeTilePage(fontFaceCss, member, cardPicture(dataAddressOf(postAfterShot), 700, 440)),
+  marqueeTilePage(
+    fontFaceCss,
+    member,
+    croppedPicture(
+      pngAddress(postAfterShot),
+      paddedPostClip.width,
+      { x: 0, y: 0, width: paddedPostClip.width, height: paddedPostClip.height },
+      1.12,
+    ),
+  ),
 );
 await framingBrowser.close();
 console.log(`make_addon_promo: store images in ${framesDirectory}`);

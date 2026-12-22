@@ -1,6 +1,6 @@
 # Plot Armor
 
-A Chrome extension that blurs spoilers for the shows, films and books you choose, and suggests trending titles to block, with no AI calls.
+A Chrome extension that blurs spoilers for the shows and films you choose, and suggests trending titles to block, with no AI calls.
 
 **Install it:** [Plot Armor on the Chrome Web Store](https://chromewebstore.google.com/detail/plot-armor/lgadnhmifdlafjompobnbaoogfjcjnej).
 
@@ -31,7 +31,7 @@ In Chrome, open `chrome://extensions`, turn on Developer mode, choose **Load unp
 node scripts/build_addon.ts   # writes Plot Armor Images into dist-addon/
 ```
 
-Plot Armor Images reads the text inside pictures (memes, screenshots) on the device and blurs those
+Plot Armor Images reads the text inside pictures (memes, screenshots) in the browser and blurs those
 that name a blocked title. It works only beside Plot Armor: load `dist-addon/` unpacked as well.
 Built this way it asks the published Plot Armor; to try it with an unpacked Plot Armor, build both
 with the test keys as `tests/support/build-test-extension.ts` does. CI builds it as the
@@ -45,7 +45,7 @@ a blurred picture's hover card offers "Ask AI". Before it is published, its Chro
 
 ## Turn on trending (once)
 
-The daily trending file is signed in CI and checked by the extension, so the key is yours to make:
+The trending file, rebuilt every week, is signed in CI and checked by the extension, so the key is yours to make:
 
 ```bash
 node scripts/make_signing_key.ts    # writes the public key into the extension; prints the private key
@@ -72,7 +72,7 @@ public one, `NickHarder/plot-armor-site` (its files: `templates/site-repository/
    `https://nickharder.github.io/plot-armor-site/daily.json`, and the store listing links to
    `privacy.html` beside it.
 
-The same file carries the packs generated that day for trending titles without a curated one, and
+The same file carries the packs generated in that run for trending titles without a curated one, and
 the community packs of `NickHarder/plot-armor-packs` (its files: `templates/packs-repository/`;
 its check reads this private repository with a read-only fine-grained token saved there as
 `PLOT_ARMOR_READ_TOKEN`).
