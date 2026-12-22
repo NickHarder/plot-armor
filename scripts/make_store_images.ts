@@ -198,7 +198,8 @@ await writeFrame(
     croppedPicture(
       shotAddress(blurredShot),
       forumPageWidth,
-      { x: 0, y: 0, width: forumPageWidth, height: 350 },
+      // From just above the first post: two blurs, one of them a video's cover, and a post left clear.
+      { x: 0, y: spoilerPostTop - 12, width: forumPageWidth, height: 350 },
       1.6,
     ),
   ),
