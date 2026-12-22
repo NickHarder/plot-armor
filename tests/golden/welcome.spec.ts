@@ -37,10 +37,10 @@ test(`${welcomeCase.id}: ${welcomeCase.statement}`, async () => {
   );
   expect(blockList).toEqual(stringListField(welcomeCase.expect, "blocked_after_tap"));
 
-  await expect(welcomePage.locator("#sample-spoiler")).toHaveClass(/sample-blurred/);
+  await expect(welcomePage.locator("#sample-words")).toHaveClass(/sample-blurred/);
   await welcomePage.click("#sample-spoiler");
   const sampleRevealed = await welcomePage
-    .locator("#sample-spoiler")
+    .locator("#sample-words")
     .evaluate((element) => !element.classList.contains("sample-blurred"));
   expect(sampleRevealed).toBe(welcomeCase.expect.sample_revealed_after_click);
   const requestsFromTheWelcomePage = session.requestedAddresses.filter(

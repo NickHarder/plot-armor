@@ -67,7 +67,7 @@ jobs:
       # The daily file is published whatever happens to the pictures, so none of these stops the run.
       - run: npx playwright install --with-deps chromium
         continue-on-error: true
-      - run: node scripts/build_addon.ts
+      - run: node scripts/build_addon.ts --with-encoder-page
         continue-on-error: true
       - run: >-
           node pipeline/picture_run.ts --daily site/daily.json

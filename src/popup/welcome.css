@@ -41,10 +41,8 @@ body {
   padding: 8px 12px;
 }
 .welcome-packs button {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-  padding: 5px 14px;
+  background: var(--button);
+  color: var(--on-button);
 }
 .welcome-packs button:disabled {
   background: var(--surface);
@@ -59,16 +57,22 @@ p.sample {
   font-size: 15px;
   padding: 12px 14px;
 }
-button.sample {
+/* The blurred words, and over them the button that shows them. */
+.sample-holder {
+  display: inline-block;
+  position: relative;
+}
+button.sample,
+button.sample:hover:not(:disabled) {
   background: none;
   border: 0;
-  color: inherit;
-  font: inherit;
-  font-weight: inherit;
+  border-radius: 4px;
+  inset: -4px;
+  min-height: 0;
   padding: 0;
+  position: absolute;
 }
 .sample-blurred {
-  cursor: pointer;
   filter: blur(0.45em);
   user-select: none;
 }

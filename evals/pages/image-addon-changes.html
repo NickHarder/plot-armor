@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Pictures that change</title>
+  </head>
+  <body>
+    <!-- GP-22: an embedded picture first, drawn by the script below as many sites draw their
+         placeholders, then a meme in a link. -->
+    <img data-eval-label="embedded" alt="A placeholder" width="200" height="100">
+    <a href="/elsewhere"><img data-eval-label="meme-spoiler" src="/pictures/meme-spoiler.png" alt="A meme about a party" aria-label="A meme" title="A meme" width="600" height="300"></a>
+    <img data-eval-label="meme-innocent" src="/pictures/meme-innocent.png" alt="Another meme" width="600" height="300">
+    <script>
+      const drawing = document.createElement("canvas");
+      drawing.width = 200;
+      drawing.height = 100;
+      const pen = drawing.getContext("2d");
+      // Noise, so the picture's own address is far longer than any web address.
+      for (let x = 0; x < 200; x += 2) {
+        for (let y = 0; y < 100; y += 2) {
+          pen.fillStyle = `hsl(${(x * 37 + y * 91) % 360} 50% 60%)`;
+          pen.fillRect(x, y, 2, 2);
+        }
+      }
+      document.querySelector("[data-eval-label=embedded]").src = drawing.toDataURL();
+    </script>
+  </body>
+</html>

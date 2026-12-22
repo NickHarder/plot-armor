@@ -4,6 +4,7 @@
  * boundary TB-09). Only the picture's address and the page's host name cross; never the page's text.
  */
 import { type ActiveTermSet, isActiveTermSet } from "../packs/active-term-set.ts";
+import { longestImageAddressCharacters } from "./image-rules.ts";
 import { isFingerprintText } from "./meme-fingerprints.ts";
 
 /** The content script's question: may this picture be shown? */
@@ -11,6 +12,19 @@ export interface CheckImageRequest {
   readonly kind: "pai/check-image";
   readonly imageAddress: string;
   readonly pageHostname: string;
+}
+
+/** The content script's question, before any picture: are pictures to be read on this site? */
+export interface PageStateRequest {
+  readonly kind: "pai/page-state";
+  readonly pageHostname: string;
+}
+
+/** The answer: whether to read pictures, and a key that changes when what they are judged by does. */
+export interface PageState {
+  readonly kind: "pai/page-state-answer";
+  readonly isActive: boolean;
+  readonly stateKey: string;
 }
 
 /**
@@ -88,9 +102,6 @@ function isShortString(value: unknown, longestCharacters: number): value is stri
   return typeof value === "string" && value.length <= longestCharacters;
 }
 
-/** The longest picture address read: longer ones are data, not addresses. */
-const longestImageAddressCharacters = 4096;
-
 /** Returns whether a message is a well-formed check request. */
 export function isCheckImageRequest(message: unknown): message is CheckImageRequest {
   if (typeof message !== "object" || message === null) return false;
@@ -99,6 +110,24 @@ export function isCheckImageRequest(message: unknown): message is CheckImageRequ
     request.kind === "pai/check-image" &&
     isShortString(request.imageAddress, longestImageAddressCharacters) &&
     isShortString(request.pageHostname, 253)
+  );
+}
+
+/** Returns whether a message is a well-formed page state request. */
+export function isPageStateRequest(message: unknown): message is PageStateRequest {
+  if (typeof message !== "object" || message === null) return false;
+  const request = message as Partial<Record<keyof PageStateRequest, unknown>>;
+  return request.kind === "pai/page-state" && isShortString(request.pageHostname, 253);
+}
+
+/** Returns whether an answer is a page's state. */
+export function isPageState(answer: unknown): answer is PageState {
+  if (typeof answer !== "object" || answer === null) return false;
+  const pageState = answer as Partial<Record<keyof PageState, unknown>>;
+  return (
+    pageState.kind === "pai/page-state-answer" &&
+    typeof pageState.isActive === "boolean" &&
+    typeof pageState.stateKey === "string"
   );
 }
 

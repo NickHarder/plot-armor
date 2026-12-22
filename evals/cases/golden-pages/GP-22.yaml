@@ -1,0 +1,19 @@
+id: GP-22
+category: golden-pages
+type: regression
+tier: scenario
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/image-addon.spec.ts
+statement: "The image add-on follows Plot Armor without a reload: a page open while nothing was blocked is read once a title is, and left alone in sites-only mode and while paused; a picture held in its own address does not stop the others being read; a blurred picture is a button to the keyboard and screen readers, keeps its blur when the page redraws it or clicks it from a script, and blurs again when it is given another spoiler."
+failure_mode: "One embedded placeholder picture switches the add-on off for the whole page, a screen reader reads the spoiler from the picture's description, the keyboard cannot show a picture, or turning Plot Armor on leaves open pages unprotected."
+input:
+  page: "evals/pages/image-addon-changes.html"
+  active_packs: ["game-of-thrones"]
+expect:
+  spoken_label: "Picture blocked by Plot Armor Images. Press to show it."
+  own_label: "A meme"
+history:
+  - {date: 2026-12-22, reason: "written with the launch review: a data: address over 4,096 characters made the worker refuse the request, which the page took as an order to stand down", ref: GP-14}
+guards: ["UC-03"]
+metrics: ["GR-01"]

@@ -1,0 +1,20 @@
+id: UI-13
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/popup-changes.spec.ts
+statement: "Removing a blocked title, or one of the person's own words, can be undone in one press, which brings back its place in the list, its strict mode, its end and the episode watched up to; an imported pack comes back too, though its file is long gone."
+failure_mode: "One slip on Remove loses the strict choice, the end date and the episode, and deletes an imported pack for good."
+input:
+  daily_bundle: "evals/fixtures/download/daily.json"
+  removed_pack: "a-generated-show"
+  other_pack: "game-of-thrones"
+  own_words: "noodle incident"
+  imported_pack:
+    id: "a-friends-show"
+expect:
+  notice: "Removed"
+guards: ["UC-02"]
+metrics: ["NS-01"]

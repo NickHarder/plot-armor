@@ -11,7 +11,7 @@ import {
   emptyActiveTermSet,
   isActiveTermSet,
 } from "../packs/active-term-set.ts";
-import { activeTermSetStorageKey } from "../storage/keys.ts";
+import { activeTermSetStorageKey, sitesOnlyStorageKey } from "../storage/keys.ts";
 import {
   type PauseState,
   pausedEverywhereStorageKey,
@@ -29,6 +29,8 @@ export interface ActiveTermsAnswer {
   readonly kind: "plot-armor/active-terms-answer";
   readonly activeTermSet: ActiveTermSet;
   readonly pauseState: PauseState;
+  /** Whether Plot Armor works only on the adapter sites; missing from versions before 0.2.0. */
+  readonly sitesOnly?: boolean;
 }
 
 /** Returns whether a message is exactly the add-on's request for the terms. */
@@ -50,6 +52,7 @@ export function isActiveTermsAnswer(message: unknown): message is ActiveTermsAns
   return (
     answer.kind === "plot-armor/active-terms-answer" &&
     isActiveTermSet(answer.activeTermSet) &&
+    (answer.sitesOnly === undefined || typeof answer.sitesOnly === "boolean") &&
     typeof pauseState === "object" &&
     pauseState !== null &&
     typeof pauseState.pausedEverywhere === "boolean" &&
@@ -72,11 +75,13 @@ export async function readActiveTermsAnswer(): Promise<ActiveTermsAnswer> {
     activeTermSetStorageKey,
     pausedEverywhereStorageKey,
     pausedSitesStorageKey,
+    sitesOnlyStorageKey,
   ]);
   const storedTermSet: unknown = storedItems[activeTermSetStorageKey];
   return {
     kind: "plot-armor/active-terms-answer",
     activeTermSet: isActiveTermSet(storedTermSet) ? storedTermSet : emptyActiveTermSet,
     pauseState: pauseStateFrom(storedItems),
+    sitesOnly: storedItems[sitesOnlyStorageKey] === true,
   };
 }

@@ -1,0 +1,23 @@
+/* The add-on's privacy page: the popup's colours, laid out as a page to read. */
+body {
+  font-size: 16px;
+  line-height: 1.6;
+  width: auto;
+}
+.privacy {
+  margin: 0 auto;
+  max-width: 640px;
+  padding: 24px 20px 40px;
+}
+.privacy h1 {
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1.3;
+}
+.privacy h2 {
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 17px;
+  margin: 28px 0 0;
+  padding-top: 16px;
+}

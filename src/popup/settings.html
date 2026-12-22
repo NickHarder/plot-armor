@@ -11,29 +11,31 @@
       <header class="brand"><img src="icons/icon-32.png" alt="" width="24" height="24"><h1>Plot Armor settings</h1></header>
 
       <section>
-        <h2>Your own terms</h2>
+        <h2>Your own words</h2>
         <p class="note">A name or word you add blurs on every page, on its own.</p>
-        <div class="row">
+        <form id="personal-term-form" class="row">
           <input id="personal-term" type="text" autocomplete="off" spellcheck="false" placeholder="A name or word" aria-label="A name or word to blur">
-          <button id="add-personal-term" type="button">Add</button>
-        </div>
+          <button id="add-personal-term" type="submit">Add</button>
+        </form>
+        <p id="personal-term-result" class="note" role="status"></p>
         <ul id="personal-terms"></ul>
       </section>
 
       <section>
         <h2>Hide scores</h2>
         <p class="note">A result naming the team blurs until you say you watched the game. Fixtures and news stay readable.</p>
-        <div class="row">
+        <form id="score-team-form" class="row">
           <input id="score-team" type="text" autocomplete="off" spellcheck="false" placeholder="A team" aria-label="A team whose scores to hide">
-          <button id="add-score-team" type="button">Hide</button>
-        </div>
+          <button id="add-score-team" type="submit">Hide</button>
+        </form>
+        <p id="score-team-result" class="note" role="status"></p>
         <ul id="score-teams"></ul>
       </section>
 
       <section>
         <h2>Share packs</h2>
         <p class="note">Send a pack file to a friend, or import one. A file is checked before it is used.</p>
-        <label for="personal-pack-title" class="strict">Export your own terms as a pack named</label>
+        <label for="personal-pack-title" class="strict">Export your own words as a pack named</label>
         <div class="row">
           <input id="personal-pack-title" type="text" autocomplete="off" spellcheck="false" placeholder="The show's title">
           <button id="export-personal-terms" type="button">Export</button>
@@ -53,13 +55,13 @@
         <h2>Your week</h2>
         <p id="protected-watches">Protected watches: 0</p>
         <p id="weekly-panel">Nothing yet this week.</p>
-        <p><span id="allow-rule-count">0 "Not a spoiler" rules</span> <button id="delete-allow-rules" type="button">Delete all</button></p>
+        <p><span id="allow-rule-count">0 "Not a spoiler" rules</span> <button id="delete-allow-rules" type="button" aria-label="Delete all &quot;Not a spoiler&quot; rules">Delete all</button></p>
       </section>
 
       <section>
         <h2>Your other computers</h2>
         <label class="strict"><input id="sync-enabled" type="checkbox"> Sync what you block through your browser's own sync</label>
-        <p class="note">Your blocked titles, your own terms and their settings go to your other computers signed in to the same browser, like your bookmarks. Off unless you turn it on.</p>
+        <p class="note">Your blocked titles, your own words and their settings go to your other computers signed in to the same browser, like your bookmarks. Off unless you turn it on.</p>
       </section>
 
       <section>

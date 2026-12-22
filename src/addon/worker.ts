@@ -8,9 +8,9 @@
  * pictures and the picture references, and keeps each only when it verifies (TB-10). A hover
  * card's "Ask AI" is passed on to the offscreen document, where Chrome's on-device model is.
  */
+import { adapterForHostname } from "../adapters/site-adapter.ts";
 import { verifySignedFile } from "../download/daily-bundle.ts";
 import type { ActiveTermSet } from "../packs/active-term-set.ts";
-
 import { isPausedOn } from "../storage/pause.ts";
 import { isActiveTermsAnswer } from "../worker/companion.ts";
 import {
@@ -27,6 +27,8 @@ import {
   isAskAiRequest,
   isCheckImageRequest,
   isImageVerdict,
+  isPageStateRequest,
+  type PageState,
   type ReadImageRequest,
   type TitleFingerprintsForMatching,
   type TitleReferencesForMatching,
@@ -187,32 +189,68 @@ function referencesForBlockedTitles(
     }));
 }
 
-/** Decides one picture: stand down, clear, or blur with the term read in it. */
-async function verdictFor(imageAddress: string, pageHostname: string): Promise<ImageVerdict> {
-  const storedItems = await chrome.storage.local.get([
-    readTextInImagesStorageKey,
-    matchPicturesStorageKey,
-    pictureReferencesStorageKey,
-    matchFingerprintsStorageKey,
-    memeFingerprintsStorageKey,
-    allowedImagesStorageKey,
-  ]);
+/** The keys that decide what a picture is judged by. */
+const judgingStorageKeys = [
+  readTextInImagesStorageKey,
+  matchPicturesStorageKey,
+  matchFingerprintsStorageKey,
+  memeFingerprintsStorageKey,
+  pictureReferencesStorageKey,
+];
+
+/** What Plot Armor blocks on a site, or undefined when pictures are not to be read there. */
+async function activeTermsFor(
+  storedItems: Readonly<Record<string, unknown>>,
+  pageHostname: string,
+): Promise<ActiveTermSet | undefined> {
   const readsText = storedItems[readTextInImagesStorageKey] !== false;
   const matchesPictures = storedItems[matchPicturesStorageKey] === true;
   const matchesFingerprints = storedItems[matchFingerprintsStorageKey] !== false;
-  if (!readsText && !matchesPictures && !matchesFingerprints) return { kind: "stand-down" };
+  if (!readsText && !matchesPictures && !matchesFingerprints) return undefined;
   const plotArmorAnswer = await askPlotArmor();
-  if (!isActiveTermsAnswer(plotArmorAnswer)) {
-    await chrome.action.setBadgeText({ text: "!" });
-    await chrome.action.setTitle({ title: "Plot Armor Images needs Plot Armor installed" });
-    return { kind: "stand-down" };
+  const hasPlotArmor = isActiveTermsAnswer(plotArmorAnswer);
+  await chrome.action.setBadgeText({ text: hasPlotArmor ? "" : "!" });
+  await chrome.action.setTitle({
+    title: hasPlotArmor ? "Plot Armor Images" : "Plot Armor Images needs Plot Armor installed",
+  });
+  if (!hasPlotArmor) return undefined;
+  const { activeTermSet, pauseState, sitesOnly } = plotArmorAnswer;
+  const isLeftAlone =
+    activeTermSet.packs.length === 0 ||
+    isPausedOn(pauseState, pageHostname) ||
+    (sitesOnly === true && adapterForHostname(pageHostname) === undefined);
+  return isLeftAlone ? undefined : activeTermSet;
+}
+
+/** Returns whether pictures are read on a site, and a key of everything they are judged by. */
+async function pageStateFor(pageHostname: string): Promise<PageState> {
+  const storedItems = await chrome.storage.local.get(judgingStorageKeys);
+  const activeTermSet = await activeTermsFor(storedItems, pageHostname);
+  if (activeTermSet === undefined) {
+    return { kind: "pai/page-state-answer", isActive: false, stateKey: "off" };
   }
-  await chrome.action.setBadgeText({ text: "" });
-  await chrome.action.setTitle({ title: "Plot Armor Images" });
-  const { activeTermSet, pauseState } = plotArmorAnswer;
-  if (activeTermSet.packs.length === 0 || isPausedOn(pauseState, pageHostname)) {
-    return { kind: "stand-down" };
-  }
+  // The key goes to the content script, never to the page; a digest keeps it short.
+  const judgedBy = JSON.stringify([
+    activeTermSet,
+    storedItems[readTextInImagesStorageKey] !== false,
+    fingerprintsForBlockedTitles(storedItems, activeTermSet),
+    referencesForBlockedTitles(storedItems, activeTermSet),
+  ]);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(judgedBy));
+  const stateKey = [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+  return { kind: "pai/page-state-answer", isActive: true, stateKey };
+}
+
+/** Decides one picture: stand down, clear, or blur with the term read in it. */
+async function verdictFor(imageAddress: string, pageHostname: string): Promise<ImageVerdict> {
+  const storedItems = await chrome.storage.local.get([
+    ...judgingStorageKeys,
+    allowedImagesStorageKey,
+  ]);
+  const activeTermSet = await activeTermsFor(storedItems, pageHostname);
+  if (activeTermSet === undefined) return { kind: "stand-down" };
   if (allowedImagesFrom(storedItems).includes(imageAddress)) return { kind: "clear" };
   await ensureOffscreenDocument();
   const readRequest: ReadImageRequest = {
@@ -220,7 +258,7 @@ async function verdictFor(imageAddress: string, pageHostname: string): Promise<I
     imageAddress,
     // The terms always go, for the titles' names; with text reading off they are not read.
     activeTermSet,
-    readsText,
+    readsText: storedItems[readTextInImagesStorageKey] !== false,
     titleReferences: referencesForBlockedTitles(storedItems, activeTermSet),
     titleFingerprints: fingerprintsForBlockedTitles(storedItems, activeTermSet),
   };
@@ -235,9 +273,14 @@ async function verdictFor(imageAddress: string, pageHostname: string): Promise<I
 chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
   // Only this add-on's own content scripts are answered; the offscreen document answers itself.
   if (sender.id !== chrome.runtime.id || sender.tab === undefined) return false;
+  if (isPageStateRequest(message)) {
+    void pageStateFor(message.pageHostname).then(sendResponse, () => sendResponse(undefined));
+    return true; // answered once Plot Armor has answered
+  }
   if (isCheckImageRequest(message)) {
+    // A picture that could not be judged is shown; the rest of the page goes on being read.
     void verdictFor(message.imageAddress, message.pageHostname).then(sendResponse, () =>
-      sendResponse({ kind: "stand-down" } satisfies ImageVerdict),
+      sendResponse({ kind: "clear" } satisfies ImageVerdict),
     );
     return true; // answered once the picture is read
   }

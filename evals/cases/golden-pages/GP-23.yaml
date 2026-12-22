@@ -1,0 +1,15 @@
+id: GP-23
+category: golden-pages
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/page-changes.spec.ts
+statement: "Someone who uses only the keyboard can do what the mouse can: moving to a blurred block says why it is blurred, moving on hides that, and N marks it not a spoiler, which holds on the next load."
+failure_mode: "The reason and Not a spoiler exist only under a mouse pointer, so a keyboard user can show a wrong blur but never stop it coming back."
+input:
+  page: "evals/pages/plain-text.html"
+expect:
+  reason_contains: "Game of Thrones"
+guards: ["UC-04", "UC-05"]
+metrics: ["DR-01"]
