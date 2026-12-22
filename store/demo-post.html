@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <title>finale_fan on a social site</title>
     <!-- The post the promo trailer opens on (scripts/make_promo_trailer.ts): an invented social
-         post that someone is typing. The trailer types it one character at a time with the
-         extension loaded, and the extension blurs it when the character's name completes. -->
+         post that someone is typing. The trailer types it one character at a time without the
+         extension, and then shows the same post with it, blurred. -->
     <style>
       html, body { margin: 0; background: transparent; }
       body { font-family: "Inter", system-ui, sans-serif; color: #0f1419; padding: 20px; }
-      .post { box-sizing: border-box; width: 940px; background: #fff; border-radius: 22px; padding: 28px 34px 24px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+      .post { box-sizing: border-box; width: min(940px, calc(100vw - 40px)); background: #fff; border-radius: 22px; padding: 28px 34px 24px; box-shadow: 0 18px 50px rgba(31, 36, 48, .16); }
       .head { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; }
       .avatar { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #f08a5d, #b83b5e); color: #fff; font: 700 24px "Inter", system-ui, sans-serif; display: flex; align-items: center; justify-content: center; }
       .name { font-weight: 700; font-size: 22px; }

@@ -1,0 +1,17 @@
+id: RL-08
+category: release
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/unit/release-check.test.ts
+statement: "The image add-on's listing draft justifies every permission its manifest asks for and ticks the one kind of data it reads, website content, saying that none is sent, matching its privacy page."
+failure_mode: "The add-on is submitted with a permission nobody explained, or a disclosure its code contradicts."
+input:
+  listing: "docs/listing/images-listing.md"
+  manifest: "src/addon/manifest.json"
+expect:
+  justified_permissions: ["alarms", "offscreen", "storage", "<all_urls>"]
+  data_types_ticked: "Website content"
+guards: ["UC-07", "CMP-01"]
+metrics: ["GR-02"]

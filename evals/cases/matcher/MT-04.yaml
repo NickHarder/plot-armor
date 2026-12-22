@@ -5,12 +5,12 @@ tier: scenario
 difficulty: edge_case
 phase: "2"
 runner: tests/unit/matcher.test.ts
-statement: "Normalization holds: diacritics, curly quotes, dashes, case and extra whitespace do not hide a term."
+statement: "Normalization holds: diacritics, curly quotes, dashes, case, extra whitespace and the invisible marks of a line break (a soft hyphen, a zero-width space) do not hide a term."
 failure_mode: "\"DAENERYS\", \"Dænerys\" or \"Red —Wedding\" slips past the matcher."
 input:
   active_packs: ["game-of-thrones"]
-  texts: ["DAENERYS rides again", "Dænerys", "the Red  Wedding", "“Red Wedding”"]
+  texts: ["DAENERYS rides again", "Dænerys", "the Red  Wedding", "“Red Wedding”", "Dae\u00adnerys", "Dae\u200bnerys"]
 expect:
-  matched_text_indexes: [0, 1, 2, 3]
+  matched_text_indexes: [0, 1, 2, 3, 4, 5]
 guards: ["UC-03"]
 metrics: ["DR-01"]

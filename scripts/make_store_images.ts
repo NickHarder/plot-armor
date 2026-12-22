@@ -1,12 +1,12 @@
 /**
  * Draws the extension's icons (src/icons/, the sizes the manifest and the store ask for) and the
- * store listing's images (store/images/: five 1280x800 screenshots and the 440x280 promo tile, in the
- * family's shared frames of scripts/store_frames.ts), in
- * Playwright's Chromium with the built extension loaded. The icon is a shield holding one clear
+ * store listing's images (store/images/: five 1280x800 screenshots, the 440x280 tile, the 1400x560
+ * marquee and a 512-pixel icon for the videos, in the family's shared frames of
+ * scripts/store_frames.ts), in Playwright's Chromium with the built extension loaded. The icon is a shield holding one clear
  * line of text and one blurred, in amber: what the extension does (the design pass before the first
  * release). The screenshots show the extension on an invented page (store/demo-page.html), so no
- * site's content appears. It also draws the 1400x560 marquee tile. The promo videos, the trailer and its
- * 15-second cuts, are scripts/make_promo_trailer.ts. It rebuilds dist/ with the new icons:
+ * site's content appears. The promo videos, the trailer and its 15-second cuts, are
+ * scripts/make_promo_trailer.ts, which needs the 512-pixel icon made here first. It rebuilds dist/ with the new icons:
  *
  *     node scripts/make_store_images.ts
  */
@@ -17,13 +17,14 @@ import { join } from "node:path";
 import { chromium, type Page } from "@playwright/test";
 import {
   beforeAfterPictures,
-  cardPicture,
+  croppedPicture,
   type FamilyMember,
-  familyClosingLine,
+  familyClosingLineWithRequests,
   familyFontFaceCss,
   marqueeTilePage,
   marqueeTileSizeInPixels,
   pictureAreaHeightInPixels,
+  privacyFactsPicture,
   screenshotPage,
   screenshotSizeInPixels,
   smallTilePage,
@@ -95,9 +96,9 @@ for (const size of iconSizes) {
   writeFileSync(join(iconDirectory, `icon-${size}.png`), await drawIcon(iconPage, size));
 }
 // The demo page as it reads without the extension, narrow, for the before-and-after pair, where two
-// sit side by side.
-const narrowPageSize = { width: 600, height: 470 };
-const plainPage = await iconBrowser.newPage({ viewport: narrowPageSize });
+// sit side by side; its text is 16 pixels, so the pair's frames enlarge it past the 20 they need.
+const narrowPageSize = { width: 400, height: 352 };
+const plainPage = await iconBrowser.newPage({ viewport: narrowPageSize, deviceScaleFactor: 2 });
 await plainPage.setContent(readFileSync(join(repositoryRoot, "store/demo-page.html"), "utf8"));
 const unblurredNarrowShot = await plainPage.screenshot();
 await iconBrowser.close();
@@ -108,6 +109,7 @@ const context = await chromium.launchPersistentContext(
   mkdtempSync(join(tmpdir(), "plot-armor-images-")),
   {
     channel: "chromium",
+    deviceScaleFactor: 2,
     args: [
       `--disable-extensions-except=${extensionDirectory}`,
       `--load-extension=${extensionDirectory}`,
@@ -124,44 +126,34 @@ await context.route("https://forum.plot-armor.test/**", (route) =>
 );
 
 const popupPage = await context.newPage();
-// The popup is drawn at twice its size (a 720-pixel window, zoomed 2x, so it lays out as its
-// usual 360 pixels) and cropped to the lookup and the block, so it reads clearly in a 1280x800
-// frame instead of as a long, tiny strip.
-await popupPage.setViewportSize({ width: 720, height: 1280 });
+const popupWidth = 360;
+await popupPage.setViewportSize({ width: popupWidth, height: 760 });
 await popupPage.goto(`chrome-extension://${extensionId}/popup.html`);
 await popupPage.fill("#pack-entry", "GoT");
 await popupPage.click("#add-pack");
 await popupPage.waitForFunction(async () =>
   JSON.stringify(await chrome.storage.local.get("sg.activeTermSet")).includes("game-of-thrones"),
 );
-await popupPage.fill("#pack-entry", "GoT");
-await popupPage.evaluate(() => {
-  document.documentElement.style.zoom = "2";
-  (document.activeElement as HTMLElement | null)?.blur();
-});
+await popupPage.fill("#pack-entry", "HotD");
+await popupPage.waitForFunction(() =>
+  /\d+ terms/.test(document.querySelector("#pack-resolution")?.textContent ?? ""),
+);
+await popupPage.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+const popupShot = await popupPage.screenshot();
 // The crop ends where the next section's heading begins.
-const nextHeadingBox = await popupPage.locator("h2", { hasText: "Trending now" }).boundingBox();
-const popupShot = await popupPage.screenshot({
-  clip: { x: 0, y: 0, width: 720, height: Math.floor((nextHeadingBox?.y ?? 900) - 8) },
-});
-
-// The first-run page, which a fresh install opens: the welcome a new user sees.
-const welcomeAddress = `chrome-extension://${extensionId}/welcome.html`;
-const welcomePage =
-  context.pages().find((page) => page.url() === welcomeAddress) ?? (await context.newPage());
-if (welcomePage.url() !== welcomeAddress) await welcomePage.goto(welcomeAddress);
-await welcomePage.setViewportSize({ width: 760, height: 560 });
-await welcomePage.waitForSelector("#welcome-block-game-of-thrones");
-await welcomePage.waitForTimeout(300);
-const welcomeShot = await welcomePage.screenshot();
+const trendingHeadingBox = await popupPage.locator("#trending-heading").boundingBox();
+const popupCropHeight = Math.floor((trendingHeadingBox?.y ?? 440) - 4);
 
 const forumPage = await context.newPage();
-await forumPage.setViewportSize({ width: 1000, height: 600 });
+const forumPageWidth = 700;
+await forumPage.setViewportSize({ width: forumPageWidth, height: 600 });
 await forumPage.goto("https://forum.plot-armor.test/weekend-tv-talk");
 await forumPage.waitForFunction(() => document.querySelector(".sg-blur") !== null);
 await forumPage.waitForTimeout(300);
 const blurredShot = await forumPage.screenshot();
-await forumPage.hover('[data-eval-label="spoiler-post"]');
+const spoilerPost = forumPage.locator('[data-eval-label="spoiler-post"]');
+const spoilerPostTop = (await spoilerPost.boundingBox())?.y ?? 180;
+await spoilerPost.hover();
 await forumPage.waitForTimeout(600);
 const hoverShot = await forumPage.screenshot();
 await forumPage.mouse.move(0, 0);
@@ -174,7 +166,8 @@ const blurredNarrowShot = await forumPage.screenshot();
 // control, privacy; then the small tile and the marquee, name and icon only.
 const shotAddress = (shot: Buffer): string => `data:image/png;base64,${shot.toString("base64")}`;
 const largeIconPage = await context.newPage();
-const largeIcon = await drawIcon(largeIconPage, 256);
+const largeIcon = await drawIcon(largeIconPage, 512);
+writeFileSync(join(imageDirectory, "icon-512.png"), largeIcon);
 await largeIconPage.close();
 const plotArmor: FamilyMember = {
   name: extensionName,
@@ -202,7 +195,12 @@ await writeFrame(
     fontFaceCss,
     "Read the thread without the twist.",
     null,
-    cardPicture(shotAddress(blurredShot), 1120, pictureAreaHeightInPixels.headlineOnly),
+    croppedPicture(
+      shotAddress(blurredShot),
+      forumPageWidth,
+      { x: 0, y: 0, width: forumPageWidth, height: 350 },
+      1.6,
+    ),
   ),
 );
 await writeFrame(
@@ -211,7 +209,7 @@ await writeFrame(
   screenshotPage(
     fontFaceCss,
     "Same thread. No twist.",
-    "Names, places and events from the shows you block blur before you read them.",
+    "Names, places and events blur before you read them.",
     beforeAfterPictures(
       plotArmor,
       shotAddress(unblurredNarrowShot),
@@ -227,7 +225,12 @@ await writeFrame(
     fontFaceCss,
     "Type a show. Spoilers blur.",
     null,
-    cardPicture(shotAddress(popupShot), 640, pictureAreaHeightInPixels.headlineOnly),
+    croppedPicture(
+      shotAddress(popupShot),
+      popupWidth,
+      { x: 0, y: 0, width: popupWidth, height: popupCropHeight },
+      Math.min(pictureAreaHeightInPixels.headlineOnly / popupCropHeight, 2),
+    ),
   ),
 );
 await writeFrame(
@@ -235,9 +238,14 @@ await writeFrame(
   screenshotSizeInPixels,
   screenshotPage(
     fontFaceCss,
-    "Hover to see why. Click to reveal.",
+    "Hover to see why. Click to show it.",
     "Mark it “Not a spoiler” and it stays visible from then on.",
-    cardPicture(shotAddress(hoverShot), 1120, pictureAreaHeightInPixels.withSubline),
+    croppedPicture(
+      shotAddress(hoverShot),
+      forumPageWidth,
+      { x: 0, y: spoilerPostTop - 58, width: forumPageWidth, height: 310 },
+      1.6,
+    ),
   ),
 );
 await writeFrame(
@@ -245,9 +253,14 @@ await writeFrame(
   screenshotSizeInPixels,
   screenshotPage(
     fontFaceCss,
-    familyClosingLine,
-    "No account, no analytics, no server.",
-    cardPicture(shotAddress(welcomeShot), 1000, pictureAreaHeightInPixels.withSubline),
+    familyClosingLineWithRequests,
+    null,
+    privacyFactsPicture(plotArmor, [
+      "Pages are read inside your browser.",
+      "No account. No ads. No analytics.",
+      "One daily download: the spoiler lists.",
+      "Off on banks, email and documents.",
+    ]),
   ),
 );
 await writeFrame(
@@ -258,7 +271,16 @@ await writeFrame(
 await writeFrame(
   "marquee-tile-1400x560.png",
   marqueeTileSizeInPixels,
-  marqueeTilePage(fontFaceCss, plotArmor, cardPicture(shotAddress(blurredShot), 700, 420)),
+  marqueeTilePage(
+    fontFaceCss,
+    plotArmor,
+    croppedPicture(
+      shotAddress(blurredNarrowShot),
+      narrowPageSize.width,
+      { x: 0, y: 0, width: narrowPageSize.width, height: 252 },
+      1.7,
+    ),
+  ),
 );
 await framingBrowser.close();
 await context.close();
