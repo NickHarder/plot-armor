@@ -18,6 +18,9 @@ import { parseArgs } from "node:util";
 /** The fixed time every packaged file carries: 2026-01-01T00:00:00Z. */
 const fixedFileTime = new Date("2026-01-01T00:00:00Z");
 
+/** The largest file a package may hold: the image add-on's picture model is about 89 MB. */
+const largestFileBytes = 256 * 1024 * 1024;
+
 /** What packaging produced. */
 export interface PackageResult {
   readonly sha256: string;
@@ -71,7 +74,9 @@ export function checkRelease(
   if (missingFiles.length > 0) problems.push(`build files missing: ${missingFiles.join(", ")}`);
   if (zipFiles.some((file) => file.endsWith(".map"))) problems.push("a source map is packaged");
   for (const file of zipFiles.filter((name) => buildFiles.includes(name))) {
-    const packagedBytes = execFileSync("unzip", ["-p", zipPath, file]);
+    const packagedBytes = execFileSync("unzip", ["-p", zipPath, file], {
+      maxBuffer: largestFileBytes,
+    });
     if (sha256Of(packagedBytes) !== sha256Of(readFileSync(join(buildDirectory, file)))) {
       problems.push(`${file} differs from the build`);
     }
