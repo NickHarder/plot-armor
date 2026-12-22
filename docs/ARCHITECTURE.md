@@ -89,7 +89,7 @@ Armor. Press to show it."`, and `inert` on its children, all given back on revea
 closed shadow root that exists only while hovered. A site can still see that a block is blurred and
 that the extension is present; the privacy page says so.
 
-**Matching is one automaton.** One Aho-Corasick automaton covers every active term (a combined
+**Matching is one word index.** One index, by each term's longest word, covers every active term (a combined
 pattern took 2.4 ms against 92 ms term by term, [PERF-04](/audit/performance.md)), with Unicode
 word boundaries ([ARCH-07](/audit/architecture.md)), full names as strong terms
 ([DQ-06](/audit/data-quality.md)), and the brief's weak, context and exclude rules. Each page builds
@@ -127,7 +127,7 @@ download and the pipeline, which arrive with Phase 6 as their own slice.
 | Component | Planned path | Runs where | Its one job |
 |---|---|---|---|
 | Manifest and content CSS | `manifest.json` (hand-written); `dist/content.css`, generated at build from `src/adapters/*/selectors.json` | Chromium, before any DOM exists | Inject the content script at `document_start`; hide adapter containers that are not yet scanned; define the fixed blur classes |
-| Content script | `src/content/` (start, observer, scheduler, blur, hover), `src/adapters/`, `src/matcher/` | The page's tab, in the isolated world | Load the active term set, build the automaton, scan every inserted container before paint, blur by class, draw the hover, take the reveal and "Not a spoiler" clicks |
+| Content script | `src/content/` (start, observer, scheduler, blur, hover), `src/adapters/`, `src/matcher/` | The page's tab, in the isolated world | Load the active term set, build the word index, scan every inserted container before paint, blur by class, draw the hover, take the reveal and "Not a spoiler" clicks |
 | Popup | `src/popup/` | An extension page | Resolve "GoT" through the alias table, show the term count, edit the block list and personal terms, show trending, list and delete allow-rules, offer every-site access |
 | Service worker | `src/worker/` (merge, download, verify) | The extension's origin, woken by events | Merge active packs into one term set on any change; validate writes from content scripts; run the daily download and its checks (Phase 6) |
 | Packs and pipeline | `packs/` (bundled, with `packs/schema.json`), `pipeline/` | The package; a GitHub Action | Bundled curated packs; the daily build of `trending.json` and packs, signed in CI (Phase 6) |
@@ -211,9 +211,9 @@ download state (last good sequence number and date).
 **Why rejected:** It hands each person's unwatched shows to the site and its analytics with no network call by the extension, the leak [AP-02](/USERS.md#ap-02-the-pages-own-scripts-and-analytics) exists to refuse.[^users]
 **How to reverse:** Not intended; the golden-page eval asserts it, so a change would have to remove that assertion first, with its reason.
 
-**Claim:** One Aho-Corasick automaton over the merged active term set, built by the content script on each page load and rebuilt only when `storage.onChanged` reports a new term set.
+**Claim:** One word index over the merged active term set (`src/matcher/word-index.ts`), built by the content script on each page load and rebuilt only when `storage.onChanged` reports a new term set. Until December 2026 it was an Aho-Corasick automaton; since a term only ever counts as a whole word or phrase, a lookup by word finds the same terms and builds faster (PF-01).
 **Evidence:** [PERF-04](/audit/performance.md): 5,144 terms over 30,155 characters, combined pattern median 2.4 ms, one search per term median 92.3 ms.[^performance]
-**Alternative considered:** Build the automaton once in the service worker and store its tables, so a page only loads them.
+**Alternative considered:** Build the index once in the service worker and store its tables, so a page only loads them.
 **Why rejected:** It adds a serialization format and a second code path before any measurement says the build is slow; the build cost is unmeasured, and the tracer bullet measures it.
 **How to reverse:** If the build exceeds one 8 ms slice at 20 packs in the Phase 8 performance eval, `src/worker/merge.ts` writes the tables and `src/content/start.ts` reads them instead of building.
 
@@ -318,8 +318,8 @@ card.
    `document.documentElement` at once, then reads the active term set and the allow-rules from
    **`chrome.storage.local`** in one call. Until the read resolves, every inserted block is marked
    `sg-pending`.
-3. **Matcher build** (`src/matcher/automaton.ts`) turns the merged term set, written earlier by the
-   **service worker**'s merge step when Maya added the pack, into one automaton.
+3. **Matcher build** (`src/matcher/word-index.ts`) turns the merged term set, written earlier by the
+   **service worker**'s merge step when Maya added the pack, into one index.
 4. The search page renders; the click on a result changes the URL without loading a document
    ([ARCH-02](/audit/architecture.md)). The content script is still the same instance.
 5. YouTube inserts the sidebar card. The **observer** (`src/content/observer.ts`) is called in the
@@ -334,7 +334,7 @@ card.
    of the page or holds a text field (GP-18).
 8. **Normalization** (`src/matcher/normalize.ts`): lowercase, NFKD with marks removed, quotes,
    dashes and whitespace folded.
-9. The **automaton** finds "red wedding"; the boundary check, by Unicode letter and number classes
+9. The **word index** finds "red wedding"; the boundary check, by Unicode letter and number classes
    ([ARCH-07](/audit/architecture.md)), confirms it is a whole phrase.
 10. The **scorer** (`src/matcher/score.ts`) applies the pack's rules: a strong term blurs alone; a
     weak term needs a strong term or trigger in the same container; a `require_context_for` trigger
@@ -415,7 +415,7 @@ defense](/AUDIT.md)).[^audit]
 |---|---|---|---|
 | `chrome.storage.local` at page start | The read throws: the content script fails open, sets the "!" badge, and the popup says the page is unprotected | Inserted blocks stay `sg-pending` (blank) until the read resolves; no spoiler shows, the page fills in late | A term set that fails its type check is treated as down |
 | The service worker | Asleep: woken by the popup or a message, as Chromium does; blurring never waits on it | A "Not a spoiler" click unblurs at once; the rule is stored when the worker answers | A write it refuses leaves the block revealed for this view only, and the hover says "not saved" |
-| The automaton build | An exception: fail open with the badge | Blocks stay pending until it finishes; the performance eval measures the build, and the prebuilt-table fallback is the reversal | — |
+| The matcher's build | An exception: fail open with the badge | Blocks stay pending until it finishes; the performance eval measures the build, and the prebuilt-table fallback is the reversal | — |
 | A site's markup | The site is down: nothing to do | A slow site inserts late; each container is still timed from its own insertion | Changed selectors: the adapter finds no card, the generic fallback still scans the nearest block, and the manifest's hiding no longer applies to the renamed element; the owner's live canary is the alarm |
 | The daily download host | No file: packs and trending stay as they were; the popup shows "Trending, as of" the date of the last good file | The fetch gives up after a timeout and retries on the next alarm; the person sees nothing | Bad signature, lowered sequence, mismatched hash, schema or linter failure: refused, last good kept; the popup's about line says when the last update was refused |
 | The pipeline's sources (TVmaze, Wikipedia pageviews and cast lists, Wikidata, Fandom) | The pipeline publishes the previous day's files unchanged ([DQ-03](/audit/data-quality.md), [CMP-04](/audit/compliance.md)); the trending list is a day older | Requests run one at a time and honour `Retry-After`; a job past its time limit publishes nothing new | Markup stripped, plot text never kept, titles joined by Wikidata id; a pack that loses terms past the bound the Phase 7 pack-quality eval sets is not published; vandalised common words fail the linters |
@@ -488,7 +488,7 @@ reporting, it says so (DV-06).
 | UC-02 | Trending list and one-tap block | `trending.json`, downloaded packs | DQ-01, DQ-02, DQ-04, DQ-05 | Trending pipeline on frozen fixtures | [DR-03](/metrics/DR-03.md); acceptance needs reporting (DV-06) |
 | UC-02 | Daily signed download, verified on the device | Signed index, download state | SEC-02, CMP-03, CMP-04, DQ-03 | Download fixtures; privacy | [GR-02](/metrics/GR-02.md) |
 | UC-03 | Observer with per-container hiding before paint | Active term set, page text and attributes | ARCH-01, ARCH-02, PERF-03, CPT-03 | Flash test; infinite scroll; golden corpus | [DR-02](/metrics/DR-02.md) |
-| UC-03 | One automaton, Unicode boundaries, scorer | Merged active term set | PERF-04, ARCH-07, DQ-06 | Matcher unit tests; golden and negative corpora | [GR-01](/metrics/GR-01.md) |
+| UC-03 | One word index, Unicode boundaries, scorer | Merged active term set | PERF-04, ARCH-07, DQ-06 | Matcher unit tests; golden and negative corpora | [GR-01](/metrics/GR-01.md) |
 | UC-03 | Sliced scanner of added subtrees | Added subtrees | PERF-01, PERF-02 | Infinite scroll; performance | [GR-03](/metrics/GR-03.md) |
 | UC-03 | Reddit, Google, X and Instagram adapters, generic fallback | `src/adapters/*/selectors.json` | ARCH-03, ARCH-04, ARCH-05 | Golden pages per site; adapter canaries | [DR-02](/metrics/DR-02.md) |
 | UC-03 | Fail open with a visible badge | Error state per tab | ARCH-01 | Golden pages with an injected error | None: breakage reports need reporting (DV-06) |
@@ -511,14 +511,14 @@ part of it (Phase 5). This is the plan's Phase 1, unchanged.[^plan]
 | Storage | The block list in `chrome.storage.local`, one key |
 | Service worker | The merge step: block list → one active term set, on `storage.onChanged` |
 | Pack data | `packs/game-of-thrones.json` and `packs/schema.json`, checked at build and in a unit test |
-| Logic | `src/matcher/`: normalization, the automaton, Unicode boundaries, strong terms only |
+| Logic | `src/matcher/`: normalization, the word index, Unicode boundaries, strong terms only |
 | Output | `src/content/`: start, observer, scheduler, the generic fallback, `sg-blur` and `sg-revealed`, nothing else in the DOM |
 | Tests | Vitest: "GoT" resolves; "Red Wedding" matches; "I got lunch" does not |
 | Eval | One hand-written golden page in Chromium through Playwright: labelled spoilers blurred, innocents clear, no node removed, a click reveals, no network request, and the page-world check of TB-01 |
 | Gate and CI | Biome, `tsc` and Vitest, then the golden-page eval, as groups of `scripts/gate.sh`; a CI job that runs them and uploads the zip |
 
 The one layer it does not cross is the daily download, because Phase 1 has none; Phase 6 crosses it
-as its own slice with the download fixtures. It also measures the automaton's build time for the
+as its own slice with the download fixtures. It also measures the matcher's build time for the
 one pack, the first number behind the build-or-load decision above.
 
 **The proving command:** `make gate`, green with the new groups. Then `npm run build` and load
@@ -569,7 +569,7 @@ three to the plan's never-cut list on 2026-10-19.
 |---|---|
 | Opt-in aggregate reporting of the metrics | It needs a server, which the differentiation excludes for now; DV-06 |
 | Viewport-only mode | No audited page comes near its threshold; DV-07 |
-| Prebuilt automaton tables stored by the worker | Built only if the measured build breaks its slice |
+| Prebuilt index tables stored by the worker | Built only if the measured build breaks its slice |
 | Selectors in the daily download | They would reopen the flash and add a remote switch; a release carries them |
 | Scanning frames and every shadow root | Cost against the 30 ms guardrail, for no named moment |
 | "Not a spoiler on this site" | Too broad for Maya's never-acceptable silent under-block; the reversal of the allow-rule decision |

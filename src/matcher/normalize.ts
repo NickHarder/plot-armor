@@ -2,11 +2,11 @@
  * Normalization before matching (docs/ARCHITECTURE.md, data flow step 8): lowercase, NFKD with
  * combining marks removed, letters NFKD leaves whole (æ, ø, ß) spelled out, curly quotes and dashes
  * folded, invisible line-break marks dropped, runs of whitespace folded to one space.
- * Each normalized character keeps the index of the original character it came from, so a rule
+ * Each normalized code unit keeps the index of the original character it came from, so a rule
  * that needs the original text (the casing of a trigger) can read it back.
  */
 
-/** Normalized text, with the original index of each of its characters. */
+/** Normalized text, with the original index of each of its code units. */
 export interface NormalizedText {
   readonly normalizedText: string;
   readonly originalIndexes: readonly number[];
@@ -36,6 +36,18 @@ const unspelledLetterFolds: ReadonlyMap<string, string> = new Map([
   ["Þ", "th"],
   ["ı", "i"],
 ]);
+
+/**
+ * Returns whether a character outside ASCII becomes punctuation or a space, and so ends a word: the
+ * typographic marks and no-break space that most English pages hold.
+ */
+export function isFoldedToPunctuation(characterCode: number): boolean {
+  return (
+    (characterCode >= 0x2010 && characterCode <= 0x2026) || // dashes, quotes, bullets, the ellipsis
+    characterCode === 0xa0 || // a no-break space
+    characterCode === 0xb7 // a middle dot
+  );
+}
 
 /** Returns one original character folded the way the matcher compares it. */
 function foldCharacter(originalCharacter: string): string {
@@ -85,7 +97,11 @@ function normalize(originalText: string, recordsOffsets: boolean): NormalizedTex
     if (!isRepeatedSpace) {
       for (const foldedCharacter of foldedCharacters) {
         normalizedText += foldedCharacter;
-        if (recordsOffsets) originalIndexes.push(originalIndex);
+        if (recordsOffsets) {
+          for (let unit = 0; unit < foldedCharacter.length; unit += 1) {
+            originalIndexes.push(originalIndex);
+          }
+        }
         previousCharacter = foldedCharacter;
       }
     }
