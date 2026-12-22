@@ -6,7 +6,7 @@
  * over a generated pack with the same id, the daily file's version of a generated pack wins over a
  * kept copy, and either wins over an imported pack.
  */
-import { isDailyPayload } from "../download/daily-bundle.ts";
+import { communityPackDataOf, isDailyPayload } from "../download/daily-bundle.ts";
 import { bundledPacks } from "./bundled-packs.ts";
 import type { Pack } from "./pack.ts";
 import { importedPacksFrom } from "./pack-files.ts";
@@ -15,9 +15,11 @@ import { validatePack } from "./validate.ts";
 /** One generated pack as stored: its raw data, checked again whenever it is read. */
 type StoredPackData = unknown;
 
-/** Returns the generated pack data of a stored daily payload, or none when it is not one. */
+/** Returns the generated, then the community pack data of a stored daily payload, or none. */
 function downloadedPackDataFrom(storedTrending: unknown): StoredPackData[] {
-  return isDailyPayload(storedTrending) ? [...storedTrending.packs] : [];
+  return isDailyPayload(storedTrending)
+    ? [...storedTrending.packs, ...communityPackDataOf(storedTrending)]
+    : [];
 }
 
 /** Returns the stored data as an auto or community pack whose id no bundled pack uses, or undefined. */

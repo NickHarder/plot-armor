@@ -8,7 +8,8 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { signDailyPayload } from "../../pipeline/sign.ts";
 import { acceptDailyBundle, type DailyPayload } from "../../src/download/daily-bundle.ts";
-import { loadEvalCase, numberField, stringListField } from "../support/eval-cases.ts";
+import { availablePacksFrom } from "../../src/packs/available-packs.ts";
+import { loadEvalCase, numberField, stringField, stringListField } from "../support/eval-cases.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const downloadCase = loadEvalCase("PK-02");
@@ -142,5 +143,38 @@ describe(`${laterReleaseCase.id}: ${laterReleaseCase.statement}`, () => {
     expect(verdict.accepted && verdict.payload.trending.length).toBe(
       numberField(laterReleaseCase.expect, "trending_titles_kept"),
     );
+  });
+});
+
+const communityCase = loadEvalCase("PK-15");
+
+describe(`${communityCase.id}: ${communityCase.statement}`, () => {
+  const communityPackData = JSON.parse(
+    readFileSync(join(repositoryRoot, stringField(communityCase.input, "community_pack")), "utf8"),
+  ) as Record<string, unknown>;
+
+  test("a community pack in its own key is kept, and a broken one beside it is left out", async () => {
+    const { privateKey, publicKey } = await makeKeyPair();
+    const bundleText = await signDailyPayload(
+      {
+        ...payloadFor(lastGoodSequence + 1),
+        community_packs: [communityPackData, { ...communityPackData, code: "x" }],
+      },
+      privateKey,
+    );
+    const verdict = await acceptDailyBundle(bundleText, publicKey, lastGoodSequence);
+    expect(verdict.accepted).toBe(true);
+    if (!verdict.accepted) return;
+    expect(verdict.payload.community_packs).toEqual([communityPackData]);
+    const offeredPack = availablePacksFrom(verdict.payload, undefined).find(
+      (pack) => pack.id === communityPackData.id,
+    );
+    expect(offeredPack?.quality).toBe(communityCase.expect.offered_quality);
+  });
+
+  test("the pipeline never puts a community pack where version 0.1.0 refuses it", () => {
+    const pipelineText = readFileSync(join(repositoryRoot, "pipeline/run.ts"), "utf8");
+    expect(pipelineText).toContain("packs: generated.packs,");
+    expect(pipelineText).toContain("community_packs: community.accepted,");
   });
 });
