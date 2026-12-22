@@ -1,0 +1,18 @@
+id: GP-27
+category: golden-pages
+type: regression
+tier: core
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/screened-walk.spec.ts
+statement: "A spoiler that starts right after a line break, or in the next part of the same block, blurs; a name the page writes in two styles is still one word."
+failure_mode: "The last word of a line runs into the first of the next, so \"died<br>Ned Stark\" reads as \"diedNed Stark\" and stays readable."
+input:
+  active_packs: ["game-of-thrones"]
+expect:
+  blurred: 5
+  readable: 1
+history:
+  - {date: 2026-12-22, reason: "found while making the first walk faster: missed since the first version", ref: UC-03}
+guards: ["UC-03"]
+metrics: ["NS-01"]

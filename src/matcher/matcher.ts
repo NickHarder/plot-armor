@@ -10,7 +10,7 @@
 import type { ActivePackTerms, ActiveTermSet } from "../packs/active-term-set.ts";
 import { normalizeText, normalizeWithOffsets } from "./normalize.ts";
 import { holdsScore } from "./scores.ts";
-import { buildWordIndex } from "./word-index.ts";
+import { buildWordIndex, type TextScreen, wordCodesOf } from "./word-index.ts";
 
 /** One match: the term as the pack writes it, and the pack it belongs to. */
 export interface TermMatch {
@@ -24,6 +24,8 @@ export interface Matcher {
   findMatches(text: string): TermMatch[];
   /** The first of them, which is never a weak term: all a page scan needs. */
   findFirstMatch(text: string): TermMatch | undefined;
+  /** Starts a quick look over a page's texts; undefined when each has to be read in full. */
+  createScreen(): TextScreen | undefined;
 }
 
 /** What a term of the index stands for. */
@@ -47,6 +49,7 @@ interface BoundedHit {
 interface TermFinder {
   /** Returns false only when a text, as written, holds no term that can match by itself. */
   mayMatch(originalText: string): boolean;
+  createScreen(): TextScreen | undefined;
   hitsIn(normalizedText: string): BoundedHit[];
 }
 
@@ -59,13 +62,14 @@ interface TermSection {
 }
 
 /** Builds the finder of every term of the given lists. */
-function buildTermFinder(sections: readonly TermSection[]): TermFinder {
+function buildTermFinder(sections: readonly TermSection[], wordCodes?: string): TermFinder {
   // What a term stands for is worked out only when it is hit: a page holds a few of thousands.
   const terms = sections.flatMap((section) => section.terms);
   const sectionIndexes = sections.flatMap((section, index) => section.terms.map(() => index));
   const wordIndex = buildWordIndex(
     terms,
     (patternIndex) => sections[sectionIndexes[patternIndex] ?? 0]?.role === "matching",
+    wordCodes,
   );
 
   /** Returns what a term stands for. */
@@ -85,6 +89,7 @@ function buildTermFinder(sections: readonly TermSection[]): TermFinder {
 
   return {
     mayMatch: wordIndex.mayMatch,
+    createScreen: wordIndex.createScreen,
     hitsIn: (normalizedText) =>
       wordIndex.search(normalizedText).flatMap((hit) => {
         const meaning = meaningOf(hit.patternIndex);
@@ -95,14 +100,26 @@ function buildTermFinder(sections: readonly TermSection[]): TermFinder {
   };
 }
 
+/** Returns the lists of an active term set that a page scan needs, in the order of its codes. */
+function scannedSectionsOf(packs: readonly ActivePackTerms[]): TermSection[] {
+  return packs.flatMap((packTerms) => [
+    { packTerms, terms: packTerms.triggers, role: "matching", isTriggers: true },
+    { packTerms, terms: packTerms.strong, role: "matching", isTriggers: false },
+    { packTerms, terms: packTerms.excludePhrases, role: "exclude", isTriggers: false },
+  ]);
+}
+
+/** Returns an active term set with the codes that let every page build its matcher quickly. */
+export function withWordCodes(activeTermSet: ActiveTermSet): ActiveTermSet {
+  const scannedTerms = scannedSectionsOf(activeTermSet.packs).flatMap((section) => section.terms);
+  return { ...activeTermSet, wordCodes: wordCodesOf(scannedTerms) };
+}
+
 /** Builds the matcher for an active term set. */
 export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
   const termFinder = buildTermFinder(
-    activeTermSet.packs.flatMap((packTerms) => [
-      { packTerms, terms: packTerms.triggers, role: "matching", isTriggers: true },
-      { packTerms, terms: packTerms.strong, role: "matching", isTriggers: false },
-      { packTerms, terms: packTerms.excludePhrases, role: "exclude", isTriggers: false },
-    ]),
+    scannedSectionsOf(activeTermSet.packs),
+    activeTermSet.wordCodes,
   );
   // The weak terms, as many as the strong, are built only when every match is asked for: the scan
   // of a page asks for the first, which is never weak.
@@ -181,5 +198,6 @@ export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
   return {
     findMatches: (originalText) => matchesOf(originalText, true),
     findFirstMatch: (originalText) => matchesOf(originalText, false)[0],
+    createScreen: termFinder.createScreen,
   };
 }

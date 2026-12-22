@@ -1,0 +1,18 @@
+id: GP-28
+category: golden-pages
+type: invariant
+tier: core
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/screened-walk.spec.ts
+statement: "On the 20 heavy pages and 600 made-up ones, the first walk's quick look leaves nothing readable that reading every block in full would blur, and reads under a tenth of the heavy pages' blocks in full."
+failure_mode: "The look that makes heavy pages faster passes over a block that names a term."
+input:
+  corpus: "evals/pages/heavy/"
+  made_up_pages: 600
+expect:
+  left_readable: 0
+history:
+  - {date: 2026-12-22, reason: "written with the quick look (PF-01)", ref: PERF-05}
+guards: ["UC-03"]
+metrics: ["NS-01", "GR-03"]

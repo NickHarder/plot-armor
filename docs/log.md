@@ -5,6 +5,19 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Fix**: a spoiler that starts right after a line break, or in the next part of the same block, is
+  no longer missed. The last word of one line ran into the first of the next ("died<br>Ned Stark"
+  was read as "diedNed Stark"), since the first version (GP-27). A "Not a spoiler" rule made on such
+  a block may have to be made once more, since its text reads differently now.
+* **Update**: heavy pages take a median of 28.7 ms and a p95 of 38.3 ms of added time, where the
+  build before took 38.3 and 42.0, and 0.2.0 took 46.2 and 57.8, side by side (PF-01; the p95 still
+  misses the 30 ms bar). The first walk looks a page over and reads in full only the blocks where a
+  term could begin (GP-28), the service worker prepares the word index, and a page about to be
+  parsed whole is waited for, 30 ms at most. What is left is a floor of small parts: starting the
+  script and reading the terms (about 6 ms), visiting every text once (about 8), the browser
+  painting the page once more when it is shown (about 4), and compiling and collecting garbage.
+  Three ideas measured no faster and were dropped: the same look for parts added later, slices at a
+  higher priority, and a term set without its weak terms.
 * **Fix**: a script or a new title the page adds late is no longer marked as a blurred block and
   counted in the popup when its text names a term (GP-25).
 * **Decision** (the owner, 2026-12-22): nothing is submitted to a store for now.

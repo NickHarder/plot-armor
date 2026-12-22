@@ -6,6 +6,7 @@
  * its content script failed open. Its one network request is the daily download, on a timer
  * (src/worker/download.ts).
  */
+import { withWordCodes } from "../matcher/matcher.ts";
 import { mergeActivePacks } from "../packs/active-term-set.ts";
 import { availablePacksFrom, packDataToKeep } from "../packs/available-packs.ts";
 import { type AllowRule, allowRuleLimit, isAllowRuleList } from "../storage/allow-rules.ts";
@@ -100,7 +101,7 @@ async function refreshActiveTermSet(): Promise<void> {
     stringListFrom(storedItems, scoreTeamsStorageKey),
   );
   await chrome.storage.local.set({
-    [activeTermSetStorageKey]: activeTermSet,
+    [activeTermSetStorageKey]: withWordCodes(activeTermSet),
     [keptPacksStorageKey]: packDataToKeep(blockedPackIds, storedTrending, storedKeptPacks),
   });
 }
