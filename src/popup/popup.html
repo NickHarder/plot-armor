@@ -8,24 +8,40 @@
   <body>
     <main>
       <header class="brand"><img src="icons/icon-32.png" alt="" width="20" height="20"><h1>Plot Armor</h1></header>
-      <section class="pause" aria-label="Pause">
-        <p id="pause-status" class="pause-status" role="status" hidden></p>
-        <div class="row">
-          <button id="toggle-site" type="button" hidden>Turn off for this site</button>
-          <button id="toggle-pause" type="button">Pause everywhere</button>
+      <section class="switches" aria-label="On and off">
+        <div class="switch-row">
+          <span id="pause-label">Blur spoilers</span>
+          <button id="toggle-pause" type="button" role="switch" aria-checked="true" aria-labelledby="pause-label">On</button>
         </div>
+        <div id="site-row" class="switch-row" hidden>
+          <span id="site-label">On this site</span>
+          <button id="toggle-site" type="button" role="switch" aria-checked="true" aria-labelledby="site-label">On</button>
+        </div>
+        <p id="pause-status" class="pause-status" role="status" hidden></p>
+        <p id="page-status" class="note" role="status"></p>
       </section>
 
-      <label for="pack-entry">Block a show or film</label>
-      <input id="pack-entry" type="text" autocomplete="off" spellcheck="false" placeholder="GoT">
-      <p id="pack-resolution" aria-live="polite"></p>
-      <p><a id="request-pack" href="https://github.com/NickHarder/plot-armor-packs/issues/new" target="_blank" rel="noopener noreferrer" hidden>Ask for a pack for it</a></p>
-      <button id="add-pack" type="button" disabled>Add</button>
+      <form id="pack-form">
+        <label for="pack-entry">Block a show or film</label>
+        <div class="row">
+          <input id="pack-entry" type="text" autocomplete="off" spellcheck="false" placeholder="GoT" list="known-titles">
+          <button id="add-pack" type="submit" disabled>Add</button>
+        </div>
+        <datalist id="known-titles"></datalist>
+        <p id="pack-resolution" aria-live="polite"></p>
+        <p class="unknown-title">
+          <button id="blur-words" type="button" hidden>Blur the words</button>
+          <a id="request-pack" href="https://github.com/NickHarder/plot-armor-packs/issues/new" target="_blank" rel="noopener noreferrer" hidden>Ask for a pack</a>
+        </p>
+      </form>
 
       <h2>Blocked</h2>
+      <p class="undo" role="status"><span id="undo-text"></span><button id="undo-remove" type="button" hidden>Undo</button></p>
+      <p id="nothing-blocked" class="note" hidden>Nothing yet. Type a title above, or pick one below.</p>
       <ul id="blocked-packs"></ul>
+      <ul id="own-terms"></ul>
 
-      <h2>Trending now</h2>
+      <h2 id="trending-heading">Trending now</h2>
       <ul id="trending"></ul>
       <p id="trending-as-of" class="note"></p>
 

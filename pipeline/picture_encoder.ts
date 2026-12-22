@@ -27,7 +27,7 @@ const contentTypes: Readonly<Record<string, string>> = {
   ".onnx": "application/octet-stream",
 };
 
-/** Starts the encoder over a built add-on's folder (dist-addon/ or dist-addon-test/). */
+/** Starts the encoder over a folder scripts/build_addon.ts built with --with-encoder-page. */
 export async function startPictureEncoder(
   builtAddonDirectory: string,
   chromiumExecutablePath?: string,

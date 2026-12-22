@@ -10,6 +10,9 @@
  *     node scripts/build_addon.ts                                  dist-addon/, for the store
  *     node scripts/build_addon.ts --out dist-addon-test --manifest-key tests/fixtures/test-manifest-key-image-addon.json --plot-armor-id <test id>
  *
+ * --with-encoder-page adds the page the weekly pipeline makes the picture references with
+ * (pipeline/picture_encoder.ts); the store's build leaves it out.
+ *
  * The add-on asks Plot Armor by its Chrome Web Store id unless --plot-armor-id names another.
  */
 import { createHash } from "node:crypto";
@@ -25,6 +28,7 @@ import {
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { build } from "esbuild";
+import { allowListMatchPatterns } from "../src/content/allow-list.ts";
 
 /** The picture encoder: CLIP ViT-B/32's image half, int8, at a pinned revision (MIT licence). */
 export const pictureEncoderModel = {
@@ -61,6 +65,7 @@ const { values: buildOptions } = parseArgs({
   options: {
     out: { type: "string", default: "dist-addon" },
     "manifest-key": { type: "string" },
+    "with-encoder-page": { type: "boolean", default: false },
     "plot-armor-id": { type: "string", default: publishedPlotArmorId },
     "signing-public-key": {
       type: "string",
@@ -93,7 +98,9 @@ await build({
     worker: join(addonSourceDirectory, "worker.ts"),
     offscreen: join(addonSourceDirectory, "offscreen.ts"),
     popup: join(addonSourceDirectory, "popup.ts"),
-    "picture-encoder-page": join(addonSourceDirectory, "picture-encoder-page.ts"),
+    ...(buildOptions["with-encoder-page"]
+      ? { "picture-encoder-page": join(addonSourceDirectory, "picture-encoder-page.ts") }
+      : {}),
   },
   bundle: true,
   format: "iife",
@@ -111,6 +118,11 @@ await build({
 const sourceManifest = JSON.parse(
   readFileSync(join(addonSourceDirectory, "manifest.json"), "utf8"),
 ) as Record<string, unknown>;
+// The sites Plot Armor never reads (banks, email, editors) are left out of every content script.
+const contentScripts = (sourceManifest.content_scripts as Record<string, unknown>[]).map(
+  (contentScript) => ({ ...contentScript, exclude_matches: allowListMatchPatterns }),
+);
+sourceManifest.content_scripts = contentScripts;
 const manifestKeyFile = buildOptions["manifest-key"];
 const builtManifest =
   manifestKeyFile === undefined
@@ -130,9 +142,10 @@ for (const pageFile of [
   "popup.html",
   "popup.css",
   "privacy.html",
+  "privacy.css",
   "images.css",
   "hide-until-read.css",
-  "picture-encoder-page.html",
+  ...(buildOptions["with-encoder-page"] ? ["picture-encoder-page.html"] : []),
 ]) {
   copyFileSync(join(addonSourceDirectory, pageFile), join(distDirectory, pageFile));
 }

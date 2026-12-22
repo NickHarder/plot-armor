@@ -10,7 +10,9 @@
   --text: #1f2430;
   --muted: #666a76;
   --line: #e4ded1;
-  --accent: #d9902b;
+  --button: #1d2a44;
+  --on-button: #ffffff;
+  --accent: #e6a54a;
   --accent-soft: #fbefd9;
   --focus: #1d2a44;
   --radius: 8px;
@@ -18,12 +20,14 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #e9e4d8;
+    --ink: #f5f1e8;
     --paper: #141a28;
     --surface: #1d2536;
-    --text: #e9e7e2;
-    --muted: #a3a8b5;
-    --line: #2e384d;
+    --text: #f5f1e8;
+    --muted: #a9adb8;
+    --line: #2a3142;
+    --button: #e6a54a;
+    --on-button: #141a28;
     --accent: #e6a54a;
     --accent-soft: #3a2f1c;
     --focus: #e6a54a;
@@ -87,7 +91,7 @@ h2 {
 
 input {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   border-radius: 6px;
   box-sizing: border-box;
   color: var(--text);
@@ -103,7 +107,7 @@ a:focus-visible {
   outline-offset: 1px;
 }
 input[type="checkbox"] {
-  accent-color: var(--accent);
+  accent-color: var(--button);
   margin: 0 6px 0 0;
   padding: 0;
   vertical-align: middle;
@@ -111,39 +115,84 @@ input[type="checkbox"] {
 }
 select {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   border-radius: 6px;
   color: var(--text);
   font: inherit;
   padding: 4px 6px;
 }
 
-/* Buttons: quiet by default; Add, the main action, in ink. */
+/* Buttons and switches are pills: the main action filled, the rest outlined. */
 button {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--ink);
+  border: 1px solid var(--button);
+  border-radius: 999px;
+  color: var(--button);
   cursor: pointer;
   font: inherit;
   font-size: 12px;
   font-weight: 600;
-  padding: 4px 10px;
+  min-height: 26px;
+  padding: 3px 12px;
 }
 button:hover:not(:disabled) {
-  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 button:disabled {
   cursor: default;
   opacity: 0.55;
 }
+button[role="switch"] {
+  min-width: 56px;
+}
+button[role="switch"][aria-checked="true"],
 #add-pack,
 #add-personal-term,
 #add-score-team {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-  padding: 7px 14px;
+  background: var(--button);
+  color: var(--on-button);
+}
+#add-pack,
+#add-personal-term,
+#add-score-team {
+  flex: none;
+  padding: 3px 16px;
+}
+/* The switches at the top: everywhere, then this site, then how the page stands. */
+.switches {
+  margin: 0 0 14px;
+}
+.switch-row {
+  align-items: center;
+  color: var(--ink);
+  display: flex;
+  font-weight: 600;
+  gap: 8px;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+.switch-row[hidden] {
+  display: none;
+}
+.switch-row span {
+  overflow-wrap: anywhere;
+}
+.switches .note:empty,
+.undo:not(:has(#undo-remove:not([hidden]))),
+.unknown-title:not(:has(:not([hidden]))) {
+  display: none;
+}
+.undo,
+.unknown-title {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 6px 0;
+}
+#blur-words {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .strict {
@@ -162,6 +211,7 @@ li {
   list-style: none;
 }
 #blocked-packs > li,
+#own-terms > li,
 #trending > li {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -171,7 +221,15 @@ li {
 }
 #personal-terms > li,
 #score-teams > li {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
   padding: 3px 0;
+}
+.check-in button {
+  margin-right: 6px;
 }
 .pack-title {
   color: var(--ink);
@@ -190,6 +248,9 @@ li {
   color: var(--muted);
   font-size: 12px;
 }
+.switches .note {
+  margin: 0;
+}
 .badge {
   background: var(--accent-soft);
   border: 0;
@@ -201,7 +262,7 @@ li {
   padding: 1px 7px;
 }
 .badge-auto {
-  color: #8a5a00;
+  color: #7a4e00;
 }
 .badge-imported {
   color: #8a4b00;
@@ -254,14 +315,6 @@ input.episode-number {
   width: 3.5em;
 }
 
-/* Pause: the family's "turn off for this site" and "pause everywhere", at the top. */
-.pause {
-  margin: 0 0 12px;
-}
-.pause .row button {
-  flex: 1;
-  padding: 6px 10px;
-}
 .pause-status {
   background: var(--accent-soft);
   border-radius: 6px;
@@ -276,10 +329,10 @@ input.episode-number {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 4px 8px;
 }
-.pack-head {
-  justify-content: flex-start;
+.pack-head .pack-title {
+  overflow-wrap: anywhere;
 }
 .pack-head > :last-child {
   margin-left: auto;
@@ -312,11 +365,13 @@ input.episode-number {
   font-size: 12px;
   margin: 0 0 4px;
 }
-.link-button {
+button.link-button,
+button.link-button:hover:not(:disabled) {
   background: none;
   border: 0;
   font: inherit;
   font-weight: 400;
+  min-height: 0;
   padding: 0;
 }
 .footer-links a,

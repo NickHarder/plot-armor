@@ -7,6 +7,15 @@
     "yt-lockup-view-model",
     "ytd-video-renderer",
     "ytd-compact-video-renderer",
-    "ytd-grid-video-renderer"
+    "ytd-grid-video-renderer",
+    "ytd-reel-item-renderer",
+    "ytd-playlist-renderer",
+    "ytd-playlist-video-renderer",
+    "ytd-playlist-panel-video-renderer",
+    "ytm-shorts-lockup-view-model",
+    "ytm-rich-item-renderer",
+    "ytm-video-with-context-renderer",
+    "ytm-compact-video-renderer",
+    "ytm-playlist-video-renderer"
   ]
 }

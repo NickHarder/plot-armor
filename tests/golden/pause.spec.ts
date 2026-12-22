@@ -25,6 +25,12 @@ async function openPopupOver(session: ExtensionSession, page: Page): Promise<Pag
   return popupPage;
 }
 
+/** Checks what a switch says, in its words and to a screen reader. */
+async function expectSwitch(popupPage: Page, selector: string, isOn: boolean): Promise<void> {
+  await expect(popupPage.locator(selector)).toHaveText(isOn ? "On" : "Off");
+  await expect(popupPage.locator(selector)).toHaveAttribute("aria-checked", String(isOn));
+}
+
 /** Loads a page of a site and returns the labels it blurred once settled. */
 async function blurredOnLoad(page: Page, address: string): Promise<string[]> {
   await page.goto(address);
@@ -54,10 +60,11 @@ test(`${pauseCase.id}: ${pauseCase.statement}`, async () => {
 
   // Turned off for this site: the open page stands down at once, and stays so on reload.
   const popupPage = await openPopupOver(session, sitePage);
-  await expect(popupPage.locator("#toggle-site")).toHaveText(`Turn off for ${pausedSite}`);
+  await expect(popupPage.locator("#site-label")).toHaveText(`On ${pausedSite}`);
+  await expectSwitch(popupPage, "#toggle-site", true);
   await popupPage.click("#toggle-site");
   await expect(popupPage.locator("#pause-status")).toContainText(`Off on ${pausedSite}`);
-  await expect(popupPage.locator("#toggle-site")).toHaveText(`Turn on for ${pausedSite}`);
+  await expectSwitch(popupPage, "#toggle-site", false);
   await sitePage.waitForFunction(() => document.querySelector(".sg-blur") === null);
   expect(await blurredOnLoad(sitePage, pausedAddress)).toEqual([]);
   const otherPage = await session.context.newPage();
@@ -65,7 +72,7 @@ test(`${pauseCase.id}: ${pauseCase.statement}`, async () => {
 
   // Paused everywhere: no site blurs, and the toolbar button says so.
   await popupPage.click("#toggle-pause");
-  await expect(popupPage.locator("#toggle-pause")).toHaveText("Resume");
+  await expectSwitch(popupPage, "#toggle-pause", false);
   await expect(popupPage.locator("#pause-status")).toContainText("Paused everywhere");
   await otherPage.waitForFunction(() => document.querySelector(".sg-blur") === null);
   expect(await blurredOnLoad(otherPage, otherAddress)).toEqual([]);
@@ -74,9 +81,9 @@ test(`${pauseCase.id}: ${pauseCase.statement}`, async () => {
 
   // Resumed, and the site turned on again: both blur on their next load.
   await popupPage.click("#toggle-pause");
-  await expect(popupPage.locator("#toggle-pause")).toHaveText("Pause everywhere");
+  await expectSwitch(popupPage, "#toggle-pause", true);
   await popupPage.click("#toggle-site");
-  await expect(popupPage.locator("#toggle-site")).toHaveText(`Turn off for ${pausedSite}`);
+  await expectSwitch(popupPage, "#toggle-site", true);
   expect(await blurredOnLoad(sitePage, pausedAddress)).toContain(blurredLabel);
   expect(await blurredOnLoad(otherPage, otherAddress)).toContain(blurredLabel);
   const badgeAfter = await popupPage.evaluate(() => chrome.action.getBadgeText({}));

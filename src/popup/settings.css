@@ -34,6 +34,12 @@ main.settings {
 .settings .row {
   margin: 6px 0;
 }
-#paused-sites > li {
+.settings .note:empty {
+  display: none;
+}
+#paused-sites > li:not(.note) {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
   padding: 3px 0;
 }

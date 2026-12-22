@@ -5,12 +5,16 @@
  * for text. On the sites Plot Armor has adapters for, every picture is blurred from the first
  * frame until it is cleared (images.css, injected before the page has any DOM), since a feed
  * paints faster than a picture can be read; elsewhere a picture is blurred once it is read.
- * Only fixed class names are written into the page; why a picture is blurred stays here. Where
- * Chrome's on-device model is ready, the hover card of a blurred picture offers "Ask AI".
+ * Only fixed class names and one fixed label for screen readers are written into the page; why a
+ * picture is blurred stays here. It never runs on banks, email or editors, and stands down while
+ * Plot Armor is paused or blocks nothing, asking again whenever the person comes back to the page,
+ * so a change in either popup shows without a reload. Where Chrome's on-device model is ready, the
+ * hover card of a blurred picture offers "Ask AI".
  */
 import { siteAdapters } from "../adapters/site-adapter.ts";
-import { installHoverCard } from "../content/hover.ts";
-import { isWorthReading } from "./image-rules.ts";
+import { isAllowListedAddress } from "../content/allow-list.ts";
+import { type HoverCard, installHoverCard } from "../content/hover.ts";
+import { isReadableAddress, isWorthReading, longestImageAddressCharacters } from "./image-rules.ts";
 import {
   type AiAvailabilityRequest,
   type AllowImageRequest,
@@ -18,6 +22,8 @@ import {
   type CheckImageRequest,
   type ImageMatch,
   isImageVerdict,
+  isPageState,
+  type PageStateRequest,
 } from "./messages.ts";
 import { hoverLineOf, type OnDeviceAiAnswer } from "./on-device-ai.ts";
 
@@ -26,6 +32,14 @@ const blurredClassName = "pai-blur";
 const clearedClassName = "pai-clear";
 const revealedClassName = "pai-revealed";
 const stoppedClassName = "pai-off";
+
+/** The marks a picture can carry once it is read; one at a time. */
+type PictureMark = typeof blurredClassName | typeof clearedClassName | typeof revealedClassName;
+const pictureMarks: readonly PictureMark[] = [
+  blurredClassName,
+  clearedClassName,
+  revealedClassName,
+];
 
 /** How far outside the viewport a picture starts to be read, so it is ready when scrolled to. */
 const readAheadMargin = "1200px 0px";
@@ -40,7 +54,15 @@ const hidesUntilRead = siteAdapters.some((siteAdapter) =>
 const blurReasonByPicture = new WeakMap<Element, string>();
 const addressCheckedByPicture = new WeakMap<HTMLImageElement, string>();
 const blurTitleByPicture = new WeakMap<Element, string>();
-let hasStoodDown = false;
+/** The mark each read picture should carry, kept out of the page's reach. */
+const markByPicture = new WeakMap<Element, PictureMark>();
+/** How often a picture's mark was put back after the page rewrote its class. */
+const markRepairsByPicture = new WeakMap<Element, number>();
+/** A page that keeps removing a mark is let have its way after this many repairs. */
+const mostMarkRepairs = 50;
+let isWatchingPage = false; // whether pictures are found and read now
+let currentStateKey = ""; // what the pictures were last judged by, from the worker
+let hoverCard: HoverCard | undefined; // installed with the other listeners
 let isOnDeviceAiReady = false; // set once the worker says the model is ready, on the first blur
 let onDeviceAiAsked = false; // the worker is asked once a page
 
@@ -49,21 +71,108 @@ function addressOf(picture: HTMLImageElement): string {
   return picture.currentSrc !== "" ? picture.currentSrc : picture.src;
 }
 
+/** What a screen reader hears in place of a blurred picture: fixed words, never the reason. */
+const spokenBlurLabel = "Picture blocked by Plot Armor Images. Press to show it.";
+/** The attributes a blur takes over, and gives back when it ends. */
+const spokenAttributeNames = ["role", "tabindex", "aria-label", "title"] as const;
+/** Each blurred picture's own values of those attributes. */
+const ownAttributesByPicture = new WeakMap<Element, Map<string, string | null>>();
+
+/** Has the keyboard and screen readers meet a blurred picture as a button, not by its alt text. */
+function speakAsBlurred(picture: Element): void {
+  if (ownAttributesByPicture.has(picture)) return;
+  ownAttributesByPicture.set(
+    picture,
+    new Map(spokenAttributeNames.map((name) => [name, picture.getAttribute(name)])),
+  );
+  picture.setAttribute("role", "button");
+  picture.setAttribute("tabindex", "0");
+  picture.setAttribute("aria-label", spokenBlurLabel);
+  picture.removeAttribute("title");
+}
+
+/** Gives a picture its own attributes back. */
+function speakAsBefore(picture: Element): void {
+  const ownAttributes = ownAttributesByPicture.get(picture);
+  if (ownAttributes === undefined) return;
+  ownAttributesByPicture.delete(picture);
+  for (const [name, ownValue] of ownAttributes) {
+    if (ownValue === null) picture.removeAttribute(name);
+    else picture.setAttribute(name, ownValue);
+  }
+}
+
+/** Gives a picture one mark, or none. */
+function setMark(picture: Element, mark: PictureMark | undefined): void {
+  if (mark === undefined) markByPicture.delete(picture);
+  else markByPicture.set(picture, mark);
+  for (const otherMark of pictureMarks) {
+    if (otherMark !== mark) picture.classList.remove(otherMark);
+  }
+  if (mark !== undefined) picture.classList.add(mark);
+  if (mark === blurredClassName) speakAsBlurred(picture);
+  else speakAsBefore(picture);
+}
+
 /** Leaves every picture as the site sent it: the stylesheet hides nothing more. */
 function standDown(): void {
-  hasStoodDown = true;
+  isWatchingPage = false;
   document.documentElement.classList.add(stoppedClassName);
+  hoverCard?.hide();
   nearViewportObserver.disconnect();
   pageObserver.disconnect();
+  forgetPictures();
+}
+
+/** Takes every mark off the page, so each picture is judged afresh. */
+function forgetPictures(): void {
+  for (const picture of document.querySelectorAll(
+    pictureMarks.map((markName) => `.${markName}`).join(", "),
+  )) {
+    setMark(picture, undefined);
+    blurReasonByPicture.delete(picture);
+    if (picture instanceof HTMLImageElement) addressCheckedByPicture.delete(picture);
+  }
+}
+
+/** Starts finding and reading the page's pictures. */
+function watchPage(): void {
+  isWatchingPage = true;
+  document.documentElement.classList.remove(stoppedClassName);
+  pageObserver.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeOldValue: true,
+    attributeFilter: ["src", "srcset", "class"],
+  });
+  watchPicturesIn(document.documentElement);
+}
+
+/**
+ * Asks the worker whether pictures are to be read here, and by what. A changed answer (a title
+ * blocked, a pause, a switch in the popup) has every picture judged again; what was read in it is
+ * remembered, so that costs a match, not a reading. No answer changes nothing.
+ */
+async function followPageState(): Promise<void> {
+  const request: PageStateRequest = { kind: "pai/page-state", pageHostname: location.hostname };
+  const pageState: unknown = await chrome.runtime.sendMessage(request).catch(() => undefined);
+  if (!isPageState(pageState)) {
+    if (currentStateKey === "") standDown(); // never answered: hide nothing
+    return;
+  }
+  if (pageState.stateKey === currentStateKey) return;
+  currentStateKey = pageState.stateKey;
+  standDown();
+  if (pageState.isActive) watchPage();
 }
 
 /** Marks a picture with the verdict, unless the person already revealed it. */
 function markPicture(picture: HTMLImageElement, match: ImageMatch | undefined): void {
-  if (picture.classList.contains(revealedClassName)) return;
+  if (markByPicture.get(picture) === revealedClassName) return;
   if (match === undefined) {
     blurReasonByPicture.delete(picture);
-    picture.classList.remove(blurredClassName);
-    picture.classList.add(clearedClassName);
+    setMark(picture, clearedClassName);
     return;
   }
   blurReasonByPicture.set(
@@ -75,8 +184,7 @@ function markPicture(picture: HTMLImageElement, match: ImageMatch | undefined): 
         : `Looks like ${match.title} (picture match, beta)`,
   );
   blurTitleByPicture.set(picture, match.title);
-  picture.classList.remove(clearedClassName);
-  picture.classList.add(blurredClassName);
+  setMark(picture, blurredClassName);
   askOnceWhetherOnDeviceAiIsReady();
 }
 
@@ -107,17 +215,22 @@ async function askOnDeviceAi(picture: Element): Promise<string> {
 /** Asks the worker about one picture and marks it with the answer. */
 async function checkPicture(picture: HTMLImageElement): Promise<void> {
   const imageAddress = addressOf(picture);
-  if (hasStoodDown || addressCheckedByPicture.get(picture) === imageAddress) return;
+  if (!isWatchingPage || addressCheckedByPicture.get(picture) === imageAddress) return;
   addressCheckedByPicture.set(picture, imageAddress);
-  if (!isWorthReading(picture.naturalWidth, picture.naturalHeight)) {
-    markPicture(picture, undefined); // an icon or an avatar: never read
+  if (
+    !isWorthReading(picture.naturalWidth, picture.naturalHeight) ||
+    !isReadableAddress(imageAddress) ||
+    imageAddress.length > longestImageAddressCharacters
+  ) {
+    // An icon or an avatar is never read; a picture held in its own address cannot be fetched.
+    markPicture(picture, undefined);
     return;
   }
   const hiddenWait = hidesUntilRead
     ? setTimeout(() => {
-        if (picture.classList.contains(clearedClassName)) return;
+        if (markByPicture.has(picture) || !isWatchingPage) return;
         blurReasonByPicture.set(picture, stillReadingReason);
-        picture.classList.add(blurredClassName);
+        setMark(picture, blurredClassName);
       }, longestHiddenWaitMilliseconds)
     : undefined;
   const request: CheckImageRequest = {
@@ -128,11 +241,16 @@ async function checkPicture(picture: HTMLImageElement): Promise<void> {
   const verdict: unknown = await chrome.runtime.sendMessage(request).catch(() => undefined);
   clearTimeout(hiddenWait);
   if (addressCheckedByPicture.get(picture) !== imageAddress) return; // the picture changed since
-  if (!isImageVerdict(verdict) || verdict.kind === "stand-down") {
-    standDown();
+  if (isImageVerdict(verdict) && verdict.kind === "stand-down") {
+    // A pause or an empty block list since the page was asked about.
+    void followPageState();
     return;
   }
-  markPicture(picture, verdict.kind === "blur" ? verdict.match : undefined);
+  // A picture the worker could not judge is shown: one failure says nothing about the others.
+  markPicture(
+    picture,
+    isImageVerdict(verdict) && verdict.kind === "blur" ? verdict.match : undefined,
+  );
 }
 
 /** Checks a picture once it has loaded, so its size and chosen source are known. */
@@ -165,13 +283,30 @@ function watchPicturesIn(node: Node): void {
   }
 }
 
+/** Puts a picture's mark back when the page rewrites its class, as a framework does on a redraw. */
+function keepMark(picture: HTMLImageElement): void {
+  const expectedMark = markByPicture.get(picture);
+  if (expectedMark === undefined || picture.classList.contains(expectedMark)) return;
+  const repairCount = markRepairsByPicture.get(picture) ?? 0;
+  if (repairCount >= mostMarkRepairs) return;
+  markRepairsByPicture.set(picture, repairCount + 1);
+  picture.classList.add(expectedMark);
+}
+
 const pageObserver = new MutationObserver((mutationRecords) => {
   for (const mutationRecord of mutationRecords) {
-    if (mutationRecord.type === "attributes" && mutationRecord.target instanceof HTMLImageElement) {
+    if (mutationRecord.type === "attributes") {
+      if (!(mutationRecord.target instanceof HTMLImageElement)) continue;
+      if (mutationRecord.attributeName === "class") {
+        keepMark(mutationRecord.target);
+        continue;
+      }
       // A picture given a new source is a new picture: it is hidden and read again.
       const picture = mutationRecord.target;
-      if (addressCheckedByPicture.get(picture) === addressOf(picture)) continue;
-      picture.classList.remove(clearedClassName, blurredClassName);
+      const attributeName = mutationRecord.attributeName ?? "";
+      if (picture.getAttribute(attributeName) === mutationRecord.oldValue) continue;
+      setMark(picture, undefined);
+      addressCheckedByPicture.delete(picture);
       nearViewportObserver.observe(picture);
       continue;
     }
@@ -182,50 +317,66 @@ const pageObserver = new MutationObserver((mutationRecords) => {
 /** Reveals one blurred picture, for this view of the page. */
 function revealPicture(picture: Element): void {
   blurReasonByPicture.delete(picture);
-  picture.classList.remove(blurredClassName);
-  picture.classList.add(revealedClassName);
+  setMark(picture, revealedClassName);
+  hoverCard?.hide();
 }
 
-window.addEventListener(
-  "click",
-  (clickEvent) => {
-    if (!(clickEvent.target instanceof Element)) return;
-    const blurredPicture = clickEvent.target.closest(`.${blurredClassName}`);
-    if (blurredPicture === null) return;
-    // A click on a blurred picture reveals it, and does not follow a link around it.
-    clickEvent.preventDefault();
-    clickEvent.stopPropagation();
+/** Returns the blurred picture a click or key is on, if the person made it. */
+function blurredPictureOf(personEvent: Event): Element | undefined {
+  if (!personEvent.isTrusted || !(personEvent.target instanceof Element)) return undefined;
+  return markByPicture.get(personEvent.target) === blurredClassName
+    ? personEvent.target
+    : undefined;
+}
+
+/** Installs the listeners and asks whether pictures are to be read here. */
+function startProtecting(): void {
+  // A click, or Enter or Space, on a blurred picture reveals it, and does not follow a link around it.
+  const revealOnRequest = (personEvent: Event): void => {
+    const blurredPicture = blurredPictureOf(personEvent);
+    if (blurredPicture === undefined) return;
+    personEvent.preventDefault();
+    personEvent.stopImmediatePropagation();
     revealPicture(blurredPicture);
-  },
-  { capture: true },
-);
+  };
+  window.addEventListener("click", revealOnRequest, { capture: true });
+  window.addEventListener(
+    "keydown",
+    (keyEvent) => {
+      if (keyEvent.key === "Enter" || keyEvent.key === " ") revealOnRequest(keyEvent);
+    },
+    { capture: true },
+  );
 
-installHoverCard({
-  blurredClassName,
-  extraAction: {
-    label: "Ask AI",
-    pendingLine: "Asking the on-device AI…",
-    isOffered: (picture) => isOnDeviceAiReady && blurTitleByPicture.has(picture),
-    run: askOnDeviceAi,
-  },
-  reasonFor: (picture) => blurReasonByPicture.get(picture),
-  onShow: revealPicture,
-  onNotASpoiler: (picture) => {
-    if (picture instanceof HTMLImageElement) {
-      const request: AllowImageRequest = {
-        kind: "pai/allow-image",
-        imageAddress: addressOf(picture),
-      };
-      void chrome.runtime.sendMessage(request).catch(() => undefined);
-    }
-    revealPicture(picture);
-  },
-});
+  hoverCard = installHoverCard({
+    blurredClassName,
+    extraAction: {
+      label: "Ask AI",
+      pendingLine: "Asking the on-device AI…",
+      isOffered: (picture) => isOnDeviceAiReady && blurTitleByPicture.has(picture),
+      run: askOnDeviceAi,
+    },
+    reasonFor: (picture) => blurReasonByPicture.get(picture),
+    onShow: revealPicture,
+    onNotASpoiler: (picture) => {
+      if (picture instanceof HTMLImageElement) {
+        const request: AllowImageRequest = {
+          kind: "pai/allow-image",
+          imageAddress: addressOf(picture),
+        };
+        void chrome.runtime.sendMessage(request).catch(() => undefined);
+      }
+      revealPicture(picture);
+    },
+  });
 
-pageObserver.observe(document.documentElement, {
-  childList: true,
-  subtree: true,
-  attributes: true,
-  attributeFilter: ["src", "srcset"],
-});
-watchPicturesIn(document.documentElement);
+  // Closing a popup gives the page its focus back, and a tab shown again may be out of date.
+  window.addEventListener("focus", () => void followPageState());
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") void followPageState();
+  });
+  void followPageState();
+}
+
+// The manifest leaves the allow-listed sites out (scripts/build_addon.ts); this is the second lock.
+if (!isAllowListedAddress(location.href)) startProtecting();

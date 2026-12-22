@@ -1,0 +1,18 @@
+id: UI-14
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/popup-changes.spec.ts
+statement: "With the keyboard alone, a title that has a pack is blocked with Enter; one that has none is offered as its own words, which then blur on every page and can be removed in the popup and on the settings page; a single letter or a lone sign is refused with a reason."
+failure_mode: "A title with no pack is a dead end, the person's own words can never be deleted, or one letter blurs half the web."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  title_with_a_pack: "Game of Thrones"
+  title_without_a_pack: "Noodle"
+  refused_words: ["x", "!", "  "]
+expect:
+  refusal: "two letters or more"
+guards: ["UC-01"]
+metrics: ["NS-01"]

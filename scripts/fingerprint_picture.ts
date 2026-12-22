@@ -4,7 +4,7 @@
  * packs repository. The pictures stay on this machine: they are read by the built add-on's own
  * code in Chromium (pipeline/picture_encoder.ts), so the fingerprint is the one the add-on makes.
  *
- *     node scripts/build_addon.ts
+ *     node scripts/build_addon.ts --with-encoder-page
  *     node scripts/fingerprint_picture.ts meme.jpg still.png
  */
 import { readFileSync } from "node:fs";

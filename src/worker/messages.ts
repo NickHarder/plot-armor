@@ -1,6 +1,7 @@
 /**
  * The messages a content script may send to the service worker (trust boundary TB-02). The worker
- * checks the sender and the exact shape of each before storing anything.
+ * checks the sender and the exact shape of each before storing anything. The popup also asks the
+ * open page's content script one question, how the page stands.
  */
 import type { CountedEvent } from "../storage/weekly-counts.ts";
 
@@ -22,6 +23,33 @@ export interface CountMessage {
   readonly type: "count";
   readonly countedEvent: CountedEvent;
   readonly amount: number;
+}
+
+/** The popup asks the content script of the open page how it stands. */
+export interface PageStatusRequest {
+  readonly type: "page-status";
+}
+
+/** How a page stands: how many of its blocks are blurred now, and whether protection failed. */
+export interface PageStatus {
+  readonly blurredCount: number;
+  readonly hasFailed: boolean;
+}
+
+/** Returns whether a received message is the popup's question. */
+export function isPageStatusRequest(message: unknown): message is PageStatusRequest {
+  return (
+    typeof message === "object" &&
+    message !== null &&
+    (message as { type?: unknown }).type === "page-status"
+  );
+}
+
+/** Returns whether an answer is a page's status. */
+export function isPageStatus(answer: unknown): answer is PageStatus {
+  if (typeof answer !== "object" || answer === null) return false;
+  const fields = answer as Record<string, unknown>;
+  return typeof fields.blurredCount === "number" && typeof fields.hasFailed === "boolean";
 }
 
 /** Returns whether a message has exactly these keys. */

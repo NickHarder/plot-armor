@@ -13,24 +13,11 @@ import {
   keptPacksStorageKey,
   trendingStorageKey,
 } from "../storage/keys.ts";
-
-/** Returns an element of the page by its id, or throws when the page lacks it. */
-function requiredElement<ElementType extends HTMLElement>(elementId: string): ElementType {
-  const element = document.getElementById(elementId);
-  if (element === null) throw new Error(`the welcome page has no #${elementId}`);
-  return element as ElementType;
-}
+import { addPackToBlockList, requiredElement } from "./shared.ts";
 
 const welcomePacksList = requiredElement<HTMLUListElement>("welcome-packs");
+const sampleWords = requiredElement<HTMLSpanElement>("sample-words");
 const sampleSpoiler = requiredElement<HTMLButtonElement>("sample-spoiler");
-
-/** Adds a pack to the block list once; the service worker then builds the term set. */
-async function blockPack(packId: string): Promise<void> {
-  const storedItems = await chrome.storage.local.get(blockListStorageKey);
-  const blockedPackIds = blockListFrom(storedItems);
-  if (blockedPackIds.includes(packId)) return;
-  await chrome.storage.local.set({ [blockListStorageKey]: [...blockedPackIds, packId] });
-}
 
 /** Lists every title the extension holds, each with a button that blocks it. */
 async function showPacks(): Promise<void> {
@@ -58,7 +45,7 @@ async function showPacks(): Promise<void> {
       blockButton.textContent = isBlocked ? "Blocked" : "Block";
       blockButton.disabled = isBlocked;
       blockButton.addEventListener("click", () => {
-        void blockPack(pack.id);
+        void addPackToBlockList(pack.id);
       });
       listItem.append(titleText, blockButton);
       return listItem;
@@ -68,8 +55,9 @@ async function showPacks(): Promise<void> {
 
 /** Reveals the sample, as a click on a real blur does. */
 function revealSample(): void {
-  sampleSpoiler.classList.remove("sample-blurred");
-  sampleSpoiler.removeAttribute("aria-label");
+  sampleWords.classList.remove("sample-blurred");
+  sampleWords.inert = false;
+  sampleSpoiler.remove();
 }
 
 sampleSpoiler.addEventListener("click", revealSample);

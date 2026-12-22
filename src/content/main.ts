@@ -25,10 +25,12 @@ import {
   pauseStateFrom,
 } from "../storage/pause.ts";
 import type { CountedEvent } from "../storage/weekly-counts.ts";
-import type {
-  AddAllowRuleMessage,
-  CountMessage,
-  ProtectionFailedMessage,
+import {
+  type AddAllowRuleMessage,
+  type CountMessage,
+  isPageStatusRequest,
+  type PageStatus,
+  type ProtectionFailedMessage,
 } from "../worker/messages.ts";
 import { isAllowListedAddress } from "./allow-list.ts";
 import {
@@ -44,7 +46,7 @@ import {
   stopMarking,
 } from "./blur.ts";
 import { fingerprintText } from "./fingerprint.ts";
-import { type HoverCard, installHoverCard } from "./hover.ts";
+import { focusRevealed, type HoverCard, installHoverCard } from "./hover.ts";
 import { createScheduler } from "./scheduler.ts";
 import { strictMatchFor } from "./strict.ts";
 import {
@@ -325,11 +327,7 @@ function startProtecting(): void {
       keyEvent.stopImmediatePropagation();
       const revealedBlock = keyEvent.target;
       revealAndCount(revealedBlock);
-      // Focus stays where the reader is: on the block's first link or control, or on the block.
-      const firstControl = revealedBlock.querySelector<HTMLElement>(
-        "a[href], button, input, select, textarea, [tabindex]",
-      );
-      (firstControl ?? (revealedBlock instanceof HTMLElement ? revealedBlock : null))?.focus();
+      focusRevealed(revealedBlock);
     },
     { capture: true },
   );
@@ -364,6 +362,17 @@ function startProtecting(): void {
       const changedRules: unknown = changes[allowRulesStorageKey]?.newValue;
       currentAllowRules = isAllowRuleList(changedRules) ? changedRules : [];
     }
+  });
+
+  // The popup asks how the page stands. Only the extension's own pages can send this.
+  chrome.runtime.onMessage.addListener((message: unknown, _sender, sendAnswer) => {
+    if (!isPageStatusRequest(message)) return;
+    const blurredBlocks = [...document.querySelectorAll(`.${blurClassName}`)].filter(isBlurred);
+    const pageStatus: PageStatus = {
+      blurredCount: blurredBlocks.length,
+      hasFailed: hasFailedOpen,
+    };
+    sendAnswer(pageStatus);
   });
 
   loadMatcher().catch(failOpen);
