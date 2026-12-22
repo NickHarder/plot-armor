@@ -39,33 +39,34 @@ to the manifest on every push.
 | Category | Entertainment |
 | Language | English |
 | Icon | `src/icons/icon-128.png`, the shield of the design pass |
-| Screenshots (1280x800) | In the brand guide's order and names: `store/images/screenshot-1-effect.png` (a thread with its spoilers blurred), `screenshot-2-before-after.png`, `screenshot-3-popup.png` (the popup, close up), `screenshot-4-control.png` (hover to see why, click to reveal), `screenshot-5-privacy.png` ("Nothing about you leaves your browser." over the first-run page) |
+| Screenshots (1280x800) | In the brand guide's order and names: `store/images/screenshot-1-effect.png` (a thread with its spoilers blurred), `screenshot-2-before-after.png`, `screenshot-3-popup.png` (the popup, close up), `screenshot-4-control.png` (hover to see why, click to show it), `screenshot-5-privacy.png` ("Nothing about you leaves your browser." over four short facts) |
 | Small promo tile (440x280) | `store/images/promo-tile-440x280.png` |
 | Marquee promo tile (1400x560) | `store/images/marquee-tile-1400x560.png` |
-| Promo video | `store/promo-trailer.mp4` (40 seconds, 1920x1080, with music), uploaded to YouTube by the owner; the field takes its YouTube address. `store/promo-video.mp4` (15 seconds, 1280x720, with music) is for X and LinkedIn, and `store/promo-short.mp4` (15 seconds, 1080x1920) for Shorts, Reels and TikTok |
+| Promo video | `store/promo-trailer.mp4` (30 seconds, 1920x1080, with music), uploaded to YouTube by the owner; the field takes its YouTube address. `store/promo-video.mp4` (15 seconds, 1280x720, with music) is for X and LinkedIn, and `store/promo-short.mp4` (15 seconds, 1080x1920) for Shorts, Reels and TikTok |
 | Support URL | https://nickharder.github.io/plot-armor-site/support.html#plot-armor, the family's support page, whose links open the same prefilled issues in plot-armor-packs as the popup's report links |
 | Privacy policy | https://nickharder.github.io/plot-armor-site/privacy.html, published with the daily file |
 
 The images are drawn by `node scripts/make_store_images.ts` on an invented page
 (`store/demo-page.html`), in the family's shared frames (`scripts/store_frames.ts`, the same file
-in Plainlink, No Sale and Stand-In) with Inter pinned in `store/fonts/` (SIL Open Font License); the
+in every extension of the family) with Inter pinned in `store/fonts/` (SIL Open Font License); the
 tiles are full bleed in the family's navy and carry the icon and the name only, as Chrome's image
 rules ask, with "An extension by Nick Harder" on the marquee. The videos are drawn by
-`node scripts/make_promo_trailer.ts`: the cold open, the promise "Stay online. Stay unspoiled.",
-the features, and the family's end card ("Add to Chrome. It's free."), with the icon in the corner
-from the first frame and the family's subtract blade and sting cutting the spoiled forum in two while the blurred one flies in.
+`node scripts/make_promo_trailer.ts`: a post being typed that ends on a character's name, the
+family's blade cutting it in two while the same post flies in blurred, a feed, a show added, the
+trending list, a blur shown again, and the family's end card.
 
 ## Description
 
 Type the name of a show or a film, even "GoT", and Plot Armor blurs what could spoil it: its
 characters, places and events, on any page, before you read them. Hover a blur to see why it is
-blurred; click to reveal it, or mark it "Not a spoiler" and it stays visible.
+blurred; click to show it, or mark it "Not a spoiler" and it stays visible.
 
 - Curated packs for popular shows, and packs built every week for what is trending, from names only.
 - "Trending now": one tap blocks a show everyone is talking about.
 - Strict mode blurs whole pages about a show, for the episodes you have not seen yet.
 - The term list stays hidden until you ask, because a list of names can spoil by itself.
-- Your own words, for anything a pack misses.
+- Your own words, for anything a pack misses. A title with no pack can be blurred by its own words.
+- One switch for every site, one for the site you are on, and Undo when you remove a title.
 
 Private by design: it reads pages only to compare their text with your blocked titles, inside your
 browser. It keeps your choices in your browser (and, only if you turn on sync, in your browser's own

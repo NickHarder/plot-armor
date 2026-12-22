@@ -1,7 +1,7 @@
 /**
  * Normalization before matching (docs/ARCHITECTURE.md, data flow step 8): lowercase, NFKD with
  * combining marks removed, letters NFKD leaves whole (æ, ø, ß) spelled out, curly quotes and dashes
- * folded, runs of whitespace folded to one space.
+ * folded, invisible line-break marks dropped, runs of whitespace folded to one space.
  * Each normalized character keeps the index of the original character it came from, so a rule
  * that needs the original text (the casing of a trigger) can read it back.
  */
@@ -17,6 +17,8 @@ const whitespacePattern = /\s/u;
 const singleQuoteVariants = new Set(["‘", "’", "‚", "‛", "′", "`"]);
 const doubleQuoteVariants = new Set(["“", "”", "„", "‟", "″", "«", "»"]);
 const dashVariants = new Set(["‐", "‑", "‒", "–", "—", "―", "−"]);
+/** Characters a reader never sees: a soft hyphen, zero-width spaces and joiners. */
+const invisibleCharacters = new Set(["\u00ad", "\u200b", "\u200c", "\u200d", "\u2060", "\ufeff"]);
 /** Letters NFKD does not decompose, spelled the way an English keyboard would type them. */
 const unspelledLetterFolds: ReadonlyMap<string, string> = new Map([
   ["æ", "ae"],
@@ -40,6 +42,7 @@ function foldCharacter(originalCharacter: string): string {
   if (singleQuoteVariants.has(originalCharacter)) return "'";
   if (doubleQuoteVariants.has(originalCharacter)) return '"';
   if (dashVariants.has(originalCharacter)) return "-";
+  if (invisibleCharacters.has(originalCharacter)) return "";
   if (whitespacePattern.test(originalCharacter)) return " ";
   const unspelledFold = unspelledLetterFolds.get(originalCharacter);
   if (unspelledFold !== undefined) return unspelledFold;

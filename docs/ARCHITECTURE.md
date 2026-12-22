@@ -143,7 +143,7 @@ and Plot Armor answers only an id compiled into its build (`src/worker/companion
 1,200 px of the viewport; a picture of at least 120 by 48 px is fetched again by the add-on's
 offscreen document, scaled, read by Tesseract.js (its LSTM WebAssembly core and English model are
 bundled, about 15 MB, so nothing is downloaded while browsing) and matched with Plot Armor's own
-matcher. A match blurs the picture with the term on hover ("Text in picture"); a click reveals it;
+matcher. A match blurs the picture with the term and the title on hover; a click reveals it;
 "Not a spoiler" remembers the picture's address. On the adapter sites every picture is blurred from
 the first frame until read (`hide-until-read.css`); elsewhere a picture blurs once read. With Plot
 Armor absent, paused or blocking nothing, or in sites-only mode away from the adapter sites, the

@@ -178,7 +178,7 @@ function markPicture(picture: HTMLImageElement, match: ImageMatch | undefined): 
   blurReasonByPicture.set(
     picture,
     match.by === "text"
-      ? `Text in picture: "${match.term}" · ${match.title}`
+      ? `${match.term} · ${match.title}`
       : match.by === "fingerprint"
         ? `Known spoiler picture · ${match.title}`
         : `Looks like ${match.title} (picture match, beta)`,

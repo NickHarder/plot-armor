@@ -5,6 +5,16 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Update**: the store's images and both extensions' videos are drawn again to the family's new
+  format: 30-second trailers in five beats and two 15-second cuts each, on the shared stage, with
+  `scripts/promo_cuts.ts` holding what the two scripts share. The trailer's own music synthesizer is
+  gone; the family's is used. The hook now shows the spoiler landing without the extension, and the
+  blade brings the extension in. Plot Armor Images has a fifth screenshot and its own listing draft
+  ([images-listing.md](/listing/images-listing.md), RL-08).
+* **Fix**: invisible characters inside a name (a soft hyphen, a zero-width space) no longer hide it
+  from the matcher (MT-04).
+* **Update**: a blurred picture's card names the term and the title, as Plot Armor's own does; the
+  longer line was cut off.
 * **Update**: the popup follows the family's guide: a switch for everywhere and one for the site, a
   line saying how many spoilers are blurred on the page or why none can be (UI-15), pill buttons,
   and the titles the extension came with before the first daily file. A title with no pack can be
