@@ -131,7 +131,7 @@ function scanOwned(owned: OwnedText): void {
   const firstMatch =
     owned.holdsField && !owned.isCard
       ? undefined
-      : (currentMatcher.findMatches(owned.text)[0] ??
+      : (currentMatcher.findFirstMatch(owned.text) ??
         // On a page about a strict title, every block with text blurs, named by the trigger.
         (hasStrictPack && owned.text.trim().length > 0 ? strictMatchForPage() : undefined));
   const isLeftAlone =

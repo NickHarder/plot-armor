@@ -82,14 +82,8 @@ if (lintProblems.length > 0) {
 rmSync(distDirectory, { recursive: true, force: true });
 mkdirSync(distDirectory, { recursive: true });
 
-await build({
-  entryPoints: {
-    content: join(repositoryRoot, "src/content/main.ts"),
-    popup: join(repositoryRoot, "src/popup/main.ts"),
-    welcome: join(repositoryRoot, "src/popup/welcome.ts"),
-    settings: join(repositoryRoot, "src/popup/settings.ts"),
-    worker: join(repositoryRoot, "src/worker/main.ts"),
-  },
+/** What every bundle is built with. */
+const bundleOptions = {
   bundle: true,
   format: "iife",
   target: "chrome120",
@@ -100,6 +94,25 @@ await build({
     DAILY_SIGNING_PUBLIC_KEY: JSON.stringify(signingPublicKey),
     COMPANION_EXTENSION_IDS: JSON.stringify(companionExtensionIds),
   },
+} as const;
+// The content script is read by the browser on every page, so it is built as small as it gets,
+// which measured about 4 ms less a page (PF-01). The others keep their names, so that a store
+// reviewer can follow them, and lose only their white space.
+await build({
+  ...bundleOptions,
+  entryPoints: { content: join(repositoryRoot, "src/content/main.ts") },
+  minify: true,
+});
+await build({
+  ...bundleOptions,
+  entryPoints: {
+    popup: join(repositoryRoot, "src/popup/main.ts"),
+    welcome: join(repositoryRoot, "src/popup/welcome.ts"),
+    settings: join(repositoryRoot, "src/popup/settings.ts"),
+    worker: join(repositoryRoot, "src/worker/main.ts"),
+  },
+  minifyWhitespace: true,
+  minifySyntax: true,
 });
 
 const sourceManifest = JSON.parse(

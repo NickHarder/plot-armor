@@ -230,7 +230,7 @@ async function verdictForPicture(
   if (readsText && activeTermSet.packs.length > 0) {
     const readText = await rememberedTextOf(imageAddress);
     const firstMatch =
-      readText.length === 0 ? undefined : matcherFor(activeTermSet).findMatches(readText)[0];
+      readText.length === 0 ? undefined : matcherFor(activeTermSet).findFirstMatch(readText);
     if (firstMatch !== undefined) {
       return {
         kind: "blur",
