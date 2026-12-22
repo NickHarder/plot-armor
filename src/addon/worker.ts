@@ -63,10 +63,14 @@ let offscreenDocumentCreation: Promise<void> | undefined; // set while the docum
 
 /** Makes the offscreen document that reads pictures, once; later calls wait for the first. */
 async function ensureOffscreenDocument(): Promise<void> {
-  const existingContexts = await chrome.runtime.getContexts({
-    contextTypes: [chrome.runtime.ContextType.OFFSCREEN_DOCUMENT],
-  });
-  if (existingContexts.length > 0) return;
+  // While it is being made the browser lists it already, but it cannot hear yet: a picture sent to
+  // it then went unread and was shown. So one being made is waited for, before and after asking.
+  if (offscreenDocumentCreation === undefined) {
+    const existingContexts = await chrome.runtime.getContexts({
+      contextTypes: [chrome.runtime.ContextType.OFFSCREEN_DOCUMENT],
+    });
+    if (existingContexts.length > 0 && offscreenDocumentCreation === undefined) return;
+  }
   offscreenDocumentCreation ??= chrome.offscreen
     .createDocument({
       url: offscreenDocumentPath,

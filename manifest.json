@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Plot Armor",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Blurs spoilers for the shows and films you choose, before you read them. Nothing about you leaves your browser.",
   "icons": {
     "16": "icons/icon-16.png",

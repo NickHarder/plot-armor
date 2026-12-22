@@ -25,18 +25,17 @@ import {
   pauseStateFrom,
 } from "../storage/pause.ts";
 import type { CountedEvent } from "../storage/weekly-counts.ts";
-import {
-  type AddAllowRuleMessage,
-  type CountMessage,
-  isPageStatusRequest,
-  type PageStatus,
-  type ProtectionFailedMessage,
+import type {
+  AddAllowRuleMessage,
+  CountMessage,
+  PageStatus,
+  ProtectionFailedMessage,
 } from "../worker/messages.ts";
-import { isAllowListedAddress } from "./allow-list.ts";
 import {
   blurClassName,
   blurContainer,
   blurReasonOf,
+  blurredContainerOf,
   clearContainer,
   isBlurred,
   isStillRevealed,
@@ -47,9 +46,12 @@ import {
 } from "./blur.ts";
 import { fingerprintText } from "./fingerprint.ts";
 import { focusRevealed, type HoverCard, installHoverCard } from "./hover.ts";
+import { mayProtectHere, pageHostname, startOnceVisible } from "./page-context.ts";
 import { createScheduler } from "./scheduler.ts";
+import { createShadowRootFinder } from "./shadow-roots.ts";
 import { strictMatchFor } from "./strict.ts";
 import {
+  backgroundFileNameWords,
   createPageWalk,
   type OwnedText,
   type OwnerRules,
@@ -66,7 +68,8 @@ function standDown(): void {
   isObservingPage = false;
   pageObserver.disconnect();
   hoverCard?.hide();
-  stopMarking(document);
+  stopMarking(document, shadowRootFinder.openRoots());
+  shadowRootFinder.forgetAll();
 }
 
 /** Stops protecting the page after an error, and has the toolbar icon say it is unprotected. */
@@ -85,6 +88,7 @@ const ownerRules: OwnerRules = {
   isCard: (element) => cardSelector !== "" && element.matches(cardSelector),
   textAttributes: siteAdapter?.textAttributes ?? [],
   isBlurred,
+  onCustomElement: (element) => shadowRootFinder.notice(element),
 };
 let hoverCard: HoverCard | undefined; // installed with the other listeners
 let currentMatcher: Matcher | undefined; // built once the active term set is read
@@ -211,12 +215,29 @@ function enqueueWalksOf(changedNodes: readonly Node[]): void {
 }
 
 /** The attributes whose changes are read: a picture given its source late, a label rewritten. */
-const watchedAttributes = ["alt", "title", "aria-label", "src", ...ownerRules.textAttributes];
+const watchedAttributes = [
+  ...["alt", "title", "aria-label", "src", "poster", "style"],
+  ...ownerRules.textAttributes,
+];
+/** What each element last painted as its background, so an animated style is not read each frame. */
+const backgroundWordsByElement = new WeakMap<Element, string>();
+
+/** Returns whether a changed style paints another background picture than before. */
+function isNewBackground(element: Element): boolean {
+  const backgroundWords = backgroundFileNameWords(element);
+  if (backgroundWords === undefined) return backgroundWordsByElement.delete(element);
+  if (backgroundWordsByElement.get(element) === backgroundWords) return false;
+  backgroundWordsByElement.set(element, backgroundWords);
+  return true;
+}
 
 /** Returns whether the site changed a word-holding attribute, not Plot Armor's own label. */
 function isSiteAttributeChange(mutationRecord: MutationRecord): boolean {
   const element = mutationRecord.target as Element;
-  if (mutationRecord.attributeName === "src") return element.tagName === "IMG";
+  if (mutationRecord.attributeName === "src") {
+    return element.tagName === "IMG" || element.tagName === "VIDEO";
+  }
+  if (mutationRecord.attributeName === "style") return isNewBackground(element);
   const attributeName = mutationRecord.attributeName ?? "";
   if (isBlurred(element) && (attributeName === "aria-label" || attributeName === "title")) {
     return false;
@@ -241,6 +262,33 @@ const pageObserver = new MutationObserver((mutationRecords) => {
   }
 });
 
+/** Watches the page, or one shadow root in it, for anything to read. */
+function observe(tree: Element | ShadowRoot): void {
+  pageObserver.observe(tree, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: watchedAttributes,
+  });
+}
+
+/** Queues everything a shadow root holds: the walk of the page does not enter it. */
+function enqueueShadowRoot(root: ShadowRoot): void {
+  for (const child of root.children) scheduler.enqueue(child);
+}
+
+const shadowRootFinder = createShadowRootFinder((root) => {
+  if (isStandingDown || !isObservingPage) return;
+  try {
+    observe(root);
+    enqueueShadowRoot(root);
+    scheduler.runSlice();
+  } catch (error) {
+    failOpen(error);
+  }
+});
+
 /** Reads the active term set and gives the scheduler a matcher built from it. */
 async function loadMatcher(): Promise<void> {
   const storedItems = await chrome.storage.local.get([
@@ -250,7 +298,7 @@ async function loadMatcher(): Promise<void> {
     pausedSitesStorageKey,
   ]);
   if (hasFailedOpen) return;
-  const isPaused = isPausedOn(pauseStateFrom(storedItems), location.hostname);
+  const isPaused = isPausedOn(pauseStateFrom(storedItems), pageHostname());
   const storedTermSet: unknown = storedItems[activeTermSetStorageKey];
   if (storedTermSet !== undefined && !isActiveTermSet(storedTermSet)) {
     throw new Error("the stored active term set is malformed");
@@ -274,16 +322,11 @@ async function loadMatcher(): Promise<void> {
   startMarking(document);
   if (!isObservingPage) {
     isObservingPage = true;
-    pageObserver.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-      attributes: true,
-      attributeFilter: watchedAttributes,
-    });
+    observe(document.documentElement);
     scheduler.startScanning(document.documentElement);
   } else {
     scheduler.enqueue(document.documentElement);
+    for (const root of shadowRootFinder.openRoots()) enqueueShadowRoot(root);
   }
   scheduler.runSlice();
 }
@@ -302,11 +345,9 @@ function startProtecting(): void {
   window.addEventListener(
     "click",
     (clickEvent) => {
-      if (isStandingDown || !clickEvent.isTrusted || !(clickEvent.target instanceof Element)) {
-        return;
-      }
-      const blurredContainer = clickEvent.target.closest(`.${blurClassName}`);
-      if (blurredContainer === null) return;
+      if (isStandingDown || !clickEvent.isTrusted) return;
+      const blurredContainer = blurredContainerOf(clickEvent);
+      if (blurredContainer === undefined) return;
       clickEvent.preventDefault();
       clickEvent.stopImmediatePropagation();
       revealAndCount(blurredContainer);
@@ -321,11 +362,11 @@ function startProtecting(): void {
     (keyEvent) => {
       if (isStandingDown || !keyEvent.isTrusted) return;
       if (keyEvent.key !== "Enter" && keyEvent.key !== " ") return;
-      if (!(keyEvent.target instanceof Element)) return;
-      if (!keyEvent.target.classList.contains(blurClassName)) return;
+      const revealedBlock = keyEvent.composedPath()[0];
+      if (!(revealedBlock instanceof Element)) return;
+      if (!revealedBlock.classList.contains(blurClassName)) return;
       keyEvent.preventDefault();
       keyEvent.stopImmediatePropagation();
-      const revealedBlock = keyEvent.target;
       revealAndCount(revealedBlock);
       focusRevealed(revealedBlock);
     },
@@ -364,26 +405,26 @@ function startProtecting(): void {
     }
   });
 
-  // The popup asks how the page stands. Only the extension's own pages can send this.
-  chrome.runtime.onMessage.addListener((message: unknown, _sender, sendAnswer) => {
-    if (!isPageStatusRequest(message)) return;
-    const blurredBlocks = [...document.querySelectorAll(`.${blurClassName}`)].filter(isBlurred);
-    const pageStatus: PageStatus = {
-      blurredCount: blurredBlocks.length,
-      hasFailed: hasFailedOpen,
-    };
-    sendAnswer(pageStatus);
-  });
+  // The popup asks each frame of the page how it stands (src/popup/main.ts), through this.
+  pageState.plotArmorStatus = (): PageStatus => {
+    const blurredBlocks = [document, ...shadowRootFinder.openRoots()].flatMap((tree) =>
+      [...tree.querySelectorAll(`.${blurClassName}`)].filter(isBlurred),
+    );
+    return { blurredCount: blurredBlocks.length, hasFailed: hasFailedOpen };
+  };
 
   loadMatcher().catch(failOpen);
 }
 
-/** Set in this isolated world once the script runs, so a second injection does nothing. */
-const pageState = globalThis as { plotArmorIsRunning?: boolean };
+/** Kept in this isolated world, out of the page's reach: a second injection does nothing. */
+const pageState = globalThis as {
+  plotArmorIsRunning?: boolean;
+  plotArmorStatus?: () => PageStatus;
+};
 
 // The service worker never injects this script on an allow-listed site; if it runs there anyway,
 // it touches nothing. On install the worker also runs it in the tabs already open.
-if (!isAllowListedAddress(location.href) && pageState.plotArmorIsRunning !== true) {
+if (mayProtectHere() && pageState.plotArmorIsRunning !== true) {
   pageState.plotArmorIsRunning = true;
-  startProtecting();
+  startOnceVisible(startProtecting);
 }

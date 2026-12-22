@@ -29,7 +29,7 @@ the extension checks it daily). This repository is `plot-armor`, private; `plot-
 https://chromewebstore.google.com/detail/plot-armor/lgadnhmifdlafjompobnbaoogfjcjnej, and **0.2.0
 is ready to replace it**: on a new install 0.1.0 leaves YouTube's and Reddit's cards invisible until
 a title is blocked (GP-20), and it misses text outside paragraphs, lists and headings (GP-18).
-Plot Armor Images 0.2.0 is ready too, and not published. Both listings are in `docs/listing/`;
+Plot Armor Images is ready too, and not published. `main` is at 0.3.0. Both listings are in `docs/listing/`;
 the images and videos are in `store/` and `store/addon/`, drawn by `scripts/make_store_images.ts`,
 `scripts/make_promo_trailer.ts` and `scripts/make_addon_promo.ts` on the family's shared frames and
 stage (copies of the brand kit; never edit them here).
@@ -44,18 +44,19 @@ stage (copies of the brand kit; never edit them here).
 
 ## Next steps, in order
 
-1. The owner tags `v0.2.0`; the Release workflow drafts the zips; the owner uploads Plot Armor.
-2. The owner uploads Plot Armor Images; its new id goes into `src/worker/companion-ids.json`, and
-   Plot Armor is released again so that it answers the add-on.
-3. Watch the first weekly Trending run since its fix (the first since ubuntu-latest changed); a
-   failed run keeps the last file live.
-4. The owner decides PF-01: restate the bar, or more scanner work (p95 47 ms against 30 ms).
+1. The owner uploads Plot Armor 0.2.0 (tagged and published on GitHub, 2026-12-22).
+2. The owner uploads Plot Armor Images; its new id goes into `src/worker/companion-ids.json`, so
+   that Plot Armor answers the add-on.
+3. Then `v0.3.0` is tagged, with that id in it: frames, web components, background pictures and
+   video posters, and a faster scan.
+4. The owner decides PF-01: restate the bar, or accept the miss (p95 about a quarter below 0.2.0's).
 5. The owner uploads the Firefox zip to addons.mozilla.org; then the README and the site name it.
 6. The owner records X and Instagram pages on the Mac; then Phase 4b, part two.
 7. Choose the next work from what users report, per `docs/guides/feature-ideas.md`. Plot Armor
    stays free; no paid plan.
 
-Known limits: frames, shadow roots, background pictures and video are not read; a block that holds
+Known limits: closed shadow roots, backgrounds set by a stylesheet and what plays in a video are not
+read; frames are not read in Firefox or in sites-only mode; a block that holds
 a text field is never blurred; text in pictures is read in English only.
 
 ## Open, for the owner

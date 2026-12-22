@@ -52,7 +52,7 @@ import {
   withSitePaused,
   withSiteResumed,
 } from "../storage/pause.ts";
-import { isPageStatus, type PageStatus, type PageStatusRequest } from "../worker/messages.ts";
+import { isPageStatus, type PageStatus } from "../worker/messages.ts";
 import {
   blockExpiriesFrom,
   recordCheckIn,
@@ -709,15 +709,28 @@ function showPause(storedItems: Readonly<Record<string, unknown>>): void {
   else pageStatusOutput.textContent = "";
 }
 
-/** Asks the page how it stands, and says it; a page that does not answer needs a reload. */
+/**
+ * Asks every frame of the page how it stands, and says it for the page as a whole; a page where no
+ * content script answers needs a reload.
+ */
 async function showPageStatus(): Promise<void> {
   if (currentTab?.id === undefined) return;
-  const statusRequest: PageStatusRequest = { type: "page-status" };
-  const answer: unknown = await chrome.tabs
-    .sendMessage(currentTab.id, statusRequest)
-    .catch(() => undefined);
+  const frameAnswers = await chrome.scripting
+    .executeScript({
+      target: { tabId: currentTab.id, allFrames: true },
+      func: () => (globalThis as { plotArmorStatus?: () => PageStatus }).plotArmorStatus?.(),
+    })
+    .catch(() => []);
   if (!pauseStatusOutput.hidden) return;
-  pageStatusOutput.textContent = pageStatusText(isPageStatus(answer) ? answer : undefined);
+  const frameStatuses = frameAnswers.map((frameAnswer) => frameAnswer.result).filter(isPageStatus);
+  const pageStatus: PageStatus | undefined =
+    frameStatuses.length === 0
+      ? undefined
+      : {
+          blurredCount: frameStatuses.reduce((total, status) => total + status.blurredCount, 0),
+          hasFailed: frameStatuses.some((status) => status.hasFailed),
+        };
+  pageStatusOutput.textContent = pageStatusText(pageStatus);
 }
 
 /** Returns a page's state in words. */

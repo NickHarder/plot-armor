@@ -5,6 +5,13 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Update** (version 0.3.0, not released): Plot Armor reads what a page holds beside its own text:
+  frames, which follow the pause and the allow-list of the page around them (GP-24), open shadow
+  roots (GP-25), and pictures painted as a background or shown as a video's poster, by the words
+  around them (GP-26). Plot Armor Images reads the same pictures, and frames (GP-14). No new
+  permission. The architecture's claim that only the top frame is read is replaced.
+* **Fix**: Plot Armor Images could show a picture unread when two asked at once just after the
+  browser started: the second was sent to the reader before it was listening (GP-14).
 * **Update**: the matcher looks terms up by word instead of walking an Aho-Corasick automaton, whose
   build cost more than most pages' matching. A text is passed over as written unless it holds a
   term's one word or first two. With a smaller content script, 20 heavy pages take about a quarter

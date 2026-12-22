@@ -21,6 +21,8 @@ export interface OwnerRules {
   readonly textAttributes: readonly string[];
   /** Whether an element is blurred now: it stays its own owner, so it can be cleared again. */
   isBlurred(element: Element): boolean;
+  /** Told of each custom element the walk passes: it may hold text of its own, in a shadow root. */
+  onCustomElement?(element: Element): void;
 }
 
 /** One finished owner: the element to blur or clear, and the text the matcher reads. */
@@ -168,9 +170,29 @@ export function imageFileNameWords(image: Element): string {
     sourceAddress !== null && sourceAddress.trim().length > 0
       ? sourceAddress.trim()
       : (firstSourceSetAddress ?? "");
-  if (/^(data|blob):/i.test(imageAddress)) return "";
-  const fileNameWords = linkSlugWords(imageAddress);
-  return fileNameWords.replace(/\.[a-z0-9]{2,5}$/i, "");
+  return fileNameWordsOf(imageAddress);
+}
+
+/** Returns the words of a media file's name, from its address, without its extension. */
+function fileNameWordsOf(mediaAddress: string): string {
+  if (/^(data|blob):/i.test(mediaAddress)) return "";
+  return linkSlugWords(mediaAddress).replace(/\.[a-z0-9]{2,5}$/i, "");
+}
+
+/** The addresses in an element's own style: its background pictures. */
+const styleAddressPattern = /url\(\s*["']?([^"')]+)/g;
+
+/**
+ * Returns the words of the file names of the pictures an element paints as its background, from its
+ * style attribute; undefined when it paints none. One a stylesheet sets is not seen: asking for
+ * every element's computed style would cost more than the whole walk.
+ */
+export function backgroundFileNameWords(element: Element): string | undefined {
+  const ownStyle = element.getAttribute("style");
+  if (ownStyle?.includes("url(") !== true) return undefined;
+  return [...ownStyle.matchAll(styleAddressPattern)]
+    .map((match) => fileNameWordsOf(match[1] ?? ""))
+    .join("\n");
 }
 
 /** An owner the walk is inside. */
@@ -206,10 +228,16 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
       const linkAddress = element.getAttribute("href");
       if (linkAddress !== null) owner.attributeParts.push(linkSlugWords(linkAddress));
     }
-    if (tagName === "IMG") {
-      owner.attributeParts.push(imageFileNameWords(element));
-      // An image that owns itself reads the link around it, which no owner read before it.
-      if (owner.element === element) {
+    const backgroundWords = backgroundFileNameWords(element);
+    if (backgroundWords !== undefined) owner.attributeParts.push(backgroundWords);
+    const isMedia = tagName === "IMG" || tagName === "VIDEO";
+    if (isMedia) owner.attributeParts.push(imageFileNameWords(element));
+    if (tagName === "VIDEO") {
+      owner.attributeParts.push(fileNameWordsOf(element.getAttribute("poster") ?? ""));
+    }
+    if (isMedia || backgroundWords !== undefined) {
+      // A picture that owns itself reads the link around it, which no owner read before it.
+      if (owner.element === element && !blockTags.has(tagName)) {
         const linkAddress = element.closest("a[href]")?.getAttribute("href");
         if (linkAddress !== undefined && linkAddress !== null) {
           owner.attributeParts.push(linkSlugWords(linkAddress));
@@ -219,13 +247,21 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
   }
 
   /**
-   * Opens an owner for an element if it is one: a card, a block outside any card, or an image that
-   * no owner holds.
+   * Opens an owner for an element if it is one: a card, a block outside any card, or a picture or
+   * video that no owner holds. A background behind other parts of the page is no such picture:
+   * blurring it would blur them all.
    */
   function openOwnerFor(element: Element, tagName: string = element.tagName): void {
     if (openOwners[0]?.isCard === true) return; // the outermost card owns all inside it
     const elementIsCard = rules.isCard(element);
-    const isUnheldImage = tagName === "IMG" && openOwners.length === 0;
+    const isUnheldImage =
+      openOwners.length === 0 &&
+      (tagName === "IMG" ||
+        tagName === "VIDEO" ||
+        (tagName !== "BODY" &&
+          tagName !== "HTML" &&
+          backgroundFileNameWords(element) !== undefined &&
+          element.querySelector(layoutSelector) === null));
     const isBlurredPlainOwner = openOwners.length === 0 && rules.isBlurred(element);
     if (!elementIsCard && !isBlockOwner(element, tagName) && !isUnheldImage && !isBlurredPlainOwner)
       return;
@@ -311,6 +347,7 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
   if (isField(root) || root.closest("[contenteditable]:not([contenteditable='false'])") !== null) {
     walkIsDone = true;
   } else {
+    if (root.tagName.includes("-")) rules.onCustomElement?.(root);
     openOwnerFor(root);
     readAttributes(root);
   }
@@ -346,6 +383,7 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
             if (owner !== undefined) owner.holdsField = true;
             node = stepPast(element, finished);
           } else {
+            if (tagName.includes("-")) rules.onCustomElement?.(element);
             openOwnerFor(element, tagName);
             readAttributes(element, tagName);
             if (element.firstElementChild === null) {

@@ -103,6 +103,8 @@ await build({
       : {}),
   },
   bundle: true,
+  minifyWhitespace: true,
+  minifySyntax: true,
   format: "iife",
   platform: "browser",
   target: "chrome120",
@@ -158,8 +160,9 @@ for (const iconFile of readdirSync(join(addonSourceDirectory, "icons"))) {
   );
 }
 
-// The text reader: its worker script, the LSTM-only builds of its core (it picks the one the
-// browser's WebAssembly supports) and the English model, with their licences.
+// The text reader: its worker script, the LSTM-only builds of its core and the English model, with
+// their licences. It picks the core the processor supports: every Chrome from 114 on that has SIMD
+// has relaxed SIMD too, so the build between that one and the plain one is never asked for.
 const modulesDirectory = join(repositoryRoot, "node_modules");
 mkdirSync(join(distDirectory, "ocr/core"), { recursive: true });
 mkdirSync(join(distDirectory, "ocr/lang"), { recursive: true });
@@ -167,11 +170,7 @@ copyFileSync(
   join(modulesDirectory, "tesseract.js/dist/worker.min.js"),
   join(distDirectory, "ocr/worker.min.js"),
 );
-for (const coreFile of [
-  "tesseract-core-lstm.wasm.js",
-  "tesseract-core-simd-lstm.wasm.js",
-  "tesseract-core-relaxedsimd-lstm.wasm.js",
-]) {
+for (const coreFile of ["tesseract-core-lstm.wasm.js", "tesseract-core-relaxedsimd-lstm.wasm.js"]) {
   copyFileSync(
     join(modulesDirectory, "tesseract.js-core", coreFile),
     join(distDirectory, "ocr/core", coreFile),
