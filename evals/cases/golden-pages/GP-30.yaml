@@ -1,0 +1,17 @@
+id: GP-30
+category: golden-pages
+type: regression
+tier: core
+difficulty: ambiguous
+phase: "10"
+runner: tests/golden/blur-strength.spec.ts
+statement: "A comment with its reply box blurs without the box, what is typed there stays readable, and a long post with a quote in it blurs."
+failure_mode: "One text field in a comment, or a quote in a long post, leaves the whole spoiler readable."
+input:
+  active_packs: ["game-of-thrones"]
+expect:
+  blurred_comment_parts: 2
+history:
+  - {date: 2026-12-22, reason: "found in the polish round", ref: UC-03}
+guards: ["UC-03"]
+metrics: ["NS-01", "GR-01"]

@@ -10,6 +10,7 @@
 import type { ActivePackTerms, ActiveTermSet } from "../packs/active-term-set.ts";
 import { normalizeText, normalizeWithOffsets } from "./normalize.ts";
 import { holdsScore } from "./scores.ts";
+import { createTagReader } from "./tags.ts";
 import { buildWordIndex, type TextScreen, wordCodesOf } from "./word-index.ts";
 
 /** One match: the term as the pack writes it, and the pack it belongs to. */
@@ -121,6 +122,13 @@ export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
     scannedSectionsOf(activeTermSet.packs),
     activeTermSet.wordCodes,
   );
+  let readTags: ((text: string) => string) | undefined; // made for the first text with a tag
+  /** Returns a text with the words its hashtags and handles run together written out after it. */
+  const withTagWords = (text: string): string => {
+    if (!text.includes("#") && !text.includes("@")) return text;
+    readTags ??= createTagReader(activeTermSet.packs);
+    return text + readTags(text);
+  };
   // The weak terms, as many as the strong, are built only when every match is asked for: the scan
   // of a page asks for the first, which is never weak.
   let weakTermFinder: TermFinder | undefined;
@@ -137,8 +145,9 @@ export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
   };
 
   /** Returns a text's matches, first to last; the weak terms only when they are asked for. */
-  function matchesOf(originalText: string, includesWeak: boolean): TermMatch[] {
-    if (!termFinder.mayMatch(originalText)) return []; // most blocks: nothing more to read
+  function matchesOf(pageText: string, includesWeak: boolean): TermMatch[] {
+    if (!termFinder.mayMatch(pageText)) return []; // most blocks: nothing more to read
+    const originalText = withTagWords(pageText);
     const normalizedText = normalizeText(originalText);
     const boundedHits = termFinder.hitsIn(normalizedText);
     if (boundedHits.length === 0) return [];
@@ -152,7 +161,7 @@ export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
       );
     let textHoldsScore: boolean | undefined; // read once, and only when a score pack's team is hit
     const readsAsResult = (): boolean => {
-      textHoldsScore ??= holdsScore(originalText);
+      textHoldsScore ??= holdsScore(pageText);
       return textHoldsScore;
     };
     const matchingHits = boundedHits.filter(
@@ -170,6 +179,7 @@ export function buildMatcher(activeTermSet: ActiveTermSet): Matcher {
       : [];
     const acceptedHits = matchingHits.filter((hit) => {
       if (!hit.meaning.requiresContext) return true;
+      if (/^[\p{L}\p{N}]/u.test(normalizedText.slice(hit.endIndex))) return false; // a plural: "gots"
       const isHashtag = normalizedText[hit.startIndex - 1] === "#";
       const originalStart = originalIndexes[hit.startIndex] ?? 0;
       const originalEnd = (originalIndexes[hit.endIndex - 1] ?? 0) + 1;

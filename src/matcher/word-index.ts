@@ -13,7 +13,7 @@
  * written, before it is normalized. This replaced an
  * Aho-Corasick automaton, whose build made a state for every letter of every term.
  */
-import { isFoldedToPunctuation, normalizeTerm } from "./normalize.ts";
+import { foldJoinedWords, isFoldedToPunctuation, normalizeTerm } from "./normalize.ts";
 
 /** One whole-word occurrence of a pattern, in UTF-16 code units of the normalized text. */
 export interface PatternHit {
@@ -45,7 +45,10 @@ export interface WordIndex {
    * may return true for a text that holds none.
    */
   mayMatch(originalText: string): boolean;
-  /** Returns every whole-word occurrence, by where it ends, the longest first. */
+  /**
+   * Returns every whole-word occurrence, by where it ends, the longest first. A name also stands in
+   * its plural ("Lannisters"); the hit then ends before the "s".
+   */
   search(normalizedText: string): PatternHit[];
 }
 
@@ -176,6 +179,10 @@ function readTermWords(term: string): TermWords | undefined {
   };
 }
 
+const pluralLetterCode = 115; // "s"
+/** The shortest term whose plural counts too: short ones are other words ("Got", "Elle"). */
+const shortestPluralizedTerm = 5;
+
 const nonAsciiPattern = /[\u0080-\uffff]/;
 
 /** Reads the words of a term as its pack writes it; plain ASCII needs no normalizing for that. */
@@ -189,6 +196,8 @@ const wordCodesVersion = "1";
 const codesPerTerm = 3;
 /** Added to every 15-bit code, so that none is a control character or half of a pair. */
 const codeOffset = 0x100;
+const hashSignCode = 35;
+const atSignCode = 64;
 const wordlessCodes = " ".repeat(codesPerTerm); // a term with no letter or number, such as an emoji
 
 /**
@@ -264,7 +273,7 @@ export function buildWordIndex(
   function preparedPatternOf(patternIndex: number): PreparedPattern {
     const known = preparedPatterns[patternIndex];
     if (known !== undefined) return known;
-    const text = normalizeTerm(terms[patternIndex] ?? "");
+    const text = foldJoinedWords(normalizeTerm(terms[patternIndex] ?? ""));
     const prepared = { text, keyWordStart: readTermWords(text)?.keyWordStart ?? 0 };
     preparedPatterns[patternIndex] = prepared;
     return prepared;
@@ -280,7 +289,12 @@ export function buildWordIndex(
   ): void {
     if (startIndex < 0 || !normalizedText.startsWith(patternText, startIndex)) return;
     const endIndex = startIndex + patternText.length;
-    if (isWordAt(normalizedText, startIndex - 1) || isWordAt(normalizedText, endIndex)) return;
+    if (isWordAt(normalizedText, startIndex - 1)) return;
+    const isPlural =
+      patternText.length >= shortestPluralizedTerm &&
+      normalizedText.charCodeAt(endIndex) === pluralLetterCode &&
+      !isWordAt(normalizedText, endIndex + 1);
+    if (!isPlural && isWordAt(normalizedText, endIndex)) return;
     hits.push({ patternIndex, startIndex, endIndex });
   }
 
@@ -296,6 +310,8 @@ export function buildWordIndex(
   function createWordScreen(): TextScreen {
     let previousWordHash = 0;
     let wordHash = 0; // the hash of the word being read
+    let shorterWordHash = 0; // the same without its last letter, for a plural
+    let lastWordCode = 0;
     let isInWord = false;
     return {
       read(originalText: string, continuesWord: boolean): ScreenAnswer {
@@ -313,10 +329,21 @@ export function buildWordIndex(
           }
           const wordCode = codeUnit < 128 ? (asciiWordCodes[codeUnit] ?? 0) : 0;
           if (wordCode !== 0) {
+            if (!isInWord && index > 0 && answer === "nothing") {
+              const codeBefore = originalText.charCodeAt(index - 1);
+              // A hashtag or a handle runs its words together: read in full.
+              if (codeBefore === hashSignCode || codeBefore === atSignCode) answer = "here";
+            }
             isInWord = true;
+            shorterWordHash = wordHash;
+            lastWordCode = wordCode;
             wordHash = addToHash(wordHash, wordCode);
           } else if (isInWord) {
-            if (isDecidingAfter(previousWordHash, wordHash)) {
+            if (
+              isDecidingAfter(previousWordHash, wordHash) ||
+              (lastWordCode === pluralLetterCode &&
+                isDecidingAfter(previousWordHash, shorterWordHash))
+            ) {
               if (endedWordCount === 0) answer = "since-previous";
               else if (answer === "nothing") answer = "here";
             }
@@ -339,24 +366,37 @@ export function buildWordIndex(
     mayMatch: (originalText) =>
       hasDecidingWordless || createWordScreen().read(originalText, false) !== "nothing",
 
-    search(normalizedText: string): PatternHit[] {
+    search(textToSearch: string): PatternHit[] {
+      const normalizedText = foldJoinedWords(textToSearch);
       const hits: PatternHit[] = [];
-      let wordHash = 0; // the hash of the word being read
-      let wordStart = -1; // where that word starts, or -1 between words
-      for (let index = 0; index <= normalizedText.length; index += 1) {
-        if (isWordAt(normalizedText, index)) {
-          if (wordStart === -1) wordStart = index;
-          wordHash = addToHash(wordHash, normalizedText.charCodeAt(index));
-          continue;
-        }
-        if (wordStart === -1) continue;
+      /** Compares the terms filed under a word that starts at a place. */
+      const compareTermsOf = (bucket: number, wordStart: number): void => {
         for (
-          let link = firstPatternOfBucket[bucketOf(wordHash)] ?? 0;
+          let link = firstPatternOfBucket[bucket] ?? 0;
           link !== 0;
           link = nextPatternInBucket[link - 1] ?? 0
         ) {
           const { text, keyWordStart } = preparedPatternOf(link - 1);
           addHitAt(normalizedText, link - 1, text, wordStart - keyWordStart, hits);
+        }
+      };
+      let wordHash = 0; // the hash of the word being read
+      let shorterWordHash = 0; // the same without its last letter, for a plural
+      let wordStart = -1; // where that word starts, or -1 between words
+      for (let index = 0; index <= normalizedText.length; index += 1) {
+        if (isWordAt(normalizedText, index)) {
+          if (wordStart === -1) wordStart = index;
+          shorterWordHash = wordHash;
+          wordHash = addToHash(wordHash, normalizedText.charCodeAt(index));
+          continue;
+        }
+        if (wordStart === -1) continue;
+        compareTermsOf(bucketOf(wordHash), wordStart);
+        if (
+          normalizedText.charCodeAt(index - 1) === pluralLetterCode &&
+          bucketOf(shorterWordHash) !== bucketOf(wordHash)
+        ) {
+          compareTermsOf(bucketOf(shorterWordHash), wordStart);
         }
         wordStart = -1;
         wordHash = 0;

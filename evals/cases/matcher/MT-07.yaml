@@ -1,0 +1,20 @@
+id: MT-07
+category: matcher
+type: regression
+tier: core
+difficulty: ambiguous
+phase: "10"
+runner: tests/unit/tags.test.ts
+statement: "A name matches the way people write it online: run together in a hashtag or handle, joined by a hyphen or underscore, or in the plural; words that only look like it do not."
+failure_mode: "\"#RedWedding\" or \"the Lannisters\" stays readable, or \"#Gotham\" blurs as \"GoT\"."
+input:
+  active_packs: ["game-of-thrones"]
+  matching_texts: ["#RedWedding", "#redwedding", "@GameOfThrones is back", "#GameofThronesFinale", "#RIPNedStark", "#GoTS8", "red-wedding-post", "red_wedding", "The Lannisters pay", "two Night Kings"]
+  other_texts: ["#Gotham", "#gotmilk", "#GotMyNails", "gots", "red - wedding", "name@gotmail.com", "a Winterfellow"]
+expect:
+  matched: 10
+  unmatched: 7
+history:
+  - {date: 2026-12-22, reason: "found in the polish round by trying the ways a page can write a name", ref: UC-03}
+guards: ["UC-03"]
+metrics: ["DR-01", "GR-01"]

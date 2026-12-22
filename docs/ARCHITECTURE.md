@@ -220,6 +220,12 @@ Since then the service worker also stores what each term is filed under, three c
 **Why rejected:** The tables are far larger than the codes: reading them from storage was measured slower than building them ([PERF-05](/audit/performance.md)).
 **How to reverse:** Leave `wordCodes` out of the stored term set: a page then works the codes out itself, as it does for codes of another version.
 
+**Claim:** A blur is as strong as what it covers needs: the stylesheet blurs by the block's text size, and before the frame that first shows it, the largest text and picture inside are measured and a stronger radius is written on the block (`src/content/blur-strength.ts`), in Plot Armor and Plot Armor Images. The same look gives a box to a block the page lays out with `display: contents`. Beside the fixed classes, this is all a blur writes; it says how large the text is, which the page knows, and never which term or pack (TB-01).
+**Evidence:** GP-29: a 44 px headline in a 10 px list item was plain to read through the stylesheet's 6 px blur.
+**Alternative considered:** One larger radius for every blur.
+**Why rejected:** A radius that hides a headline smears a line of small text over its neighbours.
+**How to reverse:** `blurContainer` stops calling `blurStrength.ensure`; the stylesheet's radius stays.
+
 **Claim:** The first walk of a page only looks its texts, links and labels over, and reads in full the blocks where a term could begin (`src/content/screened-walk.ts`). It first gives a page that is still being parsed up to 30 ms to finish, hidden as it is, so that it is walked once and not in hundreds of parts.
 **Evidence:** PF-01's 20 pages, builds side by side: a median of 28.7 ms added, from 38.3; of 1,100 to 2,600 blocks a page, 11 to 24 are read in full. GP-28 compares the look with the full walk on those pages and on 600 made-up ones.
 **Alternative considered:** The same look for every part added later.
