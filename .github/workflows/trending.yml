@@ -28,7 +28,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Ubuntu 24.04, not ubuntu-latest: the pinned Playwright installs no Chromium on Ubuntu 26.04,
+    # and that failure stopped the whole run in December 2026. Move with the Playwright pin.
+    runs-on: ubuntu-24.04
     # One request a second, and TVmaze's guest casts are fetched one episode at a time.
     timeout-minutes: 45
     steps:
@@ -62,8 +64,11 @@ jobs:
       # titles keep their vectors, then at most a few new titles read from TVmaze's pictures by the
       # add-on's own encoder in Chromium. A failure here leaves last week's references in place.
       - run: curl --fail --silent --show-error --location --output "$RUNNER_TEMP/previous-picture-references.json" https://nickharder.github.io/plot-armor-site/picture-references.json || true
+      # The daily file is published whatever happens to the pictures, so none of these stops the run.
       - run: npx playwright install --with-deps chromium
+        continue-on-error: true
       - run: node scripts/build_addon.ts
+        continue-on-error: true
       - run: >-
           node pipeline/picture_run.ts --daily site/daily.json
           --previous "$RUNNER_TEMP/previous-picture-references.json"
@@ -71,8 +76,13 @@ jobs:
         env:
           PLOT_ARMOR_SIGNING_KEY: ${{ secrets.PLOT_ARMOR_SIGNING_KEY }}
         continue-on-error: true
-      # The privacy policy the store listing links to, the same page the extension carries.
-      - run: cp src/popup/privacy.html site/privacy.html
+      # The privacy policy the store listing links to: the page of the newest released version, so the
+      # public policy never describes a version people do not have yet.
+      - name: Take the privacy page of the newest release
+        run: |
+          newest_tag=$(git ls-remote --tags --refs --sort=-version:refname origin 'v*' | sed -n '1s|.*refs/tags/||p')
+          git fetch --quiet --depth 1 origin "refs/tags/$newest_tag:refs/tags/$newest_tag"
+          git show "$newest_tag:src/popup/privacy.html" > site/privacy.html
       # The site repository, written with its deploy key: the only key that can push there.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:

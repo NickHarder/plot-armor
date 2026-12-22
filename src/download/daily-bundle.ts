@@ -32,6 +32,11 @@ export interface DailyPayload {
   readonly trending: readonly DailySuggestion[];
   /** The day's generated packs, each in the pack schema's shape with the auto badge. */
   readonly packs: readonly unknown[];
+  /**
+   * The reviewed community packs, under their own key: version 0.1.0 refuses a whole file whose
+   * `packs` holds anything but auto packs, and ignores a key it does not know (PK-15).
+   */
+  readonly community_packs?: readonly unknown[];
 }
 
 /** The verdict on a downloaded file. */
@@ -42,6 +47,7 @@ export type DailyVerdict =
 const signatureAlgorithm = { name: "ECDSA", hash: "SHA-256" } as const;
 const longestTitleLength = 200;
 const mostPacks = 50;
+const mostCommunityPacks = 200;
 
 /** Returns whether a value has every one of these keys. */
 function hasKeys(value: object, keys: readonly string[]): boolean {
@@ -72,13 +78,22 @@ function isDailySuggestion(value: unknown): value is DailySuggestion {
   );
 }
 
-/** Returns whether a value is a valid generated pack. */
-function isGeneratedPack(value: unknown): boolean {
+/** Returns whether a value is a valid pack of this quality. */
+function isPackOfQuality(value: unknown, quality: "auto" | "community"): boolean {
   try {
-    return validatePack(value).quality === "auto";
+    return validatePack(value).quality === quality;
   } catch {
     return false;
   }
+}
+
+/** Returns the valid community packs of a payload; a broken one is left out, never the file. */
+export function communityPackDataOf(payload: DailyPayload): unknown[] {
+  const communityPacks: unknown = payload.community_packs;
+  if (!Array.isArray(communityPacks)) return [];
+  return communityPacks
+    .slice(0, mostCommunityPacks)
+    .filter((packData: unknown) => isPackOfQuality(packData, "community"));
 }
 
 /** Returns whether a parsed payload passes the schema. */
@@ -96,7 +111,7 @@ export function isDailyPayload(value: unknown): value is DailyPayload {
     fields.trending.every(isDailySuggestion) &&
     Array.isArray(fields.packs) &&
     fields.packs.length <= mostPacks &&
-    fields.packs.every(isGeneratedPack)
+    fields.packs.every((packData: unknown) => isPackOfQuality(packData, "auto"))
   );
 }
 
@@ -186,6 +201,7 @@ export async function acceptDailyBundle(
     for_date: parsedPayload.for_date,
     trending: parsedPayload.trending,
     packs: parsedPayload.packs,
+    community_packs: communityPackDataOf(parsedPayload),
   };
   return { accepted: true, payload: keptPayload };
 }

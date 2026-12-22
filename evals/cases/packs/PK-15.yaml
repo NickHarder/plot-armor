@@ -1,0 +1,15 @@
+id: PK-15
+category: packs
+type: regression
+tier: scenario
+difficulty: edge_case
+phase: "10"
+runner: tests/unit/daily-bundle.test.ts
+statement: "The daily file carries community packs under a key of their own, so version 0.1.0, which refuses a file whose packs are not all auto, keeps reading the file; this version offers each valid community pack and leaves out a broken one without refusing the file."
+failure_mode: "The first community pack merged makes every installed copy refuse each new daily file, so trending titles and packs stop updating for everyone."
+input:
+  community_pack: "evals/fixtures/community-packs/harbor-lights.json"
+expect:
+  offered_quality: "community"
+guards: ["UC-02", "DQ-06"]
+metrics: ["DR-03"]

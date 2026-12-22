@@ -201,7 +201,8 @@ if (options.out !== undefined) {
       sequence: Number(trendingFile.for_date.replaceAll("-", "")),
       for_date: trendingFile.for_date,
       trending: trendingFile.titles,
-      packs: [...generated.packs, ...community.accepted],
+      packs: generated.packs,
+      community_packs: community.accepted,
     },
     signingKeyFromEnvironment(),
   );

@@ -4,6 +4,15 @@ What changed in this project and why, newest first. A commit shows the differenc
 gives the reason. The `handoff` skill adds to it at every checkpoint, and the `write-okf-concept`
 skill has the format.
 
+## 2026-12-22
+* **Fix**: the weekly trending run had failed since ubuntu-latest became Ubuntu 26.04, where the
+  pinned Playwright installs no Chromium. It runs on Ubuntu 24.04, and a failure to make the image
+  add-on's picture references no longer stops the daily file. The site's privacy page is now the
+  newest release's, not `main`'s, so the policy never describes a version people do not have.
+* **Fix**: community packs travel in the daily file under their own key, `community_packs`
+  (PK-15). Version 0.1.0 refuses a whole file whose `packs` holds anything but auto packs, so the
+  first community pack merged would have stopped every update for everyone. None had been merged.
+
 ## 2026-12-19
 * **Frame-exact timing** (the owner on the third preview, 2026-12-19: "make sure the cuts are clean and the text and images show at the same time unless its intentional to have it pop in"). The promo stage now moves every keyframe to a whole frame and films each frame at its middle, so no change is caught half-way, and it refuses to film when two things start to appear one to five frames apart, a near miss that reads as a glitch: things meant together land on the same frame, and a pop-in meant to follow comes at least six frames (0.2 s) later. Captions and pictures that opened a scene 0.05 to 0.1 s after its cut now arrive on the cut, and the end card's icon arrives with the card.
 * **Promo rework after the owner's preview** (2026-12-19). The family's subtract is now a blade that cuts the spoiled forum in two, its halves falling, while the blurred forum flies in. The endorser line is "An extension by Nick Harder" (the owner's pick over "Small Print", which read as untrustworthy).
