@@ -7,7 +7,7 @@
  * - `promo-trailer.mp4`: 30 seconds, 1920x1080, with music (scripts/family_music.ts): a meme wall
  *   where one picture spells out a spoiler that a text blocker cannot read; the blade cuts the
  *   wall and the same wall with the add-on flies in, the spoiler blurred; the hover card says why
- *   and a click shows it; the memes that name nothing stay clear, each read on the computer; the
+ *   and a click shows it; the memes that name nothing stay clear, each read in the browser; the
  *   end card.
  * - `promo-video.mp4`: 15 seconds, 1280x720: the problem, the fix, the end card.
  * - `promo-short.mp4`: the same 15 seconds upright, 1080x1920, on the spoiler's own post.
@@ -365,7 +365,7 @@ function stageHtmlOf(upright: boolean): string {
 
   <div class="scene" id="clear">
     ${caption("clear-stay", "The other memes stay clear.")}
-    ${caption("clear-read", "All read on your computer.")}
+    ${caption("clear-read", "All read in your browser.")}
     <div class="at" id="clear-camera" style="inset:0">
       ${shotWindowHtml("clear-wall", wallAfterShot, place)}
       ${ringHtml("clear-ring-pizza", memeBoxes.pizza, place, "#3f8f6b")}
