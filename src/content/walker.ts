@@ -81,6 +81,15 @@ const inlineTags: ReadonlySet<string> = new Set([
   ),
   ..."SPAN STRONG SUB SUP TIME U VAR".split(" "),
 ]);
+
+/**
+ * Returns whether an element ends the word before it: a line break, a block, a component. The word
+ * would otherwise run into the next line's first ("died<br>Ned" read as "diedNed").
+ */
+export function breaksWords(tagName: string): boolean {
+  return !inlineTags.has(tagName) && tagName !== "WBR";
+}
+
 /** What an element holds when it lays out parts of a page, rather than one text. */
 const layoutSelector =
   "div, p, article, section, main, aside, nav, header, footer, form, ul, ol, dl, table, figure, blockquote, pre, h1, h2, h3, h4, h5, h6";
@@ -132,7 +141,7 @@ const skippedTags: ReadonlySet<string> = new Set([
   "TEMPLATE",
   "TITLE",
 ]);
-const describingAttributes = ["alt", "title", "aria-label"] as const;
+export const describingAttributes = ["alt", "title", "aria-label"] as const;
 /** How many nodes the walk visits between looks at the clock. */
 const nodesBetweenClockReads = 32;
 
@@ -180,7 +189,7 @@ export function imageFileNameWords(image: Element): string {
 }
 
 /** Returns the words of a media file's name, from its address, without its extension. */
-function fileNameWordsOf(mediaAddress: string): string {
+export function fileNameWordsOf(mediaAddress: string): string {
   if (/^(data|blob):/i.test(mediaAddress)) return "";
   return linkSlugWords(mediaAddress).replace(/\.[a-z0-9]{2,5}$/i, "");
 }
@@ -317,6 +326,11 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
     openOwners.at(-1)?.textParts.push(text);
   }
 
+  /** Ends the word the innermost owner was reading. */
+  function breakWord(): void {
+    openOwners.at(-1)?.textParts.push("\n");
+  }
+
   /** Closes an owner and returns what it read; its parent owner sees a break where it was. */
   function closeOwner(): OwnedText | undefined {
     const closing = openOwners.pop();
@@ -346,6 +360,7 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
       const parentNode = currentNode.parentNode;
       if (parentNode === null) return null;
       currentNode = parentNode;
+      if (openOwners.length > 0 && breaksWords(currentNode.nodeName)) breakWord();
     }
   }
 
@@ -386,6 +401,8 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
         } else if (node.nodeType === Node.ELEMENT_NODE) {
           const element = node as Element;
           const tagName = element.tagName; // read once: each read crosses into the browser
+          const endsWord = breaksWords(tagName);
+          if (endsWord) breakWord();
           if (skippedTags.has(tagName)) {
             node = stepPast(element, finished);
           } else if (isField(element, tagName)) {
@@ -400,6 +417,7 @@ export function createPageWalk(root: Element, rules: OwnerRules): PageWalk {
             if (element.firstElementChild === null) {
               // Nothing but text inside, as in most elements: read at once, not node by node.
               readText(element.textContent ?? "", element);
+              if (endsWord) breakWord();
               node = stepPast(element, finished);
             } else {
               node = element.firstChild;

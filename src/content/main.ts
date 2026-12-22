@@ -48,6 +48,7 @@ import { fingerprintText } from "./fingerprint.ts";
 import { focusRevealed, type HoverCard, installHoverCard } from "./hover.ts";
 import { mayProtectHere, pageHostname, startOnceVisible } from "./page-context.ts";
 import { createScheduler } from "./scheduler.ts";
+import { createScreenedWalk } from "./screened-walk.ts";
 import { createShadowRootFinder } from "./shadow-roots.ts";
 import { strictMatchFor } from "./strict.ts";
 import {
@@ -100,6 +101,8 @@ let hasStrictPack = false; // whether any active pack is in strict mode
 let currentAllowRules: readonly AllowRule[] = []; // the person's "Not a spoiler" rules
 const packTitleById = new Map<string, string>(); // for the hover card's reason
 let unsentBlurCount = 0; // blurs not yet added to the person's week
+/** Set until the walk of a page that holds no mark yet starts: only it may pass blocks over. */
+let isFirstWalk = false;
 let isObservingPage = false; // set once a non-empty term set has started the first walk
 /** The most text a layout element may hold and still blur whole for words loose in it. */
 const longestLooseOwnerCharacters = 1500;
@@ -185,7 +188,13 @@ function markNotASpoiler(container: Element): void {
 
 const scheduler = createScheduler<Element, OwnedText>({
   onError: failOpen,
-  createWalk: (root) => createPageWalk(root, ownerRules),
+  createWalk: (root) => {
+    const textScreen = isFirstWalk && !hasStrictPack ? currentMatcher?.createScreen() : undefined;
+    isFirstWalk = false;
+    return textScreen === undefined
+      ? createPageWalk(root, ownerRules)
+      : createScreenedWalk(root, ownerRules, textScreen, cardSelector);
+  },
   contains: (outer, inner) => outer !== inner && outer.contains(inner),
   scanOwned,
   markPending: (root) => root.classList.add(pendingClassName),
@@ -245,17 +254,40 @@ function isSiteAttributeChange(mutationRecord: MutationRecord): boolean {
   return element.hasAttribute(attributeName);
 }
 
+/**
+ * Returns the changed nodes that lie in no other changed part. A page that is still loading reports
+ * every node it adds, thousands at a time and each parent before its children: what was added to a
+ * part already taken is passed over without being looked at (PF-01).
+ */
+function topmostChangesOf(mutationRecords: readonly MutationRecord[]): Node[] {
+  const changedNodes: Node[] = [];
+  const takenNodes = new Set<Node>(); // the nodes returned, and those seen inside them
+  const isTaken = (node: Node): boolean => {
+    if (takenNodes.has(node)) return true;
+    const parentNode = node.parentNode;
+    if (parentNode === null || !takenNodes.has(parentNode)) return false;
+    takenNodes.add(node);
+    return true;
+  };
+  const take = (node: Node): void => {
+    changedNodes.push(node);
+    takenNodes.add(node);
+  };
+  for (const mutationRecord of mutationRecords) {
+    const { target, type } = mutationRecord;
+    if (isTaken(target)) continue;
+    if (type === "childList") {
+      for (const addedNode of mutationRecord.addedNodes) if (!isTaken(addedNode)) take(addedNode);
+    } else if (type === "characterData" || isSiteAttributeChange(mutationRecord)) {
+      take(target);
+    }
+  }
+  return changedNodes;
+}
+
 const pageObserver = new MutationObserver((mutationRecords) => {
   try {
-    const changedNodes: Node[] = [];
-    for (const mutationRecord of mutationRecords) {
-      if (mutationRecord.type === "characterData") changedNodes.push(mutationRecord.target);
-      if (mutationRecord.type === "attributes" && isSiteAttributeChange(mutationRecord)) {
-        changedNodes.push(mutationRecord.target);
-      }
-      changedNodes.push(...mutationRecord.addedNodes);
-    }
-    enqueueWalksOf(changedNodes);
+    enqueueWalksOf(topmostChangesOf(mutationRecords));
     scheduler.runSlice();
   } catch (error) {
     failOpen(error);
@@ -289,6 +321,22 @@ const shadowRootFinder = createShadowRootFinder((root) => {
   }
 });
 
+/** The longest the first walk waits for a page that is still being parsed, in milliseconds. */
+const parseWaitMilliseconds = 30;
+
+/**
+ * Waits, briefly, for the browser to finish parsing the page. The page is hidden until its first
+ * walk ends in any case, and one walk over all of it costs half of a walk over its start and then
+ * one over each of the hundreds of parts that follow (PF-01).
+ */
+function pageIsParsed(): Promise<void> {
+  if (document.readyState !== "loading") return Promise.resolve();
+  return new Promise((resolve) => {
+    document.addEventListener("DOMContentLoaded", () => resolve(), { once: true });
+    setTimeout(resolve, parseWaitMilliseconds);
+  });
+}
+
 /** Reads the active term set and gives the scheduler a matcher built from it. */
 async function loadMatcher(): Promise<void> {
   const storedItems = await chrome.storage.local.get([
@@ -297,6 +345,7 @@ async function loadMatcher(): Promise<void> {
     pausedEverywhereStorageKey,
     pausedSitesStorageKey,
   ]);
+  if (!isObservingPage) await pageIsParsed();
   if (hasFailedOpen) return;
   const isPaused = isPausedOn(pauseStateFrom(storedItems), pageHostname());
   const storedTermSet: unknown = storedItems[activeTermSetStorageKey];
@@ -323,6 +372,7 @@ async function loadMatcher(): Promise<void> {
   if (!isObservingPage) {
     isObservingPage = true;
     observe(document.documentElement);
+    isFirstWalk = true;
     scheduler.startScanning(document.documentElement);
   } else {
     scheduler.enqueue(document.documentElement);

@@ -49,7 +49,8 @@ stage (copies of the brand kit; never edit them here).
 2. When the owner submits again: Plot Armor first, then Plot Armor Images, whose new id goes into
    `src/worker/companion-ids.json` so that Plot Armor answers the add-on.
 3. `v0.2.0` is tagged. 0.3.0 is not: tagging it also moves the public privacy page to its version.
-4. The owner decides PF-01: restate the bar, or accept the miss (p95 about a quarter below 0.2.0's).
+4. The owner decides PF-01: restate the bar, or accept the miss (p95 38 ms against 30; 0.2.0's is 58
+   on the same machine; the median, 29 ms, is inside it).
 5. Later, the owner uploads the Firefox zip to addons.mozilla.org; then the README and the site name it.
 6. The owner records X and Instagram pages on the Mac; then Phase 4b, part two.
 7. Choose the next work from what users report, per `docs/guides/feature-ideas.md`. Plot Armor

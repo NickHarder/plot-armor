@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeTerm, normalizeText } from "../../src/matcher/normalize.ts";
-import { buildWordIndex, type PatternHit } from "../../src/matcher/word-index.ts";
+import { buildWordIndex, type PatternHit, wordCodesOf } from "../../src/matcher/word-index.ts";
 import { bundledPacks } from "../../src/packs/bundled-packs.ts";
 
 const awkwardTerms = [
@@ -102,5 +102,56 @@ describe("the word index", () => {
     expect(wordIndex.mayMatch("“Red” is a colour")).toBe(false);
     expect(wordIndex.mayMatch("the “Red” Wedding")).toBe(true);
     expect(wordIndex.mayMatch("nothing here")).toBe(false);
+  });
+});
+
+describe("the codes made ahead of time", () => {
+  const ordinaryTerms = terms.filter((term) => /[\p{L}\p{N}]/u.test(term));
+
+  test("build the same index as the terms alone, and survive storage as text", () => {
+    const storedCodes = JSON.parse(JSON.stringify(wordCodesOf(terms))) as string;
+    const withCodes = buildWordIndex(terms, () => true, storedCodes);
+    const withoutCodes = buildWordIndex(terms, () => true);
+    for (const text of [...awkwardTexts, ...terms]) {
+      const normalizedText = normalizeText(text);
+      expect(withCodes.search(normalizedText)).toEqual(withoutCodes.search(normalizedText));
+    }
+  });
+
+  test("are made again when they belong to other terms or another version", () => {
+    const otherVersion = `0${wordCodesOf(ordinaryTerms).slice(1)}`;
+    for (const staleCodes of ["", wordCodesOf(["Red"]), otherVersion]) {
+      const index = buildWordIndex(ordinaryTerms, () => true, staleCodes);
+      expect(index.search("red wedding").length).toBeGreaterThan(0);
+      expect(index.mayMatch("the Red Wedding")).toBe(true);
+    }
+  });
+});
+
+describe("a screen over texts that follow each other", () => {
+  const screenOf = () => {
+    const screen = buildWordIndex(["Red Wedding", "Hodor"], () => true).createScreen();
+    if (screen === undefined) throw new Error("no screen");
+    return screen;
+  };
+
+  test("finds a phrase that begins in one text and goes on in the next", () => {
+    const screen = screenOf();
+    expect(screen.read("The Red ", false)).toBe("nothing");
+    expect(screen.read("Wedding", false)).toBe("since-previous");
+  });
+
+  test("joins a word cut in two only when the page does", () => {
+    const joined = screenOf();
+    joined.read("Ho", false);
+    expect(joined.endsInWord()).toBe(true);
+    expect(joined.read("dor", true)).toBe("since-previous");
+    const apart = screenOf();
+    apart.read("Ho", false);
+    expect(apart.read("dor", false)).toBe("nothing");
+  });
+
+  test("is not made when a term has no word, since any text could hold it", () => {
+    expect(buildWordIndex(["🐉"], () => true).createScreen()).toBeUndefined();
   });
 });

@@ -6,8 +6,9 @@
  * term that starts with "the" would have most texts read twice.
  *
  * This runs on every page load, in code the engine has not optimized yet, so the cost that counts is
- * the build and the texts that hold nothing (PF-01, PERF-05). The build only hashes
- * each term's words: a term is normalized when a word first asks for it. A text that holds no
+ * the build and the texts that hold nothing (PF-01, PERF-05). The build only files
+ * each term by codes the service worker made of its words (wordCodesOf): a term is normalized when a
+ * word first asks for it. A text that holds no
  * one-word strong term or trigger, nor the first two words of a longer one, is passed over as
  * written, before it is normalized. This replaced an
  * Aho-Corasick automaton, whose build made a state for every letter of every term.
@@ -21,8 +22,24 @@ export interface PatternHit {
   readonly endIndex: number;
 }
 
+/**
+ * What a text screen found in the next text: nothing, a word or pair that opens a deciding pattern,
+ * or one that began in the text before.
+ */
+export type ScreenAnswer = "nothing" | "here" | "since-previous";
+
+/** Reads the texts of a page one after the other, without joining them, and says which to read in full. */
+export interface TextScreen {
+  /** Reads the next text; a word cut between two texts goes on when the page joins them. */
+  read(originalText: string, continuesWord: boolean): ScreenAnswer;
+  /** Whether the last text ended inside a word. */
+  endsInWord(): boolean;
+}
+
 /** A built index over a list of terms. */
 export interface WordIndex {
+  /** Starts a screen; undefined when a deciding pattern has no word, so no text can be passed over. */
+  createScreen(): TextScreen | undefined;
   /**
    * Returns false only when a text, as the page wrote it, holds none of the deciding patterns. It
    * may return true for a text that holds none.
@@ -39,7 +56,7 @@ interface PreparedPattern {
 }
 
 const letterOrNumberPattern = /[\p{L}\p{N}]/u;
-const bucketCount = 65_536;
+const bucketCount = 1 << 15;
 /** The bits of each set below: many more than terms, so a chance hit is rare. */
 const hashSetBits = 1 << 20;
 
@@ -84,23 +101,28 @@ function mixed(hash: number): number {
   return halfMixed ^ (halfMixed >>> 13);
 }
 
+/** Returns the 29 bits kept of a hash that opens a term: a set is asked with them, too. */
+function openingCodeOf(hash: number): number {
+  return mixed(hash) & 0x1fffffff;
+}
+
 /**
- * Adds a hash to a set, as two bits: with one, a common word that landed on a term's bit by chance
- * would have most texts read twice.
+ * Adds an opening code to a set, as two bits: with one, a common word that landed on a term's bit
+ * by chance would have most texts read twice.
  */
-function addToSet(hashSet: Int32Array, hash: number): void {
-  const mixedHash = mixed(hash);
-  for (const bit of [mixedHash & (hashSetBits - 1), mixedHash >>> 12]) {
-    hashSet[bit >>> 5] = (hashSet[bit >>> 5] ?? 0) | (1 << (bit & 31));
-  }
+function addToSet(hashSet: Int32Array, openingCode: number): void {
+  const firstBit = openingCode & (hashSetBits - 1);
+  const secondBit = openingCode >>> 9;
+  hashSet[firstBit >>> 5] = (hashSet[firstBit >>> 5] ?? 0) | (1 << (firstBit & 31));
+  hashSet[secondBit >>> 5] = (hashSet[secondBit >>> 5] ?? 0) | (1 << (secondBit & 31));
 }
 
 /** Returns whether a set may hold a hash. */
 function mayHold(hashSet: Int32Array, hash: number): boolean {
-  const mixedHash = mixed(hash);
-  const firstBit = mixedHash & (hashSetBits - 1);
+  const openingCode = openingCodeOf(hash);
+  const firstBit = openingCode & (hashSetBits - 1);
   if ((((hashSet[firstBit >>> 5] ?? 0) >>> (firstBit & 31)) & 1) === 0) return false;
-  const secondBit = mixedHash >>> 12;
+  const secondBit = openingCode >>> 9;
   return (((hashSet[secondBit >>> 5] ?? 0) >>> (secondBit & 31)) & 1) === 1;
 }
 
@@ -161,14 +183,55 @@ function wordsOfTerm(term: string): TermWords | undefined {
   return readTermWords(nonAsciiPattern.test(term) ? normalizeTerm(term) : term);
 }
 
+/** The first character of the codes: raised whenever a hash or their layout changes. */
+const wordCodesVersion = "1";
+/** Each term's codes: the bucket of its key word, then its opening code and whether it is one word. */
+const codesPerTerm = 3;
+/** Added to every 15-bit code, so that none is a control character or half of a pair. */
+const codeOffset = 0x100;
+const wordlessCodes = " ".repeat(codesPerTerm); // a term with no letter or number, such as an emoji
+
+/**
+ * Returns what the index files terms by, as text: reading the terms' words is the slow part of the
+ * build, so the service worker does it once and every page only reads the codes (PF-01).
+ */
+export function wordCodesOf(terms: readonly string[]): string {
+  let codes = wordCodesVersion;
+  for (const term of terms) {
+    const termWords = wordsOfTerm(term);
+    if (termWords === undefined) {
+      codes += wordlessCodes;
+      continue;
+    }
+    const openingCode = openingCodeOf(termWords.openingHash);
+    codes += String.fromCharCode(
+      codeOffset + termWords.keyBucket,
+      codeOffset + (openingCode & 0x7fff),
+      codeOffset + (((openingCode >>> 15) << 1) | (termWords.isOneWord ? 1 : 0)),
+    );
+  }
+  return codes;
+}
+
+/** Returns whether codes are of this build and as many as the terms. */
+function fitsTerms(wordCodes: string, termCount: number): boolean {
+  return (
+    wordCodes.startsWith(wordCodesVersion) &&
+    wordCodes.length === wordCodesVersion.length + termCount * codesPerTerm
+  );
+}
+
 /**
  * Builds the index over terms as their packs write them. A deciding term can match by itself; the
- * others count only beside one, so they give no reason to read a text.
+ * others count only beside one, so they give no reason to read a text. The terms' codes
+ * (wordCodesOf) are worked out here when they were not made before, or by another version.
  */
 export function buildWordIndex(
   terms: readonly string[],
   isDeciding: (patternIndex: number) => boolean,
+  readyWordCodes = "",
 ): WordIndex {
+  const wordCodes = fitsTerms(readyWordCodes, terms.length) ? readyWordCodes : wordCodesOf(terms);
   // Linked lists of patterns by key word, holding each pattern's index plus one; 0 is the end.
   const firstPatternOfBucket = new Int32Array(bucketCount);
   const nextPatternInBucket = new Int32Array(terms.length);
@@ -177,15 +240,21 @@ export function buildWordIndex(
   const decidingPairs = new Int32Array(hashSetBits / 32);
   const wordlessPatterns: number[] = []; // terms with no letter or number, such as an emoji
   for (let patternIndex = 0; patternIndex < terms.length; patternIndex += 1) {
-    const termWords = wordsOfTerm(terms[patternIndex] ?? "");
-    if (termWords === undefined) {
+    const codesStart = wordCodesVersion.length + patternIndex * codesPerTerm;
+    const keyBucket = wordCodes.charCodeAt(codesStart) - codeOffset;
+    if (keyBucket < 0) {
       wordlessPatterns.push(patternIndex);
       continue;
     }
-    nextPatternInBucket[patternIndex] = firstPatternOfBucket[termWords.keyBucket] ?? 0;
-    firstPatternOfBucket[termWords.keyBucket] = patternIndex + 1;
+    nextPatternInBucket[patternIndex] = firstPatternOfBucket[keyBucket] ?? 0;
+    firstPatternOfBucket[keyBucket] = patternIndex + 1;
     if (isDeciding(patternIndex)) {
-      addToSet(termWords.isOneWord ? decidingWords : decidingPairs, termWords.openingHash);
+      const lowCode = wordCodes.charCodeAt(codesStart + 1) - codeOffset;
+      const highCode = wordCodes.charCodeAt(codesStart + 2) - codeOffset;
+      addToSet(
+        (highCode & 1) === 1 ? decidingWords : decidingPairs,
+        ((highCode >>> 1) << 15) | lowCode,
+      );
     }
   }
   const hasDecidingWordless = wordlessPatterns.some(isDeciding);
@@ -223,28 +292,52 @@ export function buildWordIndex(
     );
   }
 
-  return {
-    mayMatch(originalText: string): boolean {
-      if (hasDecidingWordless) return true;
-      let previousWordHash = 0;
-      let wordHash = 0; // the hash of the word being read
-      let isInWord = false;
-      for (let index = 0; index <= originalText.length; index += 1) {
-        const codeUnit = index < originalText.length ? originalText.charCodeAt(index) : 0;
-        if (codeUnit >= 128 && !isFoldedToPunctuation(codeUnit)) return true; // read in full
-        const wordCode = codeUnit < 128 ? (asciiWordCodes[codeUnit] ?? 0) : 0;
-        if (wordCode !== 0) {
-          isInWord = true;
-          wordHash = addToHash(wordHash, wordCode);
-        } else if (isInWord) {
-          if (isDecidingAfter(previousWordHash, wordHash)) return true;
-          isInWord = false;
+  /** Starts reading texts one after the other for what opens a deciding pattern. */
+  function createWordScreen(): TextScreen {
+    let previousWordHash = 0;
+    let wordHash = 0; // the hash of the word being read
+    let isInWord = false;
+    return {
+      read(originalText: string, continuesWord: boolean): ScreenAnswer {
+        let answer: ScreenAnswer = "nothing";
+        if (isInWord && !continuesWord) {
           previousWordHash = wordHash;
           wordHash = 0;
+          isInWord = false;
         }
-      }
-      return false;
-    },
+        let endedWordCount = 0; // the first word may continue one, and follow one, of the text before
+        for (let index = 0; index <= originalText.length; index += 1) {
+          const codeUnit = index < originalText.length ? originalText.charCodeAt(index) : 0;
+          if (codeUnit >= 128 && !isFoldedToPunctuation(codeUnit) && answer === "nothing") {
+            answer = "here"; // read in full
+          }
+          const wordCode = codeUnit < 128 ? (asciiWordCodes[codeUnit] ?? 0) : 0;
+          if (wordCode !== 0) {
+            isInWord = true;
+            wordHash = addToHash(wordHash, wordCode);
+          } else if (isInWord) {
+            if (isDecidingAfter(previousWordHash, wordHash)) {
+              if (endedWordCount === 0) answer = "since-previous";
+              else if (answer === "nothing") answer = "here";
+            }
+            endedWordCount += 1;
+            if (index === originalText.length) break; // the next text may go on with this word
+            isInWord = false;
+            previousWordHash = wordHash;
+            wordHash = 0;
+          }
+        }
+        return answer;
+      },
+      endsInWord: () => isInWord,
+    };
+  }
+
+  return {
+    createScreen: () => (hasDecidingWordless ? undefined : createWordScreen()),
+
+    mayMatch: (originalText) =>
+      hasDecidingWordless || createWordScreen().read(originalText, false) !== "nothing",
 
     search(normalizedText: string): PatternHit[] {
       const hits: PatternHit[] = [];
