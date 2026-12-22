@@ -3,7 +3,9 @@
  * Wikipedia's page summary of each candidate article, TVmaze's US schedule, and the week's film
  * releases from Wikidata (DQ-01: the pageviews arrive late; a release date does not). All keyless. One
  * request at a time, with a pause between them and Retry-After honoured, as the audit found these
- * services rate-limit (DQ-03). The answers are kept raw, so a run can be frozen as a fixture.
+ * services rate-limit (DQ-03). A server error or a dropped connection is retried too, and a source
+ * that still fails costs the run only what it held: in December 2026 one 503 for one article stopped
+ * the whole weekly list. The answers are kept raw, so a run can be frozen as a fixture.
  */
 import {
   type ArticleSummary,
@@ -17,6 +19,10 @@ import {
 const userAgent = "plot-armor-pipeline/0.1 (https://github.com/NickHarder/plot-armor-site)";
 const pauseBetweenRequestsMilliseconds = 1100;
 const retryLimit = 3;
+/** The wait before trying a failed server again, doubled each time. */
+const firstRetryPauseMilliseconds = 5000;
+/** The share of articles whose summary may fail; past it Wikipedia is down, and nothing is published. */
+const largestMissingSummaryShare = 0.1;
 const keptArticlesPerDay = 300;
 const millisecondsPerDay = 86_400_000;
 
@@ -25,7 +31,17 @@ async function pause(milliseconds: number): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
-/** Fetches politely; returns undefined for a 404, and throws for any other failure. */
+/** Returns how long to wait before asking again, from the server's Retry-After, within a minute. */
+function retryPauseOf(response: Response | undefined, attempt: number): number {
+  const retryAfterSeconds = Number(response?.headers.get("retry-after") ?? Number.NaN);
+  if (Number.isFinite(retryAfterSeconds)) return Math.min(retryAfterSeconds, 60) * 1000;
+  return response?.status === 429 ? 10_000 : firstRetryPauseMilliseconds * 2 ** attempt;
+}
+
+/**
+ * Fetches politely; returns undefined for a 404, tries again after a 429, a server error or a
+ * dropped connection, and throws for any other failure or once the retries are used.
+ */
 async function fetchPolitely(
   address: string,
   accept: string,
@@ -33,12 +49,21 @@ async function fetchPolitely(
 ): Promise<Response | undefined> {
   for (let attempt = 0; attempt <= retryLimit; attempt += 1) {
     await pause(pauseMilliseconds);
-    const response = await fetch(address, { headers: { "user-agent": userAgent, accept } });
-    if (response.status === 404) return undefined;
-    if (response.status === 429 && attempt < retryLimit) {
-      const retryAfterSeconds = Number(response.headers.get("retry-after") ?? "10");
-      await pause(Math.min(Number.isFinite(retryAfterSeconds) ? retryAfterSeconds : 10, 60) * 1000);
+    let response: Response | undefined; // undefined when the connection itself failed
+    let connectionError: unknown;
+    try {
+      response = await fetch(address, { headers: { "user-agent": userAgent, accept } });
+    } catch (error) {
+      connectionError = error;
+    }
+    if (response?.status === 404) return undefined;
+    const mayPass = response === undefined || response.status === 429 || response.status >= 500;
+    if (mayPass && attempt < retryLimit) {
+      await pause(retryPauseOf(response, attempt));
       continue;
+    }
+    if (response === undefined) {
+      throw new Error(`${address} could not be reached`, { cause: connectionError });
     }
     if (!response.ok) throw new Error(`${address} answered ${response.status}`);
     return response;
@@ -101,9 +126,14 @@ async function fetchSummary(article: string): Promise<ArticleSummary | undefined
   };
 }
 
-/** Returns the names of the shows on TVmaze's US schedule for a day. */
+/** Returns the names of the shows on TVmaze's US schedule for a day; none when TVmaze is down. */
 async function fetchAiringShowNames(day: string): Promise<string[]> {
-  const answer = await fetchJson(`https://api.tvmaze.com/schedule?country=US&date=${day}`);
+  let answer: unknown;
+  try {
+    answer = await fetchJson(`https://api.tvmaze.com/schedule?country=US&date=${day}`);
+  } catch (error) {
+    console.log(`pipeline: no airing shows for ${day}: ${String(error)}`);
+  }
   const episodes = Array.isArray(answer) ? (answer as { show?: { name?: string } }[]) : [];
   return episodes
     .map((episode) => episode.show?.name ?? "")
@@ -158,9 +188,21 @@ export async function fetchTrendingSources(today: string): Promise<RawTrendingSo
     pageviewsByDay[day] = (await fetchTopArticles(day)) ?? [];
   }
   const summaries: Record<string, ArticleSummary> = {};
-  for (const article of candidateArticlesOf(pageviewsByDay, latestDay)) {
-    const summary = await fetchSummary(article);
-    if (summary !== undefined) summaries[article] = summary;
+  const candidateArticles = candidateArticlesOf(pageviewsByDay, latestDay);
+  let failedSummaryCount = 0; // articles Wikipedia refused to summarise, left out this week
+  for (const article of candidateArticles) {
+    try {
+      const summary = await fetchSummary(article);
+      if (summary !== undefined) summaries[article] = summary;
+    } catch (error) {
+      failedSummaryCount += 1;
+      console.log(`pipeline: article left out: ${String(error)}`);
+      if (failedSummaryCount > candidateArticles.length * largestMissingSummaryShare) {
+        throw new Error("too many article summaries failed; last week's list stays", {
+          cause: error,
+        });
+      }
+    }
   }
   const airingShowNames = [
     ...new Set([

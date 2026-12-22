@@ -5,6 +5,10 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Fix**: one failed answer no longer stops the weekly trending list. A server error or a dropped
+  connection is tried again, an article Wikipedia keeps refusing is left out, and when more than a
+  tenth fail nothing is published, so last week's list stays (DQ-03). A single 503 for one article
+  had stopped a whole run.
 * **Decision** (the owner, 2026-12-22): both store listings tick "Website content" in the privacy
   answers, as Chrome's user-data FAQ asks even for data handled only in the browser (RL-03, RL-08).
 * **Update**: the store's images and both extensions' videos are drawn again to the family's new
