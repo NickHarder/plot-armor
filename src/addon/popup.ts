@@ -30,6 +30,7 @@ function elementById<ElementType extends HTMLElement>(elementId: string): Elemen
 }
 
 const statusLine = elementById<HTMLParagraphElement>("addon-status");
+const getPlotArmorLine = elementById<HTMLParagraphElement>("get-plot-armor");
 const readSwitch = elementById<HTMLInputElement>("read-text-in-images");
 const matchSwitch = elementById<HTMLInputElement>("match-pictures");
 const fingerprintsSwitch = elementById<HTMLInputElement>("match-fingerprints");
@@ -37,14 +38,14 @@ const countsLine = elementById<HTMLParagraphElement>("image-counts");
 const onDeviceAiLine = elementById<HTMLParagraphElement>("on-device-ai");
 const setUpOnDeviceAiButton = elementById<HTMLButtonElement>("set-up-on-device-ai");
 
-/** What the popup says for each state of the on-device AI. */
+/** What the popup says for each state of the on-device AI; nothing where it can never be used. */
 const onDeviceAiLines: Readonly<Record<OnDeviceAiAvailability, string>> = {
-  available: 'On-device AI is ready: a blurred picture\'s hover card offers "Ask AI".',
+  available: 'Chrome\'s own AI is ready: point at a blurred picture and choose "Ask AI".',
   downloadable:
-    "This computer can run Chrome's on-device AI, to ask whether a blurred picture spoils. It is a large download (about 2 GB).",
+    "Chrome's own AI can say whether a blurred picture spoils, in your browser. It is a large download (about 2 GB).",
   downloading: "Chrome is downloading its on-device AI.",
-  unavailable: "Chrome's on-device AI is not available on this computer.",
-  absent: "This version of Chrome has no on-device AI.",
+  unavailable: "",
+  absent: "",
 };
 
 /** Says whether the on-device AI can be asked, and offers its download where Chrome allows it. */
@@ -82,6 +83,7 @@ async function showStatus(): Promise<void> {
   const plotArmorAnswer: unknown = await chrome.runtime
     .sendMessage(PLOT_ARMOR_EXTENSION_ID, { kind: "plot-armor/active-terms" })
     .catch(() => undefined);
+  getPlotArmorLine.hidden = isActiveTermsAnswer(plotArmorAnswer);
   if (!isActiveTermsAnswer(plotArmorAnswer)) {
     statusLine.textContent = "Install Plot Armor first: this add-on blurs what Plot Armor blocks.";
     return;
@@ -105,7 +107,7 @@ async function showSettings(): Promise<void> {
   matchSwitch.checked = storedItems[matchPicturesStorageKey] === true;
   fingerprintsSwitch.checked = storedItems[matchFingerprintsStorageKey] !== false;
   const counts = imageCountsFrom(storedItems);
-  countsLine.textContent = `${counts.readCount} pictures read, ${counts.blurredCount} blurred.`;
+  countsLine.textContent = `${counts.readCount} ${counts.readCount === 1 ? "picture" : "pictures"} read, ${counts.blurredCount} blurred.`;
 }
 
 readSwitch.addEventListener("change", () => {

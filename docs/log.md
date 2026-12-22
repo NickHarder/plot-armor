@@ -5,6 +5,20 @@ gives the reason. The `handoff` skill adds to it at every checkpoint, and the `w
 skill has the format.
 
 ## 2026-12-22
+* **Update**: the popup follows the family's guide: a switch for everywhere and one for the site, a
+  line saying how many spoilers are blurred on the page or why none can be (UI-15), pill buttons,
+  and the titles the extension came with before the first daily file. A title with no pack can be
+  blurred by its own words (UI-14), and a removal can be undone (UI-13). A person's own words can be
+  removed at last, in the popup and on the settings page.
+* **Fix**: Plot Armor Images no longer switches itself off for a whole page when one picture is
+  embedded in the page, runs on no bank, email or editor, keeps to sites-only mode, and picks up a
+  change in Plot Armor without a reload. A blurred picture can be shown from the keyboard and is
+  never read aloud by its description (GP-22). The page the pipeline makes picture references with
+  is no longer in the store's build.
+* **Update**: moving to a blur with the keyboard shows why it is blurred, and N marks it not a
+  spoiler (GP-23). YouTube's Shorts, playlists and mobile cards blur whole, like its other cards.
+* **Update**: both extensions say "Nothing about you leaves your browser", since each downloads a
+  public file a day. Both are now version 0.2.0.
 * **Fix**: with nothing blocked, the state of every new install, YouTube's cards and Reddit's posts
   stayed invisible: the stylesheet hides them until they are read, and nothing read them. They now
   show, and the hiding ends by itself after four seconds if the content script never comes (GP-20).

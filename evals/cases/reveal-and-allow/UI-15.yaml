@@ -1,0 +1,17 @@
+id: UI-15
+category: reveal-and-allow
+type: invariant
+tier: scenario
+difficulty: straightforward
+phase: "10"
+runner: tests/golden/popup-changes.spec.ts
+statement: "The popup says how the open page stands: how many spoilers are blurred on it now, that Plot Armor never runs on a bank, email or an editor, or that sites-only mode leaves the site alone; before the first daily file it offers the titles the extension came with."
+failure_mode: "The popup looks the same on a protected page and on one Plot Armor never reads, or a new install shows an empty list and nothing to press."
+input:
+  page: "evals/pages/got-forum-thread.html"
+  protected_address: "https://forum.plot-armor.test/thread.html"
+  never_read_address: "https://www.chase.com/"
+expect:
+  offered_before_the_daily_file: ["Game of Thrones", "The Sopranos"]
+guards: ["UC-02", "UC-03"]
+metrics: ["DR-01"]

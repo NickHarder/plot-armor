@@ -146,8 +146,12 @@ bundled, about 15 MB, so nothing is downloaded while browsing) and matched with 
 matcher. A match blurs the picture with the term on hover ("Text in picture"); a click reveals it;
 "Not a spoiler" remembers the picture's address. On the adapter sites every picture is blurred from
 the first frame until read (`hide-until-read.css`); elsewhere a picture blurs once read. With Plot
-Armor absent, paused or blocking nothing, the add-on stands down (`pai-off`). GP-14 checks it in
-Chromium with both extensions loaded.
+Armor absent, paused or blocking nothing, or in sites-only mode away from the adapter sites, the
+add-on stands down (`pai-off`). The content script asks its worker how the page stands when it
+starts and each time the person comes back to the page, so a change in Plot Armor shows without a
+reload; the banks, email and editors Plot Armor never reads are left out of its manifest too. A
+blurred picture is a button to the keyboard and screen readers, and its mark is put back when the
+page redraws it. GP-14 and GP-22 check it in Chromium with both extensions loaded.
 
 The picture match, a beta that is off until switched on in the add-on's popup, blurs a picture by
 how it looks rather than by its words. The offscreen document turns each picture into a vector of

@@ -1,7 +1,7 @@
 /**
- * GP-18 to GP-21: pages that do not hold still. Text in plain elements; pages that rewrite, reuse
+ * GP-18 to GP-21, and GP-23: pages that do not hold still. Text in plain elements; pages that rewrite, reuse
  * or forge what Plot Armor marks; the adapter sites with nothing blocked; and pages already open
- * when a title is blocked, the last one removed, or a pause ended.
+ * when a title is blocked, the last one removed, or a pause ended. Then the hover card's two answers, by keyboard.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,6 +13,7 @@ import {
   type ExtensionSession,
   launchExtensionSession,
 } from "../support/extension-session.ts";
+import { hoverCardTag, readHoverCardTextThroughDevTools } from "../support/hover-card.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const pageAddress = "https://forum.plot-armor.test/thread";
@@ -179,5 +180,31 @@ test(`${openPageCase.id}: ${openPageCase.statement}`, async () => {
   await expect(blurredBlocks).toHaveCount(numberField(openPageCase.expect, "blurred_when_resumed"));
   await store(session, { "sg.blockList": [] });
   await expect(blurredBlocks).toHaveCount(numberField(openPageCase.expect, "blurred_when_removed"));
+  await session.context.close();
+});
+
+const keyboardCase = loadEvalCase("GP-23");
+
+test(`${keyboardCase.id}: ${keyboardCase.statement}`, async () => {
+  const session = await launchExtensionSession();
+  await addPacksThroughPopup(session, [gameOfThrones]);
+  const html = readFileSync(join(repositoryRoot, stringField(keyboardCase.input, "page")), "utf8");
+  const page = await openPage(session.context, html);
+  const firstBlock = page.locator('[data-expect="blurred"]').first();
+  await expect(firstBlock).toHaveClass(/sg-blur/);
+  await page.keyboard.press("Tab");
+  await expect(firstBlock).toBeFocused();
+  await expect
+    .poll(() => readHoverCardTextThroughDevTools(page))
+    .toContain(stringField(keyboardCase.expect, "reason_contains"));
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.locator(hoverCardTag)).toHaveCount(1);
+  await page.keyboard.press("n");
+  await expect(firstBlock).not.toHaveClass(/sg-blur/);
+  await expect(page.locator(hoverCardTag)).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator(".sg-blur").first()).toBeVisible();
+  await expect(firstBlock).not.toHaveClass(/sg-blur/);
   await session.context.close();
 });

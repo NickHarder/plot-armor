@@ -16,6 +16,7 @@ import { readHoverCardTextThroughDevTools } from "../support/hover-card.ts";
 
 const repositoryRoot = join(import.meta.dirname, "..", "..");
 const imageAddonCase = loadEvalCase("GP-14");
+const pageChangesCase = loadEvalCase("GP-22");
 const pictureWords = imageAddonCase.input.pictures as Record<string, string>;
 
 /** Draws a picture of words, as a meme carries them, and returns its PNG bytes. */
@@ -38,10 +39,11 @@ async function drawPicture(
 /** Serves the page and its pictures from this machine, and returns the server and its address. */
 async function servePictures(
   pictureBytesByName: ReadonlyMap<string, Buffer>,
+  pagePath = stringField(imageAddonCase.input, "page"),
 ): Promise<{ server: Server; origin: string }> {
-  const pageHtml = readFileSync(join(repositoryRoot, stringField(imageAddonCase.input, "page")));
+  const pageHtml = readFileSync(join(repositoryRoot, pagePath));
   const server = createServer((request, response) => {
-    const pictureName = /^\/pictures\/([a-z-]+)\.png$/.exec(request.url ?? "")?.[1];
+    const pictureName = /^\/pictures\/([a-z-]+)\.png(?:\?.*)?$/.exec(request.url ?? "")?.[1];
     const pictureBytes =
       pictureName === undefined ? undefined : pictureBytesByName.get(pictureName);
     if (pictureBytes !== undefined) {
@@ -146,6 +148,92 @@ test.describe("the image add-on", () => {
       await page.goto(`${origin}/funny`);
       await expect(page.locator("html")).toHaveClass(/pai-off/, { timeout: 15_000 });
       expect(await blurredPictureLabels(page)).toEqual([]);
+    } finally {
+      server.close();
+      await session.context.close();
+    }
+  });
+
+  test(`${pageChangesCase.id}: ${pageChangesCase.statement}`, async () => {
+    const session = await launchExtensionSession({ withImageAddon: true });
+    const spoilerWords = pictureWords["meme-spoiler"] ?? "";
+    const { server, origin } = await servePictures(
+      new Map([
+        ["meme-spoiler", await drawPicture(session.context, spoilerWords, 600, 300)],
+        [
+          "meme-innocent",
+          await drawPicture(session.context, pictureWords["meme-innocent"] ?? "", 600, 300),
+        ],
+      ]),
+      stringField(pageChangesCase.input, "page"),
+    );
+    try {
+      const page = await session.context.newPage();
+      await page.goto(`${origin}/funny`);
+      const spoilerPicture = page.locator('[data-eval-label="meme-spoiler"]');
+      const embeddedPicture = page.locator('[data-eval-label="embedded"]');
+      // The page was open with nothing blocked; a title is blocked, and the person comes back to it.
+      await expect(page.locator("html")).toHaveClass(/pai-off/, { timeout: 15_000 });
+      await addPacksThroughPopup(session, [
+        { popupEntry: "GoT", expectedTitle: "Game of Thrones", expectedPackId: "game-of-thrones" },
+      ]);
+      await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+      await expect(spoilerPicture).toHaveClass(/pai-blur/, { timeout: 25_000 });
+      await expect(embeddedPicture).toHaveClass(/pai-clear/);
+
+      // A screen reader hears a button, not the alt text, and the page's own label comes back.
+      const spokenLabel = stringField(pageChangesCase.expect, "spoken_label");
+      await expect(spoilerPicture).toHaveAttribute("aria-label", spokenLabel);
+      await expect(spoilerPicture).toHaveAttribute("role", "button");
+      await expect(spoilerPicture).not.toHaveAttribute("title");
+
+      // The page redraws the picture's class, then clicks the picture from a script.
+      await spoilerPicture.evaluate((picture) => {
+        picture.setAttribute("class", "redrawn");
+      });
+      await expect(spoilerPicture).toHaveClass(/pai-blur/);
+      await spoilerPicture.evaluate((picture) => {
+        const holdLink = (clickEvent: Event): void => clickEvent.preventDefault();
+        document.addEventListener("click", holdLink, { once: true }); // the script's click only
+        (picture as HTMLElement).click();
+      });
+      await expect(spoilerPicture).toHaveClass(/pai-blur/);
+
+      // Sites-only mode and a pause both leave the page alone, and ending them blurs it again.
+      const plotArmorPage = await session.context.newPage();
+      await plotArmorPage.goto(`chrome-extension://${session.extensionId}/settings.html`);
+      for (const [storageKey, onValue, offValue] of [
+        ["sg.sitesOnly", true, false],
+        ["sg.pausedEverywhere", true, false],
+      ] as const) {
+        await plotArmorPage.evaluate((items) => chrome.storage.local.set(items), {
+          [storageKey]: onValue,
+        });
+        await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+        await expect(page.locator("html"), storageKey).toHaveClass(/pai-off/);
+        await expect(spoilerPicture).toHaveAttribute(
+          "aria-label",
+          stringField(pageChangesCase.expect, "own_label"),
+        );
+        await plotArmorPage.evaluate((items) => chrome.storage.local.set(items), {
+          [storageKey]: offValue,
+        });
+        await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+        await expect(spoilerPicture, storageKey).toHaveClass(/pai-blur/);
+      }
+
+      // Enter on it shows it, and does not follow the link around it.
+      await page.bringToFront();
+      await spoilerPicture.focus();
+      await page.keyboard.press("Enter");
+      await expect(spoilerPicture).toHaveClass(/pai-revealed/);
+      expect(page.url()).toBe(`${origin}/funny`);
+
+      // The same element given another spoiler picture blurs again.
+      await spoilerPicture.evaluate((picture) => {
+        (picture as HTMLImageElement).src = "/pictures/meme-spoiler.png?another";
+      });
+      await expect(spoilerPicture).toHaveClass(/pai-blur/, { timeout: 25_000 });
     } finally {
       server.close();
       await session.context.close();

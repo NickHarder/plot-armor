@@ -39,6 +39,7 @@ import {
 import { pausedSitesStorageKey, pauseStateFrom } from "../storage/pause.ts";
 import { syncEnabledStorageKey } from "../storage/sync.ts";
 import { isWeeklyCounts } from "../storage/weekly-counts.ts";
+import { addOwnTerm, ownTermProblem, removeOwnTerm } from "./own-terms.ts";
 import {
   actionButton,
   addPackToBlockList,
@@ -49,10 +50,12 @@ import {
 } from "./shared.ts";
 
 const personalTermInput = requiredElement<HTMLInputElement>("personal-term");
-const addPersonalTermButton = requiredElement<HTMLButtonElement>("add-personal-term");
 const personalTermsList = requiredElement<HTMLUListElement>("personal-terms");
+const personalTermForm = requiredElement<HTMLFormElement>("personal-term-form");
+const personalTermResultOutput = requiredElement<HTMLParagraphElement>("personal-term-result");
+const scoreTeamForm = requiredElement<HTMLFormElement>("score-team-form");
+const scoreTeamResultOutput = requiredElement<HTMLParagraphElement>("score-team-result");
 const scoreTeamInput = requiredElement<HTMLInputElement>("score-team");
-const addScoreTeamButton = requiredElement<HTMLButtonElement>("add-score-team");
 const scoreTeamsList = requiredElement<HTMLUListElement>("score-teams");
 const personalPackTitleInput = requiredElement<HTMLInputElement>("personal-pack-title");
 const exportPersonalTermsButton = requiredElement<HTMLButtonElement>("export-personal-terms");
@@ -101,7 +104,16 @@ async function showStoredState(): Promise<void> {
   personalTermsList.replaceChildren(
     ...stringListFrom(storedItems, personalTermsStorageKey).map((personalTerm) => {
       const listItem = document.createElement("li");
-      listItem.textContent = personalTerm;
+      listItem.textContent = `${personalTerm} `;
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.textContent = "Remove";
+      removeButton.setAttribute("aria-label", `Remove ${personalTerm}`);
+      removeButton.addEventListener("click", () => {
+        void removeOwnTerm(personalTerm);
+        personalTermInput.focus();
+      });
+      listItem.append(removeButton);
       return listItem;
     }),
   );
@@ -148,6 +160,7 @@ async function showStoredState(): Promise<void> {
   const storedRules: unknown = storedItems[allowRulesStorageKey];
   const ruleCount = isAllowRuleList(storedRules) ? storedRules.length : 0;
   allowRuleCountOutput.textContent = `${ruleCount} "Not a spoiler" rule${ruleCount === 1 ? "" : "s"}`;
+  deleteAllowRulesButton.hidden = ruleCount === 0;
 }
 
 /** Returns the line an empty list shows. */
@@ -170,20 +183,19 @@ async function resumeSite(pausedSite: string): Promise<void> {
 
 /** Adds the typed personal term, once; it blurs alone, whatever word it is. */
 async function addPersonalTerm(): Promise<void> {
-  const personalTerm = personalTermInput.value.trim();
-  if (personalTerm.length === 0 || personalTerm.length > 80) return;
-  const storedItems = await chrome.storage.local.get(personalTermsStorageKey);
-  const personalTerms = stringListFrom(storedItems, personalTermsStorageKey);
-  if (!personalTerms.includes(personalTerm)) {
-    await chrome.storage.local.set({ [personalTermsStorageKey]: [...personalTerms, personalTerm] });
-  }
+  const problem = ownTermProblem(personalTermInput.value);
+  personalTermResultOutput.textContent = problem ?? "";
+  if (problem !== undefined) return;
+  await addOwnTerm(personalTermInput.value);
   personalTermInput.value = "";
 }
 
 /** Hides a team's scores, once. */
 async function addScoreTeam(): Promise<void> {
   const team = scoreTeamInput.value.trim();
-  if (team.length === 0 || team.length > 80 || /[<>]/.test(team)) return;
+  const problem = ownTermProblem(team);
+  scoreTeamResultOutput.textContent = problem ?? "";
+  if (problem !== undefined) return;
   const storedItems = await chrome.storage.local.get(scoreTeamsStorageKey);
   const scoreTeams = stringListFrom(storedItems, scoreTeamsStorageKey);
   if (!scoreTeams.some((hiddenTeam) => hiddenTeam.toLowerCase() === team.toLowerCase())) {
@@ -207,7 +219,7 @@ async function exportPersonalTerms(): Promise<void> {
   const storedItems = await chrome.storage.local.get(personalTermsStorageKey);
   const personalTerms = stringListFrom(storedItems, personalTermsStorageKey);
   if (personalTerms.length === 0) {
-    importResultOutput.textContent = "Add some of your own terms first.";
+    importResultOutput.textContent = "Add some of your own words first.";
     return;
   }
   let pack: Pack; // the exported pack; assigned inside the try, since validation can throw
@@ -282,10 +294,12 @@ syncEnabledCheckbox.addEventListener("change", () => {
 sitesOnlyCheckbox.addEventListener("change", () => {
   void chrome.storage.local.set({ [sitesOnlyStorageKey]: sitesOnlyCheckbox.checked });
 });
-addPersonalTermButton.addEventListener("click", () => {
+personalTermForm.addEventListener("submit", (submitEvent) => {
+  submitEvent.preventDefault();
   void addPersonalTerm();
 });
-addScoreTeamButton.addEventListener("click", () => {
+scoreTeamForm.addEventListener("submit", (submitEvent) => {
+  submitEvent.preventDefault();
   void addScoreTeam();
 });
 exportPersonalTermsButton.addEventListener("click", () => {

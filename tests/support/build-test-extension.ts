@@ -52,6 +52,7 @@ export default function buildTestExtension(): void {
       testExtensionIdOf("plot-armor"),
       "--signing-public-key",
       "tests/fixtures/test-signing-public-key.json",
+      "--with-encoder-page",
     ],
     { cwd: repositoryRoot, stdio: "inherit" },
   );

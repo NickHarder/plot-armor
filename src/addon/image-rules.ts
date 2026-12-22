@@ -54,6 +54,9 @@ export function tidyReadText(readText: string): string {
     .trim();
 }
 
+/** The longest picture address read: longer ones are data, not addresses. */
+export const longestImageAddressCharacters = 4096;
+
 /** Returns whether an address can be fetched to be read: http or https only. */
 export function isReadableAddress(imageAddress: string): boolean {
   return /^https?:\/\//i.test(imageAddress);

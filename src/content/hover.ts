@@ -57,6 +57,14 @@ const cardStyle = `
   button + button { border-left: 1px solid rgba(245, 241, 232, 0.16); }
 `;
 
+/** Keeps the keyboard's place after a reveal: on the block's first link or control, or on it. */
+export function focusRevealed(revealedBlock: Element): void {
+  const firstControl = revealedBlock.querySelector<HTMLElement>(
+    "a[href], button, input, select, textarea, [tabindex]",
+  );
+  (firstControl ?? (revealedBlock instanceof HTMLElement ? revealedBlock : null))?.focus();
+}
+
 /** Installs the card's listeners on the window; it appears over a blurred block on hover. */
 export function installHoverCard(actions: HoverCardActions): HoverCard {
   const cardState: { host: HTMLElement | undefined; container: Element | undefined } = {
@@ -72,7 +80,7 @@ export function installHoverCard(actions: HoverCardActions): HoverCard {
   };
 
   /** Shows the card over a blurred container. */
-  const showCard = (container: Element, reason: string): void => {
+  const showCard = (container: Element, reason: string, isByKeyboard = false): void => {
     hideCard();
     const containerBox = container.getBoundingClientRect();
     // Over the block's corner, but always inside the window: a long block's corner can be above it,
@@ -99,10 +107,10 @@ export function installHoverCard(actions: HoverCardActions): HoverCard {
     buttonsElement.className = "buttons";
     const showButton = document.createElement("button");
     showButton.type = "button";
-    showButton.textContent = "Show";
+    showButton.textContent = isByKeyboard ? "Show (Enter)" : "Show";
     const notASpoilerButton = document.createElement("button");
     notASpoilerButton.type = "button";
-    notASpoilerButton.textContent = "Not a spoiler";
+    notASpoilerButton.textContent = isByKeyboard ? "Not a spoiler (N)" : "Not a spoiler";
     showButton.addEventListener("click", (clickEvent) => {
       clickEvent.stopPropagation();
       if (!clickEvent.isTrusted) return;
@@ -166,6 +174,39 @@ export function installHoverCard(actions: HoverCardActions): HoverCard {
       const eventPath = pointerEvent.composedPath();
       const isOverCardOrBlock = eventPath.includes(host) || eventPath.includes(container);
       if (!isOverCardOrBlock) hideCard();
+    },
+    { capture: true },
+  );
+
+  // Moving to a block with the keyboard shows the card as pointing at it does, and leaving hides it.
+  window.addEventListener(
+    "focusin",
+    (focusEvent) => {
+      const focused = focusEvent.target;
+      if (!(focused instanceof Element) || !focused.matches(":focus-visible")) return;
+      const reason = focused.classList.contains(actions.blurredClassName ?? blurClassName)
+        ? actions.reasonFor(focused)
+        : undefined;
+      if (reason === undefined) hideCard();
+      else showCard(focused, reason, true);
+    },
+    { capture: true },
+  );
+
+  // The card's buttons are out of the keyboard's way, at the end of the page, so N does what
+  // "Not a spoiler" does while its block has the focus. Enter shows the block (src/content/main.ts).
+  window.addEventListener(
+    "keydown",
+    (keyEvent) => {
+      const { container } = cardState;
+      if (container === undefined || keyEvent.target !== container || !keyEvent.isTrusted) return;
+      if (keyEvent.key.toLowerCase() !== "n") return;
+      if (keyEvent.ctrlKey || keyEvent.metaKey || keyEvent.altKey) return;
+      keyEvent.preventDefault();
+      keyEvent.stopImmediatePropagation();
+      actions.onNotASpoiler(container);
+      hideCard();
+      focusRevealed(container);
     },
     { capture: true },
   );
