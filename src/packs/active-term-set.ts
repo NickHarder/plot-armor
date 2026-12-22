@@ -24,6 +24,8 @@ export interface ActivePackTerms {
 export interface ActiveTermSet {
   readonly formatVersion: 1;
   readonly packs: readonly ActivePackTerms[];
+  /** What the matcher files the terms by, made with them (src/matcher/word-index.ts). */
+  readonly wordCodes?: string;
 }
 
 /** An active term set with no packs: what a new install protects against. */
@@ -110,9 +112,10 @@ function isStringList(value: unknown): value is string[] {
 /** Returns whether a value read from storage is an active term set of the current format. */
 export function isActiveTermSet(value: unknown): value is ActiveTermSet {
   if (typeof value !== "object" || value === null) return false;
-  const candidate = value as { formatVersion?: unknown; packs?: unknown };
+  const candidate = value as { formatVersion?: unknown; packs?: unknown; wordCodes?: unknown };
   return (
     candidate.formatVersion === 1 &&
+    (candidate.wordCodes === undefined || typeof candidate.wordCodes === "string") &&
     Array.isArray(candidate.packs) &&
     candidate.packs.every((packTerms: unknown) => {
       if (typeof packTerms !== "object" || packTerms === null) return false;

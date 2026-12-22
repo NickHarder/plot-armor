@@ -4,7 +4,7 @@ title: "Architecture: how Spoiler Guard blurs before paint, keeps the block list
 description: The architecture of Spoiler Guard (content script, popup, service worker, daily signed download and the pipeline behind it), with its trust boundaries, one page traced end to end, the verification design, failure per dependency, the latency budget, the deviation register, the traceability matrix and the Game of Thrones tracer bullet.
 tags: [architecture, gate]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-19T21:00:00Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-22T20:45:00Z }
 sources:
   - id: audit
     resource: /AUDIT.md
@@ -215,9 +215,16 @@ download state (last good sequence number and date).
 
 **Claim:** One word index over the merged active term set (`src/matcher/word-index.ts`), built by the content script on each page load and rebuilt only when `storage.onChanged` reports a new term set. Until December 2026 it was an Aho-Corasick automaton; since a term only ever counts as a whole word or phrase, a lookup by word finds the same terms and builds faster (PF-01).
 **Evidence:** [PERF-04](/audit/performance.md): 5,144 terms over 30,155 characters, combined pattern median 2.4 ms, one search per term median 92.3 ms.[^performance]
-**Alternative considered:** Build the index once in the service worker and store its tables, so a page only loads them.
-**Why rejected:** It adds a serialization format and a second code path before any measurement says the build is slow; the build cost is unmeasured, and the tracer bullet measures it.
-**How to reverse:** If the build exceeds one 8 ms slice at 20 packs in the Phase 8 performance eval, `src/worker/merge.ts` writes the tables and `src/content/start.ts` reads them instead of building.
+Since then the service worker also stores what each term is filed under, three characters a term (`wordCodesOf`), because hashing 20 packs' terms took about 5 of a page's milliseconds.
+**Alternative considered:** Store the index's finished tables, so a page only loads them.
+**Why rejected:** The tables are far larger than the codes: reading them from storage was measured slower than building them ([PERF-05](/audit/performance.md)).
+**How to reverse:** Leave `wordCodes` out of the stored term set: a page then works the codes out itself, as it does for codes of another version.
+
+**Claim:** The first walk of a page only looks its texts, links and labels over, and reads in full the blocks where a term could begin (`src/content/screened-walk.ts`). It first gives a page that is still being parsed up to 30 ms to finish, hidden as it is, so that it is walked once and not in hundreds of parts.
+**Evidence:** PF-01's 20 pages, builds side by side: a median of 28.7 ms added, from 38.3; of 1,100 to 2,600 blocks a page, 11 to 24 are read in full. GP-28 compares the look with the full walk on those pages and on 600 made-up ones.
+**Alternative considered:** The same look for every part added later.
+**Why rejected:** Measured slower: the queries a look starts with cost more than reading a small part in full. A page with a strict title, or a term with no letter in it, is walked in full too.
+**How to reverse:** `createWalk` in `src/content/main.ts` returns `createPageWalk` for every part.
 
 **Claim:** Adapter container selectors are data (`src/adapters/<site>/selectors.json`), compiled at build time into the manifest's CSS and the adapter code, and they change only with a release.
 **Evidence:** [ARCH-06](/audit/architecture.md): YouTube's card element varies by page (16 `ytd-video-renderer`, 0 or 1 `yt-lockup-view-model`); [ARCH-01](/audit/architecture.md): manifest CSS applies from the first style computation, before any script could insert a style.[^architecture-area]
