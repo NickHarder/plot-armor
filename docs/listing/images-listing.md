@@ -4,7 +4,7 @@ title: "Store listing for Plot Armor Images, drafted for the owner"
 description: The draft of every field of the Chrome Web Store listing for the image add-on (name, summary, description, images, single purpose, permission justifications, data disclosures, privacy policy); the owner approves and submits it.
 tags: [listing, release]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-22T17:40:00Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-22T21:00:28Z }
 sources:
   - id: addon-manifest
     resource: ../../src/addon/manifest.json
@@ -37,7 +37,8 @@ the manifest on every push. Plot Armor's own listing is [store-listing.md](/list
 | Privacy policy | https://nickharder.github.io/plot-armor-site/plot-armor-images/privacy.html |
 
 All of it is drawn by `node scripts/make_addon_promo.ts`, which films the real add-on beside the
-real Plot Armor on an invented page.
+real Plot Armor on invented pages. The videos tell one story in plain words: a meme gives a finale
+away, Plot Armor Images blurs it, and the other pictures stay clear. The show in them is invented.
 
 ## Description
 
