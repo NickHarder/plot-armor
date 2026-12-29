@@ -9,9 +9,10 @@
  *     node scripts/check_community_packs.ts --dir ../plot-armor-packs/packs
  *         --fingerprints-dir ../plot-armor-packs/fingerprints --daily daily.json
  */
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { readSafeJsonFiles } from "../pipeline/community_files.ts";
 import { checkCommunityPackFiles } from "../pipeline/community_packs.ts";
 import { checkFingerprintFiles } from "../pipeline/meme_fingerprints.ts";
 import { loadNegativeCorpusBlocks } from "../pipeline/negative_corpus.ts";
@@ -26,15 +27,6 @@ const { values: options } = parseArgs({
     daily: { type: "string" },
   },
 });
-
-/** Reads the JSON files of a folder, by name; none when the folder is not given or missing. */
-function readJsonFiles(directory: string | undefined): { fileName: string; text: string }[] {
-  if (directory === undefined || !existsSync(directory)) return [];
-  return readdirSync(directory)
-    .filter((fileName) => fileName.endsWith(".json"))
-    .sort()
-    .map((fileName) => ({ fileName, text: readFileSync(join(directory, fileName), "utf8") }));
-}
 
 /** Reads the pack ids of a published daily file; none when it is not given or unreadable. */
 function packIdsOfDailyFile(dailyPath: string | undefined): string[] {
@@ -52,36 +44,38 @@ if (options.dir === undefined || !existsSync(options.dir)) {
   throw new Error("--dir must name the packs repository's packs/ folder");
 }
 const packsDirectory = resolve(options.dir);
-const packFiles = readJsonFiles(packsDirectory);
-const result = checkCommunityPackFiles(packFiles, {
+const packRead = readSafeJsonFiles(packsDirectory);
+const result = checkCommunityPackFiles(packRead.files, {
   wordLists: loadPackWordLists(),
   corpusBlocks: loadNegativeCorpusBlocks(join(repositoryRoot, "evals/pages/negative")),
   previousPacks: [],
   takenPackIds: bundledPacks.map((pack) => pack.id),
 });
+const allPackRefusals = [...packRead.refusals, ...result.refusals];
 for (const packData of result.accepted) {
   console.log(`passes: ${(packData as { id: string }).id}`);
 }
-for (const refusal of result.refusals) console.log(`refused: ${refusal}`);
+for (const refusal of allPackRefusals) console.log(`refused: ${refusal}`);
 console.log(
-  `check_community_packs: ${result.accepted.length} pass, ${result.refusals.length} refused, of ${packFiles.length} files`,
+  `check_community_packs: ${result.accepted.length} pass, ${allPackRefusals.length} refused, of ${packRead.files.length + packRead.refusals.length} files`,
 );
-const fingerprintFiles = readJsonFiles(options["fingerprints-dir"]);
+const fingerprintRead = readSafeJsonFiles(options["fingerprints-dir"]);
 const knownPackIds = [
   ...bundledPacks.map((pack) => pack.id),
   ...result.accepted.map((packData) => (packData as { id: string }).id),
   ...packIdsOfDailyFile(options.daily),
 ];
-const fingerprintResult = checkFingerprintFiles(fingerprintFiles, knownPackIds);
+const fingerprintResult = checkFingerprintFiles(fingerprintRead.files, knownPackIds);
+const allFingerprintRefusals = [...fingerprintRead.refusals, ...fingerprintResult.refusals];
 for (const titleFingerprints of fingerprintResult.accepted) {
   console.log(
     `passes: fingerprints of ${titleFingerprints.pack_id} (${titleFingerprints.fingerprints.length} pictures)`,
   );
 }
-for (const refusal of fingerprintResult.refusals) console.log(`refused: ${refusal}`);
+for (const refusal of allFingerprintRefusals) console.log(`refused: ${refusal}`);
 if (options["fingerprints-dir"] !== undefined) {
   console.log(
-    `check_community_packs: ${fingerprintResult.accepted.length} fingerprint files pass, ${fingerprintResult.refusals.length} refused, of ${fingerprintFiles.length}`,
+    `check_community_packs: ${fingerprintResult.accepted.length} fingerprint files pass, ${allFingerprintRefusals.length} refused, of ${fingerprintRead.files.length + fingerprintRead.refusals.length} files`,
   );
 }
-if (result.refusals.length > 0 || fingerprintResult.refusals.length > 0) process.exitCode = 1;
+if (allPackRefusals.length > 0 || allFingerprintRefusals.length > 0) process.exitCode = 1;

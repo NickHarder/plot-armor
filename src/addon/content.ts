@@ -30,6 +30,12 @@ import {
 } from "./messages.ts";
 import { hoverLineOf, type OnDeviceAiAnswer } from "./on-device-ai.ts";
 
+/** Compiled in by scripts/build_addon.ts; true only in the local test build for 127.0.0.1 fixtures. */
+declare const ALLOW_LOOPBACK_PICTURES: boolean;
+
+const allowLoopbackPictures =
+  typeof ALLOW_LOOPBACK_PICTURES === "boolean" && ALLOW_LOOPBACK_PICTURES;
+
 /** The classes the page may see. */
 const blurredClassName = "pai-blur";
 const clearedClassName = "pai-clear";
@@ -258,7 +264,7 @@ async function checkPicture(picture: Element): Promise<void> {
   const { width, height } = sizeOf(picture);
   if (
     !isWorthReading(width, height) ||
-    !isReadableAddress(imageAddress) ||
+    !isReadableAddress(imageAddress, allowLoopbackPictures) ||
     imageAddress.length > longestImageAddressCharacters
   ) {
     // An icon or an avatar is never read; a picture held in its own address cannot be fetched.

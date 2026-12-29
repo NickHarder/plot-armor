@@ -33,10 +33,40 @@ describe("which pictures are read", () => {
     expect(isWorthReading(320, 180)).toBe(true);
   });
 
-  test("only http and https addresses are fetched", () => {
+  test("only public https addresses are fetched; private, loopback, link-local and non-https are blocked", () => {
     expect(isReadableAddress("https://i.example/meme.jpg")).toBe(true);
+    expect(isReadableAddress("https://cdn.example.com:8443/path/meme.jpg?v=1")).toBe(true);
+    expect(isReadableAddress("https://172.15.0.1/public.jpg")).toBe(true);
+    expect(isReadableAddress("https://172.32.0.1/public.jpg")).toBe(true);
     expect(isReadableAddress("data:image/png;base64,AAAA")).toBe(false);
     expect(isReadableAddress("blob:https://x.example/123")).toBe(false);
+    expect(isReadableAddress("http://i.example/meme.jpg")).toBe(false);
+    expect(isReadableAddress("file:///etc/passwd")).toBe(false);
+    expect(isReadableAddress("not a url")).toBe(false);
+    expect(isReadableAddress("https://localhost/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://sub.localhost/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://localhost./meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://printer.local/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://127.0.0.1/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://127.255.0.1/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://2130706433/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://0x7f000001/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://10.0.0.1/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://172.16.0.1/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://172.31.255.254/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://192.168.1.1/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://169.254.169.254/latest/meta-data/")).toBe(false);
+    expect(isReadableAddress("https://0.0.0.0/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://[::1]/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://[0:0:0:0:0:0:0:1]/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://[::]/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://[fc00::1]/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://[fd12:3456::1]/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://[fe80::1]/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://[::ffff:127.0.0.1]/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://[::ffff:169.254.169.254]/meme.jpg")).toBe(false);
+    expect(isReadableAddress("https://[::ffff:10.0.0.1]/meme.jpg")).toBe(false);
+    expect(isReadableAddress(`https://i.example/${"a".repeat(5000)}.jpg`)).toBe(false);
   });
 });
 

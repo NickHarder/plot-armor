@@ -48,7 +48,9 @@ export async function protectOpenTabs(): Promise<void> {
   await Promise.all(
     openTabs.map(async (openTab) => {
       if (openTab.id === undefined || isAllowListedAddress(openTab.url ?? "")) return;
-      const target = { tabId: openTab.id, allFrames: true };
+      // Top frame only: allFrames: true would inject CSS into allow-listed child frames (such as
+      // embedded payment iframes) on tabs that were already open before install.
+      const target = { tabId: openTab.id };
       try {
         await chrome.scripting.insertCSS({ target, files: ["content.css"] });
         await chrome.scripting.executeScript({ target, files: ["content.js"] });

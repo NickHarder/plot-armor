@@ -9,6 +9,7 @@
  * card's "Ask AI" is passed on to the offscreen document, where Chrome's on-device model is.
  */
 import { adapterForHostname } from "../adapters/site-adapter.ts";
+import { isAllowListedAddress } from "../content/allow-list.ts";
 import { verifySignedFile } from "../download/daily-bundle.ts";
 import type { ActiveTermSet } from "../packs/active-term-set.ts";
 import { isPausedOn } from "../storage/pause.ts";
@@ -274,54 +275,87 @@ async function verdictFor(imageAddress: string, pageHostname: string): Promise<I
   return verdict;
 }
 
-chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
-  // Only this add-on's own content scripts are answered; the offscreen document answers itself.
-  if (sender.id !== chrome.runtime.id || sender.tab === undefined) return false;
-  if (isPageStateRequest(message)) {
-    void pageStateFor(message.pageHostname).then(sendResponse, () => sendResponse(undefined));
-    return true; // answered once Plot Armor has answered
+/**
+ * Derives the authoritative tab hostname from the browser-supplied sender metadata rather than
+ * trusting renderer-supplied message fields. Rejects missing, unparseable, non-web, or
+ * allow-listed tab/frame URLs.
+ */
+export function authoritativeTabHostnameOf(
+  sender: Pick<chrome.runtime.MessageSender, "tab" | "url">,
+): string | undefined {
+  const tabUrl = sender.tab?.url;
+  if (typeof tabUrl !== "string" || tabUrl === "") return undefined;
+  let parsedTabUrl: URL; // set only when sender.tab.url parses
+  try {
+    parsedTabUrl = new URL(tabUrl);
+  } catch {
+    return undefined;
   }
-  if (isCheckImageRequest(message)) {
-    // A picture that could not be judged is shown; the rest of the page goes on being read.
-    void verdictFor(message.imageAddress, message.pageHostname).then(sendResponse, () =>
-      sendResponse({ kind: "clear" } satisfies ImageVerdict),
-    );
-    return true; // answered once the picture is read
+  if (
+    (parsedTabUrl.protocol !== "http:" && parsedTabUrl.protocol !== "https:") ||
+    parsedTabUrl.hostname === ""
+  ) {
+    return undefined;
   }
-  if (isAskAiRequest(message, "pai/ask-ai")) {
-    const offscreenRequest: AskAiRequest = { ...message, kind: "pai/ask-ai-offscreen" };
-    void ensureOffscreenDocument()
-      .then(() => chrome.runtime.sendMessage(offscreenRequest))
-      .then(sendResponse, () => sendResponse("unsure"));
-    return true; // answered once the model has looked
+  if (isAllowListedAddress(tabUrl)) return undefined;
+  if (typeof sender.url === "string" && sender.url !== "" && isAllowListedAddress(sender.url)) {
+    return undefined;
   }
-  if (isAiAvailabilityRequest(message, "pai/ai-availability")) {
-    const offscreenRequest: AiAvailabilityRequest = { kind: "pai/ai-availability-offscreen" };
-    void ensureOffscreenDocument()
-      .then(() => chrome.runtime.sendMessage(offscreenRequest))
-      .then(sendResponse, () => sendResponse("unavailable"));
-    return true; // answered once the offscreen document has looked
-  }
-  if (isAllowImageRequest(message)) {
-    void chrome.storage.local.get(allowedImagesStorageKey).then((storedItems) =>
-      chrome.storage.local.set({
-        [allowedImagesStorageKey]: withAllowedImage(
-          allowedImagesFrom(storedItems),
-          message.imageAddress,
-        ),
-      }),
-    );
-  }
-  return false;
-});
+  return parsedTabUrl.hostname.toLowerCase();
+}
 
-chrome.runtime.onInstalled.addListener(() => {
-  void chrome.alarms.create(referencesDownloadAlarmName, {
-    delayInMinutes: 1,
-    periodInMinutes: 24 * 60,
+if (typeof chrome !== "undefined" && chrome.runtime?.onMessage !== undefined) {
+  chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
+    // Only this add-on's own content scripts are answered; the offscreen document answers itself.
+    if (sender.id !== chrome.runtime.id || sender.tab === undefined) return false;
+    const tabHostname = authoritativeTabHostnameOf(sender);
+    if (tabHostname === undefined) return false;
+    if (isPageStateRequest(message)) {
+      void pageStateFor(tabHostname).then(sendResponse, () => sendResponse(undefined));
+      return true; // answered once Plot Armor has answered
+    }
+    if (isCheckImageRequest(message)) {
+      // A picture that could not be judged is shown; the rest of the page goes on being read.
+      void verdictFor(message.imageAddress, tabHostname).then(sendResponse, () =>
+        sendResponse({ kind: "clear" } satisfies ImageVerdict),
+      );
+      return true; // answered once the picture is read
+    }
+    if (isAskAiRequest(message, "pai/ask-ai")) {
+      const offscreenRequest: AskAiRequest = { ...message, kind: "pai/ask-ai-offscreen" };
+      void ensureOffscreenDocument()
+        .then(() => chrome.runtime.sendMessage(offscreenRequest))
+        .then(sendResponse, () => sendResponse("unsure"));
+      return true; // answered once the model has looked
+    }
+    if (isAiAvailabilityRequest(message, "pai/ai-availability")) {
+      const offscreenRequest: AiAvailabilityRequest = { kind: "pai/ai-availability-offscreen" };
+      void ensureOffscreenDocument()
+        .then(() => chrome.runtime.sendMessage(offscreenRequest))
+        .then(sendResponse, () => sendResponse("unavailable"));
+      return true; // answered once the offscreen document has looked
+    }
+    if (isAllowImageRequest(message)) {
+      void chrome.storage.local.get(allowedImagesStorageKey).then((storedItems) =>
+        chrome.storage.local.set({
+          [allowedImagesStorageKey]: withAllowedImage(
+            allowedImagesFrom(storedItems),
+            message.imageAddress,
+          ),
+        }),
+      );
+    }
+    return false;
   });
-});
 
-chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === referencesDownloadAlarmName) void downloadDailyFiles();
-});
+  chrome.runtime.onInstalled.addListener(() => {
+    void chrome.alarms.create(referencesDownloadAlarmName, {
+      delayInMinutes: 1,
+      periodInMinutes: 24 * 60,
+    });
+  });
+
+  chrome.alarms.onAlarm.addListener((alarm) => {
+    if (alarm.name === referencesDownloadAlarmName) void downloadDailyFiles();
+  });
+}

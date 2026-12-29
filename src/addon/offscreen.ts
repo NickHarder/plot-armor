@@ -16,6 +16,7 @@ import {
   isReadableAddress,
   isWorthReading,
   largestReadBytes,
+  readBoundedImageResponse,
   readingSizeOf,
   tidyReadText,
 } from "./image-rules.ts";
@@ -40,6 +41,12 @@ import {
   type DecodedTitleReferences,
   decodeVector,
 } from "./picture-references.ts";
+
+/** Compiled in by scripts/build_addon.ts; true only in the local test build for 127.0.0.1 fixtures. */
+declare const ALLOW_LOOPBACK_PICTURES: boolean;
+
+const allowLoopbackPictures =
+  typeof ALLOW_LOOPBACK_PICTURES === "boolean" && ALLOW_LOOPBACK_PICTURES;
 
 /** How many pictures' text is remembered; the oldest is forgotten first. */
 const rememberedTextLimit = 2000;
@@ -148,14 +155,19 @@ function matcherFor(activeTermSet: ActiveTermSet): Matcher {
 
 /** Fetches and decodes a picture; undefined when it cannot be fetched, is too large or too small. */
 async function fetchPicture(imageAddress: string): Promise<ImageBitmap | undefined> {
-  if (!isReadableAddress(imageAddress)) return undefined;
-  const response = await fetch(imageAddress, { credentials: "omit", cache: "force-cache" });
-  if (!response.ok) return undefined;
-  const declaredBytes = Number(response.headers.get("content-length") ?? "0");
-  if (declaredBytes > largestReadBytes) return undefined;
-  const pictureBlob = await response.blob();
-  if (pictureBlob.size > largestReadBytes || !pictureBlob.type.startsWith("image/"))
-    return undefined;
+  if (!isReadableAddress(imageAddress, allowLoopbackPictures)) return undefined;
+  const abortController = new AbortController();
+  const response = await fetch(imageAddress, {
+    credentials: "omit",
+    cache: "force-cache",
+    signal: abortController.signal,
+  });
+  const pictureBlob = await readBoundedImageResponse(response, {
+    maxBytes: largestReadBytes,
+    allowLoopback: allowLoopbackPictures,
+    abortController,
+  });
+  if (pictureBlob === undefined) return undefined;
   const picture = await createImageBitmap(pictureBlob);
   if (!isWorthReading(picture.width, picture.height)) {
     picture.close();
