@@ -53,6 +53,7 @@ export default function buildTestExtension(): void {
       "--signing-public-key",
       "tests/fixtures/test-signing-public-key.json",
       "--with-encoder-page",
+      "--allow-loopback-pictures",
     ],
     { cwd: repositoryRoot, stdio: "inherit" },
   );

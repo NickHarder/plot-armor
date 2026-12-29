@@ -33,6 +33,14 @@ const bankDomains: readonly string[] = [
   "santander.co.uk",
   "td.com",
   "rbc.com",
+  "stripe.com",
+  "braintreegateway.com",
+  "adyen.com",
+  "squareup.com",
+  "pay.google.com",
+  "klarna.com",
+  "checkout.com",
+  "shop.app",
 ];
 
 /** Email, where a person writes; the whole site, inbox included. */
@@ -45,6 +53,12 @@ const emailDomains: readonly string[] = [
   "mail.proton.me",
   "mail.aol.com",
   "fastmail.com",
+  "icloud.com",
+  "protonmail.com",
+  "tuta.com",
+  "tutanota.com",
+  "mail.zoho.com",
+  "hey.com",
 ];
 
 /** Document editors. */
@@ -60,6 +74,9 @@ const editorDomains: readonly string[] = [
   "quip.com",
 ];
 
+/** Top-level domains (government and military) always left alone. */
+const allowListedTopLevelDomains: readonly string[] = ["gov", "mil"];
+
 const allowListedDomains: readonly string[] = [...bankDomains, ...emailDomains, ...editorDomains];
 
 /** Returns whether a host is a domain of the list or under one. */
@@ -71,16 +88,17 @@ function isUnderDomain(hostname: string, domain: string): boolean {
 export function isAllowListedAddress(address: string): boolean {
   let hostname: string; // set only when the address parses
   try {
-    hostname = new URL(address).hostname.toLowerCase();
+    hostname = new URL(address).hostname.toLowerCase().replace(/\.+$/, "");
   } catch {
     return false;
   }
+  if (allowListedTopLevelDomains.some((tld) => hostname.endsWith(`.${tld}`))) return true;
   if (hostname.split(".").some((label) => label.includes("bank"))) return true;
   return allowListedDomains.some((domain) => isUnderDomain(hostname, domain));
 }
 
 /** The allow-listed domains as match patterns, for the content script's registration. */
-export const allowListMatchPatterns: readonly string[] = allowListedDomains.flatMap((domain) => [
-  `*://${domain}/*`,
-  `*://*.${domain}/*`,
-]);
+export const allowListMatchPatterns: readonly string[] = [
+  ...allowListedDomains.flatMap((domain) => [`*://${domain}/*`, `*://*.${domain}/*`]),
+  ...allowListedTopLevelDomains.map((tld) => `*://*.${tld}/*`),
+];

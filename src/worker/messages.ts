@@ -62,6 +62,9 @@ export function isAddAllowRuleMessage(message: unknown): message is AddAllowRule
     fields.type === "add-allow-rule" &&
     hasExactKeys(message, ["type", "packId", "term", "fingerprint"]) &&
     typeof fields.packId === "string" &&
+    fields.packId.length > 0 &&
+    fields.packId.length <= 100 &&
+    /^[a-z0-9-]+$/.test(fields.packId) &&
     typeof fields.term === "string" &&
     fields.term.length <= 80 &&
     typeof fields.fingerprint === "string" &&

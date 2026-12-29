@@ -66,6 +66,7 @@ const { values: buildOptions } = parseArgs({
     out: { type: "string", default: "dist-addon" },
     "manifest-key": { type: "string" },
     "with-encoder-page": { type: "boolean", default: false },
+    "allow-loopback-pictures": { type: "boolean", default: false },
     "plot-armor-id": { type: "string", default: publishedPlotArmorId },
     "signing-public-key": {
       type: "string",
@@ -114,6 +115,7 @@ await build({
   define: {
     PLOT_ARMOR_EXTENSION_ID: JSON.stringify(buildOptions["plot-armor-id"]),
     DAILY_SIGNING_PUBLIC_KEY: JSON.stringify(signingPublicKey),
+    ALLOW_LOOPBACK_PICTURES: JSON.stringify(buildOptions["allow-loopback-pictures"]),
   },
 });
 

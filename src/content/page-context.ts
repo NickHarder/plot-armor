@@ -17,6 +17,9 @@ function originsAround(): readonly string[] | undefined {
 export function mayProtectHere(): boolean {
   const surroundingOrigins = originsAround();
   if (surroundingOrigins === undefined) return false;
+  if (surroundingOrigins.some((origin) => origin === "null" || !URL.canParse(origin))) {
+    return false;
+  }
   return ![location.href, ...surroundingOrigins].some(isAllowListedAddress);
 }
 
