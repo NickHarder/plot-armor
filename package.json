@@ -1,6 +1,7 @@
 {
   "name": "plot-armor",
   "version": "0.3.0",
+  "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "description": "A Chrome extension that blurs spoilers for the shows, films and books you choose, with no AI calls.",
